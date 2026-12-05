@@ -1,0 +1,5993 @@
+# Swahili translations for OpenRDS console.
+# Copyright (C) 2026 ORGANIZATION
+# This file is distributed under the same license as the OpenRDS console
+# project.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: OpenRDS console 0.1\n"
+"Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
+"POT-Creation-Date: 2026-12-05 00:45-0500\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: sw\n"
+"Language-Team: sw <LL@li.org>\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+#, fuzzy
+msgid "Sign-ins"
+msgstr "Ingia kama"
+
+msgid "Databases"
+msgstr "Hifadhidata"
+
+msgid "Snapshots"
+msgstr "Picha za muda"
+
+msgid "Parameter groups"
+msgstr "Vikundi vya vigezo"
+
+msgid "Machines"
+msgstr "Mashine"
+
+msgid "Machine snapshots"
+msgstr "Picha za muda za mashine"
+
+msgid "Buckets"
+msgstr "Bakiti"
+
+msgid "pgAdmins"
+msgstr "pgAdmin"
+
+msgid "Users"
+msgstr "Watumiaji"
+
+msgid "Workstation backups"
+msgstr "Nakala rudufu za kituo cha kazi"
+
+msgid "daily backup"
+msgstr "nakala rudufu ya kila siku"
+
+msgid "backup prune"
+msgstr "kusafisha nakala rudufu"
+
+msgid "Lowercase letters, digits and hyphens; starts with a letter."
+msgstr "Herufi ndogo, tarakimu na vistari; huanza na herufi."
+
+msgid ""
+"Use 1–63 characters: start with a letter, then lowercase letters, digits "
+"or hyphens. No trailing hyphen, no two hyphens in a row."
+msgstr ""
+"Tumia herufi 1–63: anza na herufi, kisha herufi ndogo, tarakimu au "
+"vistari. Hakuna kistari mwishoni, wala vistari viwili mfululizo."
+
+msgid "SQL Server"
+msgstr ""
+
+#. RDS-1073
+msgid "Coming soon"
+msgstr ""
+
+#, python-format
+msgid "Compute (%(n)s × %(cls)s)"
+msgstr "Uchakataji (%(n)s × %(cls)s)"
+
+#, python-format
+msgid "Storage (%(n)s × %(gib)s GiB)"
+msgstr "Hifadhi (%(n)s × %(gib)s GiB)"
+
+#, python-format
+msgid "Backups (%(days)s day)"
+msgid_plural "Backups (%(days)s days)"
+msgstr[0] "Nakala rudufu (siku %(days)s)"
+msgstr[1] "Nakala rudufu (siku %(days)s)"
+
+msgid "Included"
+msgstr "Imejumuishwa"
+
+msgid ""
+"Too many failed attempts. Try again later, or ask an administrator to "
+"unlock your account."
+msgstr ""
+"Majaribio mengi yameshindwa. Jaribu tena baadaye, au mwombe msimamizi "
+"afungue akaunti yako."
+
+#, fuzzy
+msgid "Wrong email or password."
+msgstr "Jina la mtumiaji au nenosiri si sahihi."
+
+#, fuzzy
+msgid "That code isn't right. Try again."
+msgstr "Inasubiri kujaribu tena"
+
+msgid "That took too long. Sign in again."
+msgstr ""
+
+msgid "8–128 characters."
+msgstr "Herufi 8–128."
+
+#, fuzzy
+msgid "Continue with Google"
+msgstr "Ingia kwa Google"
+
+#, fuzzy
+msgid ""
+"This Google account can't sign in here. Ask an administrator to add its "
+"email."
+msgstr ""
+"Akaunti hii ya Google haiwezi kuingia hapa. Mwombe msimamizi aongeze "
+"barua pepe yake."
+
+#, fuzzy
+msgid "Signing in didn't complete. Try again."
+msgstr "Kuingia hakukukamilika. Jaribu tena."
+
+msgid "Enter your email."
+msgstr ""
+
+msgid "Enter your username."
+msgstr ""
+
+msgid "The two passwords don't match."
+msgstr "Nenosiri mbili hazilingani."
+
+#, fuzzy
+msgid "Your password is set. Sign in with it."
+msgstr "hakuna nenosiri lililowekwa: mtumiaji huyu anaingia kwa Google"
+
+msgid "This link has expired or was already used. Create your password again."
+msgstr ""
+
+#, fuzzy
+msgid "Your email is confirmed. Sign in with your new password."
+msgstr "Ingia kwa nenosiri lako"
+
+msgid "This link has expired or was already used. Ask for a new one."
+msgstr ""
+
+#, fuzzy
+msgid "Your password is changed. Sign in with it."
+msgstr "Nenosiri lako limebadilishwa."
+
+msgid "Database backups"
+msgstr "Nakala rudufu za hifadhidata"
+
+msgid "Managed Databases"
+msgstr "Hifadhidata zinazosimamiwa"
+
+msgid "Managed PostgreSQL, MariaDB, Oracle and SQL Server"
+msgstr ""
+
+msgid "Create database"
+msgstr "Unda hifadhidata"
+
+msgid "Compute"
+msgstr "Uchakataji"
+
+msgid "General-purpose Linux machines"
+msgstr "Mashine za Linux za matumizi ya jumla"
+
+msgid "Create machine"
+msgstr "Unda mashine"
+
+msgid "Secrets"
+msgstr "Siri"
+
+msgid "SSH keys"
+msgstr "Funguo za SSH"
+
+msgid "SSH key pairs for your machines"
+msgstr "Jozi za funguo za SSH kwa mashine zako"
+
+msgid "Create SSH key"
+msgstr "Unda ufunguo wa SSH"
+
+msgid "CPU"
+msgstr "CPU"
+
+msgid "Memory"
+msgstr "Kumbukumbu"
+
+msgid "Connections"
+msgstr "Miunganisho"
+
+msgid "Transactions"
+msgstr "Miamala"
+
+msgid "Storage"
+msgstr "Hifadhi"
+
+msgid "Cache hit ratio"
+msgstr "Kiwango cha kupatikana kwenye akiba"
+
+msgid "Network in"
+msgstr "Mtandao unaoingia"
+
+msgid "Network out"
+msgstr "Mtandao unaotoka"
+
+msgid "Replica lag"
+msgstr "Ucheleweshaji wa nakala"
+
+#, python-format
+msgid "of %(max)s max"
+msgstr "kati ya juu %(max)s"
+
+msgid "Name"
+msgstr "Jina"
+
+msgid "Image"
+msgstr "Taswira"
+
+msgid "Class"
+msgstr "Daraja"
+
+msgid "Location"
+msgstr "Eneo"
+
+msgid "SSH"
+msgstr "SSH"
+
+msgid "Status"
+msgstr "Hali"
+
+#, python-format
+msgid "Compute (%(cls)s)"
+msgstr "Uchakataji (%(cls)s)"
+
+#, python-format
+msgid "Storage (%(gib)s GiB)"
+msgstr "Hifadhi (%(gib)s GiB)"
+
+#, python-format
+msgid "A machine named “%(name)s” already exists."
+msgstr "Mashine yenye jina “%(name)s” tayari ipo."
+
+msgid "openrds-api has no location that offers machines."
+msgstr "openrds-api haina eneo linalotoa mashine."
+
+#, python-format
+msgid ""
+"Logged in as <span class=\"mono\">%(user)s</span>, with sudo. <span "
+"class=\"mono\">exit</span> ends the session."
+msgstr ""
+"Umeingia kama <span class=\"mono\">%(user)s</span>, na sudo. <span "
+"class=\"mono\">exit</span> humaliza kipindi."
+
+msgid "Console"
+msgstr "Kidhibiti"
+
+#, python-format
+msgid "%(name)s is %(status)s: the console needs it available."
+msgstr "%(name)s iko %(status)s: kidhibiti kinahitaji ipatikane."
+
+msgid "Create read replica"
+msgstr "Unda nakala ya kusoma"
+
+msgid "Restore database from snapshot"
+msgstr "Rejesha hifadhidata kutoka picha ya muda"
+
+msgid "Restore database to a point in time"
+msgstr "Rejesha hifadhidata hadi wakati fulani"
+
+msgid "Restore database from backup"
+msgstr "Rejesha hifadhidata kutoka nakala rudufu"
+
+msgid "Modify database"
+msgstr "Badilisha hifadhidata"
+
+msgid "Apply parameter group"
+msgstr "Tumia kikundi cha vigezo"
+
+msgid "Reboot database"
+msgstr "Washa upya hifadhidata"
+
+msgid "Automatic reboot"
+msgstr "Kuwasha upya kiotomatiki"
+
+msgid "Stop database"
+msgstr "Simamisha hifadhidata"
+
+msgid "Start database"
+msgstr "Anzisha hifadhidata"
+
+msgid "Promote read replica"
+msgstr "Pandisha nakala ya kusoma"
+
+msgid "Delete database"
+msgstr "Futa hifadhidata"
+
+msgid "Take snapshot"
+msgstr "Chukua picha ya muda"
+
+msgid "Delete snapshot"
+msgstr "Futa picha ya muda"
+
+msgid "Back up database"
+msgstr "Hifadhi nakala rudufu ya hifadhidata"
+
+msgid "Delete backup"
+msgstr "Futa nakala rudufu"
+
+msgid "Start machine"
+msgstr "Anzisha mashine"
+
+msgid "Stop machine"
+msgstr "Simamisha mashine"
+
+msgid "Reboot machine"
+msgstr "Washa upya mashine"
+
+msgid "Modify machine"
+msgstr "Badilisha mashine"
+
+msgid "Restore machine from snapshot"
+msgstr "Rejesha mashine kutoka picha ya muda"
+
+msgid "Delete machine"
+msgstr "Futa mashine"
+
+msgid "Take machine snapshot"
+msgstr "Chukua picha ya muda ya mashine"
+
+msgid "Delete machine snapshot"
+msgstr "Futa picha ya muda ya mashine"
+
+msgid "Create pgAdmin"
+msgstr "Tengeneza pgAdmin"
+
+msgid "Start pgAdmin"
+msgstr "Washa pgAdmin"
+
+msgid "Stop pgAdmin"
+msgstr "Simamisha pgAdmin"
+
+msgid "Reboot pgAdmin"
+msgstr "Washa upya pgAdmin"
+
+msgid "Modify pgAdmin"
+msgstr "Badilisha pgAdmin"
+
+msgid "Delete pgAdmin"
+msgstr "Futa pgAdmin"
+
+msgid "Move pgAdmin data to its own volume"
+msgstr "Hamisha data ya pgAdmin kwenye volume yake yenyewe"
+
+msgid "Create bucket"
+msgstr "Unda bakiti"
+
+msgid "Delete bucket"
+msgstr "Futa bucket"
+
+msgid "Daily backups and status checks"
+msgstr "Nakala rudufu za kila siku na ukaguzi wa hali"
+
+msgid ""
+"Starts the daily backups that are due, deletes expired ones and checks "
+"each resource's status."
+msgstr ""
+"Huanzisha nakala rudufu za kila siku zinazostahili, hufuta zilizokwisha "
+"muda na hukagua hali ya kila rasilimali."
+
+msgid "Metrics"
+msgstr "Vipimo"
+
+msgid "Samples the charts on each resource's Monitoring tab."
+msgstr "Hupima chati kwenye kichupo cha Ufuatiliaji cha kila rasilimali."
+
+msgid "Status checks"
+msgstr ""
+
+msgid "Checks each resource's status."
+msgstr ""
+
+msgid "Team"
+msgstr ""
+
+msgid "Engine"
+msgstr "Injini"
+
+msgid "Topology"
+msgstr "Topolojia"
+
+msgid "Endpoint"
+msgstr "Endpoint"
+
+#, python-format
+msgid "An instance named “%(name)s” already exists."
+msgstr "Mfano uitwao “%(name)s” tayari upo."
+
+msgid "Logs can be read while the database is running."
+msgstr "Kumbukumbu zinaweza kusomwa wakati hifadhidata inaendeshwa."
+
+msgid ""
+"SQL*Plus as <span class=\"mono\">SYS</span> in <span "
+"class=\"mono\">FREEPDB1</span>. <span class=\"mono\">exit</span> ends the"
+" session."
+msgstr ""
+"SQL*Plus kama <span class=\"mono\">SYS</span> katika <span "
+"class=\"mono\">FREEPDB1</span>. <span class=\"mono\">exit</span> humaliza"
+" kipindi."
+
+msgid ""
+"sqlcmd as an administrator login. <span class=\"mono\">exit</span> ends "
+"the session."
+msgstr ""
+
+#, fuzzy, python-format
+msgid ""
+"mariadb as <span class=\"mono\">%(user)s</span>. <span "
+"class=\"mono\">exit</span> ends the session."
+msgstr ""
+"mysql kama <span class=\"mono\">%(user)s</span>. <span "
+"class=\"mono\">exit</span> humaliza kipindi."
+
+#, python-format
+msgid ""
+"psql on <span class=\"mono\">%(db)s</span> as <span "
+"class=\"mono\">%(user)s</span>. <span class=\"mono\">\\q</span> ends the "
+"session."
+msgstr ""
+"psql kwenye <span class=\"mono\">%(db)s</span> kama <span "
+"class=\"mono\">%(user)s</span>. <span class=\"mono\">\\q</span> humaliza "
+"kipindi."
+
+msgid "SQL console"
+msgstr "Kidhibiti cha SQL"
+
+msgid "Database"
+msgstr "Hifadhidata"
+
+#, python-format
+msgid "%(name)s is %(status)s: the SQL console needs it available."
+msgstr "%(name)s iko %(status)s: kidhibiti cha SQL kinahitaji iwe inapatikana."
+
+#, python-format
+msgid "%(n)s instance"
+msgid_plural "%(n)s instances"
+msgstr[0] "%(n)s mfano"
+msgstr[1] "%(n)s mifano"
+
+#, python-format
+msgid "%(n)s machine"
+msgid_plural "%(n)s machines"
+msgstr[0] "%(n)s mashine"
+msgstr[1] "%(n)s mashine"
+
+#, python-format
+msgid "%(n)s key"
+msgid_plural "%(n)s keys"
+msgstr[0] "%(n)s ufunguo"
+msgstr[1] "%(n)s funguo"
+
+msgid "openrds-api unreachable"
+msgstr "openrds-api haipatikani"
+
+#, python-format
+msgid "%(n)s available"
+msgstr "%(n)s zinapatikana"
+
+msgid "Copied"
+msgstr "Imenakiliwa"
+
+msgid "Just now"
+msgstr "Sasa hivi"
+
+msgid "Yesterday"
+msgstr "Jana"
+
+#, python-format
+msgid "%(n)s min ago"
+msgstr "dakika %(n)s zilizopita"
+
+#, python-format
+msgid "%(n)s hr ago"
+msgstr "saa %(n)s zilizopita"
+
+msgid "Now"
+msgstr "Sasa"
+
+msgid "In under a minute"
+msgstr "Chini ya dakika moja"
+
+#, python-format
+msgid "In %(n)s min"
+msgstr "Baada ya dakika %(n)s"
+
+#, python-format
+msgid "Tomorrow, %(time)s"
+msgstr "Kesho, %(time)s"
+
+#, python-format
+msgid "%(time)s your time"
+msgstr "%(time)s kwa saa yako"
+
+#, python-format
+msgid "%(value)s at %(time)s"
+msgstr "%(value)s saa %(time)s"
+
+msgid "Connecting…"
+msgstr "Inaunganisha…"
+
+msgid "Connected"
+msgstr "Imeunganishwa"
+
+msgid "Session ended"
+msgstr "Kipindi kimeisha"
+
+msgid "Couldn't connect"
+msgstr "Imeshindwa kuunganisha"
+
+msgid "Disconnected"
+msgstr "Imekatika"
+
+msgid "[session ended]"
+msgstr "[kipindi kimeisha]"
+
+msgid "[disconnected]"
+msgstr "[imekatika]"
+
+msgid "Following"
+msgstr "Inafuatiliwa"
+
+msgid "Stop following"
+msgstr "Acha kufuatilia"
+
+msgid "Follow"
+msgstr "Fuatilia"
+
+msgid "Reconnect"
+msgstr "Unganisha tena"
+
+msgid "The log ended."
+msgstr "Kumbukumbu zimeisha."
+
+msgid "The connection ended."
+msgstr "Muunganisho umeisha."
+
+#. RDS-1002
+msgid "request body must be a JSON object"
+msgstr "mwili wa ombi lazima uwe kitu cha JSON"
+
+#. RDS-1003
+msgid "invalid token"
+msgstr "tokeni si halali"
+
+#. RDS-1004
+msgid "missing bearer token"
+msgstr "tokeni ya bearer haipo"
+
+#. RDS-1005
+msgid "only the console's token may check logins"
+msgstr "ni tokeni ya kiweko pekee inayoweza kukagua kuingia"
+
+#. RDS-1006
+msgid "no such route"
+msgstr "njia haipo"
+
+#. RDS-1007
+msgid "method not allowed"
+msgstr "njia ya ombi hairuhusiwi"
+
+#. RDS-1008
+#, python-brace-format
+msgid "unknown action {action!r}"
+msgstr "kitendo kisichojulikana {action!r}"
+
+#. RDS-1009
+msgid "limit and offset must be integers"
+msgstr "limit na offset lazima ziwe nambari kamili"
+
+#. RDS-1010
+#, python-brace-format
+msgid "period must be one of {periods}"
+msgstr "period lazima iwe mojawapo ya: {periods}"
+
+#. RDS-1011
+#, python-brace-format
+msgid "unknown resource type {type!r}"
+msgstr "aina ya rasilimali isiyojulikana {type!r}"
+
+#. RDS-1012
+msgid "at most 50 tags per resource"
+msgstr "lebo zisizozidi 50 kwa kila rasilimali"
+
+#. RDS-1013
+msgid "at most 50 tags"
+msgstr "lebo zisizozidi 50"
+
+#. RDS-1014
+#, python-brace-format
+msgid "invalid tag key {key!r}"
+msgstr "ufunguo wa lebo si halali {key!r}"
+
+#. RDS-1015
+#, python-brace-format
+msgid "tag {key!r} value too long"
+msgstr "thamani ya lebo {key!r} ni ndefu mno"
+
+#. RDS-1016
+msgid "no modifications requested"
+msgstr "hakuna marekebisho yaliyoombwa"
+
+#. RDS-1017
+#, python-brace-format
+msgid "allocated storage must be {min}-{max} GiB"
+msgstr "hifadhi iliyogawiwa lazima iwe {min}–{max} GiB"
+
+#. RDS-1018
+msgid "allocated storage can only be increased"
+msgstr "hifadhi iliyogawiwa inaweza kuongezwa tu"
+
+#. RDS-1019
+#, python-brace-format
+msgid "allocated storage must be at least {min} GiB"
+msgstr "hifadhi iliyogawiwa lazima iwe angalau {min} GiB"
+
+#. RDS-1020
+#, python-brace-format
+msgid "operation {id!r} not found"
+msgstr "operesheni {id!r} haijapatikana"
+
+#. RDS-1021
+msgid "the console is a websocket: connect with Upgrade: websocket"
+msgstr "kiweko ni websocket: unganisha kwa Upgrade: websocket"
+
+#. RDS-1022
+msgid "cols and rows must be integers"
+msgstr "cols na rows lazima ziwe nambari kamili"
+
+#. RDS-1023
+#, python-brace-format
+msgid "this token expired on {date}; make a new one on My account"
+msgstr "tokeni hii iliisha muda tarehe {date}; tengeneza mpya kwenye Akaunti yangu"
+
+#. RDS-1024
+msgid "this token's user is disabled"
+msgstr "mtumiaji wa tokeni hii amezimwa"
+
+#. RDS-1025
+#, python-brace-format
+msgid "unknown activity kind {kind!r}; known: {known}"
+msgstr "aina ya shughuli isiyojulikana {kind!r}; zinazojulikana: {known}"
+
+#. RDS-1026
+msgid "since and until must be timestamps like 2026-11-30T17:00:00Z"
+msgstr ""
+
+#. RDS-1027
+#, python-brace-format
+msgid "unknown sort column {sort!r}; known: {known}"
+msgstr ""
+
+#. RDS-1030
+#, python-brace-format
+msgid "location {location!r} is not configured"
+msgstr "eneo {location!r} halijasanidiwa"
+
+#. RDS-1031
+#, python-brace-format
+msgid "location {location!r} only supports port {port}"
+msgstr "eneo {location!r} linaunga mkono mlango {port} pekee"
+
+#. RDS-1032
+#, python-brace-format
+msgid "location {location!r}: unknown provider {kind!r}; known: {known}"
+msgstr ""
+"eneo {location!r}: mtoa huduma asiyejulikana {kind!r}; wanaojulikana: "
+"{known}"
+
+#. RDS-1033
+#, python-brace-format
+msgid "config references unset environment variable {name}"
+msgstr "usanidi unarejelea kigezo cha mazingira ambacho hakijawekwa {name}"
+
+#. RDS-1034
+#, python-brace-format
+msgid "invalid location name {name!r}"
+msgstr "jina la eneo si halali {name!r}"
+
+#. RDS-1035
+#, python-brace-format
+msgid "location {name!r} needs a 'provider' key"
+msgstr "eneo {name!r} linahitaji ufunguo wa 'provider'"
+
+#. RDS-1051
+#, python-brace-format
+msgid "Multi-AZ is not supported at location {location!r}"
+msgstr "Multi-AZ haiungwi mkono katika eneo {location!r}"
+
+#. RDS-1052
+#, python-brace-format
+msgid "Read replicas are not supported at location {location!r}"
+msgstr "Nakala za kusoma hazi ungwi mkono katika eneo {location!r}"
+
+#. RDS-1053
+#, python-brace-format
+msgid "Point-in-time restore is not supported at location {location!r}"
+msgstr "Kurejesha hadi wakati maalum hakuungwi mkono katika eneo {location!r}"
+
+#. RDS-1054
+#, python-brace-format
+msgid "Snapshots are not supported at location {location!r}"
+msgstr "Picha za muda hazi ungwi mkono katika eneo {location!r}"
+
+#. RDS-1055
+#, python-brace-format
+msgid "Stopping and starting are not supported at location {location!r}"
+msgstr "Kusimamisha na kuanzisha hakuungwi mkono katika eneo {location!r}"
+
+#. RDS-1056
+#, python-brace-format
+msgid "Public accessibility is not supported at location {location!r}"
+msgstr "Ufikiaji wa umma hauungwi mkono katika eneo {location!r}"
+
+#. RDS-1057
+#, python-brace-format
+msgid "Machines are not supported at location {location!r}"
+msgstr "Mashine hazi ungwi mkono katika eneo {location!r}"
+
+#. RDS-1058
+#, python-brace-format
+msgid "Consoles are not supported at location {location!r}"
+msgstr "Viweko havi ungwi mkono katika eneo {location!r}"
+
+#. RDS-1059
+#, python-brace-format
+msgid "Oracle 26ai Free is not supported at location {location!r}"
+msgstr "Oracle 26ai Free haiungwi mkono katika eneo {location!r}"
+
+#. RDS-1060
+#, python-brace-format
+msgid "Object Storage is not supported at location {location!r}"
+msgstr "Hifadhi ya vitu haiungwi mkono katika eneo {location!r}"
+
+#. RDS-1062
+#, python-brace-format
+msgid "worker {name!r} not found"
+msgstr "mfanyakazi {name!r} hajapatikana"
+
+#. RDS-1064
+#, python-brace-format
+msgid "Database logs are not supported at location {location!r}"
+msgstr "Kumbukumbu za hifadhidata hazi ungwi mkono katika eneo {location!r}"
+
+#. RDS-1070
+#, fuzzy, python-brace-format
+msgid "MariaDB is not supported at location {location!r}"
+msgstr "Multi-AZ haiungwi mkono katika eneo {location!r}"
+
+#. RDS-1072
+msgid "Not supported on ARM platform"
+msgstr ""
+
+#. RDS-1074
+msgid "Needs OCI container support on the host"
+msgstr ""
+
+#. RDS-1075
+#, python-brace-format
+msgid "SQL Server 2025 Express is not supported at location {location!r}"
+msgstr ""
+
+#. RDS-1076
+#, python-brace-format
+msgid "the host at location {location!r} can't be reached"
+msgstr ""
+
+#. RDS-1063
+#, python-brace-format
+msgid "state must be one of {states}"
+msgstr "state lazima iwe mojawapo ya: {states}"
+
+#. RDS-1069
+msgid ""
+"workstation name must be 1-23 lowercase letters, numbers or hyphens, "
+"starting with a letter or number"
+msgstr ""
+"jina la kituo cha kazi lazima liwe herufi ndogo, nambari au vistari 1–23,"
+" likianza na herufi au nambari"
+
+#. RDS-1066
+#, python-brace-format
+msgid "LAN pool workstation {name!r} not found"
+msgstr "kituo cha kazi {name!r} cha LAN pool hakijapatikana"
+
+#. RDS-1067
+#, python-brace-format
+msgid "LAN pool workstation {name!r} already exists"
+msgstr "kituo cha kazi {name!r} cha LAN pool tayari kipo"
+
+#. RDS-1068
+msgid "only administrators can manage the LAN pool's backup retention"
+msgstr ""
+"ni wasimamizi pekee wanaoweza kusimamia uhifadhi wa nakala rudufu za LAN "
+"pool"
+
+#. RDS-2001
+#, python-brace-format
+msgid "DB instance {id!r} already exists"
+msgstr "mfano wa hifadhidata {id!r} tayari upo"
+
+#. RDS-2002
+#, python-brace-format
+msgid "DB instance {id!r} not found"
+msgstr "mfano wa hifadhidata {id!r} haujapatikana"
+
+#. RDS-2003
+#, python-brace-format
+msgid "DB instance {id!r} is {status!r}; operation requires one of {expect}"
+msgstr ""
+"mfano wa hifadhidata {id!r} uko {status!r}; operesheni inahitaji mojawapo"
+" ya: {expect}"
+
+#. RDS-2004
+msgid ""
+"DB instance identifier must be 1-63 chars of lowercase letters, digits or"
+" hyphens, start with a letter, and not end with a hyphen or contain two "
+"consecutive hyphens"
+msgstr ""
+"kitambulisho cha mfano wa hifadhidata lazima kiwe na herufi 1–63 za "
+"herufi ndogo, tarakimu au vistari, kianze kwa herufi, kisiishie kwa "
+"kistari wala kuwa na vistari viwili mfululizo"
+
+#. RDS-2005
+msgid ""
+"target DB instance identifier must be 1-63 chars of lowercase letters, "
+"digits or hyphens, start with a letter, and not end with a hyphen or "
+"contain two consecutive hyphens"
+msgstr ""
+"kitambulisho cha mfano lengwa wa hifadhidata lazima kiwe na herufi 1–63 "
+"za herufi ndogo, tarakimu au vistari, kianze kwa herufi, kisiishie kwa "
+"kistari wala kuwa na vistari viwili mfululizo"
+
+#. RDS-2006
+msgid ""
+"DB snapshot identifier must be 1-63 chars of lowercase letters, digits or"
+" hyphens, start with a letter, and not end with a hyphen or contain two "
+"consecutive hyphens"
+msgstr ""
+"kitambulisho cha picha ya muda ya hifadhidata lazima kiwe na herufi 1–63 "
+"za herufi ndogo, tarakimu au vistari, kianze kwa herufi, kisiishie kwa "
+"kistari wala kuwa na vistari viwili mfululizo"
+
+#. RDS-2007
+msgid ""
+"snapshot identifier must be 1-63 chars of lowercase letters, digits or "
+"hyphens, start with a letter, and not end with a hyphen or contain two "
+"consecutive hyphens"
+msgstr ""
+"kitambulisho cha picha ya muda lazima kiwe na herufi 1–63 za herufi "
+"ndogo, tarakimu au vistari, kianze kwa herufi, kisiishie kwa kistari wala"
+" kuwa na vistari viwili mfululizo"
+
+#. RDS-2008
+msgid ""
+"parameter group name must be 1-63 chars of lowercase letters, digits or "
+"hyphens, start with a letter, and not end with a hyphen or contain two "
+"consecutive hyphens"
+msgstr ""
+"jina la kikundi cha vigezo lazima liwe na herufi 1–63 za herufi ndogo, "
+"tarakimu au vistari, lianze kwa herufi, lisiishie kwa kistari wala kuwa "
+"na vistari viwili mfululizo"
+
+#. RDS-2010
+msgid "master user password must be 8-128 characters"
+msgstr "nenosiri la mtumiaji mkuu lazima liwe na herufi 8–128"
+
+#. RDS-2011
+msgid ""
+"master user password must be printable ASCII and may not contain '/', "
+"'\"', '@' or space"
+msgstr ""
+"nenosiri la mtumiaji mkuu lazima liwe ASCII inayochapishika na lisiwe na "
+"'/', '\"', '@' au nafasi"
+
+#. RDS-2012
+#, python-brace-format
+msgid "engine must be one of {engines}"
+msgstr "engine lazima iwe mojawapo ya: {engines}"
+
+#. RDS-2013
+#, python-brace-format
+msgid "Oracle 26ai Free is version {version}"
+msgstr "Oracle 26ai Free ni toleo {version}"
+
+#. RDS-2014
+#, python-brace-format
+msgid "invalid or reserved master username {name!r}"
+msgstr "jina la mtumiaji mkuu si halali au limehifadhiwa {name!r}"
+
+#. RDS-2017
+#, python-brace-format
+msgid "invalid or reserved database name {name!r}"
+msgstr "jina la hifadhidata si halali au limehifadhiwa {name!r}"
+
+#. RDS-2018
+msgid "port must be 1150-65535"
+msgstr "port lazima iwe 1150–65535"
+
+#. RDS-2019
+msgid "specify exactly one of restore_time or use_latest_restorable_time"
+msgstr "taja moja tu kati ya restore_time au use_latest_restorable_time"
+
+#. RDS-2020
+#, python-brace-format
+msgid "Unsupported engine version {version!r}; supported majors: {majors}"
+msgstr ""
+"Toleo la injini lisiloungwa mkono {version!r}; matoleo makuu yanayoungwa "
+"mkono: {majors}"
+
+#. RDS-2021
+#, python-brace-format
+msgid "Unknown DB instance class {name!r}; valid: {valid}"
+msgstr "Daraja la mfano wa hifadhidata lisilojulikana {name!r}; halali: {valid}"
+
+#. RDS-2030
+#, python-brace-format
+msgid "DB snapshot {id!r} already exists"
+msgstr "picha ya muda ya hifadhidata {id!r} tayari ipo"
+
+#. RDS-2031
+#, python-brace-format
+msgid "DB snapshot {id!r} not found"
+msgstr "picha ya muda ya hifadhidata {id!r} haijapatikana"
+
+#. RDS-2032
+#, python-brace-format
+msgid "DB snapshot {id!r} is {status!r}; operation requires one of {expect}"
+msgstr ""
+"picha ya muda ya hifadhidata {id!r} iko {status!r}; operesheni inahitaji "
+"mojawapo ya: {expect}"
+
+#. RDS-2033
+#. RDS-3013
+#, python-brace-format
+msgid "snapshot {id!r} is {status!r}"
+msgstr "picha ya muda {id!r} iko {status!r}"
+
+#. RDS-2034
+msgid "snapshot identifiers starting with 'rds' are reserved"
+msgstr "vitambulisho vya picha za muda vinavyoanza na 'rds' vimehifadhiwa"
+
+#. RDS-2035
+msgid "automated snapshots are managed by the retention period"
+msgstr "picha za muda za kiotomatiki husimamiwa na kipindi cha uhifadhi"
+
+#. RDS-2036
+#, python-brace-format
+msgid "DB instance is {status!r}; must be available"
+msgstr "mfano wa hifadhidata uko {status!r}; lazima uwe unapatikana"
+
+#. RDS-2040
+#, python-brace-format
+msgid "DB parameter group {name!r} already exists"
+msgstr "kikundi cha vigezo vya hifadhidata {name!r} tayari kipo"
+
+#. RDS-2041
+#, python-brace-format
+msgid "DB parameter group {name!r} not found"
+msgstr "kikundi cha vigezo vya hifadhidata {name!r} hakijapatikana"
+
+#. RDS-2042
+#, python-brace-format
+msgid "parameter group {name!r} is family {family}, engine version needs {needs}"
+msgstr ""
+"kikundi cha vigezo {name!r} ni cha familia {family}, toleo la injini "
+"linahitaji {needs}"
+
+#. RDS-2043
+msgid "parameter group names starting with 'default' are reserved"
+msgstr "majina ya vikundi vya vigezo yanayoanza na 'default' yamehifadhiwa"
+
+#. RDS-2044
+msgid "default parameter groups cannot be modified"
+msgstr "vikundi chaguo-msingi vya vigezo haviwezi kubadilishwa"
+
+#. RDS-2045
+#, python-brace-format
+msgid "{name} is a static parameter; use apply_method=pending-reboot"
+msgstr "{name} ni kigezo tuli; tumia apply_method=pending-reboot"
+
+#. RDS-2046
+#, python-brace-format
+msgid "unknown parameters: {names}"
+msgstr "vigezo visivyojulikana: {names}"
+
+#. RDS-2047
+#, python-brace-format
+msgid "parameter group {name!r} is in use by: {users}"
+msgstr "kikundi cha vigezo {name!r} kinatumiwa na: {users}"
+
+#. RDS-2048
+#, python-brace-format
+msgid "family must be one of {families}"
+msgstr "family lazima iwe mojawapo ya: {families}"
+
+#. RDS-2049
+msgid "apply_method must be 'immediate' or 'pending-reboot'"
+msgstr "apply_method lazima iwe 'immediate' au 'pending-reboot'"
+
+#. RDS-2050
+msgid "specify reset_all_parameters or parameter_names (not both)"
+msgstr "taja reset_all_parameters au parameter_names (si zote mbili)"
+
+#. RDS-2051
+#, python-brace-format
+msgid "Parameter {name!r} is not modifiable"
+msgstr "Kigezo {name!r} hakibadilishwi"
+
+#. RDS-2052
+#, python-brace-format
+msgid "{name}: expected on/off, got {value!r}"
+msgstr "{name}: ilitarajiwa on/off, imepatikana {value!r}"
+
+#. RDS-2053
+#, python-brace-format
+msgid "{name}: expected one of {allowed}, got {value!r}"
+msgstr "{name}: ilitarajiwa mojawapo ya {allowed}, imepatikana {value!r}"
+
+#. RDS-2054
+#, python-brace-format
+msgid "{name}: expected {type}, got {value!r}"
+msgstr "{name}: ilitarajiwa {type}, imepatikana {value!r}"
+
+#. RDS-2055
+#, python-brace-format
+msgid "{name}: {value} outside allowed range {allowed}"
+msgstr "{name}: {value} iko nje ya masafa yanayoruhusiwa {allowed}"
+
+#. RDS-2056
+#, python-brace-format
+msgid "{name}: invalid characters in value"
+msgstr "{name}: herufi si halali kwenye thamani"
+
+#. RDS-2060
+#, python-brace-format
+msgid ""
+"location {location!r} has no automated backups; set "
+"backup_retention_period=0"
+msgstr ""
+"eneo {location!r} halina nakala rudufu za kiotomatiki; weka "
+"backup_retention_period=0"
+
+#. RDS-2061
+msgid "cannot change master password or backups on a read replica"
+msgstr ""
+"haiwezekani kubadilisha nenosiri kuu wala nakala rudufu kwenye nakala ya "
+"kusoma"
+
+#. RDS-2062
+msgid "this location has no automated backups"
+msgstr "eneo hili halina nakala rudufu za kiotomatiki"
+
+#. RDS-2063
+#, python-brace-format
+msgid "{engine} runs on {classes}"
+msgstr "{engine} huendeshwa kwenye: {classes}"
+
+#. RDS-2064
+#, python-brace-format
+msgid "{engine} databases have no parameter groups"
+msgstr "hifadhidata za {engine} hazina vikundi vya vigezo"
+
+#. RDS-2065
+msgid "DB instance has deletion protection enabled"
+msgstr "Mfano wa hifadhidata una ulinzi dhidi ya kufuta umewashwa"
+
+#. RDS-2066
+#, python-brace-format
+msgid "DB instance has read replicas: {replicas}; promote or delete them first"
+msgstr ""
+"Mfano wa hifadhidata una nakala za kusoma: {replicas}; zipandishe daraja "
+"au zifute kwanza"
+
+#. RDS-2067
+msgid "final_db_snapshot_identifier is required unless skip_final_snapshot"
+msgstr "final_db_snapshot_identifier inahitajika isipokuwa skip_final_snapshot"
+
+#. RDS-2068
+msgid "read replicas cannot be stopped"
+msgstr "nakala za kusoma haziwezi kusimamishwa"
+
+#. RDS-2069
+msgid "instances with read replicas cannot be stopped"
+msgstr "mifano yenye nakala za kusoma haiwezi kusimamishwa"
+
+#. RDS-2070
+#, python-brace-format
+msgid "Read replicas are not available for {engine}"
+msgstr "Nakala za kusoma hazipatikani kwa {engine}"
+
+#. RDS-2071
+msgid "cascading replicas are not supported; replicate from the primary"
+msgstr "nakala za mfululizo hazi ungwi mkono; nakili kutoka kwa mfano mkuu"
+
+#. RDS-2072
+#, python-brace-format
+msgid "source DB instance is {status!r}"
+msgstr "mfano chanzo wa hifadhidata uko {status!r}"
+
+#. RDS-2073
+#, python-brace-format
+msgid "{id!r} is not a read replica"
+msgstr "{id!r} si nakala ya kusoma"
+
+#. RDS-2074
+#, python-brace-format
+msgid "Point-in-time restore is not available for {engine}"
+msgstr "Kurejesha hadi wakati maalum hakupatikani kwa {engine}"
+
+#. RDS-2075
+msgid "source has automated backups disabled"
+msgstr "chanzo kimezima nakala rudufu za kiotomatiki"
+
+#. RDS-2076
+#, python-brace-format
+msgid "DB instance {id!r} is {status!r}; a SQL console needs it available"
+msgstr ""
+"mfano wa hifadhidata {id!r} uko {status!r}; kiweko cha SQL kinahitaji uwe"
+" unapatikana"
+
+#. RDS-2077
+#, python-brace-format
+msgid ""
+"Multi-AZ is not available at location {location!r}; use a read replica on"
+" another cluster member for redundancy"
+msgstr ""
+"Multi-AZ haipatikani katika eneo {location!r}; tumia nakala ya kusoma "
+"kwenye mwanachama mwingine wa kundi kwa urudufu"
+
+#. RDS-2078
+#, python-brace-format
+msgid "location {location!r} has no public_address configured for public access"
+msgstr "eneo {location!r} halina public_address iliyosanidiwa kwa ufikiaji wa umma"
+
+#. RDS-2080
+#, python-brace-format
+msgid "accept Oracle's Free Use Terms to create an Oracle database ({url})"
+msgstr ""
+"kubali Free Use Terms za Oracle ili kutengeneza hifadhidata ya Oracle "
+"({url})"
+
+#. RDS-2081
+#, python-brace-format
+msgid "Oracle 26ai Free needs at least {min} GiB"
+msgstr "Oracle 26ai Free inahitaji angalau {min} GiB"
+
+#. RDS-2082
+#, python-brace-format
+msgid "Oracle's master user is {user}"
+msgstr "Mtumiaji mkuu wa Oracle ni {user}"
+
+#. RDS-2083
+#, python-brace-format
+msgid "Oracle 26ai Free's database is {name}"
+msgstr "Hifadhidata ya Oracle 26ai Free ni {name}"
+
+#. RDS-2084
+#, fuzzy, python-brace-format
+msgid "{engine} listens on port {port}"
+msgstr "Listener ya Oracle iko kwenye mlango {port}"
+
+#. RDS-2085
+#, python-brace-format
+msgid "Multi-AZ is not available for {engine}"
+msgstr "Multi-AZ haipatikani kwa {engine}"
+
+#. RDS-2087
+msgid "for Oracle, use upper- and lowercase letters and at least one digit"
+msgstr "kwa Oracle, tumia herufi kubwa na ndogo na angalau tarakimu moja"
+
+#. RDS-2088
+#, python-brace-format
+msgid "logical replication is not available for {engine}"
+msgstr "urudufishaji wa kimantiki haupatikani kwa {engine}"
+
+#. RDS-2089
+msgid "a read replica has no logical replication setting of its own"
+msgstr "nakala ya kusoma haina mpangilio wake wa urudufishaji wa kimantiki"
+
+#. RDS-2090
+#, python-brace-format
+msgid ""
+"instance {id!r} is {status!r}; logical replication can be changed only "
+"while it's available"
+msgstr ""
+"mfano {id!r} uko {status!r}; urudufishaji wa kimantiki unaweza "
+"kubadilishwa tu unapokuwa unapatikana"
+
+#. RDS-2092
+msgid "automatic reboot is for PostgreSQL databases only"
+msgstr "kuwasha upya kiotomatiki ni kwa hifadhidata za PostgreSQL pekee"
+
+#. RDS-2093
+msgid "logs are for PostgreSQL databases only"
+msgstr "kumbukumbu ni za hifadhidata za PostgreSQL pekee"
+
+#. RDS-2094
+#, python-brace-format
+msgid "DB instance {id!r} is stopped; start it to read its logs"
+msgstr ""
+"mfano wa hifadhidata {id!r} umesimamishwa; uanzishe ili kusoma kumbukumbu"
+" zake"
+
+#. RDS-2103
+#, python-brace-format
+msgid ""
+"accept Microsoft's license terms for SQL Server 2025 Express to create a "
+"SQL Server database ({url})"
+msgstr ""
+
+#. RDS-2105
+#, python-brace-format
+msgid "SQL Server 2025 Express needs at least {min} GiB"
+msgstr ""
+
+#. RDS-2106
+#, python-brace-format
+msgid "SQL Server's master user is {user}"
+msgstr ""
+
+#. RDS-2107
+msgid ""
+"for SQL Server, use at least 8 characters and three of: uppercase, "
+"lowercase, digits, symbols"
+msgstr ""
+
+#. RDS-2108
+#, python-brace-format
+msgid "{name!r} is a SQL Server system database"
+msgstr ""
+
+#. RDS-2102
+#, python-brace-format
+msgid "{engine} is version {versions}"
+msgstr "{engine} ni toleo {versions}"
+
+#. RDS-2095
+#, python-brace-format
+msgid "DB instance {id!r} is {status!r}; its logs can't be read right now"
+msgstr ""
+"mfano wa hifadhidata {id!r} uko {status!r}; kumbukumbu zake haziwezi "
+"kusomwa sasa"
+
+#. RDS-2096
+#, python-brace-format
+msgid "DB instance {id!r} has no log file {name!r}"
+msgstr "mfano wa hifadhidata {id!r} hauna faili ya kumbukumbu {name!r}"
+
+#. RDS-2097
+msgid ""
+"before and max_bytes must be whole numbers: before 0 or more, max_bytes 1"
+" or more"
+msgstr ""
+"before na max_bytes lazima ziwe nambari kamili: before 0 au zaidi, "
+"max_bytes 1 au zaidi"
+
+#. RDS-2098
+msgid "lines must be a whole number, 0 or more"
+msgstr "lines lazima iwe nambari kamili, 0 au zaidi"
+
+#. RDS-2091
+#, python-brace-format
+msgid ""
+"instance {id!r} still has logical replication slots ({slots}); drop them "
+"before turning logical replication off"
+msgstr ""
+"mfano {id!r} bado una nafasi za urudufishaji wa kimantiki ({slots}); "
+"ziondoe kabla ya kuzima urudufishaji wa kimantiki"
+
+#. RDS-3001
+#, python-brace-format
+msgid "machine {id!r} already exists"
+msgstr "mashine {id!r} tayari ipo"
+
+#. RDS-3002
+#, python-brace-format
+msgid "machine {id!r} not found"
+msgstr "mashine {id!r} haijapatikana"
+
+#. RDS-3003
+#, python-brace-format
+msgid "machine {id!r} is {status!r}; operation requires one of {expect}"
+msgstr "mashine {id!r} iko {status!r}; operesheni inahitaji mojawapo ya: {expect}"
+
+#. RDS-3004
+msgid ""
+"machine identifier must be 1-63 chars of lowercase letters, digits or "
+"hyphens, start with a letter, and not end with a hyphen or contain two "
+"consecutive hyphens"
+msgstr ""
+"kitambulisho cha mashine lazima kiwe na herufi 1–63 za herufi ndogo, "
+"tarakimu au vistari, kianze kwa herufi, kisiishie kwa kistari wala kuwa "
+"na vistari viwili mfululizo"
+
+#. RDS-3005
+msgid ""
+"machine snapshot identifier must be 1-63 chars of lowercase letters, "
+"digits or hyphens, start with a letter, and not end with a hyphen or "
+"contain two consecutive hyphens"
+msgstr ""
+"kitambulisho cha picha ya muda ya mashine lazima kiwe na herufi 1–63 za "
+"herufi ndogo, tarakimu au vistari, kianze kwa herufi, kisiishie kwa "
+"kistari wala kuwa na vistari viwili mfululizo"
+
+#. RDS-3010
+#, python-brace-format
+msgid "machine snapshot {id!r} already exists"
+msgstr "picha ya muda ya mashine {id!r} tayari ipo"
+
+#. RDS-3011
+#, python-brace-format
+msgid "machine snapshot {id!r} not found"
+msgstr "picha ya muda ya mashine {id!r} haijapatikana"
+
+#. RDS-3012
+#, python-brace-format
+msgid "machine snapshot {id!r} is {status!r}; operation requires one of {expect}"
+msgstr ""
+"picha ya muda ya mashine {id!r} iko {status!r}; operesheni inahitaji "
+"mojawapo ya: {expect}"
+
+#. RDS-3020
+#, python-brace-format
+msgid "Unsupported OS image {alias!r}; only {os} is supported"
+msgstr "Taswira ya OS isiyoungwa mkono {alias!r}; ni {os} pekee inayoungwa mkono"
+
+#. RDS-3021
+#, python-brace-format
+msgid "Unknown container class {name!r}; valid: {valid}"
+msgstr "Daraja la kontena lisilojulikana {name!r}; halali: {valid}"
+
+#. RDS-3022
+#, python-brace-format
+msgid "Unknown image {name!r}; valid: {valid}"
+msgstr "Taswira isiyojulikana {name!r}; halali: {valid}"
+
+#. RDS-3023
+#, python-brace-format
+msgid "unknown image {name!r}; valid: {valid}"
+msgstr "taswira isiyojulikana {name!r}; halali: {valid}"
+
+#. RDS-3024
+#, python-brace-format
+msgid "unknown container class {name!r}; valid: {valid}"
+msgstr "daraja la kontena lisilojulikana {name!r}; halali: {valid}"
+
+#. RDS-3030
+msgid "machine has deletion protection enabled"
+msgstr "mashine ina ulinzi dhidi ya kufuta umewashwa"
+
+#. RDS-3031
+#, python-brace-format
+msgid "machine is {status!r}; must be available or stopped"
+msgstr "mashine iko {status!r}; lazima iwe inapatikana au imesimamishwa"
+
+#. RDS-3032
+#, python-brace-format
+msgid "machine {id!r} is {status!r}; a console needs it available"
+msgstr "mashine {id!r} iko {status!r}; kiweko kinahitaji iwe inapatikana"
+
+#. RDS-4001
+#, python-brace-format
+msgid "a bucket named {name!r} already exists"
+msgstr "bakiti iitwayo {name!r} tayari ipo"
+
+#. RDS-4002
+#, python-brace-format
+msgid "bucket {name!r} not found"
+msgstr "bakiti {name!r} haijapatikana"
+
+#. RDS-4003
+msgid ""
+"bucket name must be 3-63 characters of lowercase letters, numbers, dots "
+"or hyphens, and start and end with a letter or number"
+msgstr ""
+"jina la bakiti lazima liwe na herufi 3–63 za herufi ndogo, nambari, nukta"
+" au vistari, na lianze na kuisha kwa herufi au nambari"
+
+#. RDS-4004
+#, python-brace-format
+msgid "bucket names starting with {prefix!r} are reserved"
+msgstr "majina ya bakiti yanayoanza na {prefix!r} yamehifadhiwa"
+
+#. RDS-4005
+#, python-brace-format
+msgid "bucket {name!r} is {status}"
+msgstr "bakiti {name!r} iko {status}"
+
+#. RDS-4006
+#, python-brace-format
+msgid "bucket {name!r} is openrds's own and can't be deleted"
+msgstr "bakiti {name!r} ni ya openrds yenyewe na haiwezi kufutwa"
+
+#. RDS-4007
+#, python-brace-format
+msgid "bucket {name!r} still holds {count} object; delete them first"
+msgstr "bakiti {name!r} bado ina kitu {count}; kifute kwanza"
+
+#. RDS-4008
+#, python-brace-format
+msgid "bucket {name!r} still holds {count} objects; delete them first"
+msgstr "bakiti {name!r} bado ina vitu {count}; vifute kwanza"
+
+#. RDS-4009
+#, python-brace-format
+msgid "bucket {name!r} is openrds's own; it takes no access keys"
+msgstr "bakiti {name!r} ni ya openrds yenyewe; haipokei funguo za ufikiaji"
+
+#. RDS-4011
+#, python-brace-format
+msgid "bucket {name!r} is openrds's own and is read-only"
+msgstr "bakiti {name!r} ni ya openrds yenyewe na ni ya kusoma tu"
+
+#. RDS-4010
+msgid "Object Storage isn't set up: name its location in object_storage.location"
+msgstr ""
+"Hifadhi ya vitu haijasanidiwa: taja eneo lake katika "
+"object_storage.location"
+
+#. RDS-4012
+msgid ""
+"this location's S3 server is off, so buckets have no S3 address: set "
+"core.storage_buckets_address (sudo openrds-setup does)"
+msgstr ""
+
+#. RDS-4020
+#, python-brace-format
+msgid "bucket {bucket!r} already has a key named {name!r}"
+msgstr "bakiti {bucket!r} tayari ina ufunguo uitwao {name!r}"
+
+#. RDS-4021
+#, python-brace-format
+msgid "bucket {bucket!r} has no key named {name!r}"
+msgstr "bakiti {bucket!r} haina ufunguo uitwao {name!r}"
+
+#. RDS-4022
+msgid ""
+"key name must be 1-63 characters of lowercase letters, numbers or "
+"hyphens, starting with a letter or number"
+msgstr ""
+"jina la ufunguo lazima liwe na herufi 1–63 za herufi ndogo, nambari au "
+"vistari, na lianze kwa herufi au nambari"
+
+#. RDS-4023
+msgid "'admin' is reserved"
+msgstr "'admin' imehifadhiwa"
+
+#. RDS-4024
+#, python-brace-format
+msgid "role must be one of {roles}"
+msgstr "role lazima iwe mojawapo ya: {roles}"
+
+#. RDS-4030
+msgid "object key must be 1-1024 characters and not start with '/'"
+msgstr "ufunguo wa kitu lazima uwe na herufi 1–1024 na usianze na '/'"
+
+#. RDS-4031
+#, python-brace-format
+msgid "{what}: not found"
+msgstr "{what}: haijapatikana"
+
+#. RDS-5001
+#, python-brace-format
+msgid "SSH key {name!r} already exists"
+msgstr "ufunguo wa SSH {name!r} tayari upo"
+
+#. RDS-5002
+#, python-brace-format
+msgid "SSH key {name!r} not found"
+msgstr "ufunguo wa SSH {name!r} haujapatikana"
+
+#. RDS-5003
+msgid ""
+"SSH key name must be 1-63 characters: letters, numbers, dots, hyphens or "
+"underscores"
+msgstr ""
+"jina la ufunguo wa SSH lazima liwe na herufi 1–63: herufi, nambari, "
+"nukta, vistari au mistari chini"
+
+#. RDS-5004
+msgid "public_key is required"
+msgstr "public_key inahitajika"
+
+#. RDS-5005
+msgid "that looks like a private key; send the public key (the .pub file)"
+msgstr "inaonekana kama ufunguo wa faragha; tuma ufunguo wa umma (faili ya .pub)"
+
+#. RDS-5006
+msgid ""
+"not a valid OpenSSH public key; expected a line like 'ssh-ed25519 AAAA..."
+" comment'"
+msgstr ""
+"si ufunguo halali wa umma wa OpenSSH; ilitarajiwa mstari kama 'ssh-"
+"ed25519 AAAA... maoni'"
+
+#. RDS-5007
+#, python-brace-format
+msgid "RSA keys must be at least {bits} bits"
+msgstr "funguo za RSA lazima ziwe angalau biti {bits}"
+
+#. RDS-5008
+msgid ""
+"the key data is corrupt or truncated; copy the whole line from the .pub "
+"file"
+msgstr ""
+"data ya ufunguo imeharibika au imekatwa; nakili mstari mzima kutoka faili"
+" ya .pub"
+
+#. RDS-5009
+msgid ""
+"SSH public key must be one OpenSSH line: '<type> <base64> [comment]' "
+"(ed25519, rsa, ecdsa or a security-key type)"
+msgstr ""
+"ufunguo wa umma wa SSH lazima uwe mstari mmoja wa OpenSSH: '<aina> "
+"<base64> [maoni]' (ed25519, rsa, ecdsa au aina ya ufunguo wa usalama)"
+
+#. RDS-5010
+msgid "give public_key, or generate: true (not both)"
+msgstr "toa public_key, au generate: true (si vyote viwili)"
+
+#. RDS-5020
+#, python-brace-format
+msgid "user {name!r} already exists"
+msgstr "mtumiaji {name!r} tayari yupo"
+
+#. RDS-5021
+#, python-brace-format
+msgid "user {name!r} not found"
+msgstr "mtumiaji {name!r} hajapatikana"
+
+#. RDS-5022
+msgid ""
+"not a valid user name: lowercase letters, digits, '_' and '-', starting "
+"with a letter or '_', up to 20"
+msgstr ""
+
+#. RDS-5023
+msgid "password must be 8-128 characters"
+msgstr "nenosiri lazima liwe na herufi 8–128"
+
+#. RDS-5024
+msgid "wrong user name or password"
+msgstr "jina la mtumiaji au nenosiri si sahihi"
+
+#. RDS-5025
+#, python-brace-format
+msgid "email {email!r} already belongs to another user"
+msgstr "barua pepe {email!r} tayari ni ya mtumiaji mwingine"
+
+#. RDS-5026
+msgid "give a password, an email for Google sign-in, or both"
+msgstr "toa nenosiri, barua pepe ya kuingia kwa Google, au vyote viwili"
+
+#. RDS-5027
+#, python-brace-format
+msgid ""
+"{name!r} is the last administrator: make another user an administrator "
+"first"
+msgstr ""
+"{name!r} ndiye msimamizi wa mwisho: kwanza mfanye mtumiaji mwingine kuwa "
+"msimamizi"
+
+#. RDS-5028
+msgid "only administrators can manage users and teams"
+msgstr ""
+
+#. RDS-5029
+msgid "the current password is wrong"
+msgstr "nenosiri la sasa si sahihi"
+
+#. RDS-5030
+msgid "email must look like name@example.com"
+msgstr "barua pepe lazima ionekane kama jina@example.com"
+
+#. RDS-5031
+msgid "nothing to change: give a password, role, email or enabled"
+msgstr "hakuna cha kubadilisha: toa nenosiri, jukumu, barua pepe au enabled"
+
+#. RDS-5040
+msgid "unknown user"
+msgstr "mtumiaji asiyejulikana"
+
+#. RDS-5041
+msgid "account disabled"
+msgstr "akaunti imezimwa"
+
+#. RDS-5042
+msgid "account locked after too many failed attempts"
+msgstr "akaunti imefungwa baada ya majaribio mengi yaliyoshindwa"
+
+#. RDS-5043
+msgid "no password set: this user signs in with Google"
+msgstr "hakuna nenosiri lililowekwa: mtumiaji huyu anaingia kwa Google"
+
+#. RDS-5044
+msgid "wrong password"
+msgstr "nenosiri si sahihi"
+
+#. RDS-5045
+msgid "too many failed attempts; try again later or ask an administrator"
+msgstr ""
+"majaribio mengi mno yaliyoshindwa; jaribu tena baadaye au muulize "
+"msimamizi"
+
+#. RDS-5046
+msgid "Google's token couldn't be verified"
+msgstr "Tokeni ya Google haikuweza kuthibitishwa"
+
+#. RDS-5047
+msgid ""
+"this Google account can't log in here; ask an administrator to add its "
+"email"
+msgstr ""
+"akaunti hii ya Google haiwezi kuingia hapa; mwombe msimamizi aongeze "
+"barua pepe yake"
+
+#. RDS-5048
+msgid "the Google account's email isn't verified"
+msgstr "barua pepe ya akaunti ya Google haijathibitishwa"
+
+#. RDS-5049
+msgid "no user has this Google account's email"
+msgstr "hakuna mtumiaji mwenye barua pepe ya akaunti hii ya Google"
+
+#. RDS-5050
+msgid "Google sign-in isn't set up: set auth.google_client_id"
+msgstr "Kuingia kwa Google hakujasanidiwa: weka auth.google_client_id"
+
+#. RDS-5051
+msgid ""
+"GitHub sign-in isn't set up: set auth.github_client_id and "
+"auth.github_client_secret"
+msgstr ""
+"Kuingia kwa GitHub hakujasanidiwa: weka auth.github_client_id na "
+"auth.github_client_secret"
+
+#. RDS-5052
+msgid "GitHub didn't confirm the token"
+msgstr "GitHub haikuthibitisha tokeni"
+
+#. RDS-5053
+msgid ""
+"this GitHub account can't log in here; ask an administrator to add its "
+"email"
+msgstr ""
+"akaunti hii ya GitHub haiwezi kuingia hapa; mwombe msimamizi aongeze "
+"barua pepe yake"
+
+#. RDS-5054
+msgid "no user has any of this GitHub account's verified emails"
+msgstr ""
+"hakuna mtumiaji mwenye barua pepe yoyote iliyothibitishwa ya akaunti hii "
+"ya GitHub"
+
+#. RDS-5055
+msgid "the GitHub account has no verified email"
+msgstr "akaunti ya GitHub haina barua pepe iliyothibitishwa"
+
+#. RDS-5056
+msgid "password logins are for administrators"
+msgstr "kuingia kwa nenosiri ni kwa wasimamizi"
+
+#. RDS-5057
+msgid ""
+"only administrators have passwords; ordinary users log in with Google or "
+"GitHub"
+msgstr ""
+"ni wasimamizi pekee walio na manenosiri; watumiaji wa kawaida huingia kwa"
+" Google au GitHub"
+
+#. RDS-5058
+msgid ""
+"a personal token belongs to a user: make it on My account, or with "
+"another personal token"
+msgstr ""
+"tokeni ya kibinafsi ni ya mtumiaji: itengeneze kwenye Akaunti yangu, au "
+"kwa tokeni nyingine ya kibinafsi"
+
+#. RDS-5059
+#, python-brace-format
+msgid "you already have a token named {name!r}"
+msgstr "tayari una tokeni iitwayo {name!r}"
+
+#. RDS-5060
+#, python-brace-format
+msgid "no token {id!r}"
+msgstr "hakuna tokeni {id!r}"
+
+#. RDS-5061
+msgid "this sign-in step has expired; sign in again"
+msgstr ""
+
+#. RDS-5062
+#, fuzzy
+msgid "that code isn't right; try again"
+msgstr "Inasubiri kujaribu tena"
+
+#. RDS-5063
+msgid "this link has expired or was already used; ask for a new one"
+msgstr ""
+
+#. RDS-5064
+msgid "set up an authenticator app or text messages first"
+msgstr ""
+
+#. RDS-5065
+msgid ""
+"administrators use an authenticator app; text-message codes aren't "
+"available to them"
+msgstr ""
+
+#. RDS-5066
+#, python-brace-format
+msgid ""
+"{phone!r} isn't a mobile number we can text: start it with + and the "
+"country code"
+msgstr ""
+
+#. RDS-5067
+#, python-brace-format
+msgid "wait {seconds} seconds before asking for another code"
+msgstr ""
+
+#. RDS-5068
+#, fuzzy
+msgid "too many text messages this hour; try again later or use another way"
+msgstr ""
+"majaribio mengi mno yaliyoshindwa; jaribu tena baadaye au muulize "
+"msimamizi"
+
+#. RDS-5069
+msgid ""
+"two-step sign-in needs secret_key set in the configuration, so its "
+"secrets survive a restart"
+msgstr ""
+
+#. RDS-5070
+msgid "that password has appeared in a data breach; choose another one"
+msgstr ""
+
+#. RDS-5071
+#, fuzzy
+msgid "this Google account is linked to another user"
+msgstr "barua pepe ya akaunti ya Google haijathibitishwa"
+
+#. RDS-5072
+msgid "this needs a signed-in user or a sign-in step in progress"
+msgstr ""
+
+#. RDS-5073
+#, python-brace-format
+msgid "{name} has no {method} to remove"
+msgstr ""
+
+#. RDS-5074
+msgid "two-step sign-in is required: set up another way before removing this one"
+msgstr ""
+
+#. RDS-5075
+msgid "no mobile number is set up for text-message codes"
+msgstr ""
+
+#. RDS-5076
+#, python-brace-format
+msgid "the email couldn't be sent: {detail}"
+msgstr ""
+
+#. RDS-5077
+#, python-brace-format
+msgid "the text message couldn't be sent: {detail}"
+msgstr ""
+
+#. RDS-5078
+msgid "no setup is in progress; start again"
+msgstr ""
+
+#. RDS-5079
+msgid "wrong authenticator code"
+msgstr ""
+
+#. RDS-5080
+msgid "wrong text-message code"
+msgstr ""
+
+#. RDS-5081
+msgid "wrong recovery code"
+msgstr ""
+
+#. RDS-5082
+msgid "too many wrong codes for this sign-in"
+msgstr ""
+
+#. RDS-5084
+msgid "waiting for you to approve this sign-in in the browser"
+msgstr ""
+
+#. RDS-5085
+msgid "this sign-in was cancelled in the browser"
+msgstr ""
+
+#. RDS-5086
+#, python-brace-format
+msgid "no CLI sign-in is waiting for the code {code}; it may have expired"
+msgstr ""
+
+#. RDS-5301
+#, python-brace-format
+msgid "no team named {name}"
+msgstr ""
+
+#. RDS-5302
+#, python-brace-format
+msgid "the name {name} is already a team's or a user's"
+msgstr ""
+
+#. RDS-5303
+#, python-brace-format
+msgid "the team {name} still owns resources; delete or keep them first"
+msgstr ""
+
+#. RDS-5304
+#, python-brace-format
+msgid "{name} is a personal team: its only member is its user"
+msgstr ""
+
+#. RDS-5305
+msgid "the team default cannot be deleted"
+msgstr ""
+
+#. RDS-5306
+#, python-brace-format
+msgid "{user} is not a member of {name}"
+msgstr ""
+
+#. RDS-5307
+#, python-brace-format
+msgid "{user} can't be deleted while their team owns resources"
+msgstr ""
+
+#. RDS-5309
+msgid ""
+"not a valid team name: lowercase letters, digits, '_' and '-', starting "
+"with a letter or '_', up to 32"
+msgstr ""
+
+#. RDS-5310
+msgid "say which team it goes in: team"
+msgstr ""
+
+#. RDS-5311
+#, python-brace-format
+msgid "the user {old} was renamed {new}: user names now follow Linux's rules"
+msgstr ""
+
+#. RDS-5312
+#, python-brace-format
+msgid "the name {name} belonged to a deleted user and can't be used again"
+msgstr ""
+
+#. RDS-6001
+#, python-brace-format
+msgid "a backup of {source!r} was started this second; try again"
+msgstr "nakala rudufu ya {source!r} ilianzishwa sekunde hii; jaribu tena"
+
+#. RDS-6002
+#, python-brace-format
+msgid "backup {id!r} not found"
+msgstr "nakala rudufu {id!r} haijapatikana"
+
+#. RDS-6003
+msgid "backups need Object Storage, and openrds's own bucket isn't there yet"
+msgstr ""
+"nakala rudufu zinahitaji Hifadhi ya vitu, na bakiti ya openrds yenyewe "
+"bado haipo"
+
+#. RDS-6005
+msgid "backups to Object Storage are for PostgreSQL databases"
+msgstr "nakala rudufu kwenda Hifadhi ya vitu ni za hifadhidata za PostgreSQL pekee"
+
+#. RDS-6006
+#, python-brace-format
+msgid "DB instance {id!r} is {status!r}"
+msgstr "mfano wa hifadhidata {id!r} uko {status!r}"
+
+#. RDS-6007
+#, python-brace-format
+msgid "backup {id!r} is of a machine, not a database"
+msgstr "nakala rudufu {id!r} ni ya mashine, si ya hifadhidata"
+
+#. RDS-6008
+#, python-brace-format
+msgid "backup {id!r} is {status}"
+msgstr "nakala rudufu {id!r} iko {status}"
+
+#. RDS-6009
+msgid "daily_backup_hour_utc is required to turn daily backups on"
+msgstr "daily_backup_hour_utc inahitajika ili kuwasha nakala rudufu za kila siku"
+
+#. RDS-6010
+msgid "daily backups to Object Storage are for PostgreSQL databases"
+msgstr ""
+"nakala rudufu za kila siku kwenda Hifadhi ya vitu ni za hifadhidata za "
+"PostgreSQL pekee"
+
+#. RDS-6012
+#, python-brace-format
+msgid "source_type must be one of {types}"
+msgstr "source_type lazima iwe mojawapo ya: {types}"
+
+#. RDS-6106
+msgid ""
+"master username must be 1-63 letters, digits or underscores, starting "
+"with a letter"
+msgstr ""
+"jina la mtumiaji mkuu lazima liwe na herufi, tarakimu au mistari chini "
+"1–63, na lianze kwa herufi"
+
+#. RDS-6111
+msgid ""
+"topic name must be 1-249 letters, digits, dots, underscores or hyphens, "
+"and not . or .."
+msgstr ""
+"jina la mada lazima liwe na herufi, tarakimu, nukta, mistari chini au "
+"vistari 1–249, na lisiwe . wala .."
+
+#. RDS-6112
+#, python-brace-format
+msgid "topic names starting with {prefix!r} are reserved"
+msgstr "majina ya mada yanayoanza na {prefix!r} yamehifadhiwa"
+
+#. RDS-6115
+#, python-brace-format
+msgid "partitions must be between 1 and {max}"
+msgstr "partitions lazima iwe kati ya 1 na {max}"
+
+#. RDS-7001
+#, python-brace-format
+msgid "Modification requested: {fields}"
+msgstr "Marekebisho yameombwa: {fields}"
+
+#. RDS-7002
+#, python-brace-format
+msgid "Restore from snapshot {id} requested"
+msgstr "Kurejesha kutoka picha ya muda {id} kumeombwa"
+
+#. RDS-7003
+#, python-brace-format
+msgid "Restore from backup {id} requested"
+msgstr "Kurejesha kutoka nakala rudufu {id} kumeombwa"
+
+#. RDS-7004
+#, python-brace-format
+msgid "Daily backup on, at {hour}:00 UTC"
+msgstr "Nakala rudufu ya kila siku imewashwa, saa {hour}:00 UTC"
+
+#. RDS-7005
+msgid "Daily backup off"
+msgstr "Nakala rudufu ya kila siku imezimwa"
+
+#. RDS-7006
+msgid "Backing resource disappeared"
+msgstr "Rasilimali msingi imetoweka"
+
+#. RDS-7007
+#, python-brace-format
+msgid "Status drift detected: {old} -> {new}"
+msgstr "Tofauti ya hali imegunduliwa: {old} -> {new}"
+
+#. RDS-7008
+#, python-brace-format
+msgid "{operation} failed: {reason}"
+msgstr "{operation} imeshindwa: {reason}"
+
+#. RDS-7010
+#, python-brace-format
+msgid "Daily backups kept for {days} days"
+msgstr "Nakala rudufu za kila siku huhifadhiwa kwa siku {days}"
+
+#. RDS-7011
+msgid "DB instance creation requested"
+msgstr "Kutengeneza mfano wa hifadhidata kumeombwa"
+
+#. RDS-7012
+msgid "DB instance created"
+msgstr "Mfano wa hifadhidata umetengenezwa"
+
+#. RDS-7013
+#, python-brace-format
+msgid "Read replica of {source} requested"
+msgstr "Nakala ya kusoma ya {source} imeombwa"
+
+#. RDS-7014
+#, python-brace-format
+msgid "Read replica of {source} created"
+msgstr "Nakala ya kusoma ya {source} imetengenezwa"
+
+#. RDS-7015
+msgid "DB instance restored from snapshot"
+msgstr "Mfano wa hifadhidata umerejeshwa kutoka picha ya muda"
+
+#. RDS-7016
+#, python-brace-format
+msgid "Point-in-time restore of {source} requested"
+msgstr "Kurejesha {source} hadi wakati maalum kumeombwa"
+
+#. RDS-7017
+msgid "DB instance restored to point in time"
+msgstr "Mfano wa hifadhidata umerejeshwa hadi wakati maalum"
+
+#. RDS-7018
+#, python-brace-format
+msgid "DB instance modified: {fields}"
+msgstr "Mfano wa hifadhidata umebadilishwa: {fields}"
+
+#. RDS-7019
+msgid "DB instance deletion requested"
+msgstr "Kufuta mfano wa hifadhidata kumeombwa"
+
+#. RDS-7020
+msgid "DB instance deleted"
+msgstr "Mfano wa hifadhidata umefutwa"
+
+#. RDS-7021
+msgid "DB instance reboot requested"
+msgstr "Kuwasha upya mfano wa hifadhidata kumeombwa"
+
+#. RDS-7022
+msgid "DB instance rebooted"
+msgstr "Mfano wa hifadhidata umewashwa upya"
+
+#. RDS-7023
+msgid "DB instance stop requested"
+msgstr "Kusimamisha mfano wa hifadhidata kumeombwa"
+
+#. RDS-7024
+msgid "DB instance stopped"
+msgstr "Mfano wa hifadhidata umesimamishwa"
+
+#. RDS-7025
+msgid "DB instance start requested"
+msgstr "Kuanzisha mfano wa hifadhidata kumeombwa"
+
+#. RDS-7026
+msgid "DB instance started"
+msgstr "Mfano wa hifadhidata umeanzishwa"
+
+#. RDS-7027
+msgid "Read replica promotion requested"
+msgstr "Kupandisha daraja nakala ya kusoma kumeombwa"
+
+#. RDS-7028
+msgid "Read replica promoted to standalone"
+msgstr "Nakala ya kusoma imepandishwa daraja kuwa huru"
+
+#. RDS-7029
+#, python-brace-format
+msgid "DB instance restored from backup {id}"
+msgstr "Mfano wa hifadhidata umerejeshwa kutoka nakala rudufu {id}"
+
+#. RDS-7030
+msgid "SQL console opened"
+msgstr "Kiweko cha SQL kimefunguliwa"
+
+#. RDS-7031
+msgid "SQL console closed"
+msgstr "Kiweko cha SQL kimefungwa"
+
+#. RDS-7032
+#, python-brace-format
+msgid "Parameter group {name} applied ({status})"
+msgstr "Kikundi cha vigezo {name} kimetumika ({status})"
+
+#. RDS-7033
+#, python-brace-format
+msgid "Logical replication turned on ({status})"
+msgstr "Urudufishaji wa kimantiki umewashwa ({status})"
+
+#. RDS-7034
+#, python-brace-format
+msgid "Logical replication turned off ({status})"
+msgstr "Urudufishaji wa kimantiki umezimwa ({status})"
+
+#. RDS-7035
+#, python-brace-format
+msgid "Rebooting automatically to apply parameter group {name}"
+msgstr "Inawashwa upya kiotomatiki ili kutumia kikundi cha vigezo {name}"
+
+#. RDS-7036
+msgid "Rebooting automatically to apply logical replication"
+msgstr "Inawashwa upya kiotomatiki ili kutumia urudufishaji wa kimantiki"
+
+#. RDS-7037
+#, python-brace-format
+msgid ""
+"Automatic reboot waits for read replica {replica} to apply its parameter "
+"group"
+msgstr ""
+"Kuwasha upya kiotomatiki kunasubiri nakala ya kusoma {replica} itumie "
+"kikundi chake cha vigezo"
+
+#. RDS-7038
+#, python-brace-format
+msgid "Automatic reboot turned {state}"
+msgstr "Kuwasha upya kiotomatiki: {state}"
+
+#. RDS-7101
+#, python-brace-format
+msgid "Snapshot of {source} requested"
+msgstr "Picha ya muda ya {source} imeombwa"
+
+#. RDS-7102
+msgid "Snapshot created"
+msgstr "Picha ya muda imetengenezwa"
+
+#. RDS-7103
+msgid "Snapshot deletion requested"
+msgstr "Kufuta picha ya muda kumeombwa"
+
+#. RDS-7104
+msgid "Snapshot deleted"
+msgstr "Picha ya muda imefutwa"
+
+#. RDS-7105
+#, python-brace-format
+msgid "Snapshot operation failed: {reason}"
+msgstr "Operesheni ya picha ya muda imeshindwa: {reason}"
+
+#. RDS-7106
+msgid ""
+"Snapshot removed with its instance (snapshots at this location do not "
+"outlive it)"
+msgstr ""
+"Picha ya muda imeondolewa pamoja na mfano wake (picha za muda katika eneo"
+" hili hazidumu baada ya mfano)"
+
+#. RDS-7107
+msgid ""
+"Snapshot removed with its machine (snapshots at this location do not "
+"outlive it)"
+msgstr ""
+"Picha ya muda imeondolewa pamoja na mashine yake (picha za muda katika "
+"eneo hili hazidumu baada ya mashine)"
+
+#. RDS-7201
+msgid "Machine creation requested"
+msgstr "Kutengeneza mashine kumeombwa"
+
+#. RDS-7202
+msgid "Machine created"
+msgstr "Mashine imetengenezwa"
+
+#. RDS-7203
+msgid "Machine start requested"
+msgstr "Kuanzisha mashine kumeombwa"
+
+#. RDS-7204
+msgid "Machine started"
+msgstr "Mashine imeanzishwa"
+
+#. RDS-7205
+msgid "Machine stop requested"
+msgstr "Kusimamisha mashine kumeombwa"
+
+#. RDS-7206
+msgid "Machine stopped"
+msgstr "Mashine imesimamishwa"
+
+#. RDS-7207
+msgid "Machine reboot requested"
+msgstr "Kuwasha upya mashine kumeombwa"
+
+#. RDS-7208
+msgid "Machine rebooted"
+msgstr "Mashine imewashwa upya"
+
+#. RDS-7209
+msgid "Machine deletion requested"
+msgstr "Kufuta mashine kumeombwa"
+
+#. RDS-7210
+msgid "Machine deleted"
+msgstr "Mashine imefutwa"
+
+#. RDS-7211
+#, python-brace-format
+msgid "Machine modified: {fields}"
+msgstr "Mashine imebadilishwa: {fields}"
+
+#. RDS-7212
+msgid "Machine restored from snapshot"
+msgstr "Mashine imerejeshwa kutoka picha ya muda"
+
+#. RDS-7213
+#, python-brace-format
+msgid "Machine restored from backup {id}"
+msgstr "Mashine imerejeshwa kutoka nakala rudufu {id}"
+
+#. RDS-7214
+msgid "Deletion protection on"
+msgstr "Ulinzi dhidi ya kufuta umewashwa"
+
+#. RDS-7215
+msgid "Deletion protection off"
+msgstr "Ulinzi dhidi ya kufuta umezimwa"
+
+#. RDS-7216
+#, python-brace-format
+msgid "Console session opened as {user}"
+msgstr "Kipindi cha kiweko kimefunguliwa kama {user}"
+
+#. RDS-7217
+msgid "Console session closed"
+msgstr "Kipindi cha kiweko kimefungwa"
+
+#. RDS-7301
+msgid "Parameter group created"
+msgstr "Kikundi cha vigezo kimetengenezwa"
+
+#. RDS-7302
+#, python-brace-format
+msgid "Updated parameters: {names}"
+msgstr "Vigezo vilivyosasishwa: {names}"
+
+#. RDS-7303
+msgid "Parameters reset"
+msgstr "Vigezo vimerejeshwa kwa chaguo-msingi"
+
+#. RDS-7304
+msgid "Parameter group deleted"
+msgstr "Kikundi cha vigezo kimefutwa"
+
+#. RDS-7401
+msgid "Bucket creation requested"
+msgstr "Kutengeneza bakiti kumeombwa"
+
+#. RDS-7402
+msgid "Bucket created"
+msgstr "Bakiti imetengenezwa"
+
+#. RDS-7403
+msgid "Bucket deletion requested"
+msgstr "Kufuta bakiti kumeombwa"
+
+#. RDS-7404
+msgid "Bucket deleted"
+msgstr "Bakiti imefutwa"
+
+#. RDS-7405
+msgid "openrds's own bucket found and adopted"
+msgstr "Bakiti ya openrds yenyewe imepatikana na kuchukuliwa"
+
+#. RDS-7406
+#, python-brace-format
+msgid "Access key {name} created ({role})"
+msgstr "Ufunguo wa ufikiaji {name} umetengenezwa ({role})"
+
+#. RDS-7407
+#, python-brace-format
+msgid "Access key {name} deleted"
+msgstr "Ufunguo wa ufikiaji {name} umefutwa"
+
+#. RDS-7601
+#, python-brace-format
+msgid "Backup of machine {source} requested"
+msgstr "Nakala rudufu ya mashine {source} imeombwa"
+
+#. RDS-7602
+#, python-brace-format
+msgid "Backup of database {source} requested"
+msgstr "Nakala rudufu ya hifadhidata {source} imeombwa"
+
+#. RDS-7603
+#, python-brace-format
+msgid "Backup of machine {source} created"
+msgstr "Nakala rudufu ya mashine {source} imetengenezwa"
+
+#. RDS-7604
+#, python-brace-format
+msgid "Backup of database {source} created"
+msgstr "Nakala rudufu ya hifadhidata {source} imetengenezwa"
+
+#. RDS-7605
+#, python-brace-format
+msgid "Daily backup of {source} started"
+msgstr "Nakala rudufu ya kila siku ya {source} imeanza"
+
+#. RDS-7606
+msgid "Backup deletion requested"
+msgstr "Kufuta nakala rudufu kumeombwa"
+
+#. RDS-7607
+msgid "Backup deleted"
+msgstr "Nakala rudufu imefutwa"
+
+#. RDS-7608
+#, python-brace-format
+msgid "Daily backup older than {days} days; deletion requested"
+msgstr "Nakala rudufu ya kila siku ya zaidi ya siku {days}; kufuta kumeombwa"
+
+#. RDS-7609
+#, python-brace-format
+msgid "Database {source} deleted; backup deletion requested"
+msgstr "Hifadhidata {source} imefutwa; kufuta nakala rudufu kumeombwa"
+
+#. RDS-7512
+msgid "Master password changed"
+msgstr "Nenosiri kuu limebadilishwa"
+
+#. RDS-7513
+#, python-brace-format
+msgid "Topic {name} created, partitions: {partitions}"
+msgstr "Mada {name} imetengenezwa, partitions: {partitions}"
+
+#. RDS-7514
+#, python-brace-format
+msgid "Topic {name} deleted"
+msgstr "Mada {name} imefutwa"
+
+#. RDS-7813
+#, fuzzy
+msgid "Connections refresh requested"
+msgstr "Kuonyesha upya hifadhidata kumeombwa"
+
+#. RDS-7701
+msgid "pgAdmin creation requested"
+msgstr "Kutengeneza pgAdmin kumeombwa"
+
+#. RDS-7702
+msgid "pgAdmin created"
+msgstr "pgAdmin imetengenezwa"
+
+#. RDS-7703
+msgid "pgAdmin start requested"
+msgstr "Kuwasha pgAdmin kumeombwa"
+
+#. RDS-7704
+msgid "pgAdmin started"
+msgstr "pgAdmin imewashwa"
+
+#. RDS-7705
+msgid "pgAdmin stop requested"
+msgstr "Kusimamisha pgAdmin kumeombwa"
+
+#. RDS-7706
+msgid "pgAdmin stopped"
+msgstr "pgAdmin imesimamishwa"
+
+#. RDS-7707
+msgid "pgAdmin reboot requested"
+msgstr "Kuwasha upya pgAdmin kumeombwa"
+
+#. RDS-7708
+msgid "pgAdmin rebooted"
+msgstr "pgAdmin imewashwa upya"
+
+#. RDS-7709
+msgid "pgAdmin deletion requested"
+msgstr "Kufuta pgAdmin kumeombwa"
+
+#. RDS-7710
+msgid "pgAdmin deleted"
+msgstr "pgAdmin imefutwa"
+
+#. RDS-7711
+msgid "Password change requested"
+msgstr "Kubadilisha nenosiri kumeombwa"
+
+#. RDS-7712
+msgid "Password changed"
+msgstr "Nenosiri limebadilishwa"
+
+#. RDS-7713
+#, python-brace-format
+msgid "pgAdmin upgrade from {old} to {new} requested"
+msgstr "Kusasisha pgAdmin kutoka {old} hadi {new} kumeombwa"
+
+#. RDS-7714
+#, python-brace-format
+msgid "pgAdmin upgraded to {version}"
+msgstr "pgAdmin imesasishwa hadi {version}"
+
+#. RDS-7715
+msgid "Moving pgAdmin's data to a volume of its own"
+msgstr "Inahamisha data ya pgAdmin kwenye volume yake yenyewe"
+
+#. RDS-7716
+msgid "pgAdmin's data moved to a volume of its own"
+msgstr "Data ya pgAdmin imehamishwa kwenye volume yake yenyewe"
+
+#. RDS-7717
+msgid "Databases refresh requested"
+msgstr "Kuonyesha upya hifadhidata kumeombwa"
+
+#. RDS-7718
+#, python-brace-format
+msgid "Added to pgAdmin: {names}"
+msgstr "Zimeongezwa kwenye pgAdmin: {names}"
+
+#. RDS-7719
+msgid "pgAdmin already lists every database in its location"
+msgstr "pgAdmin tayari inaorodhesha kila hifadhidata katika eneo lake"
+
+#. RDS-7720
+#, python-brace-format
+msgid "Change requested: {fields}"
+msgstr "Mabadiliko yameombwa: {fields}"
+
+#. RDS-7721
+#, python-brace-format
+msgid "Changed: {fields}"
+msgstr "Imebadilishwa: {fields}"
+
+#. RDS-7722
+#, python-brace-format
+msgid "Snapshot {name} requested"
+msgstr "Picha ya muda {name} imeombwa"
+
+#. RDS-7723
+#, python-brace-format
+msgid "Snapshot {name} taken"
+msgstr "Picha ya muda {name} imechukuliwa"
+
+#. RDS-7724
+#, python-brace-format
+msgid "Restore from snapshot {name} requested"
+msgstr "Kurejesha kutoka picha ya muda {name} kumeombwa"
+
+#. RDS-7725
+#, python-brace-format
+msgid "Restored from snapshot {name}"
+msgstr "Imerejeshwa kutoka picha ya muda {name}"
+
+#. RDS-7726
+#, python-brace-format
+msgid "Snapshot {name} deleted"
+msgstr "Picha ya muda {name} imefutwa"
+
+#. RDS-7727
+#, python-brace-format
+msgid "User {email} added ({role})"
+msgstr "Mtumiaji {email} ameongezwa ({role})"
+
+#. RDS-7728
+#, python-brace-format
+msgid "User {email} changed: {fields}"
+msgstr "Mtumiaji {email} amebadilishwa: {fields}"
+
+#. RDS-7729
+#, python-brace-format
+msgid "User {email} deleted"
+msgstr "Mtumiaji {email} amefutwa"
+
+#. RDS-7730
+msgid "Certificate renewal requested"
+msgstr "Kufanya upya cheti kumeombwa"
+
+#. RDS-7731
+#, python-brace-format
+msgid "Certificate renewed ({kind})"
+msgstr "Cheti kimefanywa upya ({kind})"
+
+#. RDS-7732
+msgid "Sign-in settings update requested"
+msgstr "Kusasisha mipangilio ya kuingia kumeombwa"
+
+#. RDS-7733
+#, python-brace-format
+msgid "Sign-in settings applied: {providers}"
+msgstr "Mipangilio ya kuingia imetumika: {providers}"
+
+#. RDS-8001
+#, python-brace-format
+msgid "Resized {name} to {cls}"
+msgstr "{name} imebadilishwa ukubwa hadi {cls}"
+
+#. RDS-8002
+#, python-brace-format
+msgid "Couldn't resize {name} to {cls}"
+msgstr "Imeshindwa kubadilisha ukubwa wa {name} hadi {cls}"
+
+#. RDS-8003
+#, python-brace-format
+msgid "Grew {name}'s storage to {gib} GiB"
+msgstr "Hifadhi ya {name} imeongezwa hadi {gib} GiB"
+
+#. RDS-8004
+#, python-brace-format
+msgid "Couldn't grow {name}'s storage to {gib} GiB"
+msgstr "Imeshindwa kuongeza hifadhi ya {name} hadi {gib} GiB"
+
+#. RDS-8005
+#, python-brace-format
+msgid "Switched {name} to parameter group {group}"
+msgstr "{name} imebadilishwa kwenda kikundi cha vigezo {group}"
+
+#. RDS-8006
+#, python-brace-format
+msgid "Couldn't switch {name} to parameter group {group}"
+msgstr "Imeshindwa kubadilisha {name} kwenda kikundi cha vigezo {group}"
+
+#. RDS-8007
+#, python-brace-format
+msgid "Turned deletion protection on for {name}"
+msgstr "Ulinzi dhidi ya kufuta umewashwa kwa {name}"
+
+#. RDS-8008
+#, python-brace-format
+msgid "Turned deletion protection off for {name}"
+msgstr "Ulinzi dhidi ya kufuta umezimwa kwa {name}"
+
+#. RDS-8009
+#, python-brace-format
+msgid "Couldn't turn deletion protection on for {name}"
+msgstr "Imeshindwa kuwasha ulinzi dhidi ya kufuta kwa {name}"
+
+#. RDS-8010
+#, python-brace-format
+msgid "Couldn't turn deletion protection off for {name}"
+msgstr "Imeshindwa kuzima ulinzi dhidi ya kufuta kwa {name}"
+
+#. RDS-8011
+#, python-brace-format
+msgid "Daily backup on, at {hour}:00 UTC for {name}"
+msgstr "Nakala rudufu ya kila siku imewashwa, saa {hour}:00 UTC kwa {name}"
+
+#. RDS-8012
+#, python-brace-format
+msgid "Daily backup on for {name}"
+msgstr "Nakala rudufu ya kila siku imewashwa kwa {name}"
+
+#. RDS-8013
+#, python-brace-format
+msgid "Daily backup off for {name}"
+msgstr "Nakala rudufu ya kila siku imezimwa kwa {name}"
+
+#. RDS-8014
+#, python-brace-format
+msgid "Couldn't change the daily backup for {name}"
+msgstr "Imeshindwa kubadilisha nakala rudufu ya kila siku ya {name}"
+
+#. RDS-8015
+#, python-brace-format
+msgid "Changed the master password of {name}"
+msgstr "Nenosiri kuu la {name} limebadilishwa"
+
+#. RDS-8016
+#, python-brace-format
+msgid "Couldn't change the master password of {name}"
+msgstr "Imeshindwa kubadilisha nenosiri kuu la {name}"
+
+#. RDS-8017
+#, python-brace-format
+msgid "Set {name}'s backup retention to {days} days"
+msgstr "Uhifadhi wa nakala rudufu za {name} umewekwa siku {days}"
+
+#. RDS-8018
+#. RDS-8902
+#, python-brace-format
+msgid "Couldn't change {name}'s backup retention"
+msgstr "Imeshindwa kubadilisha uhifadhi wa nakala rudufu za {name}"
+
+#. RDS-8019
+#, python-brace-format
+msgid "Changed {name}"
+msgstr "{name} imebadilishwa"
+
+#. RDS-8020
+#. RDS-8810
+#, python-brace-format
+msgid "Couldn't change {name}"
+msgstr "Imeshindwa kubadilisha {name}"
+
+#. RDS-8021
+#, python-brace-format
+msgid "Deleted {name}"
+msgstr "{name} imefutwa"
+
+#. RDS-8022
+#, python-brace-format
+msgid "Couldn't delete {name}"
+msgstr "Imeshindwa kufuta {name}"
+
+#. RDS-8023
+#, python-brace-format
+msgid "Set {name}'s daily backups to be kept for {days} days"
+msgstr "Nakala rudufu za kila siku za {name} zimewekwa kuhifadhiwa kwa siku {days}"
+
+#. RDS-8024
+#, python-brace-format
+msgid "Couldn't change how long {name}'s daily backups are kept"
+msgstr ""
+"Imeshindwa kubadilisha muda wa kuhifadhi nakala rudufu za kila siku za "
+"{name}"
+
+#. RDS-8031
+#, python-brace-format
+msgid "Stopped {name}"
+msgstr "{name} imesimamishwa"
+
+#. RDS-8032
+#, python-brace-format
+msgid "Started {name}"
+msgstr "{name} imeanzishwa"
+
+#. RDS-8033
+#, python-brace-format
+msgid "Rebooted {name}"
+msgstr "{name} imewashwa upya"
+
+#. RDS-8034
+#, python-brace-format
+msgid "Couldn't stop {name}"
+msgstr "Imeshindwa kusimamisha {name}"
+
+#. RDS-8035
+#, python-brace-format
+msgid "Couldn't start {name}"
+msgstr "Imeshindwa kuanzisha {name}"
+
+#. RDS-8036
+#, python-brace-format
+msgid "Couldn't reboot {name}"
+msgstr "Imeshindwa kuwasha upya {name}"
+
+#. RDS-8041
+#, python-brace-format
+msgid "Took snapshot {id} of {source}"
+msgstr "Picha ya muda {id} ya {source} imechukuliwa"
+
+#. RDS-8042
+#, python-brace-format
+msgid "Couldn't snapshot {source}"
+msgstr "Imeshindwa kuchukua picha ya muda ya {source}"
+
+#. RDS-8043
+#, python-brace-format
+msgid "Deleted snapshot {id}"
+msgstr "Picha ya muda {id} imefutwa"
+
+#. RDS-8044
+#, python-brace-format
+msgid "Couldn't delete snapshot {id}"
+msgstr "Imeshindwa kufuta picha ya muda {id}"
+
+#. RDS-8045
+#, python-brace-format
+msgid "Couldn't restore {id} to {new}"
+msgstr "Imeshindwa kurejesha {id} kwenda {new}"
+
+#. RDS-8101
+#, python-brace-format
+msgid "Created instance {id} ({engine}, {cls}, {location})"
+msgstr "Mfano {id} umetengenezwa ({engine}, {cls}, {location})"
+
+#. RDS-8102
+#, python-brace-format
+msgid "Couldn't create instance {id}"
+msgstr "Imeshindwa kutengeneza mfano {id}"
+
+#. RDS-8104
+#, python-brace-format
+msgid "Deleted {name} (final snapshot {snapshot})"
+msgstr "{name} imefutwa (picha ya muda ya mwisho {snapshot})"
+
+#. RDS-8106
+#, python-brace-format
+msgid "Created read replica {new} of {id}"
+msgstr "Nakala ya kusoma {new} ya {id} imetengenezwa"
+
+#. RDS-8107
+#, python-brace-format
+msgid "Couldn't create read replica {new} of {id}"
+msgstr "Imeshindwa kutengeneza nakala ya kusoma {new} ya {id}"
+
+#. RDS-8108
+#, python-brace-format
+msgid "Restored {id} to {time} as a new instance {new}"
+msgstr "{id} imerejeshwa hadi {time} kama mfano mpya {new}"
+
+#. RDS-8109
+#, python-brace-format
+msgid "Restored {id} to the latest restorable time as a new instance {new}"
+msgstr ""
+"{id} imerejeshwa hadi wakati wa mwisho unaoweza kurejeshwa kama mfano "
+"mpya {new}"
+
+#. RDS-8110
+#, python-brace-format
+msgid "Couldn't restore {id} to a point in time"
+msgstr "Imeshindwa kurejesha {id} hadi wakati maalum"
+
+#. RDS-8111
+#, python-brace-format
+msgid "Promoted {id} to a standalone instance"
+msgstr "{id} imepandishwa daraja kuwa mfano huru"
+
+#. RDS-8112
+#, python-brace-format
+msgid "Couldn't promote {id}"
+msgstr "Imeshindwa kupandisha daraja {id}"
+
+#. RDS-8113
+#, python-brace-format
+msgid "Opened a SQL console on {id}"
+msgstr "Kiweko cha SQL kimefunguliwa kwenye {id}"
+
+#. RDS-8114
+#, python-brace-format
+msgid "Couldn't open a SQL console on {id}"
+msgstr "Imeshindwa kufungua kiweko cha SQL kwenye {id}"
+
+#. RDS-8115
+#, python-brace-format
+msgid "Turned logical replication on for {name}"
+msgstr "Urudufishaji wa kimantiki umewashwa kwa {name}"
+
+#. RDS-8116
+#, python-brace-format
+msgid "Turned logical replication off for {name}"
+msgstr "Urudufishaji wa kimantiki umezimwa kwa {name}"
+
+#. RDS-8117
+#, python-brace-format
+msgid "Couldn't turn logical replication on for {name}"
+msgstr "Imeshindwa kuwasha urudufishaji wa kimantiki kwa {name}"
+
+#. RDS-8118
+#, python-brace-format
+msgid "Couldn't turn logical replication off for {name}"
+msgstr "Imeshindwa kuzima urudufishaji wa kimantiki kwa {name}"
+
+#. RDS-8119
+#, python-brace-format
+msgid "Turned automatic reboot on for {name}"
+msgstr "Kuwasha upya kiotomatiki kumewashwa kwa {name}"
+
+#. RDS-8120
+#, python-brace-format
+msgid "Turned automatic reboot off for {name}"
+msgstr "Kuwasha upya kiotomatiki kumezimwa kwa {name}"
+
+#. RDS-8121
+#, python-brace-format
+msgid "Couldn't turn automatic reboot on for {name}"
+msgstr "Imeshindwa kuwasha kuwasha upya kiotomatiki kwa {name}"
+
+#. RDS-8122
+#, python-brace-format
+msgid "Couldn't turn automatic reboot off for {name}"
+msgstr "Imeshindwa kuzima kuwasha upya kiotomatiki kwa {name}"
+
+#. RDS-8123
+#, python-brace-format
+msgid "Followed the log of {id}"
+msgstr "Kumbukumbu ya {id} imefuatwa"
+
+#. RDS-8124
+#, python-brace-format
+msgid "Couldn't follow the log of {id}"
+msgstr "Imeshindwa kufuata kumbukumbu ya {id}"
+
+#. RDS-8125
+#, python-brace-format
+msgid "Restored {id} to a new instance {new}"
+msgstr "{id} imerejeshwa kwenda mfano mpya {new}"
+
+#. RDS-8131
+#, python-brace-format
+msgid "Created parameter group {name}"
+msgstr "Kikundi cha vigezo {name} kimetengenezwa"
+
+#. RDS-8132
+#, python-brace-format
+msgid "Couldn't create parameter group {name}"
+msgstr "Imeshindwa kutengeneza kikundi cha vigezo {name}"
+
+#. RDS-8133
+#, python-brace-format
+msgid "Changed {changes} in {name}"
+msgstr "{changes} vimebadilishwa katika {name}"
+
+#. RDS-8134
+#, python-brace-format
+msgid "Couldn't change parameters in {name}"
+msgstr "Imeshindwa kubadilisha vigezo katika {name}"
+
+#. RDS-8135
+#, python-brace-format
+msgid "Reset all parameters in {name} to the default"
+msgstr "Vigezo vyote katika {name} vimerejeshwa kwa chaguo-msingi"
+
+#. RDS-8136
+#, python-brace-format
+msgid "Couldn't reset all parameters in {name}"
+msgstr "Imeshindwa kurejesha vigezo vyote katika {name}"
+
+#. RDS-8137
+#, python-brace-format
+msgid "Reset {names} in {name} to the default"
+msgstr "{names} katika {name} vimerejeshwa kwa chaguo-msingi"
+
+#. RDS-8138
+#, python-brace-format
+msgid "Couldn't reset {names} in {name}"
+msgstr "Imeshindwa kurejesha {names} katika {name}"
+
+#. RDS-8139
+#, python-brace-format
+msgid "Deleted parameter group {name}"
+msgstr "Kikundi cha vigezo {name} kimefutwa"
+
+#. RDS-8140
+#, python-brace-format
+msgid "Couldn't delete parameter group {name}"
+msgstr "Imeshindwa kufuta kikundi cha vigezo {name}"
+
+#. RDS-8201
+#, python-brace-format
+msgid "Created machine {id} ({image}, {cls}, {location})"
+msgstr "Mashine {id} imetengenezwa ({image}, {cls}, {location})"
+
+#. RDS-8202
+#, python-brace-format
+msgid "Couldn't create machine {id}"
+msgstr "Imeshindwa kutengeneza mashine {id}"
+
+#. RDS-8203
+#, python-brace-format
+msgid "Restored {id} to a new machine {new}"
+msgstr "{id} imerejeshwa kwenda mashine mpya {new}"
+
+#. RDS-8204
+#, python-brace-format
+msgid "Opened a console on {id}"
+msgstr "Kiweko kimefunguliwa kwenye {id}"
+
+#. RDS-8205
+#, python-brace-format
+msgid "Couldn't open a console on {id}"
+msgstr "Imeshindwa kufungua kiweko kwenye {id}"
+
+#. RDS-8401
+#, python-brace-format
+msgid "Created bucket {name}"
+msgstr "Bakiti {name} imetengenezwa"
+
+#. RDS-8402
+#, python-brace-format
+msgid "Couldn't create bucket {name}"
+msgstr "Imeshindwa kutengeneza bakiti {name}"
+
+#. RDS-8403
+#, python-brace-format
+msgid "Deleted bucket {name}"
+msgstr "Bakiti {name} imefutwa"
+
+#. RDS-8404
+#, python-brace-format
+msgid "Couldn't delete bucket {name}"
+msgstr "Imeshindwa kufuta bakiti {name}"
+
+#. RDS-8405
+#, python-brace-format
+msgid "Created access key {key} on bucket {bucket} (read and write)"
+msgstr ""
+"Ufunguo wa ufikiaji {key} umetengenezwa kwenye bakiti {bucket} (kusoma na"
+" kuandika)"
+
+#. RDS-8406
+#, python-brace-format
+msgid "Created access key {key} on bucket {bucket} (read only)"
+msgstr "Ufunguo wa ufikiaji {key} umetengenezwa kwenye bakiti {bucket} (kusoma tu)"
+
+#. RDS-8407
+#, python-brace-format
+msgid "Couldn't create access key {key} on bucket {bucket}"
+msgstr "Imeshindwa kutengeneza ufunguo wa ufikiaji {key} kwenye bakiti {bucket}"
+
+#. RDS-8408
+#, python-brace-format
+msgid "Deleted access key {key} on bucket {bucket}"
+msgstr "Ufunguo wa ufikiaji {key} umefutwa kwenye bakiti {bucket}"
+
+#. RDS-8409
+#, python-brace-format
+msgid "Couldn't delete access key {key} on bucket {bucket}"
+msgstr "Imeshindwa kufuta ufunguo wa ufikiaji {key} kwenye bakiti {bucket}"
+
+#. RDS-8410
+#, python-brace-format
+msgid "Uploaded {key} to bucket {bucket}"
+msgstr "{key} imepakiwa kwenye bakiti {bucket}"
+
+#. RDS-8411
+#, python-brace-format
+msgid "Couldn't upload {key} to bucket {bucket}"
+msgstr "Imeshindwa kupakia {key} kwenye bakiti {bucket}"
+
+#. RDS-8412
+#, python-brace-format
+msgid "Deleted {key} from bucket {bucket}"
+msgstr "{key} imefutwa kutoka bakiti {bucket}"
+
+#. RDS-8413
+#, python-brace-format
+msgid "Couldn't delete {key} from bucket {bucket}"
+msgstr "Imeshindwa kufuta {key} kutoka bakiti {bucket}"
+
+#. RDS-8501
+#, python-brace-format
+msgid "Added user {name}"
+msgstr "Mtumiaji {name} ameongezwa"
+
+#. RDS-8502
+#, python-brace-format
+msgid "Couldn't add user {name}"
+msgstr "Imeshindwa kumwongeza mtumiaji {name}"
+
+#. RDS-8503
+#. RDS-8803
+#, python-brace-format
+msgid "Changed the password of {name}"
+msgstr "Nenosiri la {name} limebadilishwa"
+
+#. RDS-8504
+#. RDS-8804
+#, python-brace-format
+msgid "Couldn't change the password of {name}"
+msgstr "Imeshindwa kubadilisha nenosiri la {name}"
+
+#. RDS-8505
+#, python-brace-format
+msgid "Deleted user {name}"
+msgstr "Mtumiaji {name} amefutwa"
+
+#. RDS-8506
+#, python-brace-format
+msgid "Couldn't delete user {name}"
+msgstr "Imeshindwa kumfuta mtumiaji {name}"
+
+#. RDS-8507
+#, python-brace-format
+msgid "Made {name} an administrator"
+msgstr "{name} amefanywa msimamizi"
+
+#. RDS-8508
+#, python-brace-format
+msgid "Made {name} an ordinary user"
+msgstr "{name} amefanywa mtumiaji wa kawaida"
+
+#. RDS-8509
+#, python-brace-format
+msgid "Couldn't change {name}'s role"
+msgstr "Imeshindwa kubadilisha jukumu la {name}"
+
+#. RDS-8510
+#, python-brace-format
+msgid "Enabled {name}"
+msgstr "{name} amewezeshwa"
+
+#. RDS-8511
+#, python-brace-format
+msgid "Disabled {name}"
+msgstr "{name} amezimwa"
+
+#. RDS-8512
+#, python-brace-format
+msgid "Couldn't enable or disable {name}"
+msgstr "Imeshindwa kumwezesha au kumzima {name}"
+
+#. RDS-8513
+#, python-brace-format
+msgid "Set {name}'s email to {email}"
+msgstr "Barua pepe ya {name} imewekwa kuwa {email}"
+
+#. RDS-8514
+#, python-brace-format
+msgid "Removed {name}'s email"
+msgstr "Barua pepe ya {name} imeondolewa"
+
+#. RDS-8515
+#, python-brace-format
+msgid "Couldn't change {name}'s email"
+msgstr "Imeshindwa kubadilisha barua pepe ya {name}"
+
+#. RDS-8516
+#, python-brace-format
+msgid "Unlocked {name}"
+msgstr "{name} amefunguliwa"
+
+#. RDS-8517
+#, python-brace-format
+msgid "Couldn't unlock {name}"
+msgstr "Imeshindwa kumfungua {name}"
+
+#. RDS-8518
+#, python-brace-format
+msgid "Created {name} on first login with {provider}"
+msgstr "{name} ametengenezwa wakati wa kuingia kwa mara ya kwanza kwa {provider}"
+
+#. RDS-8519
+#, python-brace-format
+msgid "Created the personal token {token}"
+msgstr "Tokeni ya kibinafsi {token} imetengenezwa"
+
+#. RDS-8520
+#, python-brace-format
+msgid "Couldn't create the personal token {token}"
+msgstr "Imeshindwa kutengeneza tokeni ya kibinafsi {token}"
+
+#. RDS-8521
+#, python-brace-format
+msgid "Revoked the personal token {token}"
+msgstr "Tokeni ya kibinafsi {token} imebatilishwa"
+
+#. RDS-8522
+#, python-brace-format
+msgid "Couldn't revoke the personal token {token}"
+msgstr "Imeshindwa kubatilisha tokeni ya kibinafsi {token}"
+
+#. RDS-8301
+#, fuzzy
+msgid "Signed in with a password"
+msgstr "Ingia kwa nenosiri lako"
+
+#. RDS-8302
+#, fuzzy
+msgid "Couldn't sign in with a password"
+msgstr "Ingia kwa nenosiri lako"
+
+#. RDS-8303
+#, fuzzy
+msgid "Signed in with Google"
+msgstr "Ingia kwa Google"
+
+#. RDS-8304
+#, fuzzy
+msgid "Couldn't sign in with Google"
+msgstr "Ingia kwa Google"
+
+#. RDS-8305
+#, fuzzy
+msgid "Signed in with GitHub"
+msgstr "Ingia kwa GitHub"
+
+#. RDS-8306
+#, fuzzy
+msgid "Couldn't sign in with GitHub"
+msgstr "Ingia kwa GitHub"
+
+#. RDS-8307
+msgid "Turned on two-step sign-in with an authenticator app"
+msgstr ""
+
+#. RDS-8308
+#, python-brace-format
+msgid ""
+"Turned on two-step sign-in with text messages to the number ending "
+"{digits}"
+msgstr ""
+
+#. RDS-8309
+#, fuzzy, python-brace-format
+msgid "Removed the authenticator app from {name}"
+msgstr "Cheti cha {name} kimefanywa upya"
+
+#. RDS-8310
+#, python-brace-format
+msgid "Removed text-message codes from {name}"
+msgstr ""
+
+#. RDS-8311
+msgid "Made new recovery codes"
+msgstr ""
+
+#. RDS-8312
+#, fuzzy
+msgid "Couldn't confirm the second step"
+msgstr "GitHub haikuthibitisha tokeni"
+
+#. RDS-8313
+#, python-brace-format
+msgid "Texted a sign-in code to the number ending {digits}"
+msgstr ""
+
+#. RDS-8314
+#, python-brace-format
+msgid "Set a password and confirmed the email {email}"
+msgstr ""
+
+#. RDS-8315
+#, fuzzy
+msgid "Reset the password"
+msgstr "Rudia nenosiri"
+
+#. RDS-8316
+#, python-brace-format
+msgid "Sent a password reset link to {email}"
+msgstr ""
+
+#. RDS-8317
+#, python-brace-format
+msgid "Approved a CLI sign-in on {device}"
+msgstr ""
+
+#. RDS-8318
+#, python-brace-format
+msgid "Cancelled a CLI sign-in on {device}"
+msgstr ""
+
+#. RDS-8319
+msgid "Set a password (the email wasn't confirmed: auth.verify_email is off)"
+msgstr ""
+
+#. RDS-8601
+#, python-brace-format
+msgid "Started backup {id}"
+msgstr "Nakala rudufu {id} imeanzishwa"
+
+#. RDS-8602
+#, python-brace-format
+msgid "Couldn't back up {source}"
+msgstr "Imeshindwa kuweka nakala rudufu ya {source}"
+
+#. RDS-8603
+#, python-brace-format
+msgid "Deleted backup {id}"
+msgstr "Nakala rudufu {id} imefutwa"
+
+#. RDS-8604
+#, python-brace-format
+msgid "Couldn't delete backup {id}"
+msgstr "Imeshindwa kufuta nakala rudufu {id}"
+
+#. RDS-8605
+#, python-brace-format
+msgid "Restored backup {id} into a new database {new}"
+msgstr "Nakala rudufu {id} imerejeshwa kwenda hifadhidata mpya {new}"
+
+#. RDS-8606
+#, python-brace-format
+msgid "Restored backup {id} into a new machine {new}"
+msgstr "Nakala rudufu {id} imerejeshwa kwenda mashine mpya {new}"
+
+#. RDS-8607
+#, python-brace-format
+msgid "Couldn't restore backup {id} into {new}"
+msgstr "Imeshindwa kurejesha nakala rudufu {id} kwenda {new}"
+
+#. RDS-8608
+#, python-brace-format
+msgid "Deleted backup {id}, older than {days} days"
+msgstr "Nakala rudufu {id} imefutwa, ya zaidi ya siku {days}"
+
+#. RDS-8703
+#, python-brace-format
+msgid "Turned public access on for {name}"
+msgstr "Ufikiaji wa umma umewashwa kwa {name}"
+
+#. RDS-8704
+#, python-brace-format
+msgid "Turned public access off for {name}"
+msgstr "Ufikiaji wa umma umezimwa kwa {name}"
+
+#. RDS-8705
+#, python-brace-format
+msgid "Couldn't change public access for {name}"
+msgstr "Imeshindwa kubadilisha ufikiaji wa umma kwa {name}"
+
+#. RDS-8706
+#, python-brace-format
+msgid "Created topic {topic} on {name}"
+msgstr "Mada {topic} imetengenezwa kwenye {name}"
+
+#. RDS-8707
+#, python-brace-format
+msgid "Couldn't create topic {topic} on {name}"
+msgstr "Imeshindwa kutengeneza mada {topic} kwenye {name}"
+
+#. RDS-8708
+#, python-brace-format
+msgid "Deleted topic {topic} on {name}"
+msgstr "Mada {topic} imefutwa kwenye {name}"
+
+#. RDS-8709
+#, python-brace-format
+msgid "Couldn't delete topic {topic} on {name}"
+msgstr "Imeshindwa kufuta mada {topic} kwenye {name}"
+
+#. RDS-9103
+#, fuzzy, python-brace-format
+msgid "Refreshed the connections of {name}"
+msgstr "Hifadhidata za {name} zimeonyeshwa upya"
+
+#. RDS-9104
+#, fuzzy, python-brace-format
+msgid "Couldn't refresh the connections of {name}"
+msgstr "Imeshindwa kuonyesha upya hifadhidata za {name}"
+
+#. RDS-9201
+#, python-brace-format
+msgid "Created team {name}"
+msgstr ""
+
+#. RDS-9202
+#, python-brace-format
+msgid "Couldn't create team {name}"
+msgstr ""
+
+#. RDS-9203
+#, python-brace-format
+msgid "Deleted team {name}"
+msgstr ""
+
+#. RDS-9204
+#, python-brace-format
+msgid "Couldn't delete team {name}"
+msgstr ""
+
+#. RDS-9205
+#, python-brace-format
+msgid "Added {user} to team {name}"
+msgstr ""
+
+#. RDS-9206
+#, python-brace-format
+msgid "Removed {user} from team {name}"
+msgstr ""
+
+#. RDS-9207
+#, python-brace-format
+msgid "Couldn't add {user} to team {name}"
+msgstr ""
+
+#. RDS-9208
+#, python-brace-format
+msgid "Couldn't remove {user} from team {name}"
+msgstr ""
+
+#. RDS-8801
+#, python-brace-format
+msgid "Created pgAdmin {id} ({location})"
+msgstr "pgAdmin {id} imetengenezwa ({location})"
+
+#. RDS-8802
+#, python-brace-format
+msgid "Couldn't create pgAdmin {id}"
+msgstr "Imeshindwa kutengeneza pgAdmin {id}"
+
+#. RDS-8805
+#, python-brace-format
+msgid "Upgraded {name} to pgAdmin {version}"
+msgstr "{name} imesasishwa hadi pgAdmin {version}"
+
+#. RDS-8806
+#, python-brace-format
+msgid "Couldn't upgrade {name} to pgAdmin {version}"
+msgstr "Imeshindwa kusasisha {name} hadi pgAdmin {version}"
+
+#. RDS-8807
+#, python-brace-format
+msgid "Refreshed the databases of {name}"
+msgstr "Hifadhidata za {name} zimeonyeshwa upya"
+
+#. RDS-8808
+#, python-brace-format
+msgid "Couldn't refresh the databases of {name}"
+msgstr "Imeshindwa kuonyesha upya hifadhidata za {name}"
+
+#. RDS-8809
+#, python-brace-format
+msgid "Changed {name}: {fields}"
+msgstr "{name} imebadilishwa: {fields}"
+
+#. RDS-8811
+#, python-brace-format
+msgid "Took snapshot {snapshot} of {name}"
+msgstr "Picha ya muda {snapshot} ya {name} imechukuliwa"
+
+#. RDS-8812
+#, python-brace-format
+msgid "Couldn't take a snapshot of {name}"
+msgstr "Imeshindwa kuchukua picha ya muda ya {name}"
+
+#. RDS-8813
+#, python-brace-format
+msgid "Restored {name} from snapshot {snapshot}"
+msgstr "{name} imerejeshwa kutoka picha ya muda {snapshot}"
+
+#. RDS-8814
+#, python-brace-format
+msgid "Couldn't restore {name} from snapshot {snapshot}"
+msgstr "Imeshindwa kurejesha {name} kutoka picha ya muda {snapshot}"
+
+#. RDS-8815
+#, python-brace-format
+msgid "Deleted snapshot {snapshot} of {name}"
+msgstr "Picha ya muda {snapshot} ya {name} imefutwa"
+
+#. RDS-8816
+#, python-brace-format
+msgid "Couldn't delete snapshot {snapshot} of {name}"
+msgstr "Imeshindwa kufuta picha ya muda {snapshot} ya {name}"
+
+#. RDS-8817
+#, python-brace-format
+msgid "Added user {email} to {name}"
+msgstr "Mtumiaji {email} ameongezwa kwenye {name}"
+
+#. RDS-8818
+#, python-brace-format
+msgid "Couldn't add user {email} to {name}"
+msgstr "Imeshindwa kuongeza mtumiaji {email} kwenye {name}"
+
+#. RDS-8819
+#, python-brace-format
+msgid "Changed user {email} of {name}"
+msgstr "Mtumiaji {email} wa {name} amebadilishwa"
+
+#. RDS-8820
+#, python-brace-format
+msgid "Couldn't change user {email} of {name}"
+msgstr "Imeshindwa kubadilisha mtumiaji {email} wa {name}"
+
+#. RDS-8821
+#, python-brace-format
+msgid "Deleted user {email} of {name}"
+msgstr "Mtumiaji {email} wa {name} amefutwa"
+
+#. RDS-8822
+#, python-brace-format
+msgid "Couldn't delete user {email} of {name}"
+msgstr "Imeshindwa kufuta mtumiaji {email} wa {name}"
+
+#. RDS-8823
+#, python-brace-format
+msgid "Renewed the certificate of {name}"
+msgstr "Cheti cha {name} kimefanywa upya"
+
+#. RDS-8824
+#, python-brace-format
+msgid "Couldn't renew the certificate of {name}"
+msgstr "Imeshindwa kufanya upya cheti cha {name}"
+
+#. RDS-8825
+#, python-brace-format
+msgid "Applied the sign-in settings of {name}"
+msgstr "Mipangilio ya kuingia ya {name} imetumika"
+
+#. RDS-8826
+#, python-brace-format
+msgid "Couldn't apply the sign-in settings of {name}"
+msgstr "Imeshindwa kutumia mipangilio ya kuingia ya {name}"
+
+#. RDS-8901
+#, python-brace-format
+msgid ""
+"Set {name}'s backups to keep {hourly} hourly, {daily} daily and {monthly}"
+" monthly snapshots"
+msgstr ""
+"Nakala rudufu za {name} sasa zinahifadhi picha za muda {hourly} za kila "
+"saa, {daily} za kila siku na {monthly} za kila mwezi"
+
+#. RDS-8903
+#, python-brace-format
+msgid "Set {name}'s backup retention back to the defaults"
+msgstr "Uhifadhi wa nakala rudufu za {name} umerudishwa kwa chaguo-msingi"
+
+#. RDS-8904
+#, python-brace-format
+msgid "Couldn't reset {name}'s backup retention"
+msgstr "Imeshindwa kuweka upya uhifadhi wa nakala rudufu za {name}"
+
+#. RDS-8905
+#, python-brace-format
+msgid "Deleted backup snapshot {snapshot}"
+msgstr "Picha ya muda ya nakala rudufu {snapshot} imefutwa"
+
+#. RDS-8906
+#, python-brace-format
+msgid "Deleted {dataset}, a backup copy without a push for {days} days"
+msgstr "{dataset} imefutwa, nakala rudufu isiyo na push kwa siku {days}"
+
+#. RDS-8907
+#, python-brace-format
+msgid "Couldn't prune {name}'s backups"
+msgstr "Imeshindwa kupunguza nakala rudufu za {name}"
+
+#. RDS-9003
+msgid "backing resource no longer exists"
+msgstr "rasilimali msingi haipo tena"
+
+#. RDS-9004
+#, python-brace-format
+msgid ""
+"the database is at version {db}, newer than this openrds-api knows "
+"({head}); upgrade openrds-api"
+msgstr ""
+"hifadhidata iko toleo {db}, jipya kuliko linalojulikana na openrds-api "
+"hii ({head}); boresha openrds-api"
+
+#. RDS-9005
+#, python-brace-format
+msgid ""
+"the database to copy into already has records ({table}); copy only into "
+"an empty one"
+msgstr ""
+"hifadhidata ya kunakili ndani tayari ina rekodi ({table}); nakili tu "
+"kwenye tupu"
+
+#. RDS-9006
+msgid "no caller is set for this operation"
+msgstr ""
+
+#. RDS-9007
+msgid "a new resource wasn't given a team"
+msgstr ""
+
+msgid "Nothing changed."
+msgstr "Hakuna kilichobadilika."
+
+msgid "The openrds-api client isn't installed. Run: pip install -e ../api"
+msgstr "Kiteja cha openrds-api hakijasakinishwa. Endesha: pip install -e ../api"
+
+#, python-format
+msgid "Can't reach the openrds-api API at %(url)s. Is openrds server running?"
+msgstr ""
+"Haiwezi kufikia API ya openrds-api kwenye %(url)s. Je, openrds server "
+"inaendeshwa?"
+
+msgid "The openrds-api API refused the console's token. Check OPENRDS_TOKEN."
+msgstr "API ya openrds-api imekataa tokeni ya kiweko. Angalia OPENRDS_TOKEN."
+
+#, python-format
+msgid "The openrds-api API call failed: %(error)s"
+msgstr "Ombi la API ya openrds-api limeshindwa: %(error)s"
+
+msgid "The API has no locations configured."
+msgstr "API haina maeneo yaliyosanidiwa."
+
+msgid "Available"
+msgstr "Inapatikana"
+
+msgid "Stopped"
+msgstr "Imesimamishwa"
+
+msgid "Failed"
+msgstr "Imeshindwa"
+
+msgid "Inaccessible"
+msgstr "Haipatikani"
+
+msgid "Incompatible parameters"
+msgstr "Vigezo visivyooana"
+
+msgid "Creating"
+msgstr "Inatengenezwa"
+
+msgid "Backing up"
+msgstr "Inahifadhi nakala rudufu"
+
+msgid "Modifying"
+msgstr "Inabadilishwa"
+
+msgid "Rebooting"
+msgstr "Inawashwa upya"
+
+msgid "Starting"
+msgstr "Inaanza"
+
+msgid "Stopping"
+msgstr "Inasimamishwa"
+
+msgid "Deleting"
+msgstr "Inafutwa"
+
+msgid "Multi-AZ"
+msgstr "Multi-AZ"
+
+msgid "Single-AZ"
+msgstr "Single-AZ"
+
+msgid "Daily"
+msgstr "Kila siku"
+
+msgid "Manual"
+msgstr "Kwa mkono"
+
+msgid "Local network"
+msgstr "Mtandao wa ndani"
+
+msgid "Jan"
+msgstr "Jan"
+
+msgid "Feb"
+msgstr "Feb"
+
+msgid "Mar"
+msgstr "Mac"
+
+msgid "Apr"
+msgstr "Apr"
+
+msgid "May"
+msgstr "Mei"
+
+msgid "Jun"
+msgstr "Jun"
+
+msgid "Jul"
+msgstr "Jul"
+
+msgid "Aug"
+msgstr "Ago"
+
+msgid "Sep"
+msgstr "Sep"
+
+msgid "Oct"
+msgstr "Okt"
+
+msgid "Nov"
+msgstr "Nov"
+
+msgid "Dec"
+msgstr "Des"
+
+msgid "Snapshot"
+msgstr "Picha ya muda"
+
+msgid "Instance"
+msgstr "Mfano"
+
+msgid "Type"
+msgstr "Aina"
+
+msgid "Size"
+msgstr "Ukubwa"
+
+msgid "Created"
+msgstr "Iliundwa"
+
+msgid "1–63 characters: letters, numbers, dots, hyphens or underscores."
+msgstr "Herufi 1–63: herufi, tarakimu, nukta, vistari au mistari chini."
+
+msgid ""
+"Up to 20 characters: lowercase letters, numbers, _ or -, starting with a "
+"letter or _."
+msgstr ""
+
+msgid "You can't delete the user you're logged in as."
+msgstr "Huwezi kufuta mtumiaji uliyeingia naye."
+
+msgid "pgAdmin"
+msgstr "pgAdmin"
+
+msgid "Time"
+msgstr "Muda"
+
+msgid "Who"
+msgstr ""
+
+msgid "What"
+msgstr "Nini"
+
+msgid "Result"
+msgstr "Matokeo"
+
+msgid "IP address"
+msgstr "Anwani ya IP"
+
+msgid "Place"
+msgstr "Mahali"
+
+msgid "1–64 characters."
+msgstr "Herufi 1–64."
+
+msgid "You already have a token with this name."
+msgstr "Tayari una tokeni yenye jina hili."
+
+msgid "That isn't your current password."
+msgstr "Hilo si nenosiri lako la sasa."
+
+msgid "Your authenticator app is set up."
+msgstr ""
+
+msgid "Text-message codes are set up."
+msgstr ""
+
+msgid "My account"
+msgstr "Akaunti yangu"
+
+#, python-format
+msgid "Logged in as %(me)s."
+msgstr "Umeingia kama %(me)s."
+
+#, fuzzy, python-format
+msgid "You sign in as %(email)s."
+msgstr "Umeingia kama %(me)s."
+
+msgid "Your teams"
+msgstr ""
+
+msgid "You see and manage what these teams own. Your own team has just you in it."
+msgstr ""
+
+msgid "Two-factor authentication"
+msgstr ""
+
+msgid ""
+"A password sign-in asks for a code too: from an authenticator app, a text"
+" message, or one of your recovery codes."
+msgstr ""
+
+msgid "Authenticator app"
+msgstr ""
+
+msgid "On"
+msgstr "Imewashwa"
+
+msgid "Not set up"
+msgstr ""
+
+#, fuzzy
+msgid "Replace"
+msgstr "Mahali"
+
+#, fuzzy
+msgid "Set up"
+msgstr "Weka"
+
+msgid "Remove"
+msgstr "Ondoa"
+
+msgid "Text message"
+msgstr ""
+
+#, python-format
+msgid "number ending %(digits)s"
+msgstr ""
+
+#, fuzzy
+msgid "Change number"
+msgstr "{name} imebadilishwa"
+
+msgid "Recovery codes"
+msgstr ""
+
+msgid "Each works once, for a lost phone."
+msgstr ""
+
+msgid "Make new codes"
+msgstr ""
+
+msgid ""
+"Administrators use an authenticator app. Set one up to keep your "
+"administrator rights."
+msgstr ""
+
+msgid "Change your password"
+msgstr "Badilisha nenosiri lako"
+
+msgid "Your password is changed."
+msgstr "Nenosiri lako limebadilishwa."
+
+msgid "Current password"
+msgstr "Nenosiri la sasa"
+
+msgid "New password"
+msgstr "Nenosiri jipya"
+
+msgid "Repeat it"
+msgstr "Lirudie"
+
+msgid "Change password"
+msgstr "Badilisha nenosiri"
+
+msgid "Personal tokens"
+msgstr "Tokeni za kibinafsi"
+
+msgid ""
+"For the openrds CLI and scripts: set one as <code "
+"class=\"mono\">OPENRDS_TOKEN</code>. A token acts as you, with your role,"
+" until it expires or you revoke it."
+msgstr ""
+"Kwa CLI ya openrds na hati-tekelezi: weka moja kama <code "
+"class=\"mono\">OPENRDS_TOKEN</code>. Tokeni hutenda kama wewe, kwa jukumu"
+" lako, hadi iishe muda au uibatilishe."
+
+msgid "Browse the API, and try it with a token:"
+msgstr "Vinjari API, na uijaribu kwa tokeni:"
+
+msgid "API docs"
+msgstr "Nyaraka za API"
+
+#, python-format
+msgid "Token “%(name)s” created. Copy it now."
+msgstr "Tokeni “%(name)s” imeundwa. Iinakili sasa."
+
+msgid "This is the only time it is shown; it isn't stored and can't be recovered."
+msgstr "Inaonyeshwa mara hii pekee; haihifadhiwi na haiwezi kurejeshwa."
+
+msgid "Token"
+msgstr "Tokeni"
+
+msgid "Copy"
+msgstr "Nakili"
+
+#, python-format
+msgid "Revoke token “%(name)s”?"
+msgstr "Batilisha tokeni “%(name)s”?"
+
+msgid "Scripts using it stop working at once. This can't be undone."
+msgstr ""
+"Hati-tekelezi zinazoitumia huacha kufanya kazi mara moja. Hili haliwezi "
+"kutenduliwa."
+
+msgid "Revoke token"
+msgstr "Batilisha tokeni"
+
+msgid "Cancel"
+msgstr "Ghairi"
+
+msgid "Expires"
+msgstr "Inaisha muda"
+
+msgid "Last used"
+msgstr "Ilitumika mwisho"
+
+msgid "Actions"
+msgstr "Vitendo"
+
+msgid "Expired"
+msgstr "Imeisha muda"
+
+msgid "Never"
+msgstr "Kamwe"
+
+msgid "Revoke…"
+msgstr "Batilisha…"
+
+msgid "No tokens yet."
+msgstr "Bado hakuna tokeni."
+
+msgid "New token name"
+msgstr "Jina la tokeni mpya"
+
+msgid "laptop"
+msgstr "kompyuta-mpakato"
+
+msgid "Expires after"
+msgstr "Inaisha muda baada ya"
+
+#, python-format
+msgid "%(count)s day"
+msgid_plural "%(count)s days"
+msgstr[0] "siku %(count)s"
+msgstr[1] "siku %(count)s"
+
+msgid "Create token"
+msgstr "Unda tokeni"
+
+msgid "Your recent logins"
+msgstr "Kuingia kwako kwa hivi karibuni"
+
+#, python-format
+msgid "Couldn't load your logins: %(api_error)s"
+msgstr "Imeshindwa kupakia kuingia kwako: %(api_error)s"
+
+msgid "If a sign-in here wasn't you, change your password and tell an admin."
+msgstr ""
+
+#, fuzzy
+msgid "Action log"
+msgstr "Kitendo"
+
+msgid ""
+"Every sign-in and every change made through the console, the API or the "
+"CLI: who, whether it worked and why not. Kept for 90 days."
+msgstr ""
+
+msgid "Kind"
+msgstr "Aina"
+
+#, fuzzy
+msgid "Everything"
+msgstr "Inafutwa"
+
+msgid "User"
+msgstr "Mtumiaji"
+
+msgid "Any user"
+msgstr "Mtumiaji yeyote"
+
+msgid "Refused only"
+msgstr "Zilizokataliwa tu"
+
+msgid "Filter"
+msgstr "Chuja"
+
+#, python-format
+msgid "%(count)s entry"
+msgid_plural "%(count)s entries"
+msgstr[0] "kumbukumbu %(count)s"
+msgstr[1] "kumbukumbu %(count)s"
+
+#, fuzzy, python-format
+msgid "Couldn't load the action log: %(api_error)s"
+msgstr "Imeshindwa kupakia mashine: %(api_error)s"
+
+#, fuzzy
+msgid "Done"
+msgstr "Hakuna"
+
+msgid "Refused"
+msgstr "Imekataliwa"
+
+#, fuzzy
+msgid "Nothing yet."
+msgstr "Hakuna kilichobadilika."
+
+msgid "Pages"
+msgstr "Kurasa"
+
+msgid "Newer"
+msgstr "Mpya zaidi"
+
+#, python-format
+msgid "Page %(page)s of %(pages)s"
+msgstr "Ukurasa %(page)s kati ya %(pages)s"
+
+msgid "Older"
+msgstr "Za zamani zaidi"
+
+msgid ""
+"Places come from <a href=\"https://db-ip.com\" target=\"_blank\" "
+"rel=\"noopener\">IP geolocation by DB-IP</a> (CC BY 4.0), looked up on "
+"the openrds-api server."
+msgstr ""
+"Mahali hutoka kwenye <a href=\"https://db-ip.com\" target=\"_blank\" "
+"rel=\"noopener\">jiolokesheni ya IP na DB-IP</a> (CC BY 4.0), na "
+"hutafutwa kwenye seva ya openrds-api."
+
+msgid "Activity"
+msgstr "Shughuli"
+
+msgid ""
+"What was done, by whom, and whether it worked. The newest 500 entries are"
+" kept."
+msgstr ""
+"Kilichofanywa, na nani, na kama kilifanikiwa. Kumbukumbu 500 za hivi "
+"karibuni zaidi huhifadhiwa."
+
+msgid "Resource type"
+msgstr "Aina ya rasilimali"
+
+msgid "All resources"
+msgstr "Rasilimali zote"
+
+msgid "Any result"
+msgstr "Matokeo yoyote"
+
+msgid "Succeeded"
+msgstr "Imefanikiwa"
+
+#, python-format
+msgid "Couldn't load activity: %(api_error)s"
+msgstr "Imeshindwa kupakia shughuli: %(api_error)s"
+
+#, python-format
+msgid "%(product)s home"
+msgstr "Ukurasa wa mwanzo wa %(product)s"
+
+msgid "Breadcrumb"
+msgstr "Njia ya urambazaji"
+
+msgid "Services"
+msgstr "Huduma"
+
+msgid "Approve CLI sign-in"
+msgstr ""
+
+#, fuzzy
+msgid "CLI signed in"
+msgstr "Imeingia"
+
+msgid "Go back to your terminal. You can revoke its token any time on My account."
+msgstr ""
+
+msgid "Go to the console"
+msgstr ""
+
+msgid "Sign-in cancelled"
+msgstr ""
+
+msgid "The CLI won't get a token."
+msgstr ""
+
+#, python-format
+msgid "Sign in to the %(product)s CLI?"
+msgstr ""
+
+#, python-format
+msgid ""
+"Signed in as %(current_user)s. Check that this code matches the one in "
+"your terminal."
+msgstr ""
+
+#, fuzzy
+msgid "Device"
+msgstr "Huduma"
+
+#, fuzzy
+msgid "Requested"
+msgstr "Imekataliwa"
+
+msgid "Token lifetime"
+msgstr ""
+
+#, fuzzy
+msgid "Approve"
+msgstr "Ondoa"
+
+msgid "Only approve if you just ran <code class=\"mono\">openrds login</code>."
+msgstr ""
+
+msgid "Enter the code your terminal shows."
+msgstr ""
+
+#, fuzzy
+msgid "Code"
+msgstr "Za zamani zaidi"
+
+#, fuzzy
+msgid "Continue"
+msgstr "Muunganisho"
+
+#, python-format
+msgid "Back to %(name)s"
+msgstr "Rudi kwa %(name)s"
+
+#, python-format
+msgid "%(title)s for %(name)s"
+msgstr "%(title)s ya %(name)s"
+
+msgid "Control Plane"
+msgstr "Control Plane"
+
+msgid "Background Workers"
+msgstr "Workers wa nyuma"
+
+msgid ""
+"Workers carry out changes to databases, machines and buckets. One of them"
+" also runs the scheduled work: daily backups, status checks and metrics. "
+"Open a worker to see what it is running and what is waiting to run."
+msgstr ""
+"Workers hutekeleza mabadiliko ya hifadhidata, mashine na bucket. Mmoja "
+"wao pia huendesha kazi iliyopangwa: nakala rudufu za kila siku, ukaguzi "
+"wa hali na vipimo. Fungua worker ili kuona anachoendesha na kinachosubiri"
+" kuendeshwa."
+
+msgid ""
+"Workers carry out changes to databases, machines and buckets. One of them"
+" also runs the scheduled work: status checks and metrics. Open a worker "
+"to see what it is running and what is waiting to run."
+msgstr ""
+
+msgid ""
+"Each workstation that backs up to the LAN pool sends a copy of all its "
+"machines and databases every hour. The pool host keeps:"
+msgstr ""
+"Kila kituo cha kazi kinachohifadhi nakala kwenye pool ya LAN hutuma kila "
+"saa nakala ya mashine na hifadhidata zake zote. Mwenyeji wa pool "
+"huhifadhi:"
+
+msgid "Hourly copies"
+msgstr "Nakala za kila saa"
+
+#, python-format
+msgid "The newest in each of the last %(n)s hours"
+msgstr "Ya hivi karibuni zaidi kutoka kwa kila saa kati ya saa %(n)s zilizopita"
+
+msgid "Daily copies"
+msgstr "Nakala za kila siku"
+
+#, python-format
+msgid "The newest in each of the last %(n)s days"
+msgstr "Ya hivi karibuni zaidi kutoka kwa kila siku kati ya siku %(n)s zilizopita"
+
+msgid "Monthly copies"
+msgstr "Nakala za kila mwezi"
+
+#, python-format
+msgid "The newest in each of the last %(n)s months"
+msgstr "Ya hivi karibuni zaidi kutoka kwa kila mwezi kati ya miezi %(n)s iliyopita"
+
+msgid "None"
+msgstr "Hakuna"
+
+msgid "Removed machines"
+msgstr "Mashine zilizoondolewa"
+
+#, python-format
+msgid ""
+"Their copies are deleted %(n)s days after their last backup, while the "
+"workstation keeps backing up"
+msgstr ""
+"Nakala zake hufutwa siku %(n)s baada ya nakala rudufu ya mwisho, huku "
+"kituo cha kazi kikiendelea kuhifadhi nakala"
+
+msgid ""
+"The newest copy of each is always kept. What was deleted is under "
+"Activity, Workstation backups."
+msgstr ""
+"Nakala ya hivi karibuni zaidi ya kila moja hubaki daima. Kilichofutwa "
+"kiko chini ya Shughuli, Nakala rudufu za kituo cha kazi."
+
+#, python-format
+msgid "%(count)s instance, in every location."
+msgid_plural "%(count)s instances, in every location."
+msgstr[0] "mfano %(count)s, katika maeneo yote."
+msgstr[1] "mifano %(count)s, katika maeneo yote."
+
+msgid "Instances"
+msgstr "Mifano"
+
+#, python-format
+msgid "Couldn't load instances: %(api_error)s"
+msgstr "Imeshindwa kupakia mifano: %(api_error)s"
+
+#, python-format
+msgid "Replica of <a class=\"mono fs-13\" href=\"%(url)s\">%(name)s</a>"
+msgstr "Nakala ya <a class=\"mono fs-13\" href=\"%(url)s\">%(name)s</a>"
+
+msgid "No instances yet."
+msgstr "Bado hakuna mifano."
+
+msgid "Create one"
+msgstr "Unda moja"
+
+msgid "OpenRDS: Managed Relational DBMS Services"
+msgstr ""
+
+#, python-format
+msgid "%(name)s created"
+msgstr "%(name)s imeundwa"
+
+#, python-format
+msgid ""
+"openrds-api is creating it in <b class=\"mono\">%(location)s</b>. The "
+"first one takes a few minutes."
+msgstr ""
+"openrds-api inaiunda katika <b class=\"mono\">%(location)s</b>. Ya kwanza"
+" huchukua dakika chache."
+
+msgid "Save the master password now"
+msgstr "Hifadhi nenosiri kuu sasa"
+
+msgid ""
+"It was generated for you. This is the only time it's shown, and it isn't "
+"stored in the console."
+msgstr ""
+"Imetengenezwa kwa ajili yako. Inaonyeshwa mara hii pekee na haihifadhiwi "
+"kwenye kidhibiti."
+
+msgid "Sign in with your password"
+msgstr "Ingia kwa nenosiri lako"
+
+msgid "The master user's password is the one you entered."
+msgstr "Nenosiri la mtumiaji mkuu ni lile uliloliingiza."
+
+msgid "Master user"
+msgstr "Mtumiaji mkuu"
+
+msgid "Copy password"
+msgstr "Nakili nenosiri"
+
+#, python-format
+msgid "Go to %(name)s"
+msgstr "Nenda kwa %(name)s"
+
+msgid "Couldn't load this machine from openrds-api."
+msgstr "Imeshindwa kupakia mashine hii kutoka openrds-api."
+
+msgid "Couldn't load this instance from openrds-api."
+msgstr "Imeshindwa kupakia mfano huu kutoka openrds-api."
+
+#, python-format
+msgid "Back to %(list_label)s"
+msgstr "Rudi kwa %(list_label)s"
+
+msgid ""
+"Logs can hold SQL text and the names of roles and databases. A password "
+"after PASSWORD is shown as '***'."
+msgstr ""
+"Kumbukumbu zinaweza kuwa na maandishi ya SQL na majina ya majukumu na "
+"hifadhidata. Nenosiri baada ya PASSWORD huonyeshwa kama '***'."
+
+#, python-format
+msgid "The log %(file)s of %(name)s"
+msgstr "Kumbukumbu %(file)s ya %(name)s"
+
+msgid "Follow adds lines as they are written, and keeps the last 5,000 of them."
+msgstr "Fuata huongeza mistari inapoandikwa na kuhifadhi 5,000 ya mwisho."
+
+#, fuzzy
+msgid "Sign in"
+msgstr "Ingia kama"
+
+msgid "Your databases, managed."
+msgstr ""
+
+#, python-format
+msgid "Log in to your %(product)s account."
+msgstr ""
+
+#, python-format
+msgid "Create your secure %(product)s account."
+msgstr ""
+
+#, fuzzy
+msgid "OR"
+msgstr "Kazi"
+
+msgid "Work email"
+msgstr ""
+
+msgid "Username"
+msgstr "Jina la mtumiaji"
+
+msgid "you@company.com"
+msgstr ""
+
+msgid "Continue with email"
+msgstr ""
+
+#, fuzzy
+msgid "Welcome back"
+msgstr "Futa nakala rudufu"
+
+#, fuzzy, python-format
+msgid "Enter your %(product)s password."
+msgstr "Badilisha nenosiri lako"
+
+msgid "Password"
+msgstr "Nenosiri"
+
+#, fuzzy
+msgid "Forgot password?"
+msgstr "nenosiri si sahihi"
+
+#, fuzzy
+msgid "Signed up with Google?"
+msgstr "Ingia kwa Google"
+
+#, fuzzy
+msgid "Create your account"
+msgstr "Unda mashine"
+
+#, python-format
+msgid "Choose a password just for %(product)s."
+msgstr ""
+
+#, fuzzy
+msgid "Create account"
+msgstr "Unda moja"
+
+msgid ""
+"We'll email you a link to confirm this address. Then sign in, and set up "
+"your second step: an authenticator app or text messages."
+msgstr ""
+
+msgid "Check your email"
+msgstr ""
+
+#, python-format
+msgid ""
+"If %(email)s can have an account here, we sent it a link to confirm the "
+"address. Open it to finish creating your account."
+msgstr ""
+
+#, fuzzy
+msgid "Back to sign in"
+msgstr "Rudi kwenye Control Plane"
+
+#, fuzzy
+msgid "Reset your password"
+msgstr "Badilisha nenosiri lako"
+
+msgid "We'll email you a link to choose a new one."
+msgstr ""
+
+msgid "Email"
+msgstr "Barua pepe"
+
+msgid "Enter your email"
+msgstr ""
+
+msgid "Email me a link"
+msgstr ""
+
+#, python-format
+msgid "If %(email)s has an account here, we sent it a link to reset the password."
+msgstr ""
+
+#, fuzzy
+msgid "Choose a new password"
+msgstr "Badilisha nenosiri"
+
+msgid "Your second sign-in step stays as it is."
+msgstr ""
+
+msgid "Backups"
+msgstr "Nakala rudufu"
+
+#, python-format
+msgid "kept for %(count)s day"
+msgid_plural "kept for %(count)s days"
+msgstr[0] "huhifadhiwa kwa siku %(count)s"
+msgstr[1] "huhifadhiwa kwa siku %(count)s"
+
+msgid "Hour"
+msgstr "Saa"
+
+msgid "Default"
+msgstr "Chaguo-msingi"
+
+msgid "· used by"
+msgstr "· inatumiwa na"
+
+msgid "no instances"
+msgstr "hakuna mifano"
+
+#, python-format
+msgid ""
+"Default groups can't be changed. <a href=\"%(url)s\">Create your own</a> "
+"to tune these settings."
+msgstr ""
+"Vikundi chaguo-msingi haviwezi kubadilishwa. <a "
+"href=\"%(url)s\">Tengeneza chako mwenyewe</a> ili kurekebisha mipangilio "
+"hii."
+
+#, python-format
+msgid "Delete %(name)s?"
+msgstr "Futa %(name)s?"
+
+#, python-format
+msgid "It's in use by %(count)s instance: switch them to another group first."
+msgid_plural "It's in use by %(count)s instances: switch them to another group first."
+msgstr[0] "Inatumiwa na mfano %(count)s: kwanza ubadilishe kwenda kikundi kingine."
+msgstr[1] "Inatumiwa na mifano %(count)s: kwanza ibadilishe kwenda kikundi kingine."
+
+msgid "Its settings are lost."
+msgstr "Mipangilio yake itapotea."
+
+msgid "Delete parameter group"
+msgstr "Futa kikundi cha vigezo"
+
+msgid "Reset every parameter to its default?"
+msgstr "Kurejesha vigezo vyote kwa thamani chaguo-msingi?"
+
+msgid ""
+"Dynamic settings change on the instances using this group right away; "
+"static ones after their next reboot, or right away on databases with "
+"automatic reboot on."
+msgstr ""
+"Mipangilio inayobadilika hubadilika mara moja kwenye mifano inayotumia "
+"kikundi hiki; ile tuli baada ya kuwashwa upya kwa mfano, au mara moja "
+"kwenye hifadhidata zilizo na kuwasha upya kiotomatiki."
+
+msgid "Reset all"
+msgstr "Rejesha vyote"
+
+msgid "Save"
+msgstr "Hifadhi"
+
+msgid "Parameters"
+msgstr "Vigezo"
+
+msgid "Reboot"
+msgstr "Washa upya"
+
+msgid ""
+"static: applies after the instance reboots, or right away with automatic "
+"reboot on · others apply right away"
+msgstr ""
+"tuli: hutumika baada ya mfano kuwashwa upya, au mara moja kuwasha upya "
+"kiotomatiki kukiwa kumewashwa · zingine hutumika mara moja"
+
+msgid "Parameter"
+msgstr "Kigezo"
+
+msgid "Value"
+msgstr "Thamani"
+
+msgid "Allowed"
+msgstr "Inaruhusiwa"
+
+msgid "Changed"
+msgstr "Imebadilishwa"
+
+msgid "Reset"
+msgstr "Rejesha"
+
+msgid "Reset all…"
+msgstr "Rejesha vyote…"
+
+msgid "Delete…"
+msgstr "Futa…"
+
+msgid "Save changes"
+msgstr "Hifadhi mabadiliko"
+
+msgid ""
+"PostgreSQL settings you can attach to instances. The default group can't "
+"be changed: create your own to tune settings."
+msgstr ""
+"Mipangilio ya PostgreSQL unayoweza kuambatisha kwenye mifano. Kikundi "
+"chaguo-msingi hakiwezi kubadilishwa: tengeneza chako ili kurekebisha "
+"mipangilio."
+
+msgid "Family"
+msgstr "Familia"
+
+msgid "Description"
+msgstr "Maelezo"
+
+msgid "Used by"
+msgstr "Inatumiwa na"
+
+#, python-format
+msgid "%(count)s instance"
+msgid_plural "%(count)s instances"
+msgstr[0] "mfano %(count)s"
+msgstr[1] "mifano %(count)s"
+
+msgid "New parameter group"
+msgstr "Kikundi kipya cha vigezo"
+
+msgid "(optional)"
+msgstr "(si lazima)"
+
+msgid "Create parameter group"
+msgstr "Tengeneza kikundi cha vigezo"
+
+msgid "It starts with the default values; change them on its page."
+msgstr "Huanza na thamani chaguo-msingi; zibadilishe kwenye ukurasa wake."
+
+#, fuzzy
+msgid "Your recovery codes"
+msgstr "Kuingia kwako kwa hivi karibuni"
+
+#, fuzzy
+msgid "Save your recovery codes"
+msgstr "Hifadhi ufunguo wako wa siri"
+
+msgid ""
+"If you lose your phone, each of these signs you in once. This is the only"
+" time they're shown."
+msgstr ""
+
+msgid "Download"
+msgstr "Pakua"
+
+#, fuzzy
+msgid "I've saved them: continue"
+msgstr "Nimeihifadhi, endelea"
+
+#, python-format
+msgid "Automated snapshot of <span class=\"mono\">%(source)s</span>"
+msgstr "Picha ya muda ya kiotomatiki ya <span class=\"mono\">%(source)s</span>"
+
+#, python-format
+msgid "Manual snapshot of <span class=\"mono\">%(source)s</span>"
+msgstr "Picha ya muda ya mkono ya <span class=\"mono\">%(source)s</span>"
+
+#, python-format
+msgid "Delete snapshot %(id)s?"
+msgstr "Futa picha ya muda %(id)s?"
+
+msgid ""
+"It can't be restored afterwards. Instances already restored from it "
+"aren't affected."
+msgstr ""
+"Haitaweza kurejeshwa baadaye. Mifano iliyokwisharejeshwa kutoka kwake "
+"haiathiriki."
+
+msgid "Details"
+msgstr "Maelezo"
+
+msgid "Source instance"
+msgstr "Mfano chanzo"
+
+msgid "Automated"
+msgstr "Kiotomatiki"
+
+msgid "Instance class"
+msgstr "Daraja la mfano"
+
+msgid "Resource"
+msgstr "Rasilimali"
+
+msgid "Delete"
+msgstr "Futa"
+
+msgid "It never finished, so this only removes it from the list."
+msgstr "Haikukamilika kamwe, kwa hivyo hii inaiondoa tu kwenye orodha."
+
+msgid "Restore to a new instance"
+msgstr "Rejesha kwenye mfano mpya"
+
+msgid ""
+"Same location, class and master user as the snapshot. The master password"
+" is the one the source had when the snapshot was taken."
+msgstr ""
+"Eneo, daraja na mtumiaji mkuu ni vilevyo kwenye picha ya muda. Nenosiri "
+"kuu ni lile chanzo kilichokuwa nalo picha ya muda ilipochukuliwa."
+
+msgid "New instance name"
+msgstr "Jina la mfano mpya"
+
+msgid ""
+"Clients outside the private database network can connect, at the host's "
+"address. In most installs that's your LAN; it's the internet only if the "
+"host's address is public."
+msgstr ""
+
+msgid "LAN access"
+msgstr ""
+
+msgid "Restore"
+msgstr "Rejesha"
+
+msgid ""
+"Every snapshot openrds-api keeps, including final snapshots of deleted "
+"instances. Open one to restore it to a new instance."
+msgstr ""
+"Picha zote za muda ambazo openrds-api huhifadhi, ikiwemo picha za mwisho "
+"za mifano iliyofutwa. Fungua moja ili kuirejesha kwenye mfano mpya."
+
+#, python-format
+msgid "Couldn't load snapshots: %(error)s"
+msgstr "Imeshindwa kupakia picha za muda: %(error)s"
+
+msgid "Teams"
+msgstr ""
+
+msgid ""
+"Everything belongs to a team, and people see only what their teams own. "
+"Each user also has a team of their own."
+msgstr ""
+
+msgid "New team"
+msgstr ""
+
+msgid "Team name"
+msgstr ""
+
+msgid "Lowercase letters, digits, _ and -, starting with a letter or _; up to 32."
+msgstr ""
+
+msgid "Create team"
+msgstr ""
+
+msgid "Members"
+msgstr ""
+
+msgid "Personal"
+msgstr ""
+
+#, python-format
+msgid "Take %(user)s out of %(team)s"
+msgstr ""
+
+msgid "Nobody yet"
+msgstr ""
+
+msgid "Add member"
+msgstr ""
+
+msgid "Add"
+msgstr ""
+
+msgid "Delete team"
+msgstr ""
+
+msgid "Enter the 6-digit code from your authenticator app."
+msgstr ""
+
+#, python-format
+msgid ""
+"We texted a 6-digit code to the number ending %(digits)s. It expires in 5"
+" minutes."
+msgstr ""
+
+#, python-format
+msgid "We'll text a 6-digit code to the number ending %(digits)s."
+msgstr ""
+
+msgid "Enter one of your recovery codes. Each works once."
+msgstr ""
+
+msgid "Text me a code"
+msgstr ""
+
+msgid "Recovery code"
+msgstr ""
+
+#, fuzzy
+msgid "Authentication code"
+msgstr "Mtoa huduma wa eneo"
+
+msgid "Trust this browser for 30 days"
+msgstr ""
+
+#, fuzzy
+msgid "Verify"
+msgstr "Toleo"
+
+msgid "Didn't get it?"
+msgstr ""
+
+#, fuzzy
+msgid "Text it again"
+msgstr "Isome tena"
+
+msgid "Use your authenticator app"
+msgstr ""
+
+#, python-format
+msgid "Text a code to the number ending %(digits)s instead"
+msgstr ""
+
+msgid "Lost your device?"
+msgstr ""
+
+msgid "Use a recovery code"
+msgstr ""
+
+msgid "Set up two-factor authentication"
+msgstr ""
+
+msgid ""
+"Administrators use an authenticator app. Add one to keep your "
+"administrator rights."
+msgstr ""
+
+msgid "Administrators use an authenticator app."
+msgstr ""
+
+msgid "Required for password sign-in. Choose how you get your codes."
+msgstr ""
+
+msgid "Second step"
+msgstr ""
+
+msgid "Codes from an app"
+msgstr ""
+
+msgid "SMS to your phone"
+msgstr ""
+
+msgid "Scan this with your phone's authenticator app."
+msgstr ""
+
+msgid ""
+"New to this? Get <a "
+"href=\"https://support.google.com/accounts/answer/1066447\" "
+"target=\"_blank\" rel=\"noopener\">Google Authenticator</a> or <a "
+"href=\"https://www.microsoft.com/security/mobile-authenticator-app\" "
+"target=\"_blank\" rel=\"noopener\">Microsoft Authenticator</a>. Both are "
+"free. On an iPhone or Mac, the built-in Passwords app works too."
+msgstr ""
+
+msgid "Can't scan? Enter this key:"
+msgstr ""
+
+#, python-format
+msgid ""
+"<b>Using 1Password?</b> Click 1Password in your browser toolbar, pick "
+"your %(product)s login, then ⋯ › Scan 2FA QR code. It fills the code "
+"below, and at every sign-in after this."
+msgstr ""
+
+msgid "Enter the 6-digit code it shows"
+msgstr ""
+
+msgid "Turn on two-factor authentication"
+msgstr ""
+
+msgid "Mobile number, with + and the country code"
+msgstr ""
+
+msgid "Send code"
+msgstr ""
+
+#, python-format
+msgid "Enter the 6-digit code we texted to the number ending %(digits)s"
+msgstr ""
+
+msgid "Enter the 6-digit code we texted you"
+msgstr ""
+
+msgid ""
+"Next you'll get recovery codes: each works once, for when you lose your "
+"phone."
+msgstr ""
+
+#, fuzzy
+msgid ""
+"People who can sign in to this console. Administrators manage users and "
+"see the whole action log."
+msgstr ""
+"Watu wanaoweza kuingia kwenye kidhibiti hiki. Wasimamizi husimamia "
+"watumiaji na kuona historia ya kuingia."
+
+#, python-format
+msgid "Couldn't load users: %(api_error)s"
+msgstr "Imeshindwa kupakia watumiaji: %(api_error)s"
+
+#, python-format
+msgid "Delete user %(confirm)s?"
+msgstr "Futa mtumiaji %(confirm)s?"
+
+msgid "They can no longer log in. This can't be undone."
+msgstr "Hataweza tena kuingia. Hili haliwezi kutenduliwa."
+
+msgid "Delete user"
+msgstr "Futa mtumiaji"
+
+msgid "Role"
+msgstr "Jukumu"
+
+msgid "Last login"
+msgstr "Kuingia mwisho"
+
+msgid "You"
+msgstr "Wewe"
+
+msgid "Administrator"
+msgstr "Msimamizi"
+
+msgid "Disabled"
+msgstr "Amezimwa"
+
+msgid "Locked"
+msgstr "Amefungwa"
+
+msgid "Active"
+msgstr "Anatumika"
+
+msgid "App and text"
+msgstr ""
+
+msgid "Unlock"
+msgstr "Fungua"
+
+msgid "For a lost phone: they set up a second step again at their next sign-in."
+msgstr ""
+
+msgid "Reset second step"
+msgstr ""
+
+msgid "Edit"
+msgstr "Hariri"
+
+msgid "Can log in"
+msgstr "Anaweza kuingia"
+
+#, python-format
+msgid "New password for %(name)s"
+msgstr "Nenosiri jipya la %(name)s"
+
+msgid "New password (optional)"
+msgstr "Nenosiri jipya (si lazima)"
+
+msgid "No users yet."
+msgstr "Bado hakuna watumiaji."
+
+msgid "Add a user"
+msgstr "Ongeza mtumiaji"
+
+msgid ""
+"The address they sign in with: with a password they create, or as their "
+"Google account."
+msgstr ""
+
+msgid ""
+"Optional: leave it empty and they create their own on the sign-in page, "
+"confirming their email."
+msgstr ""
+
+msgid "Repeat the password"
+msgstr "Rudia nenosiri"
+
+msgid "Add user"
+msgstr "Ongeza mtumiaji"
+
+msgid "New database"
+msgstr "Hifadhidata mpya"
+
+msgid "Create a database"
+msgstr "Unda hifadhidata"
+
+msgid "Couldn't load the options from openrds-api."
+msgstr "Imeshindwa kupakia chaguo kutoka openrds-api."
+
+msgid ""
+"openrds-api has no locations configured, so there's nowhere to create an "
+"instance."
+msgstr ""
+"openrds-api haina maeneo yaliyosanidiwa, kwa hivyo hakuna mahali pa "
+"kuunda mfano."
+
+msgid "Fix this to create the instance:"
+msgid_plural "Fix these to create the instance:"
+msgstr[0] "Rekebisha hili ili kuunda mfano:"
+msgstr[1] "Rekebisha haya ili kuunda mfano:"
+
+msgid ""
+"Created in the location you pick. You can change its class and storage, "
+"and stop or delete it."
+msgstr ""
+
+msgid "Creating…"
+msgstr "Inaundwa…"
+
+msgid "Asking openrds-api to create your instance."
+msgstr "Inaiomba openrds-api kuunda mfano wako."
+
+msgid "1. Engine"
+msgstr ""
+
+msgid "Can't break it, can't break-in"
+msgstr ""
+
+msgid "The world's most popular open source database"
+msgstr ""
+
+msgid "Enterprise data, built for speed and scale"
+msgstr ""
+
+msgid "The world's most advanced open source relational database"
+msgstr ""
+
+msgid "Version"
+msgstr "Toleo"
+
+msgid ""
+"Oracle 26ai: its own <span class=\"mono\">SYSTEM</span> user, the <span "
+"class=\"mono\">FREEPDB1</span> database on port 1521, snapshots and "
+"metrics. No read replicas or parameter groups."
+msgstr ""
+
+#, python-format
+msgid ""
+"SQL Server 2025: its own <span class=\"mono\">sa</span> login on port "
+"%(port)s, snapshots and metrics. No read replicas or parameter groups."
+msgstr ""
+
+msgid "2. Instance class"
+msgstr ""
+
+msgid "CPU and memory."
+msgstr ""
+
+#, python-format
+msgid ""
+"Oracle runs on db.medium: the database uses at most %(cpus)s CPUs and "
+"%(gb)s GB of memory, and the rest is room for the system."
+msgstr ""
+"Oracle inaendeshwa kwenye db.medium: hifadhidata hutumia CPU zisizozidi "
+"%(cpus)s na kumbukumbu ya GB %(gb)s, na iliyobaki ni nafasi ya mfumo."
+
+#, python-format
+msgid ""
+"SQL Server runs on db.medium: Express uses at most %(mb)s MB of memory "
+"for its buffer pool, and the rest is room for the system."
+msgstr ""
+
+msgid "3. Storage"
+msgstr "3. Hifadhi"
+
+msgid "Storage can grow later but not shrink."
+msgstr "Hifadhi inaweza kukua baadaye lakini haiwezi kupungua."
+
+#, python-format
+msgid ""
+"Oracle needs at least 25 GiB for its software and files; the Free edition"
+" holds up to %(gb)s GB of user data."
+msgstr ""
+"Oracle inahitaji angalau GiB 25 kwa programu na faili zake; toleo la Free"
+" linashikilia hadi GB %(gb)s za data ya mtumiaji."
+
+#, python-format
+msgid "Express holds up to %(gb)s GB in each database."
+msgstr ""
+
+msgid "Backup retention"
+msgstr "Muda wa kuhifadhi nakala rudufu"
+
+msgid "4. Name and access"
+msgstr "4. Jina na ufikiaji"
+
+msgid "Instance name"
+msgstr "Jina la mfano"
+
+msgid "Admin user"
+msgstr "Mtumiaji msimamizi"
+
+msgid "Oracle’s own administrator account; fixed."
+msgstr "Akaunti ya msimamizi ya Oracle yenyewe; haibadiliki."
+
+msgid "Admin password"
+msgstr "Nenosiri la msimamizi"
+
+msgid "Generated if empty"
+msgstr ""
+
+msgid ""
+"For SYS, SYSTEM and PDBADMIN: upper- and lowercase letters and a digit. "
+"Leave empty and one is generated and shown once."
+msgstr ""
+"Kwa SYS, SYSTEM na PDBADMIN: herufi kubwa na ndogo na tarakimu moja. Acha"
+" wazi na moja litaundwa na kuonyeshwa mara moja."
+
+msgid "Pluggable database"
+msgstr "Hifadhidata inayoweza kuchomekwa"
+
+#, python-format
+msgid "The Free edition’s database; clients connect to it on port %(port)s."
+msgstr "Hifadhidata ya toleo la Free; wateja huiunganisha kupitia mlango %(port)s."
+
+msgid "SQL Server’s own administrator login; fixed."
+msgstr ""
+
+#, fuzzy
+msgid "The instance’s MariaDB root: it’s your server."
+msgstr "root ya MySQL ya mfano: ni seva yako."
+
+msgid "A user with every privilege, and GRANT OPTION."
+msgstr "Mtumiaji mwenye ruhusa zote, na GRANT OPTION."
+
+msgid "The instance’s PostgreSQL superuser: it’s your server."
+msgstr "Msimamizi mkuu wa PostgreSQL wa mfano: ni seva yako."
+
+msgid "A regular user with CREATEDB and CREATEROLE."
+msgstr "Mtumiaji wa kawaida mwenye CREATEDB na CREATEROLE."
+
+msgid "Master password"
+msgstr "Nenosiri kuu"
+
+msgid ""
+"For sa: at least 8 characters and three of uppercase, lowercase, digits "
+"and symbols; no / \" @ or spaces. Leave empty and one is generated and "
+"shown once."
+msgstr ""
+
+msgid ""
+"Leave empty and one is generated and shown once. 8–128 characters; no / "
+"\" @ or spaces."
+msgstr ""
+"Acha wazi na moja litaundwa na kuonyeshwa mara moja. Herufi 8–128; bila /"
+" \" @ wala nafasi."
+
+msgid "Database name"
+msgstr "Jina la hifadhidata"
+
+msgid "Created for you."
+msgstr ""
+
+msgid "Created for you. Leave empty to use the postgres database."
+msgstr "Huundwa kwa ajili yako. Acha wazi kutumia hifadhidata ya postgres."
+
+#, python-format
+msgid ""
+"I accept the <a href=\"%(url)s\" target=\"_blank\" "
+"rel=\"noopener\">Oracle Free Use Terms</a>"
+msgstr ""
+"Ninakubali <a href=\"%(url)s\" target=\"_blank\" rel=\"noopener\">Oracle "
+"Free Use Terms</a>"
+
+msgid "— needed for Oracle 26ai Free"
+msgstr "— inahitajika kwa Oracle 26ai Free"
+
+#, python-format
+msgid ""
+"I accept <a href=\"%(url)s\" target=\"_blank\" "
+"rel=\"noopener\">Microsoft’s license terms for SQL Server 2025 "
+"Express</a>"
+msgstr ""
+
+msgid "— you bring the license"
+msgstr ""
+
+msgid ""
+"Clients outside the private database network can connect, at the host's "
+"address. In most installs that's your LAN; it's the internet only if the "
+"host's address is public. Always on for now."
+msgstr ""
+
+msgid "The instance can't be deleted until you turn this off"
+msgstr ""
+
+msgid "Deletion protection"
+msgstr "Ulinzi dhidi ya kufuta"
+
+msgid "Into Object Storage, every day at the hour you pick"
+msgstr ""
+
+msgid "Daily backup"
+msgstr "Nakala rudufu ya kila siku"
+
+msgid "Hour (UTC)"
+msgstr ""
+
+#, python-format
+msgid "Backing up %(name)s. This page updates by itself."
+msgstr "Inahifadhi nakala rudufu ya %(name)s. Ukurasa huu unajisasisha wenyewe."
+
+msgid "This backup failed."
+msgstr "Nakala rudufu hii imeshindwa."
+
+msgid "Backup"
+msgstr "Nakala rudufu"
+
+#, python-format
+msgid "Database %(db)s and its roles (pg_dump)"
+msgstr "Hifadhidata %(db)s na majukumu yake (pg_dump)"
+
+msgid "Class when backed up"
+msgstr "Daraja wakati wa kuhifadhi"
+
+msgid "Backup size"
+msgstr "Ukubwa wa nakala rudufu"
+
+msgid "Made"
+msgstr "Ilifanywa"
+
+msgid "By the daily backup"
+msgstr "Na nakala rudufu ya kila siku"
+
+msgid "With Back up now"
+msgstr "Kwa “Hifadhi nakala rudufu sasa”"
+
+msgid "Restore into a new database"
+msgstr "Rejesha kwenye hifadhidata mpya"
+
+msgid "Master password for the new database"
+msgstr "Nenosiri kuu la hifadhidata mpya"
+
+#, python-format
+msgid ""
+"For %(user)s. The backup brings back the data and the roles you made, not"
+" the old passwords of openrds's own users."
+msgstr ""
+"Kwa %(user)s. Nakala rudufu hurejesha data na majukumu uliyounda, si "
+"nenosiri za zamani za watumiaji wa openrds wenyewe."
+
+msgid "Storage (GiB)"
+msgstr "Hifadhi (GiB)"
+
+#, python-format
+msgid "At least %(gib)s GiB."
+msgstr "Angalau %(gib)s GiB."
+
+#, python-format
+msgid "Delete backup %(id)s?"
+msgstr "Futa nakala rudufu %(id)s?"
+
+msgid "It's removed from Object Storage. This can't be undone."
+msgstr "Inaondolewa kutoka Hifadhi ya vitu. Hili haliwezi kutenduliwa."
+
+msgid "Delete backup…"
+msgstr "Futa nakala rudufu…"
+
+msgid ""
+"Kept in Object Storage until the database is deleted: backups made with "
+"Back up now until you delete them, daily backups for a few days (the "
+"newest is always kept). Open one to restore it into a new database."
+msgstr ""
+"Huhifadhiwa kwenye Hifadhi ya vitu hadi hifadhidata ifutwe: nakala rudufu"
+" zilizotengenezwa kwa “Hifadhi nakala rudufu sasa” hadi uzifute, nakala "
+"rudufu za kila siku kwa siku chache (ya hivi karibuni zaidi hubaki "
+"daima). Fungua moja ili kuirejesha kwenye hifadhidata mpya."
+
+msgid ""
+"Kept in Object Storage until you delete them. Open one to restore it into"
+" a new database."
+msgstr ""
+
+#, python-format
+msgid "Couldn't load backups: %(api_error)s"
+msgstr "Imeshindwa kupakia nakala rudufu: %(api_error)s"
+
+msgid ""
+"No backups yet. Use Back up now on a PostgreSQL database's page, or turn "
+"on its daily backup."
+msgstr ""
+"Bado hakuna nakala rudufu. Tumia “Hifadhi nakala rudufu sasa” kwenye "
+"ukurasa wa hifadhidata ya PostgreSQL, au washa nakala yake rudufu ya kila"
+" siku."
+
+msgid "No backups yet. Use Back up now on a PostgreSQL database's page."
+msgstr ""
+
+#, python-format
+msgid "%(count)s machine, in every location. Linux machines you reach over SSH."
+msgid_plural "%(count)s machines, in every location. Linux machines you reach over SSH."
+msgstr[0] ""
+"Mashine %(count)s, katika kila eneo. Mashine za Linux unazofikia kupitia "
+"SSH."
+msgstr[1] ""
+"Mashine %(count)s, katika kila eneo. Mashine za Linux unazofikia kupitia "
+"SSH."
+
+#, python-format
+msgid "Couldn't load machines: %(api_error)s"
+msgstr "Imeshindwa kupakia mashine: %(api_error)s"
+
+msgid "No machines yet."
+msgstr "Bado hakuna mashine."
+
+msgid "Restored from snapshot"
+msgstr "Imerejeshwa kutoka kwa picha ya muda"
+
+#, python-format
+msgid "Stop %(name)s?"
+msgstr "Simamisha %(name)s?"
+
+msgid ""
+"It shuts down and SSH sessions drop. Its disk is kept; start it again "
+"from this page."
+msgstr ""
+"Inazimwa na vipindi vya SSH vinakatika. Diski yake hubaki; ianzishe tena "
+"kutoka ukurasa huu."
+
+msgid ""
+"The machine and its disk are deleted. Its snapshots are kept: you can "
+"restore one to a new machine."
+msgstr ""
+"Mashine na diski yake vinafutwa. Picha zake za muda zinabaki: unaweza "
+"kurejesha moja kwenye mashine mpya."
+
+msgid "Take a final snapshot first"
+msgstr "Chukua picha ya mwisho ya muda kwanza"
+
+msgid "Loading…"
+msgstr "Inapakia…"
+
+msgid "Configuration"
+msgstr "Usanidi"
+
+msgid "Private address"
+msgstr "Anwani ya binafsi"
+
+msgid "Off"
+msgstr "Imezimwa"
+
+msgid "All snapshots"
+msgstr "Picha zote za muda"
+
+msgid "Snapshot name"
+msgstr "Jina la picha ya muda"
+
+msgid "Recent events"
+msgstr "Matukio ya hivi karibuni"
+
+msgid "No events yet."
+msgstr "Bado hakuna matukio."
+
+msgid "Connect"
+msgstr "Unganisha"
+
+msgid "Open browser console"
+msgstr "Fungua kidhibiti cha kivinjari"
+
+msgid "Copy the SSH command"
+msgstr "Nakili amri ya SSH"
+
+#, python-format
+msgid ""
+"Log in with key pair <a class=\"mono\" href=\"%(url)s\">%(key)s</a>; "
+"<span class=\"mono\">sudo</span> needs no password."
+msgstr ""
+"Ingia kwa jozi ya funguo <a class=\"mono\" href=\"%(url)s\">%(key)s</a>; "
+"<span class=\"mono\">sudo</span> haihitaji nenosiri."
+
+msgid ""
+"No SSH key was given at creation: use the browser console, where you can "
+"add one to <span class=\"mono\">~/.ssh/authorized_keys</span>."
+msgstr ""
+"Hakuna ufunguo wa SSH uliotolewa wakati wa kuunda: tumia kidhibiti cha "
+"kivinjari, ambapo unaweza kuongeza mmoja kwenye <span "
+"class=\"mono\">~/.ssh/authorized_keys</span>."
+
+msgid "“Remote host identification has changed”?"
+msgstr "“Remote host identification has changed”?"
+
+msgid ""
+"A new machine can get the address and port an earlier one had, with new "
+"host keys. Forget the old one:"
+msgstr ""
+"Mashine mpya inaweza kupata anwani na mlango uliokuwa wa ya awali, ikiwa "
+"na funguo mpya za mwenyeji. Sahau ya zamani:"
+
+msgid "Copy the ssh-keygen command"
+msgstr "Nakili amri ya ssh-keygen"
+
+msgid "Stopped: start it to connect."
+msgstr "Imesimamishwa: ianzishe ili kuunganisha."
+
+#, python-format
+msgid "SSH comes back on <span class=\"mono\">%(address)s:%(port)s</span>."
+msgstr "SSH inarudi kwenye <span class=\"mono\">%(address)s:%(port)s</span>."
+
+msgid "The SSH command appears once the machine is available."
+msgstr "Amri ya SSH itaonekana mashine itakapopatikana."
+
+msgid "This machine has no SSH endpoint right now."
+msgstr "Mashine hii haina endpoint ya SSH kwa sasa."
+
+msgid "Changes are available again once it settles."
+msgstr "Mabadiliko yatapatikana tena itakapotulia."
+
+msgid "Start"
+msgstr "Anzisha"
+
+msgid "Stop"
+msgstr "Simamisha"
+
+msgid "Turn off deletion protection first"
+msgstr "Zima ulinzi dhidi ya kufuta kwanza"
+
+msgid "Wait until it settles"
+msgstr "Subiri hadi itulie"
+
+msgid "Deletion protection is on: turn it off to delete."
+msgstr "Ulinzi dhidi ya kufuta umewashwa: uzime ili kufuta."
+
+msgid " (current)"
+msgstr " (ya sasa)"
+
+msgid "Resize"
+msgstr "Badilisha ukubwa"
+
+msgid "Applies while it runs; no restart."
+msgstr "Hutumika ikiwa inaendeshwa; bila kuwasha upya."
+
+msgid "Grow"
+msgstr "Kuza"
+
+#, python-format
+msgid "Now %(gib)s GiB. Storage can grow but not shrink."
+msgstr "Sasa %(gib)s GiB. Hifadhi inaweza kukua lakini haiwezi kupungua."
+
+msgid "New machine"
+msgstr "Mashine mpya"
+
+msgid "Create a machine"
+msgstr "Unda mashine"
+
+msgid "openrds-api has no location that offers Machines."
+msgstr "openrds-api haina eneo linalotoa mashine."
+
+msgid "Fix this to create the machine:"
+msgid_plural "Fix these to create the machine:"
+msgstr[0] "Rekebisha hili ili kuunda mashine:"
+msgstr[1] "Rekebisha haya ili kuunda mashine:"
+
+msgid ""
+"A Linux box that you reach over SSH, with sudo. You can resize it, "
+"snapshot it, and stop or delete it from its page."
+msgstr ""
+"Mashine ya Linux unayoifikia kupitia SSH, yenye sudo. Unaweza kubadilisha"
+" ukubwa wake, kuchukua picha za muda, na kuisimamisha au kuifuta kutoka "
+"ukurasa wake."
+
+msgid "Asking openrds-api to create your container."
+msgstr "Inaomba openrds-api iunde kontena yako."
+
+msgid "1. Operating system"
+msgstr ""
+
+msgid "You log in as the image's own user, with passwordless sudo."
+msgstr "Unaingia kama mtumiaji wa taswira yenyewe, na sudo bila nenosiri."
+
+#, python-format
+msgid "%(image)s · user %(user)s"
+msgstr "%(image)s · mtumiaji %(user)s"
+
+msgid "2. Size"
+msgstr "2. Ukubwa"
+
+msgid "CPU and memory. You can change it later, even while it runs."
+msgstr "CPU na kumbukumbu. Unaweza kubadilisha baadaye, hata ikiwa inaendeshwa."
+
+msgid "3. NVMe storage"
+msgstr ""
+
+msgid "It can grow later but not shrink."
+msgstr ""
+
+msgid "Monthly total"
+msgstr "Jumla ya kila mwezi"
+
+msgid "Machine name"
+msgstr "Jina la mashine"
+
+msgid "SSH key pair"
+msgstr "Jozi ya funguo za SSH"
+
+msgid "Its public key goes into the login user’s authorized_keys."
+msgstr ""
+"Ufunguo wake wa umma huwekwa kwenye authorized_keys ya mtumiaji wa "
+"kuingia."
+
+msgid "No key"
+msgstr "Hakuna ufunguo"
+
+#, python-format
+msgid ""
+"You have no key pairs yet: <a href=\"%(url)s\">add one</a> first, or the "
+"machine can't be reached over SSH."
+msgstr ""
+"Bado huna jozi za funguo: <a href=\"%(url)s\">ongeza moja</a> kwanza, la "
+"sivyo mashine haiwezi kufikiwa kupitia SSH."
+
+msgid "The machine can't be deleted until you turn this off"
+msgstr ""
+
+#, python-format
+msgid "Snapshot of <span class=\"mono\">%(source)s</span>"
+msgstr "Picha ya muda ya <span class=\"mono\">%(source)s</span>"
+
+msgid ""
+"It can't be restored afterwards. Machines already restored from it aren't"
+" affected."
+msgstr ""
+"Haiwezi kurejeshwa baadaye. Mashine zilizokwisha kurejeshwa kutoka kwake "
+"haziathiriki."
+
+msgid "Source machine"
+msgstr "Mashine chanzo"
+
+#, python-format
+msgid "%(image)s (user %(user)s)"
+msgstr "%(image)s (mtumiaji %(user)s)"
+
+msgid "Restore to a new machine"
+msgstr "Rejesha kwenye mashine mpya"
+
+msgid ""
+"Its files as they were, in a new machine with its own address, port and "
+"host keys."
+msgstr ""
+"Faili zake kama zilivyokuwa, kwenye mashine mpya yenye anwani, mlango na "
+"funguo zake za mwenyeji."
+
+msgid "New machine name"
+msgstr "Jina la mashine mpya"
+
+#, python-format
+msgid "Same as the snapshot (%(cls)s)"
+msgstr "Sawa na picha ya muda (%(cls)s)"
+
+#, python-format
+msgid "Same as the snapshot (%(key)s)"
+msgstr "Sawa na picha ya muda (%(key)s)"
+
+msgid "Same as the snapshot"
+msgstr "Sawa na picha ya muda"
+
+msgid "No snapshots yet."
+msgstr "Bado hakuna picha za muda."
+
+msgid "Snapshots outlive their machine. Open one to restore it to a new machine."
+msgstr ""
+"Picha za muda hudumu zaidi ya mashine yake. Fungua moja ili kuirejesha "
+"kwenye mashine mpya."
+
+msgid "Machine"
+msgstr "Mashine"
+
+msgid "© 2026 OpenRDS IO"
+msgstr ""
+
+msgid "Terms"
+msgstr ""
+
+msgid "Privacy"
+msgstr ""
+
+msgid ""
+"Nothing yet. Changes you make, like creating a machine, show up in this "
+"list."
+msgstr ""
+"Bado hakuna kitu. Mabadiliko unayofanya, kama kutengeneza mashine, "
+"huonekana kwenye orodha hii."
+
+msgid "openrds-api API"
+msgstr "API ya openrds-api"
+
+msgid "ok"
+msgstr "sawa"
+
+msgid "unhealthy"
+msgstr "una hitilafu"
+
+msgid "All backups"
+msgstr "Nakala rudufu zote"
+
+msgid "No backups yet."
+msgstr "Bado hakuna nakala rudufu."
+
+msgid "Back up now"
+msgstr "Hifadhi nakala rudufu sasa"
+
+msgid "Daily backup at"
+msgstr "Nakala rudufu ya kila siku saa"
+
+msgid "Backups made with Back up now are kept until you delete them."
+msgstr ""
+
+#, python-format
+msgid ""
+"Backups made with Back up now are kept until you delete them. Daily "
+"backups are kept for %(count)s day; the newest is always kept."
+msgid_plural ""
+"Backups made with Back up now are kept until you delete them. Daily "
+"backups are kept for %(count)s days; the newest is always kept."
+msgstr[0] ""
+"Nakala rudufu zilizotengenezwa kwa “Hifadhi nakala rudufu sasa” hubaki "
+"hadi uzifute. Nakala rudufu za kila siku hubaki kwa siku %(count)s; ya "
+"hivi karibuni zaidi hubaki daima."
+msgstr[1] ""
+"Nakala rudufu zilizotengenezwa kwa “Hifadhi nakala rudufu sasa” hubaki "
+"hadi uzifute. Nakala rudufu za kila siku hubaki kwa siku %(count)s; ya "
+"hivi karibuni zaidi hubaki daima."
+
+#, python-format
+msgid ""
+"Daily backup is on, at <span data-utc-hour=\"%(utc)s\">%(hour)s:00 "
+"UTC</span>."
+msgstr ""
+"Nakala rudufu ya kila siku imewashwa, saa <span data-utc-"
+"hour=\"%(utc)s\">%(hour)s:00 UTC</span>."
+
+msgid "Daily backup is off."
+msgstr "Nakala rudufu ya kila siku imezimwa."
+
+msgid "Change"
+msgstr "Badilisha"
+
+msgid "admin"
+msgstr ""
+
+msgid "Account menu"
+msgstr "Menyu ya akaunti"
+
+#, python-format
+msgid "Logged in as %(current_user)s"
+msgstr "Umeingia kama %(current_user)s"
+
+msgid "Log out"
+msgstr "Toka"
+
+msgid "Log in"
+msgstr "Ingia"
+
+msgid "All my teams"
+msgstr ""
+
+msgid "Show"
+msgstr ""
+
+msgid "Tools"
+msgstr "Zana"
+
+msgid "Console Activity"
+msgstr "Shughuli za kidhibiti"
+
+msgid "Control Plane Status"
+msgstr "Hali ya mfumo wa udhibiti"
+
+#, python-format
+msgid ""
+"Read replica of <a class=\"mono\" href=\"%(url)s\">%(name)s</a>: read-"
+"only, kept up to date from it. Promote it to make it a standalone "
+"instance."
+msgstr ""
+"Nakala ya kusoma ya <a class=\"mono\" href=\"%(url)s\">%(name)s</a>: ya "
+"kusoma tu, inasasishwa kutoka kwake. Ipandishe ili iwe mfano huru."
+
+#, python-format
+msgid ""
+"%(engine)s shuts down and open connections drop. Data and settings are "
+"kept; start it again from this page."
+msgstr ""
+"%(engine)s inazimwa na miunganisho iliyo wazi inakatika. Data na "
+"mipangilio hubaki; ianzishe tena kutoka ukurasa huu."
+
+msgid "Stop instance"
+msgstr "Simamisha mfano"
+
+#, python-format
+msgid "Promote %(name)s?"
+msgstr "Pandisha %(name)s?"
+
+#, python-format
+msgid ""
+"It stops following %(source)s and becomes a standalone instance that "
+"accepts writes. This can't be undone: to replicate again, create a new "
+"read replica."
+msgstr ""
+"Inaacha kufuata %(source)s na kuwa mfano huru unaokubali uandishi. Hili "
+"haliwezi kutenduliwa: ili kuiga tena, unda nakala mpya ya kusoma."
+
+msgid "Promote"
+msgstr "Pandisha"
+
+msgid ""
+"The instance and its data are deleted, with its daily and failed backups."
+" Backups you made yourself are kept. Keep a final snapshot to restore it "
+"later."
+msgstr ""
+"Mfano na data yake vinafutwa, pamoja na nakala rudufu za kila siku na "
+"zilizoshindikana. Nakala rudufu ulizotengeneza mwenyewe zinahifadhiwa. "
+"Hifadhi picha ya mwisho ya muda ili kuurejesha baadaye."
+
+msgid ""
+"The instance and its data are deleted, with its failed backups. Backups "
+"you made yourself are kept. Keep a final snapshot to restore it later."
+msgstr ""
+
+msgid "Delete instance"
+msgstr "Futa mfano"
+
+msgid "Parameter group"
+msgstr "Kikundi cha vigezo"
+
+msgid "Yes"
+msgstr "Ndiyo"
+
+msgid "No"
+msgstr "Hapana"
+
+msgid "Logical replication"
+msgstr "Urudufishaji wa kimantiki"
+
+msgid "waiting for a reboot"
+msgstr "inasubiri kuwashwa upya"
+
+msgid "Read replicas"
+msgstr "Nakala za kusoma"
+
+msgid "Replica"
+msgstr "Nakala"
+
+msgid ""
+"No read replicas. A replica is a read-only copy kept up to date from this"
+" instance."
+msgstr ""
+"Hakuna nakala za kusoma. Nakala ni kopi ya kusoma tu inayosasishwa kutoka"
+" kwa mfano huu."
+
+msgid "Replica name"
+msgstr "Jina la nakala"
+
+#, python-format
+msgid "Same as %(name)s (%(cls)s)"
+msgstr "Sawa na %(name)s (%(cls)s)"
+
+#, python-format
+msgid "%(location)s doesn't support read replicas."
+msgstr "%(location)s haitumii nakala za kusoma."
+
+msgid "Promote…"
+msgstr "Pandisha…"
+
+msgid "Parameter changes are waiting for a reboot."
+msgstr "Mabadiliko ya vigezo yanasubiri kuwashwa upya."
+
+msgid "Logical replication is waiting for a reboot."
+msgstr "Urudufishaji wa kimantiki unasubiri kuwashwa upya."
+
+msgid "Automatic reboot is on: it reboots by itself shortly."
+msgstr "Kuwasha upya kiotomatiki kumewashwa: kutawaka upya kwenyewe hivi karibuni."
+
+msgid "Reboot now"
+msgstr "Washa upya sasa"
+
+msgid "Switch"
+msgstr "Badilisha"
+
+#, python-format
+msgid "View %(name)s"
+msgstr "Tazama %(name)s"
+
+msgid "Oracle runs on db.medium."
+msgstr "Oracle inaendeshwa kwenye db.medium."
+
+msgid "SQL Server runs on db.medium."
+msgstr ""
+
+#, python-format
+msgid "%(c)s (current)"
+msgstr "%(c)s (ya sasa)"
+
+msgid "Logical replication on"
+msgstr "Urudufishaji wa kimantiki umewashwa"
+
+msgid "Logical replication off"
+msgstr "Urudufishaji wa kimantiki umezimwa"
+
+msgid "Automatic reboot on"
+msgstr "Kuwasha upya kiotomatiki kumewashwa"
+
+msgid "Automatic reboot off"
+msgstr "Kuwasha upya kiotomatiki kumezimwa"
+
+msgid ""
+"Reboots the database when a parameter group or logical replication change"
+" needs it."
+msgstr ""
+"Huwasha upya hifadhidata wakati mabadiliko ya kikundi cha vigezo au "
+"urudufishaji wa kimantiki yanapohitaji."
+
+msgid "Reboots the database when a parameter group change needs it."
+msgstr ""
+
+msgid "Connection"
+msgstr "Muunganisho"
+
+msgid "Open SQL console"
+msgstr "Fungua kidhibiti cha SQL"
+
+msgid "Copy the EZConnect string"
+msgstr "Nakili mfuatano wa EZConnect"
+
+msgid "Copy the sqlplus command"
+msgstr "Nakili amri ya sqlplus"
+
+msgid "JDBC URL"
+msgstr "JDBC URL"
+
+msgid "Copy the JDBC URL"
+msgstr "Nakili URL ya JDBC"
+
+msgid "Passwords aren't in these: use the master password you set at creation."
+msgstr "Nenosiri hazimo humu: tumia nenosiri kuu ulilolweka wakati wa kuunda."
+
+msgid "Host"
+msgstr "Mwenyeji"
+
+msgid "Port"
+msgstr "Mlango"
+
+msgid "Service"
+msgstr "Huduma"
+
+msgid "App user"
+msgstr "Mtumiaji wa programu"
+
+msgid "Copy the sqlcmd command"
+msgstr ""
+
+msgid "Copy the ADO.NET connection string"
+msgstr ""
+
+msgid "Copy endpoint"
+msgstr "Nakili endpoint"
+
+#, fuzzy
+msgid "Copy the mariadb command"
+msgstr "Nakili amri ya mysql"
+
+msgid "Connection URI"
+msgstr "URI ya muunganisho"
+
+msgid "Copy connection URI"
+msgstr "Nakili URI ya muunganisho"
+
+msgid "Open PSQL console"
+msgstr ""
+
+msgid "No password in it: use the master password you set at creation."
+msgstr "Haina nenosiri: tumia nenosiri kuu ulilolweka wakati wa kuunda."
+
+msgid "SSL"
+msgstr "SSL"
+
+msgid "The endpoint appears once the instance is available."
+msgstr "Endpoint itaonekana mara mfano utakapopatikana."
+
+msgid "This instance has no endpoint right now."
+msgstr "Mfano huu hauna endpoint kwa sasa."
+
+msgid "Retention"
+msgstr "Muda wa kuhifadhi"
+
+msgid "Latest restorable time"
+msgstr "Wakati wa hivi karibuni unaoweza kurejeshwa"
+
+msgid "File"
+msgstr "Faili"
+
+msgid "Last written"
+msgstr "Iliandikwa mwisho"
+
+msgid "being written"
+msgstr "inaandikwa"
+
+msgid "compressed"
+msgstr "imebanwa"
+
+msgid "No log files yet."
+msgstr "Bado hakuna faili za kumbukumbu."
+
+msgid "The file was rotated since this page loaded."
+msgstr "Faili ilizungushwa tangu ukurasa huu upakiwe."
+
+msgid "Read it again"
+msgstr "Isome tena"
+
+msgid "Try again"
+msgstr "Jaribu tena"
+
+msgid "The file is empty."
+msgstr "Faili ni tupu."
+
+msgid "Start of the file."
+msgstr "Mwanzo wa faili."
+
+msgid "Method"
+msgstr "Njia"
+
+msgid "Logged in"
+msgstr "Imeingia"
+
+msgid "No logins yet."
+msgstr "Bado hakuna kuingia."
+
+msgid "Logs"
+msgstr "Kumbukumbu"
+
+#, python-format
+msgid "Refreshes every %(refresh)s seconds"
+msgstr "Husasishwa kila sekunde %(refresh)s"
+
+msgid "seconds until the charts refresh"
+msgstr "sekunde hadi chati zisasishwe"
+
+msgid "Period"
+msgstr "Kipindi"
+
+#, python-format
+msgid "Couldn't load metrics: %(error)s"
+msgstr "Imeshindwa kupakia vipimo: %(error)s"
+
+msgid ""
+"No samples yet. openrds-api samples every 5 seconds while it's available;"
+" the first points appear within 10 seconds."
+msgstr ""
+"Bado hakuna sampuli. openrds-api huchukua sampuli kila sekunde 5 ikiwa "
+"inapatikana; nukta za kwanza huonekana ndani ya sekunde 10."
+
+msgid "now"
+msgstr "sasa"
+
+msgid "View data"
+msgstr "Tazama data"
+
+msgid "Metric"
+msgstr "Kipimo"
+
+#, python-format
+msgid "Latest five points per metric; averaged every %(step)s s."
+msgstr "Nukta tano za mwisho kwa kila kipimo; wastani kila sekunde %(step)s."
+
+msgid "View all"
+msgstr "Tazama zote"
+
+msgid "authenticator app"
+msgstr ""
+
+msgid "text message"
+msgstr ""
+
+msgid "recovery code"
+msgstr ""
+
+msgid "trusted browser"
+msgstr ""
+
+#, python-format
+msgid ""
+"By continuing you agree to the %(product)s <a href=\"%(url)s\">terms of "
+"use</a>."
+msgstr ""
+
+#, python-format
+msgid "By continuing you agree to the %(product)s terms of use."
+msgstr ""
+
+#, python-format
+msgid "Every %(n)s min"
+msgstr "Kila dakika %(n)s"
+
+#, python-format
+msgid "Every %(n)s s"
+msgstr "Kila sekunde %(n)s"
+
+msgid "This worker isn't running any more."
+msgstr "Worker huyu haiendeshwi tena."
+
+msgid "Back to Control Plane"
+msgstr "Rudi kwenye Control Plane"
+
+#, python-format
+msgid "Couldn't load the worker: %(error)s"
+msgstr "Imeshindwa kupakia worker: %(error)s"
+
+msgid "Summary"
+msgstr "Muhtasari"
+
+msgid "Started"
+msgstr "Ilianza"
+
+msgid "Last seen"
+msgstr "Ilionekana mwisho"
+
+msgid "Threads"
+msgstr "Nyuzi"
+
+msgid "Running"
+msgstr "Inaendeshwa"
+
+msgid "Scheduled work"
+msgstr "Kazi iliyopangwa"
+
+msgid "Not seen recently"
+msgstr "Haijaonekana hivi karibuni"
+
+msgid "Running now"
+msgstr "Inaendeshwa sasa"
+
+msgid "Action"
+msgstr "Kitendo"
+
+msgid "Attempt"
+msgstr "Jaribio"
+
+msgid "Nothing running on this worker right now."
+msgstr "Hakuna kinachoendeshwa kwenye worker huyu sasa."
+
+msgid "Waiting to run"
+msgstr "Inasubiri kuendeshwa"
+
+msgid ""
+"Every worker shares these jobs; whichever is free picks up the next one. "
+"Jobs for the same resource run one at a time, in order."
+msgstr ""
+"Workers wote hushiriki kazi hizi; yeyote aliye huru huchukua inayofuata. "
+"Kazi za rasilimali ileile huendeshwa moja baada ya nyingine, kwa "
+"mpangilio."
+
+msgid "Attempts"
+msgstr "Majaribio"
+
+msgid "Runs"
+msgstr "Uendeshaji"
+
+msgid "Waiting to be picked up again"
+msgstr "Inasubiri kuchukuliwa tena"
+
+#, python-format
+msgid "Running on %(worker)s"
+msgstr "Inaendeshwa kwenye %(worker)s"
+
+msgid "Waiting to try again"
+msgstr "Inasubiri kujaribu tena"
+
+msgid "Scheduled"
+msgstr "Imepangwa"
+
+msgid "Waiting"
+msgstr "Inasubiri"
+
+msgid "No jobs waiting."
+msgstr "Hakuna kazi zinazosubiri."
+
+msgid ""
+"This worker runs the scheduled work for every worker. If it stops, "
+"another takes it over within a minute."
+msgstr ""
+"Worker huyu huendesha kazi iliyopangwa kwa worker wote. Ukisimama, "
+"mwingine huchukua ndani ya dakika moja."
+
+msgid "Work"
+msgstr "Kazi"
+
+msgid "How often"
+msgstr "Mara ngapi"
+
+msgid "Last run"
+msgstr "Uendeshaji wa mwisho"
+
+msgid "Next run"
+msgstr "Uendeshaji unaofuata"
+
+msgid "Not run yet"
+msgstr "Haijaendeshwa bado"
+
+msgid "OK"
+msgstr "OK"
+
+msgid "Within a minute"
+msgstr "Ndani ya dakika moja"
+
+msgid "Next daily backups"
+msgstr "Nakala rudufu za kila siku zinazofuata"
+
+msgid "Daily at"
+msgstr "Kila siku saa"
+
+msgid "Next backup"
+msgstr "Nakala rudufu inayofuata"
+
+msgid "When the database is available again"
+msgstr "Hifadhidata itakapopatikana tena"
+
+msgid "At the next run"
+msgstr "Katika uendeshaji unaofuata"
+
+#, python-format
+msgid "(try %(n)s of 3)"
+msgstr "(jaribio %(n)s kati ya 3)"
+
+msgid "No database has daily backups on."
+msgstr "Hakuna hifadhidata iliyowasha nakala rudufu za kila siku."
+
+#, python-format
+msgid "Couldn't load the workers: %(error)s"
+msgstr "Imeshindwa kupakia workers: %(error)s"
+
+msgid ""
+"No worker is running the scheduled work right now. Another takes it over "
+"within a minute."
+msgstr ""
+"Hakuna worker anayeendesha kazi iliyopangwa sasa. Mwingine huchukua ndani"
+" ya dakika moja."
+
+msgid "Worker"
+msgstr "Worker"
+
+msgid "No worker is running, so changes wait until one starts."
+msgstr ""
+"Hakuna worker anayeendesha, kwa hivyo mabadiliko yanasubiri hadi mmoja "
+"aanze."
+
+msgid "Save your private key"
+msgstr "Hifadhi ufunguo wako wa siri"
+
+#, python-format
+msgid "Key pair “%(name)s” created"
+msgstr "Jozi ya funguo “%(name)s” imeundwa"
+
+msgid "Fingerprint"
+msgstr "Alama ya kidole"
+
+msgid "Save the private key now."
+msgstr "Hifadhi ufunguo wa siri sasa."
+
+msgid ""
+"This is the only time it is shown. It is not stored here and can't be "
+"recovered; if you lose it, create a new key pair."
+msgstr ""
+"Unaonyeshwa mara hii pekee. Haihifadhiwi hapa na hauwezi kurejeshwa; "
+"ukiupoteza, unda jozi mpya ya funguo."
+
+msgid "Private key"
+msgstr "Ufunguo wa siri"
+
+#, python-format
+msgid "Download %(name)s.pem"
+msgstr "Pakua %(name)s.pem"
+
+#, python-format
+msgid ""
+"Then run <code class=\"mono\">chmod 400 ~/.ssh/%(name)s.pem</code> so SSH"
+" will accept it."
+msgstr ""
+"Kisha endesha <code class=\"mono\">chmod 400 ~/.ssh/%(name)s.pem</code> "
+"ili SSH ikubali."
+
+msgid "I've saved it, continue"
+msgstr "Nimeihifadhi, endelea"
+
+msgid "Public key"
+msgstr "Ufunguo wa umma"
+
+msgid "Copy public key"
+msgstr "Nakili ufunguo wa umma"
+
+msgid "Fingerprint (SHA-256)"
+msgstr "Alama ya kidole (SHA-256)"
+
+msgid "Updated"
+msgstr "Imesasishwa"
+
+#, python-format
+msgid "Delete “%(name)s”?"
+msgstr "Futa “%(name)s”?"
+
+msgid ""
+"The public key is removed. Machines that already have it keep it, and any"
+" private key you saved is unaffected."
+msgstr ""
+"Ufunguo wa umma unaondolewa. Mashine zilizo nao tayari zinaendelea kuwa "
+"nao, na ufunguo wowote wa siri uliouhifadhi haubadiliki."
+
+msgid "Delete key pair"
+msgstr "Futa jozi ya funguo"
+
+msgid "Delete key pair…"
+msgstr "Futa jozi ya funguo…"
+
+msgid "Public keys for your machines. Private keys are never stored."
+msgstr "Funguo za umma kwa mashine zako. Funguo za siri hazihifadhiwi kamwe."
+
+msgid "SSH key pairs"
+msgstr "Jozi za funguo za SSH"
+
+msgid "Create key pair"
+msgstr "Unda jozi ya funguo"
+
+msgid "No key pairs yet."
+msgstr "Bado hakuna jozi za funguo."
+
+msgid "New key pair"
+msgstr "Jozi mpya ya funguo"
+
+msgid "Create a key pair"
+msgstr "Unda jozi ya funguo"
+
+msgid ""
+"Generate a new key here, or import the public half of one you already "
+"have."
+msgstr ""
+"Tengeneza ufunguo mpya hapa, au ingiza nusu ya umma ya ufunguo ulio nao "
+"tayari."
+
+msgid "How do you want to add it?"
+msgstr "Unataka kuiongeza vipi?"
+
+msgid "Generate a new ED25519 key"
+msgstr "Tengeneza ufunguo mpya wa ED25519"
+
+msgid "Import a public key"
+msgstr "Ingiza ufunguo wa umma"
+
+msgid ""
+"The private key is shown once, right after creation. Save it then; it "
+"can't be recovered."
+msgstr ""
+"Ufunguo wa siri unaonyeshwa mara moja, mara tu baada ya kuundwa. Uhifadhi"
+" wakati huo; hauwezi kurejeshwa."
+
+msgid ""
+"Paste the contents of your .pub file. Supported: ED25519, RSA (2048+ "
+"bits), ECDSA."
+msgstr ""
+"Bandika yaliyomo ya faili yako ya .pub. Zinazotumika: ED25519, RSA (biti "
+"2048+), ECDSA."
+

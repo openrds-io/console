@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="{{ language }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}{{ _('Console') }}{% endblock %} · {{ product }}</title>
+<link rel="icon" href="{{ url_for('static', filename='favicon.ico') }}" sizes="any">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='app.css') }}">
+<style>:root{--accent:{{ accent }}}</style>
+<script id="text" type="application/json">{{ js_text|tojson }}</script>
+<script src="https://unpkg.com/htmx.org@2.0.4/dist/htmx.min.js" defer></script>
+<script src="{{ url_for('static', filename='app.js') }}" defer></script>
+</head>
+<body{% block body_attrs %}{% endblock %}>
+{% block header %}
+<header class="hdr-light"><div class="in">
+  <a href="{{ url_for('console.home') }}" class="d-flex"><img class="logo" src="{{ url_for('static', filename='front/openrds-mark.png') }}" width="40" height="31" alt="{% trans %}{{ product }} home{% endtrans %}"></a>
+  <nav class="crumbs" aria-label="{{ _('Breadcrumb') }}">
+    <a href="{{ url_for('console.home') }}">{{ _('Services') }}</a><span aria-hidden="true">/</span>
+    {% block crumbs %}{% endblock %}
+  </nav>
+  <div class="row ml-auto">{% include "partials/header_team.html" %}
+    {% with dark = false %}{% include "partials/header_tools.html" %}{% endwith %}
+    {% include "partials/header_account.html" %}</div>
+</div></header>
+{% endblock %}
+<main class="wrap">{% block content %}{% endblock %}</main>
+</body>
+</html>

@@ -1,0 +1,10 @@
+#!/bin/sh
+# The openrds command. On this server, root gets the token openrds-setup made for it
+# (/etc/openrds/cli.env) unless OPENRDS_TOKEN says otherwise; everyone else uses
+# `openrds login` or their own OPENRDS_TOKEN.
+if [ -z "${OPENRDS_TOKEN:-}" ] && [ -r /etc/openrds/cli.env ]; then
+  set -a
+  . /etc/openrds/cli.env
+  set +a
+fi
+exec /opt/openrds/venv/bin/openrds "$@"

@@ -1,0 +1,89 @@
+/* The front door: the signed-out screens (templates/front/base.html), in the website's look. The start step is
+   www-html/login.html; the other sign-in steps use the same parts. It stands alone (no app.css), so it also gives
+   the front look to the class names the sign-in templates share with the console (stack, btn, input, signin-card…). */
+@font-face{font-family:"Montserrat";font-style:normal;font-weight:500;font-display:swap;src:url(front/fonts/montserrat-500-latin.woff2) format("woff2")}
+:root{--bg:#FAF9F6;--ink:#0B132C;--muted:#5B6172;--line:#E3E1DA;--field:#FFFFFF;--accent:#0E62DF;--btn:#0B132C;--btn-hover:#1C2747;--tint:#EEF3FC}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;display:flex;flex-direction:column}
+header{padding:18px 24px}
+.brand{display:inline-flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font:500 18px/1 Montserrat,"Helvetica Neue",Arial,sans-serif;letter-spacing:.01em}
+.brand img{width:46px;height:36px}
+main{flex:1;display:flex;align-items:flex-start;justify-content:center;padding:6vh 16px 48px}
+footer{padding:16px 24px;text-align:center;font-size:12px;color:var(--muted)}
+footer a{color:var(--muted)}
+a{color:var(--accent)}
+h1{margin:0;font:400 38px/1.15 ui-serif,Georgia,"Times New Roman",serif;letter-spacing:-.01em}
+p{margin:0}
+
+/* the panel: one borderless column */
+.signin{width:100%;display:flex;justify-content:center}
+.card{background:none;border:0;padding:0}
+.signin-card{width:100%;max-width:380px}
+.signin-wide{max-width:470px}
+.signin-title{font-size:32px}
+
+/* the start step (www-html/login.html) */
+.start{text-align:center}
+.start h1{margin-bottom:10px}
+.start .sub{margin-bottom:32px;color:var(--muted)}
+.start .alert{margin-bottom:16px;text-align:left}
+.start .or{margin:22px 0}
+.start label{display:block;text-align:left;margin-bottom:6px}
+.start form .btn{margin-top:12px}
+.start .terms{margin-top:22px}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:46px;padding:8px 16px;border-radius:10px;border:1px solid var(--line);background:var(--field);color:var(--ink);font:500 15px/1.2 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;text-decoration:none;cursor:pointer;transition:background .15s,border-color .15s}
+.btn:hover{border-color:#C9C6BC;background:#FDFDFC}
+.btn-ink{background:var(--btn);color:#fff;border-color:var(--btn)}
+.btn-ink:hover{background:var(--btn-hover);border-color:var(--btn-hover)}
+.btn-block{width:100%}
+.btn-sm{min-height:32px;padding:4px 10px;font-size:12px;border-radius:8px}
+.linkish{border:0;background:none;padding:0;color:var(--accent);font:inherit;text-decoration:underline;cursor:pointer}
+.or{display:flex;align-items:center;gap:12px;color:var(--muted);font-size:12px;letter-spacing:.08em}
+.or::before,.or::after{content:"";flex:1;height:1px;background:var(--line)}
+
+/* fields */
+label{font-size:13px;color:var(--muted)}
+.field{display:flex;flex-direction:column;gap:6px}
+.input{height:46px;width:100%;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--field);color:var(--ink);font:inherit}
+.input:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(14,98,223,.15)}
+.input.mono,.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.otp{height:52px;font:600 24px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:10px;text-align:center}
+.help{font-size:13px;color:var(--muted)}
+.check{display:flex;align-items:center;gap:10px;min-height:44px;font-size:14px;color:var(--ink);cursor:pointer}
+.check input{width:18px;height:18px;accent-color:var(--accent)}
+
+/* messages */
+.alert{padding:10px 14px;border-radius:10px;background:#FDECEC;color:#9B1C1C;font-size:13px;overflow-wrap:anywhere}
+.notice{padding:10px 14px;border-radius:10px;background:#FFFBEB;border:1px solid #F3D27A;color:#713F12;font-size:13px;overflow-wrap:anywhere}
+.info{background:var(--tint);border-radius:10px;padding:10px 14px;font-size:13px;line-height:1.5;color:#1E3A8A}
+
+/* pieces of the later steps */
+.chip{display:flex;align-items:center;justify-content:space-between;gap:12px;border:1px solid var(--line);border-radius:999px;padding:6px 8px 6px 16px;font-size:14px;background:var(--field)}
+.chip a{font-size:13px;font-weight:500;padding:4px 10px;text-decoration:none}
+.ellipsis{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.badge-round{width:48px;height:48px;border-radius:24px;background:var(--tint);color:var(--accent);display:flex;align-items:center;justify-content:center;align-self:center}
+.choice{display:flex;gap:10px}
+.choice-opt{flex:1;display:flex;flex-direction:column;gap:2px;border:1px solid var(--line);border-radius:10px;padding:12px;background:var(--field);color:var(--ink);text-decoration:none;font-size:14px}
+.choice-opt span{font-size:12px;color:var(--muted)}
+.choice-opt.on{border:2px solid var(--accent);background:var(--tint)}
+.qr{flex:none;border:1px solid var(--line);border-radius:10px;padding:4px;background:#fff;line-height:0}
+.key{background:#F1EFE9;border-radius:6px;padding:6px 8px;font-size:13px;word-break:break-all}
+.codes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 24px;list-style:none;margin:0;padding:16px 20px;background:var(--field);border:1px solid var(--line);border-radius:10px;font-size:15px;text-align:center}
+.code-box{border:1px dashed #C9C6BC;border-radius:12px;padding:18px;text-align:center;font-size:28px;font-weight:600;letter-spacing:6px;background:var(--field);overflow-wrap:anywhere}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;background:var(--field);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:0}
+.kv dt{color:var(--muted)}.kv dd{margin:0;overflow-wrap:anywhere}
+
+/* the helpers the sign-in templates use */
+.stack{display:flex;flex-direction:column}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+.row.nowrap{flex-wrap:nowrap}
+@media (min-width:520px){.nowrap-md{flex-wrap:nowrap}}
+.gap-4{gap:4px}.gap-8{gap:8px}.gap-12{gap:12px}.gap-16{gap:16px}
+.grow{flex:1;min-width:0}
+.justify-between{justify-content:space-between}.justify-center{justify-content:center}.items-center{align-items:center}
+.text-center{text-align:center}.m-0{margin:0}
+.muted{color:var(--muted)}.small{font-size:13px}
+.text-center.muted,.signin-card p{overflow-wrap:anywhere}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}

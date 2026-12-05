@@ -1,0 +1,9 @@
+{% from "macros.html" import empty_row, status %}
+{# Machine snapshot rows; `show_source` adds the machine column. #}
+{% for s in snaps %}<tr>
+  <td><a class="mono fs-13 fw-500" href="{{ url_for('containers.snapshot_detail', sid=s.id) }}">{{ s.id }}</a></td>{% if show_team and show_source %}<td class="mono fs-13">{{ s.team or '—' }}</td>{% endif %}
+  {% if show_source %}<td class="mono fs-13">{{ s.source }}</td><td class="mono fs-13">{{ s.image }}</td>{% endif %}
+  <td>{{ s.allocated_storage }} GiB</td>
+  <td class="muted">{{ s.created|when if s.created else '—' }}</td>
+  <td>{{ status(s.dot, s.status_label) }}</td>
+</tr>{% else %}{% call empty_row((6 if show_source else 4) + (1 if show_team and show_source else 0)) %}{{ _('No snapshots yet.') }}{% endcall %}{% endfor %}

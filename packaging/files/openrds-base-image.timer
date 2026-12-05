@@ -1,0 +1,12 @@
+[Unit]
+Description=OpenRDS: look for a newer base image every week
+Documentation=https://github.com/openrds-io/base-images
+
+[Timer]
+OnCalendar=weekly
+# Hosts don't all download at once; a week missed while the host was off is caught up at boot.
+RandomizedDelaySec=12h
+Persistent=true
+
+[Install]
+WantedBy=timers.target

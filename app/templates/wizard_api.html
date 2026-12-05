@@ -1,0 +1,152 @@
+{% extends "base.html" %}
+{% macro radio(name, value, checked, cls="pill-opt", disabled=false, reason=none) %}
+<label class="opt {{ cls }}{{ ' has-tip' if reason }}"{% if reason %} title="{{ reason }}" tabindex="0"{% endif %}><input type="radio" name="{{ name }}" value="{{ value }}" {{ 'checked' if checked }} {{ 'disabled' if disabled }}{% if reason %} aria-describedby="tip-{{ name }}-{{ value }}"{% endif %}><span class="body">{{ caller() }}</span>{% if reason %}<span class="tip" id="tip-{{ name }}-{{ value }}" role="tooltip">{{ reason }}</span>{% endif %}</label>
+{% endmacro %}
+{% macro err(field) %}{% if errors[field] %}<span class="help bad" role="alert">{{ errors[field] }}</span>{% endif %}{% endmacro %}
+{% block title %}{{ _('Create database') }}{% endblock %}
+{% block crumbs %}<a href="{{ url_for('console.databases') }}">{{ _('Database') }}</a><span aria-hidden="true">/</span><span class="here">{{ _('New database') }}</span>{% endblock %}
+{% block content %}
+{% if cat_error %}
+<h1 class="page-title">{{ _('Create a database') }}</h1>
+<p class="alert" role="alert">{{ _("Couldn't load the options from openrds-api.") }} {{ cat_error }}</p>
+{% elif not opts.location %}
+<h1 class="page-title">{{ _('Create a database') }}</h1>
+<p class="alert" role="alert">{{ _("openrds-api has no locations configured, so there's nowhere to create an instance.") }}</p>
+{% else %}
+{% if errors %}<div id="form-errors" class="alert mb-12" role="alert" tabindex="-1"><b>{% trans count=errors|length %}Fix this to create the instance:{% pluralize %}Fix these to create the instance:{% endtrans %}</b>
+  <ul class="m-6-0-0-18">{% for e in errors.values() %}<li>{{ e }}</li>{% endfor %}</ul></div>
+<script>window.scrollTo(0, 0); document.getElementById('form-errors').focus({preventScroll: true});</script>{% endif %}
+<h1 class="page-title">{{ _('Create a database') }}</h1>
+<p class="page-sub">{{ _('Created in the location you pick. You can change its class and storage, and stop or delete it.') }}</p>
+<form id="wizard" class="layout" method="post" data-submit-once="{{ _('Creating…') }}" data-busy="{{ _('Asking openrds-api to create your instance.') }}" action="{{ url_for('console.create') }}">
+  {# The live cost (#summary) hangs off this column, not the form: on the form, htmx would validate it first and skip the
+     update while the (required) name is still empty. htmx still posts the whole form's values from here. #}
+  {# The engine comes first, with where it runs beside its heading. A location or engine change redraws the whole form (versions, classes, storage and access fields depend on
+     them); every other change only refreshes the cost. #}
+  <div class="main-col solo" hx-post="{{ url_for('console.wizard_preview') }}" hx-trigger="change[target.name != 'engine' &amp;&amp; target.name != 'location']" hx-target="#summary" hx-swap="innerHTML">
+    <section class="card sec" aria-labelledby="h-engine">
+      {# Where it runs is a dropdown at the card's top right: the engines below are the ones that location offers. #}
+      <div class="row justify-between mb-12">
+        <h2 id="h-engine" class="tight m-0">{{ _('1. Engine') }}</h2>
+        <div class="row gap-8"><label for="f-loc" class="lbl">{{ _('Location') }}</label>
+          <select id="f-loc" class="input w-auto" name="location" hx-post="{{ url_for('console.wizard_form') }}" hx-trigger="change" hx-select="#wizard" hx-target="#wizard" hx-swap="outerHTML">{% for l in opts.locations %}<option value="{{ l.location }}" {{ 'selected' if cfg.location == l.location }}>{{ l.location }}{% if l.description %} · {{ l.description }}{% endif %}</option>{% endfor %}</select></div>
+      </div>
+      {{ err('location') }}
+      {# PostgreSQL's card is the big one and holds its version choice; the other engines are small cards. An
+         engine with one version posts it hidden. #}
+      {% macro engine_body(e) %}<span class="eng"><span class="eng-ico" style="--ico:url({{ url_for('static', filename='icons/engines/outline/' ~ e.id ~ '.svg') }})" aria-hidden="true"></span><span class="eng-txt"><b class="fs-13">{{ e.label }}</b>
+        <span class="small muted">{% if e.id == 'oracle' %}{{ _("Can't break it, can't break-in") }}{% elif e.id == 'mariadb' %}{{ _("The world's most popular open source database") }}{% elif e.id == 'sqlserver' %}{{ _('Enterprise data, built for speed and scale') }}{% else %}{{ _("The world's most advanced open source relational database") }}{% endif %}</span></span></span>{% endmacro %}
+      {% set pick_version = opts.versions|length > 1 %}
+      <div class="grid-eng" hx-post="{{ url_for('console.wizard_form') }}" hx-trigger="change[target.name == 'engine']" hx-select="#wizard" hx-target="#wizard" hx-swap="outerHTML">
+        {% for e in opts.engines %}{% if e.id == 'postgres' %}<div class="eng-big">
+          {% call radio('engine', e.id, cfg.engine == e.id, 'size', not e.available, e.reason) %}{{ engine_body(e) }}{% endcall %}
+          {% if cfg.engine == e.id and pick_version %}<div class="eng-ver"><span id="lbl-ver" class="lbl">{{ _('Version') }}</span>
+            <div class="opts" role="group" aria-labelledby="lbl-ver">{% for v in opts.versions %}{% call radio('version', v.engine_version, cfg.version == v.engine_version) %}{{ 'Oracle 26ai' if cfg.engine == 'oracle' else 'SQL Server 2025' if cfg.engine == 'sqlserver' else engines[cfg.engine].label ~ ' ' ~ (v.minor_version or v.engine_version) }}{% endcall %}{% endfor %}</div></div>{% endif %}
+        </div>{% else %}{% call radio('engine', e.id, cfg.engine == e.id, 'size eng-small', not e.available, e.reason) %}{{ engine_body(e) }}{% endcall %}{% endif %}{% endfor %}</div>
+      {% if not pick_version %}{% for v in opts.versions[:1] %}<input type="hidden" name="version" value="{{ v.engine_version }}">{% endfor %}
+      {% elif cfg.engine != 'postgres' %}<span id="lbl-ver" class="lbl d-block mb-12 mt-12">{{ _('Version') }}</span>
+      <div class="opts" role="group" aria-labelledby="lbl-ver">{% for v in opts.versions %}{% call radio('version', v.engine_version, cfg.version == v.engine_version) %}{{ 'Oracle 26ai' if cfg.engine == 'oracle' else 'SQL Server 2025' if cfg.engine == 'sqlserver' else engines[cfg.engine].label ~ ' ' ~ (v.minor_version or v.engine_version) }}{% endcall %}{% endfor %}</div>{% endif %}
+      {% if cfg.engine == 'oracle' %}<p class="small muted m-0 mt-12">{{ _('Oracle 26ai: its own <span class="mono">SYSTEM</span> user, the <span class="mono">FREEPDB1</span> database on port 1521, snapshots and metrics. No read replicas or parameter groups.') }}</p>{% endif %}
+      {% if cfg.engine == 'sqlserver' %}<p class="small muted m-0 mt-12">{% trans port=engines.sqlserver.port %}SQL Server 2025: its own <span class="mono">sa</span> login on port {{ port }}, snapshots and metrics. No read replicas or parameter groups.{% endtrans %}</p>{% endif %}
+      {{ err('version') }}
+    </section>
+    <section class="card sec" aria-labelledby="h-size">
+      <h2 id="h-size" class="tight">{{ _('2. Instance class') }}</h2><p class="sub">{{ _('CPU and memory.') }}</p>
+      <div class="grid-cls">{% for c in opts.classes %}{% set price = class_price(c.instance_class) %}{% call radio('instance_class', c.instance_class, cfg.instance_class == c.instance_class, 'size', c.disabled, c.reason) %}
+        <b class="mono fs-13">{{ c.instance_class }}</b>
+        {% if c.vcpu %}<span class="small muted">{{ c.vcpu }} vCPU · {{ '%g'|format(c.memory_gib) }} GiB</span>{% endif %}
+        {% if price %}<span class="fs-13 fw-600 mt-4">${{ '{:,.2f}'.format(price) }}<span class="muted fw-400">/mo</span></span>{% endif %}{% endcall %}{% endfor %}</div>
+      {% if cfg.engine == 'oracle' %}<p class="small muted m-0 mt-12">{% trans cpus=engines.oracle.max_vcpu, gb=engines.oracle.max_memory_gib %}Oracle runs on db.medium: the database uses at most {{ cpus }} CPUs and {{ gb }} GB of memory, and the rest is room for the system.{% endtrans %}</p>{% endif %}
+      {% if cfg.engine == 'sqlserver' %}<p class="small muted m-0 mt-12">{% trans mb=engines.sqlserver.max_buffer_pool_mb %}SQL Server runs on db.medium: Express uses at most {{ mb }} MB of memory for its buffer pool, and the rest is room for the system.{% endtrans %}</p>{% endif %}
+      {{ err('instance_class') }}
+    </section>
+    <section class="card sec" aria-labelledby="h-storage">
+      {# Storage on the left, each size with its price; backup retention at the top right (one fixed length for now,
+         posted hidden); the form's monthly total at the bottom right. #}
+      <h2 id="h-storage" class="tight">{{ _('3. Storage') }}</h2><p class="sub">{{ _('Storage can grow later but not shrink.') }}{% if cfg.engine == 'oracle' %} {% trans gb=engines.oracle.user_data_gib %}Oracle needs at least 25 GiB for its software and files; the Free edition holds up to {{ gb }} GB of user data.{% endtrans %}{% endif %}{% if cfg.engine == 'sqlserver' %} {% trans gb=engines.sqlserver.max_db_gib %}Express holds up to {{ gb }} GB in each database.{% endtrans %}{% endif %}</p>
+      <div class="cost-row">
+        <div class="row gap-24 items-end grow">
+          <div class="keep"><span id="lbl-sto" class="lbl">{{ _('Storage') }}</span>
+            <div class="opts" role="group" aria-labelledby="lbl-sto">{% for g in opts.storages %}{% call radio('storage', g, cfg.storage == g, 'size price', g not in opts.storages_open, _('Coming soon') if g not in opts.storages_open else none) %}<b class="fs-13">{{ g|gib }}</b>
+            {% if cfg.storage_price %}<span class="fs-13 fw-600">${{ '{:,.2f}'.format(g * cfg.storage_price) }}<span class="muted fw-400">/mo</span></span>{% endif %}{% endcall %}{% endfor %}</div>
+            {{ err('storage') }}</div>
+          <div class="keep ml-auto"><span id="lbl-ret" class="lbl">{{ _('Backup retention') }}</span>
+          {% if retentions|length == 1 %}<input type="hidden" name="retention" value="{{ retentions[0] }}">
+          <span class="keep-box{{ '' if feature('scheduled-backups') else ' off' }}" aria-labelledby="lbl-ret"{% if not feature('scheduled-backups') %} aria-disabled="true"{% endif %}><b class="fs-13">{% trans count=retentions[0] %}{{ count }} day{% pluralize %}{{ count }} days{% endtrans %}</b><span class="fs-13 muted">{{ _('Included') }}</span></span>
+          {% else %}<div class="opts" role="group" aria-labelledby="lbl-ret">{% for t in retentions %}{% call radio('retention', t, cfg.retention == t, 'size price') %}<b class="fs-13">{% trans count=t %}{{ count }} day{% pluralize %}{{ count }} days{% endtrans %}</b>
+            <span class="fs-13 muted">{{ _('Included') }}</span>{% endcall %}{% endfor %}</div>{% endif %}
+          {{ err('retention') }}</div>
+        </div>
+        <div id="summary">{% include "partials/wizard_api_summary.html" %}</div>
+      </div>
+    </section>
+    <section class="card sec" aria-labelledby="h-net">
+      <h2 id="h-net" class="tight">{{ _('4. Name and access') }}</h2>
+      {# Compact: a field's long help is its flyover (title); a line under it appears only for an error. The switches
+         are chips. Logical replication and automatic reboot are set later, on the instance's page; the form
+         offers no application user. #}
+      {% macro bad(field) %}{% if errors[field] %}<span class="help bad" role="alert">{{ errors[field] }}</span>{% endif %}{% endmacro %}
+      {% macro optional() %}<span class="muted fw-400">{{ _('(optional)') }}</span>{% endmacro %}
+      <div class="grid-f tight">
+        {% include "partials/team_field.html" %}
+        <div class="field">
+          <label for="db-name">{{ _('Instance name') }}</label>
+          <input id="db-name" class="input mono" type="text" name="name" value="{{ cfg.name }}" autocomplete="off" required
+                 aria-invalid="{{ 'false' if name_help.ok else 'true' }}" aria-describedby="db-name-help"
+                 hx-post="{{ url_for('console.validate_name') }}" hx-trigger="input changed delay:250ms" hx-target="#db-name-help" hx-swap="outerHTML">
+          {% include "partials/name_help.html" %}
+        </div>
+{% if cfg.engine == 'oracle' %}
+        <div class="field">
+          <label for="o-admin">{{ _('Admin user') }}</label>
+          <input id="o-admin" class="input mono" type="text" value="{{ engines.oracle.admin_user }}" disabled title="{{ _('Oracle’s own administrator account; fixed.') }}">
+        </div>
+        <div class="field">
+          <label for="m-pw">{{ _('Admin password') }} {{ optional() }}</label>
+          <input id="m-pw" class="input mono" type="password" name="master_password" autocomplete="new-password" placeholder="{{ _('Generated if empty') }}" title="{{ _('For SYS, SYSTEM and PDBADMIN: upper- and lowercase letters and a digit. Leave empty and one is generated and shown once.') }}">
+          {{ bad('master_password') }}
+        </div>
+        <div class="field">
+          <label for="o-pdb">{{ _('Pluggable database') }}</label>
+          <input id="o-pdb" class="input mono" type="text" value="{{ engines.oracle.pdb }}" disabled title="{% trans port=engines.oracle.port %}The Free edition’s database; clients connect to it on port {{ port }}.{% endtrans %}">
+        </div>
+{% else %}
+        <div class="field">
+          <label for="m-user">{{ _('Master user') }}</label>
+          <input id="m-user" class="input mono" type="text" name="master_username" value="{{ cfg.master_username }}" autocomplete="off"{% if cfg.engine == 'sqlserver' %} disabled{% endif %} title="{% if cfg.engine == 'sqlserver' %}{{ _('SQL Server’s own administrator login; fixed.') }}{% elif cfg.engine == 'mariadb' %}{{ _('The instance’s MariaDB root: it’s your server.') if cfg.master_username == 'root' else _('A user with every privilege, and GRANT OPTION.') }}{% else %}{{ _('The instance’s PostgreSQL superuser: it’s your server.') if cfg.master_username == 'postgres' else _('A regular user with CREATEDB and CREATEROLE.') }}{% endif %}">
+          {{ bad('master_username') }}
+        </div>
+        <div class="field">
+          <label for="m-pw">{{ _('Master password') }} {{ optional() }}</label>
+          <input id="m-pw" class="input mono" type="password" name="master_password" autocomplete="new-password" placeholder="{{ _('Generated if empty') }}" title="{{ (_('For sa: at least 8 characters and three of uppercase, lowercase, digits and symbols; no / " @ or spaces. Leave empty and one is generated and shown once.') if cfg.engine == 'sqlserver' else _('Leave empty and one is generated and shown once. 8–128 characters; no / " @ or spaces.'))|forceescape }}">
+          {{ bad('master_password') }}
+        </div>
+        <div class="field">
+          <label for="d-name">{{ _('Database name') }} {{ optional() }}</label>
+          <input id="d-name" class="input mono" type="text" name="db_name" value="{{ cfg.db_name }}" autocomplete="off" placeholder="{{ _('None') if cfg.engine in ('mariadb', 'sqlserver') else 'postgres' }}" title="{{ _('Created for you.') if cfg.engine in ('mariadb', 'sqlserver') else _('Created for you. Leave empty to use the postgres database.') }}">
+          {{ bad('db_name') }}
+        </div>
+      {% endif %}
+      </div>
+      {% if cfg.engine == 'oracle' %}<label class="check mt-12"><input type="checkbox" name="accept_license" value="1" required {{ 'checked' if cfg.accept_license }}><span><b class="fw-600">{% trans url=engines.oracle.license_url %}I accept the <a href="{{ url }}" target="_blank" rel="noopener">Oracle Free Use Terms</a>{% endtrans %}</b> <span class="muted">{{ _('— needed for Oracle 26ai Free') }}</span></span></label>
+      {% if errors.accept_license %}<span class="help bad" role="alert">{{ errors.accept_license }}</span>{% endif %}{% endif %}
+      {% if cfg.engine == 'sqlserver' %}<label class="check mt-12"><input type="checkbox" name="accept_license" value="1" required {{ 'checked' if cfg.accept_license }}><span><b class="fw-600">{% trans url=engines.sqlserver.license_url %}I accept <a href="{{ url }}" target="_blank" rel="noopener">Microsoft’s license terms for SQL Server 2025 Express</a>{% endtrans %}</b> <span class="muted">{{ _('— you bring the license') }}</span></span></label>
+      {% if errors.accept_license %}<span class="help bad" role="alert">{{ errors.accept_license }}</span>{% endif %}{% endif %}
+      <div class="chips mt-12">
+        {# private-databases off: LAN access (publicly_accessible) is on and stays on (a disabled box posts nothing, so a hidden field does) #}
+        {% if not feature('private-databases') %}<input type="hidden" name="public_access" value="1">{% endif %}
+        <label class="chip-opt" title="{% if feature('private-databases') %}{{ _("Clients outside the private database network can connect, at the host's address. In most installs that's your LAN; it's the internet only if the host's address is public.") }}{% else %}{{ _("Clients outside the private database network can connect, at the host's address. In most installs that's your LAN; it's the internet only if the host's address is public. Always on for now.") }}{% endif %}"><input type="checkbox" {% if feature('private-databases') %}name="public_access" value="1"{% else %}disabled aria-disabled="true"{% endif %} {{ 'checked' if cfg.public_access }}><span>{{ _('LAN access') }}</span></label>
+        <label class="chip-opt" title="{{ _("The instance can't be deleted until you turn this off") }}"><input type="checkbox" name="deletion_protection" value="1" {{ 'checked' if cfg.deletion_protection }}><span>{{ _('Deletion protection') }}</span></label>
+        {% if feature('scheduled-backups') and cfg.supports.logical_backups %}<span class="chip-wide">
+          <label class="chip-opt" title="{{ _('Into Object Storage, every day at the hour you pick') }}"><input type="checkbox" name="daily_backup" value="1" {{ 'checked' if cfg.daily_backup }}><span>{{ _('Daily backup') }}</span></label>
+          <label for="w-daily-hour" class="sr-only">{{ _('Hour (UTC)') }}</label>
+          {# one wide chip: the switch and its hour. UTC, and said so: this picker is not put into the browser's time zone as the instance page's is #}
+          <select id="w-daily-hour" class="input mono w-auto chip-select" name="daily_backup_hour">{% for h in range(24) %}<option value="{{ h }}" {{ 'selected' if cfg.daily_backup_hour is not none and h == cfg.daily_backup_hour or cfg.daily_backup_hour is none and h == 3 }}>{{ '%02d'|format(h) }}:00 UTC</option>{% endfor %}</select></span>{% endif %}
+      </div>
+    </section>
+    {% if errors.launch %}<p class="alert m-0" role="alert">{{ errors.launch }}</p>{% endif %}
+    <div><button type="submit" class="btn btn-primary btn-lg">{{ _('Create database') }}</button></div>
+  </div>
+</form>
+{% endif %}
+{% endblock %}

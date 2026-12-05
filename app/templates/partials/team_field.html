@@ -1,0 +1,8 @@
+{# A create form's team, when the user may create in more than one ("All my teams" in the header: ask_team); with one team
+   chosen there the form has none and the console's client sends that team. #}
+{% if ask_team %}<div class="field{{ ' ' ~ cls if cls }}">
+  <label for="f-team">{{ _('Team') }}</label>
+  {% set picked = request.form.get('team') or default_team %}
+  <select id="f-team" class="input mono" name="team">{% for t in my_teams %}<option value="{{ t }}" {{ 'selected' if picked == t }}>{{ t }}</option>{% endfor %}</select>
+  {% if errors and errors.team %}<span class="help bad" role="alert">{{ errors.team }}</span>{% endif %}
+</div>{% endif %}

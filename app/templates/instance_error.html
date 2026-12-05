@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{# `back` = "containers" (the Compute blueprint) for a machine or its snapshot, or another service's blueprint;
+   a database instance otherwise. #}
+{% if back == 'containers' %}{% set list_url, list_label, what = url_for('containers.index'), _('Compute'), 'machine' %}
+{% else %}{% set list_url, list_label, what = url_for('console.databases'), _('Database'), 'instance' %}
+{% endif %}
+{% block title %}{{ name }}{% endblock %}
+{% block crumbs %}<a href="{{ list_url }}">{{ list_label }}</a><span aria-hidden="true">/</span><span class="here mono">{{ name }}</span>{% endblock %}
+{% block content %}
+<div class="stack gap-20 maxw-760">
+  <h1 class="mono detail-title">{{ name }}</h1>
+  <p class="alert m-0" role="alert">{% if what == 'machine' %}{% trans %}Couldn't load this machine from openrds-api.{% endtrans %}
+  {% else %}{% trans %}Couldn't load this instance from openrds-api.{% endtrans %}{% endif %} {{ error }}</p>
+  <p><a href="{{ list_url }}">{% trans %}Back to {{ list_label }}{% endtrans %}</a></p>
+</div>
+{% endblock %}

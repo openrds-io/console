@@ -1,0 +1,4 @@
+{# How someone signed in: "password", "google", or a password and its second step ("password+totp"). Needs: a. #}
+{%- set how = (a.method or '').split('+') -%}
+{{- {'password': _('Password'), 'google': 'Google', 'github': 'GitHub'}.get(how[0], how[0]) -}}
+{%- if how|length > 1 %} + {{ {'totp': _('authenticator app'), 'sms': _('text message'), 'recovery': _('recovery code'), 'trusted': _('trusted browser')}.get(how[1], how[1]) }}{% endif -%}

@@ -1,0 +1,260 @@
+{% from "macros.html" import status %}
+{# An openrds-api instance, read only. Polls while the API reports a transition. #}
+{# Logical replication: shown once it is on. #}
+{% set logical = i.supports.logical_replication and (i.logical_replication or logical_needs_reboot) %}
+<div id="live" class="stack gap-20" {% if poll %}hx-get="{{ url_for('console.live', name=i.name) }}" hx-trigger="every {{ poll }}s" hx-swap="outerHTML"{% endif %}>
+
+  <div class="stack gap-8">
+    <div class="row">
+      <h1 class="mono detail-title">{{ i.name }}</h1>
+      <span class="badge {{ i.badge }}">{{ i.status_label }}</span>
+    </div>
+    <span class="muted fs-13">{{ i.engine_label }} · {{ i.topology }} · {{ i.db_instance_class }} · {{ i.allocated_storage }} GiB · {{ i.location }}</span>
+    {% if i.replica_of %}<p class="small m-0">{% trans url=url_for('console.detail', name=i.replica_of), name=i.replica_of %}Read replica of <a class="mono" href="{{ url }}">{{ name }}</a>: read-only, kept up to date from it. Promote it to make it a standalone instance.{% endtrans %}</p>{% endif %}
+    {% if i.status_reason %}<p class="alert m-0 mt-4" role="alert">{{ i.status_reason }}</p>{% endif %}
+    {% if error %}<p class="alert m-0 mt-4" role="alert">{{ error }}</p>{% endif %}
+  </div>
+
+  {% if confirm == 'stop' %}
+  <div class="confirm" role="alertdialog" aria-labelledby="st-title">
+    <h2 id="st-title">{% trans name=i.name %}Stop {{ name }}?{% endtrans %}</h2>
+    <p>{% trans engine=i.engine_name %}{{ engine }} shuts down and open connections drop. Data and settings are kept; start it again from this page.{% endtrans %}</p>
+    <form method="post" action="{{ url_for('console.power', name=i.name) }}" class="row gap-8">
+      <input type="hidden" name="action" value="stop">
+      <button type="submit" class="btn btn-warn">{{ _('Stop instance') }}</button>
+      <a class="btn" href="{{ url_for('console.detail', name=i.name) }}">{{ _('Cancel') }}</a>
+    </form>
+  </div>
+  {% elif confirm == 'promote' %}
+  <div class="confirm" role="alertdialog" aria-labelledby="pr-title">
+    <h2 id="pr-title">{% trans name=i.name %}Promote {{ name }}?{% endtrans %}</h2>
+    <p>{% trans source=i.replica_of %}It stops following {{ source }} and becomes a standalone instance that accepts writes. This can't be undone: to replicate again, create a new read replica.{% endtrans %}</p>
+    <form method="post" action="{{ url_for('console.promote', name=i.name) }}" class="row gap-8">
+      <button type="submit" class="btn btn-warn">{{ _('Promote') }}</button>
+      <a class="btn" href="{{ url_for('console.detail', name=i.name) }}">{{ _('Cancel') }}</a>
+    </form>
+  </div>
+  {% elif confirm == 'delete' %}
+  <div class="confirm danger" role="alertdialog" aria-labelledby="del-title">
+    <h2 id="del-title">{% trans name=i.name %}Delete {{ name }}?{% endtrans %}</h2>
+    <p>{% if feature('scheduled-backups') %}{{ _('The instance and its data are deleted, with its daily and failed backups. Backups you made yourself are kept. Keep a final snapshot to restore it later.') }}{% else %}{{ _('The instance and its data are deleted, with its failed backups. Backups you made yourself are kept. Keep a final snapshot to restore it later.') }}{% endif %}</p>
+    <form method="post" action="{{ url_for('console.delete', name=i.name) }}" class="stack gap-8">
+      <label class="check"><input type="hidden" name="final_stamp" value="" data-stamp="" data-stamp-format="%Y%m%d%H%M%S"><input type="checkbox" name="final_snapshot" value="1" checked><span>{{ _('Take a final snapshot first') }}</span></label>
+      <div class="row gap-8"><button type="submit" class="btn btn-danger-solid">{{ _('Delete instance') }}</button>
+        <a class="btn" href="{{ url_for('console.detail', name=i.name) }}">{{ _('Cancel') }}</a></div>
+    </form>
+  </div>
+  {% endif %}
+
+  <div class="row items-start gap-20">
+    <div class="stack gap-20 flex-999-1-560 minw-0">
+      {# starts closed, every time: not remembered as the other cards are #}
+      <details id="mdetails" class="card mcard">
+        <summary><h2 id="h-metrics" class="m-0">{{ _('Metrics') }}</h2></summary>
+        {# Reloads on first show and whenever the section is opened again; refreshing pauses while it's closed. #}
+        <div id="metrics" aria-labelledby="h-metrics" hx-get="{{ url_for('console.instance_metrics', name=i.name) }}" hx-trigger="load, toggle from:#mdetails" hx-swap="innerHTML">
+          <p class="small muted m-0 mt-12">{{ _('Loading…') }}</p>
+        </div>
+      </details>
+      <section class="card" aria-labelledby="h-conf">
+        <h2 id="h-conf">{{ _('Configuration') }}</h2>
+        <dl class="kv kv-grid">
+          <div><dt>{{ _('Engine') }}</dt><dd>{{ i.engine_label }}</dd></div>
+          <div><dt>{{ _('Instance class') }}</dt><dd class="mono">{{ i.db_instance_class }}</dd></div>
+          <div><dt>{{ _('Storage') }}</dt><dd>{{ i.allocated_storage }} GiB</dd></div>
+          <div><dt>{{ _('Location') }}</dt><dd class="mono">{{ i.location }}</dd></div>
+          <div><dt>{{ _('Resource') }}</dt><dd class="mono">{{ i.provider_resource_id or '—' }}</dd></div>
+          {% if i.supports.parameter_groups %}<div><dt>{{ _('Parameter group') }}</dt><dd class="mono"><a href="{{ url_for('console.pg_detail', name=i.db_parameter_group.name) }}">{{ i.db_parameter_group.name }}</a> · {{ i.db_parameter_group.apply_status }}</dd></div>{% endif %}
+          <div><dt>{{ _('LAN access') }}</dt><dd>{{ _('Yes') if i.publicly_accessible else _('No') }}</dd></div>
+          <div><dt>{{ _('Deletion protection') }}</dt><dd>{{ _('On') if i.deletion_protection else _('Off') }}</dd></div>
+          {% if logical %}<div><dt>{{ _('Logical replication') }}</dt><dd>{{ _('On') if i.logical_replication else _('Off') }}{% if logical_needs_reboot %} · {{ _('waiting for a reboot') }}{% endif %}</dd></div>{% endif %}
+          {% if i.supports.auto_reboot %}<div><dt>{{ _('Automatic reboot') }}</dt><dd>{{ _('On') if i.auto_reboot else _('Off') }}</dd></div>{% endif %}
+          <div><dt>{{ _('Created') }}</dt><dd>{{ i.created|when if i.created else '—' }}</dd></div>
+        </dl>
+      </section>
+      {% if not i.replica_of and i.supports.read_replicas %}
+      {# Open only when there are replicas to show; otherwise rolled up with its count. #}
+      <details id="rdetails" class="card mcard" {{ 'open' if replicas }}>
+        <summary><h2 id="h-reps" class="m-0">{{ _('Read replicas') }}</h2><span class="small muted">{{ replicas|length }}</span></summary>
+        <div class="mt-12">
+        {% if replicas %}<div class="tbl-wrap mb-12"><table>
+          <thead><tr><th scope="col">{{ _('Replica') }}</th><th scope="col">{{ _('Class') }}</th><th scope="col">{{ _('Endpoint') }}</th><th scope="col">{{ _('Status') }}</th></tr></thead>
+          <tbody>{% for r in replicas %}<tr>
+            <td><a class="mono fs-13 fw-500" href="{{ url_for('console.detail', name=r.name) }}">{{ r.name }}</a></td>
+            <td class="mono fs-13">{{ r.db_instance_class }}</td>
+            <td class="mono fs-13">{% if r.endpoint.address %}{{ r.endpoint.address }}:{{ r.endpoint.port }}{% else %}<span class="muted">—</span>{% endif %}</td>
+            <td>{{ status(r.dot, r.status_label) }}</td>
+          </tr>{% endfor %}</tbody></table></div>
+        {% else %}<p class="small muted m-0 mb-12">{{ _('No read replicas. A replica is a read-only copy kept up to date from this instance.') }}</p>{% endif %}
+        {% if can.replica %}
+        <form method="post" action="{{ url_for('console.create_replica', name=i.name) }}" class="stack gap-12">
+          <div class="grid-f">
+            <div class="field"><label for="rp-name">{{ _('Replica name') }}</label><input id="rp-name" class="input mono" name="name" value="{{ replica_default }}" autocomplete="off"></div>
+            <div class="field"><label for="rp-class">{{ _('Instance class') }}</label>
+              <select id="rp-class" name="instance_class" class="input mono"><option value="">{% trans name=i.name, cls=i.db_instance_class %}Same as {{ name }} ({{ cls }}){% endtrans %}</option>{% for c in loc.classes %}<option value="{{ c }}">{{ c }}</option>{% endfor %}</select></div>
+          </div>
+          <div class="row justify-between">
+            <label class="check"><input type="checkbox" name="public_access" value="1" {{ 'checked' if i.publicly_accessible }}><span title="{{ _("Clients outside the private database network can connect, at the host's address. In most installs that's your LAN; it's the internet only if the host's address is public.") }}">{{ _('LAN access') }}</span></label>
+            <button type="submit" class="btn">{{ _('Create read replica') }}</button></div>
+        </form>
+        {% elif i.status == 'available' and 'read-replicas' not in loc.capabilities %}<p class="small muted m-0">{% trans location=i.location %}{{ location }} doesn't support read replicas.{% endtrans %}</p>{% endif %}
+        </div>
+      </details>
+      {% endif %}
+      {# Open only when there are snapshots to show; otherwise rolled up with its count. #}
+      <details id="sdetails" class="card mcard" {{ 'open' if snapshots }}>
+        <summary><h2 id="h-snaps" class="m-0">{{ _('Snapshots') }}</h2><span class="small muted">{{ snapshots|length }}</span>
+          <a class="small ml-auto" href="{{ url_for('console.snapshots_page') }}">{{ _('All snapshots') }}</a></summary>
+        <div class="tbl-wrap mt-12"><table>
+          <thead><tr><th scope="col">{{ _('Snapshot') }}</th><th scope="col">{{ _('Type') }}</th><th scope="col">{{ _('Size') }}</th><th scope="col">{{ _('Created') }}</th><th scope="col">{{ _('Status') }}</th></tr></thead>
+          <tbody>{% with snaps = snapshots, show_source = false %}{% include "partials/snapshot_rows.html" %}{% endwith %}</tbody></table></div>
+        {% if can_snapshot %}
+        <form method="post" action="{{ url_for('console.take_snapshot', name=i.name) }}" class="row gap-8 mt-12 flex-nowrap">
+          <label for="s-id" class="sr-only">{{ _('Snapshot name') }}</label>
+          <input id="s-id" class="input mono flex-1 minw-0" name="snapshot_id" value="{{ snapshot_default }}" data-stamp="{{ i.name[:45] }}-" data-stamp-format="%Y%m%d-%H%M%S" autocomplete="off">
+          <button type="submit" class="btn flex-none">{{ _('Take snapshot') }}</button>
+        </form>{% endif %}
+      </details>
+      {# Closed by default; opening it is remembered in this browser (app.js, data-remember). #}
+      {% if i.supports.logical_backups %}{% include "partials/backups_card.html" %}{% endif %}{% if i.supports.logs %}{% include "partials/logs_card.html" %}{% endif %}
+      <details id="edetails" class="card mcard" data-remember="events-open">
+        <summary><h2 id="h-events" class="m-0">{{ _('Recent events') }}</h2><span class="small muted">{{ events|length }}</span></summary>
+        <ol class="events mt-12" aria-live="polite">{% for e in events %}<li{% if e.failed %} class="bad"{% endif %}>{{ e.at|when if e.at else '' }}<span class="flex-1 minw-0">{{ e.text }}</span><span class="mono fs-13 muted flex-none">{{ e.who }}</span></li>
+        {% else %}<li class="muted">{{ _('No events yet.') }}</li>{% endfor %}</ol>
+      </details>
+    </div>
+
+    <aside class="stack gap-20 flex-1-1-320 minw-0">
+      <section class="card" aria-labelledby="h-act">
+        <h2 id="h-act">{{ _('Actions') }}</h2>
+        {% if poll %}<p class="small muted m-0 mb-12">{{ _('Changes are available again once it settles.') }}</p>{% endif %}
+        <div class="stack gap-12">
+          <div class="row gap-8">
+            {% if can.start %}<form method="post" action="{{ url_for('console.power', name=i.name) }}"><input type="hidden" name="action" value="start"><button type="submit" class="btn">{{ _('Start') }}</button></form>
+            {% else %}<a class="btn{{ '' if can.stop else ' disabled' }}" {% if can.stop %}href="{{ url_for('console.detail', name=i.name, confirm='stop') }}"{% else %}aria-disabled="true"{% endif %}>{{ _('Stop') }}</a>{% endif %}
+            {% if can.promote %}<a class="btn" href="{{ url_for('console.detail', name=i.name, confirm='promote') }}">{{ _('Promote…') }}</a>{% endif %}
+            {% if can.delete %}<a class="btn btn-danger" href="{{ url_for('console.detail', name=i.name, confirm='delete') }}">{{ _('Delete…') }}</a>
+            {% else %}<span class="btn btn-danger disabled" aria-disabled="true" title="{{ _('Turn off deletion protection first') if i.deletion_protection else _('Wait until it settles') }}">{{ _('Delete…') }}</span>{% endif %}
+          </div>
+          {% if i.deletion_protection %}<p class="small muted m-n6-0-0">{{ _('Deletion protection is on: turn it off to delete.') }}</p>{% endif %}
+          {% if needs_reboot or logical_needs_reboot %}<div class="stack gap-8"><p class="small m-0"><span class="tag">{{ _('Reboot') }}</span> {{ _('Parameter changes are waiting for a reboot.') if needs_reboot else _('Logical replication is waiting for a reboot.') }}{% if i.auto_reboot %} {{ _('Automatic reboot is on: it reboots by itself shortly.') }}{% endif %}</p>
+            <form method="post" action="{{ url_for('console.power', name=i.name) }}"><input type="hidden" name="action" value="reboot"><button type="submit" class="btn" {{ 'disabled' if not can.modify }}>{{ _('Reboot now') }}</button></form></div>{% endif %}
+          {% if i.supports.parameter_groups %}
+          <form method="post" action="{{ url_for('console.modify', name=i.name) }}" class="field">
+            <label for="a-pg">{{ _('Parameter group') }}</label>
+            <div class="row gap-8 flex-nowrap">
+              <select id="a-pg" name="db_parameter_group" class="input mono flex-1 minw-0" {{ 'disabled' if not can.modify }}>{% for g in groups %}<option value="{{ g }}" {{ 'selected' if g == i.db_parameter_group.name }}>{{ g }}</option>{% endfor %}</select>
+              <button type="submit" class="btn flex-none" {{ 'disabled' if not can.modify }}>{{ _('Switch') }}</button></div>
+            <span class="help"><a href="{{ url_for('console.pg_detail', name=i.db_parameter_group.name) }}">{% trans name=i.db_parameter_group.name %}View {{ name }}{% endtrans %}</a></span>
+          </form>
+          {% endif %}
+          <form method="post" action="{{ url_for('console.modify', name=i.name) }}" class="field">
+            <label for="a-class">{{ _('Instance class') }}</label>{% if i.oracle %}<span class="help m-0">{{ _('Oracle runs on db.medium.') }}</span>{% elif i.sqlserver %}<span class="help m-0">{{ _('SQL Server runs on db.medium.') }}</span>{% endif %}
+            <div class="row gap-8 flex-nowrap">
+              <select id="a-class" name="instance_class" class="input mono flex-1 minw-0" {{ 'disabled' if not can.modify or i.oracle or i.sqlserver or not feature('larger-instances') }}>{% for c in loc.classes %}<option value="{{ c }}" {{ 'selected' if c == i.db_instance_class }}>{% if c == i.db_instance_class %}{% trans %}{{ c }} (current){% endtrans %}{% else %}{{ c }}{% endif %}</option>{% endfor %}</select>
+              <button type="submit" class="btn flex-none" {{ 'disabled' if not can.modify or i.oracle or i.sqlserver or not feature('larger-instances') }}>{{ _('Resize') }}</button></div>
+          </form>
+          <form method="post" action="{{ url_for('console.modify', name=i.name) }}" class="field">
+            <label for="a-storage">{{ _('Storage (GiB)') }}</label>
+            <div class="row gap-8 flex-nowrap">
+              <input id="a-storage" class="input flex-1 minw-0" type="number" name="storage" min="{{ i.allocated_storage + 1 }}" max="{{ loc.max_storage }}" value="{{ i.allocated_storage }}" {{ 'disabled' if not can.modify or not feature('larger-instances') }}>
+              <button type="submit" class="btn flex-none" {{ 'disabled' if not can.modify or not feature('larger-instances') }}>{{ _('Grow') }}</button></div>
+            <span class="help">{% trans gib=i.allocated_storage %}Now {{ gib }} GiB. Storage can grow but not shrink.{% endtrans %}</span>
+          </form>
+          <form method="post" action="{{ url_for('console.modify', name=i.name) }}">
+            <input type="hidden" name="deletion_protection" value="{{ '0' if i.deletion_protection else '1' }}">
+            <button type="submit" class="btn" role="switch" aria-checked="{{ 'true' if i.deletion_protection else 'false' }}" {{ 'disabled' if not can.modify }}>
+              <span class="dot" style="background:{{ '#127A3E' if i.deletion_protection else '#9CA3AF' }}" aria-hidden="true"></span> {{ _('Deletion protection on') if i.deletion_protection else _('Deletion protection off') }}</button>
+          </form>
+          {% if logical and not i.replica_of %}<form method="post" action="{{ url_for('console.modify', name=i.name) }}">
+            <input type="hidden" name="logical_replication" value="{{ '0' if i.logical_replication else '1' }}">
+            <button type="submit" class="btn" role="switch" aria-checked="{{ 'true' if i.logical_replication else 'false' }}" {{ 'disabled' if not can.modify }}>
+              <span class="dot" style="background:{{ '#127A3E' if i.logical_replication else '#9CA3AF' }}" aria-hidden="true"></span> {{ _('Logical replication on') if i.logical_replication else _('Logical replication off') }}</button>
+          </form>{% endif %}
+          {% if i.supports.auto_reboot %}<form method="post" action="{{ url_for('console.modify', name=i.name) }}">
+            <input type="hidden" name="auto_reboot" value="{{ '0' if i.auto_reboot else '1' }}">
+            <button type="submit" class="btn" role="switch" aria-checked="{{ 'true' if i.auto_reboot else 'false' }}" {{ 'disabled' if not can.modify }}>
+              <span class="dot" style="background:{{ '#127A3E' if i.auto_reboot else '#9CA3AF' }}" aria-hidden="true"></span> {{ _('Automatic reboot on') if i.auto_reboot else _('Automatic reboot off') }}</button>
+            <span class="help d-block mt-4">{{ _('Reboots the database when a parameter group or logical replication change needs it.') if logical else _('Reboots the database when a parameter group change needs it.') }}</span>
+          </form>{% endif %}
+        </div>
+      </section>
+      <section class="card" aria-labelledby="h-conn">
+        <h2 id="h-conn">{{ _('Connection') }}</h2>
+        {% if i.oracle and i.ezconnect %}
+        <div class="stack gap-12">
+{% if i.status == 'available' %}          <a class="btn btn-primary" href="{{ url_for('console.sql_console', name=i.name) }}" target="_blank" rel="noopener">{{ _('Open SQL console') }}</a>{% endif %}
+          <div class="stack gap-8"><span class="small fw-600 c-374151">EZConnect</span>
+            <div class="ep"><code>{{ i.ezconnect }}</code><button type="button" class="btn" data-copy="{{ i.ezconnect }}" aria-label="{{ _('Copy the EZConnect string') }}">{{ _('Copy') }}</button></div></div>
+          <div class="stack gap-8"><span class="small fw-600 c-374151">SQL*Plus</span>
+            <div class="ep"><code>{{ i.sqlplus }}</code><button type="button" class="btn" data-copy="{{ i.sqlplus }}" aria-label="{{ _('Copy the sqlplus command') }}">{{ _('Copy') }}</button></div></div>
+          <div class="stack gap-8"><span class="small fw-600 c-374151">{{ _('JDBC URL') }}</span>
+            <div class="ep"><code>{{ i.jdbc }}</code><button type="button" class="btn" data-copy="{{ i.jdbc }}" aria-label="{{ _('Copy the JDBC URL') }}">{{ _('Copy') }}</button></div>
+            <span class="small muted">{{ _("Passwords aren't in these: use the master password you set at creation.") }}</span></div>
+          <dl class="dl2">
+            <div><dt>{{ _('Host') }}</dt><dd class="mono">{{ i.endpoint.address }}</dd></div><div><dt>{{ _('Port') }}</dt><dd>{{ i.endpoint.port }}</dd></div>
+            <div><dt>{{ _('Service') }}</dt><dd class="mono">{{ i.dbname }}</dd></div><div><dt>{{ _('User') }}</dt><dd class="mono">{{ i.user }}</dd></div>
+            {% if i.app_username %}<div><dt>{{ _('App user') }}</dt><dd class="mono">{{ i.app_username }}</dd></div>{% endif %}
+          </dl>
+        </div>
+        {% elif i.sqlserver and i.uri %}
+        <div class="stack gap-12">
+{% if i.status == 'available' %}          <a class="btn btn-primary" href="{{ url_for('console.sql_console', name=i.name) }}" target="_blank" rel="noopener">{{ _('Open SQL console') }}</a>{% endif %}
+          <div class="stack gap-8"><span class="small fw-600 c-374151">sqlcmd</span>
+            <div class="ep"><code>{{ i.sqlcmd_cmd }}</code><button type="button" class="btn" data-copy="{{ i.sqlcmd_cmd }}" aria-label="{{ _('Copy the sqlcmd command') }}">{{ _('Copy') }}</button></div></div>
+          <div class="stack gap-8"><span class="small fw-600 c-374151">{{ _('JDBC URL') }}</span>
+            <div class="ep"><code>{{ i.jdbc }}</code><button type="button" class="btn" data-copy="{{ i.jdbc }}" aria-label="{{ _('Copy the JDBC URL') }}">{{ _('Copy') }}</button></div></div>
+          <div class="stack gap-8"><span class="small fw-600 c-374151">ADO.NET</span>
+            <div class="ep"><code>{{ i.adonet }}</code><button type="button" class="btn" data-copy="{{ i.adonet }}" aria-label="{{ _('Copy the ADO.NET connection string') }}">{{ _('Copy') }}</button></div>
+            <span class="small muted">{{ _("Passwords aren't in these: use the master password you set at creation.") }}</span></div>
+          <dl class="dl2">
+            <div><dt>{{ _('Host') }}</dt><dd class="mono">{{ i.endpoint.address }}</dd></div><div><dt>{{ _('Port') }}</dt><dd>{{ i.endpoint.port }}</dd></div>
+            <div><dt>{{ _('Database') }}</dt><dd class="mono">{{ i.dbname }}</dd></div><div><dt>{{ _('User') }}</dt><dd class="mono">{{ i.user }}</dd></div>
+            {% if i.app_username %}<div><dt>{{ _('App user') }}</dt><dd class="mono">{{ i.app_username }}</dd></div>{% endif %}
+          </dl>
+        </div>
+        {% elif i.mariadb and i.uri %}
+        <div class="stack gap-12">
+{% if i.status == 'available' %}          <a class="btn btn-primary" href="{{ url_for('console.sql_console', name=i.name) }}" target="_blank" rel="noopener">{{ _('Open SQL console') }}</a>{% endif %}
+          <div class="stack gap-8"><span class="small fw-600 c-374151">{{ _('Endpoint') }}</span>
+            <div class="ep"><code>{{ i.endpoint.address }}:{{ i.endpoint.port }}</code><button type="button" class="btn" data-copy="{{ i.endpoint.address }}:{{ i.endpoint.port }}" aria-label="{{ _('Copy endpoint') }}">{{ _('Copy') }}</button></div></div>
+          <div class="stack gap-8"><span class="small fw-600 c-374151">mariadb</span>
+            <div class="ep"><code>{{ i.mariadb_cmd }}</code><button type="button" class="btn" data-copy="{{ i.mariadb_cmd }}" aria-label="{{ _('Copy the mariadb command') }}">{{ _('Copy') }}</button></div></div>
+          <div class="stack gap-8"><span class="small fw-600 c-374151">{{ _('JDBC URL') }}</span>
+            <div class="ep"><code>{{ i.jdbc }}</code><button type="button" class="btn" data-copy="{{ i.jdbc }}" aria-label="{{ _('Copy the JDBC URL') }}">{{ _('Copy') }}</button></div></div>
+          <div class="stack gap-8"><span class="small fw-600 c-374151">{{ _('Connection URI') }}</span>
+            <div class="ep"><code>{{ i.uri }}</code><button type="button" class="btn" data-copy="{{ i.uri }}" aria-label="{{ _('Copy connection URI') }}">{{ _('Copy') }}</button></div>
+            <span class="small muted">{{ _("Passwords aren't in these: use the master password you set at creation.") }}</span></div>
+          <dl class="dl2">
+            <div><dt>{{ _('Host') }}</dt><dd class="mono">{{ i.endpoint.address }}</dd></div><div><dt>{{ _('Port') }}</dt><dd>{{ i.endpoint.port }}</dd></div>
+            <div><dt>{{ _('Database') }}</dt><dd class="mono">{{ i.dbname or '—' }}</dd></div><div><dt>{{ _('User') }}</dt><dd class="mono">{{ i.user }}</dd></div>
+            {% if i.app_username %}<div><dt>{{ _('App user') }}</dt><dd class="mono">{{ i.app_username }}</dd></div>{% endif %}
+          </dl>
+        </div>
+        {% elif i.uri %}
+        <div class="stack gap-12">
+{% if i.status == 'available' %}          <a class="btn btn-primary" href="{{ url_for('console.sql_console', name=i.name) }}" target="_blank" rel="noopener">{{ _('Open PSQL console') }}</a>{% endif %}
+          <div class="stack gap-8"><span class="small fw-600 c-374151">{{ _('Endpoint') }}</span>
+            <div class="ep"><code>{{ i.endpoint.address }}:{{ i.endpoint.port }}</code><button type="button" class="btn" data-copy="{{ i.endpoint.address }}:{{ i.endpoint.port }}" aria-label="{{ _('Copy endpoint') }}">{{ _('Copy') }}</button></div></div>
+          <div class="stack gap-8"><span class="small fw-600 c-374151">{{ _('Connection URI') }}</span>
+            <div class="ep"><code>{{ i.uri }}</code><button type="button" class="btn" data-copy="{{ i.uri }}" aria-label="{{ _('Copy connection URI') }}">{{ _('Copy') }}</button></div>
+            <span class="small muted">{{ _('No password in it: use the master password you set at creation.') }}</span></div>
+          <dl class="dl2">
+            <div><dt>{{ _('Host') }}</dt><dd class="mono">{{ i.endpoint.address }}</dd></div><div><dt>{{ _('Port') }}</dt><dd>{{ i.endpoint.port }}</dd></div>
+            <div><dt>{{ _('Database') }}</dt><dd class="mono">{{ i.dbname }}</dd></div><div><dt>{{ _('User') }}</dt><dd class="mono">{{ i.user }}</dd></div>
+            {% if i.app_username %}<div><dt>{{ _('App user') }}</dt><dd class="mono">{{ i.app_username }}</dd></div>{% endif %}
+            <div><dt>{{ _('SSL') }}</dt><dd>require</dd></div>
+          </dl>
+        </div>
+        {% else %}<p class="muted fs-13 m-0">{{ _('The endpoint appears once the instance is available.') if i.transitional else _('This instance has no endpoint right now.') }}</p>{% endif %}
+      </section>
+      <section class="card" aria-labelledby="h-backups">
+        <h2 id="h-backups">{{ _('Backups') }}</h2>
+        <dl class="kv kv-grid">
+          <div><dt>{{ _('Retention') }}</dt><dd>{% trans count=i.backup_retention_period %}{{ count }} day{% pluralize %}{{ count }} days{% endtrans %}</dd></div>
+          <div><dt>{{ _('Latest restorable time') }}</dt><dd>{{ i.restorable|when if i.restorable else '—' }}</dd></div>
+        </dl>
+      </section>
+    </aside>
+  </div>
+</div>

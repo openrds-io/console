@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}{{ _('Control Plane') }}{% endblock %}
+{% block crumbs %}<span class="here">{{ _('Control Plane') }}</span>{% endblock %}
+{% block content %}
+<div class="stack gap-20">
+  <h1 class="page-title m-0">{{ _('Control Plane') }}</h1>
+  <div id="api-health" class="api-health-slot" hx-get="{{ url_for('console.api_health') }}" hx-trigger="load, every 30s" hx-swap="innerHTML"></div>
+  <section class="card" aria-labelledby="h-workers">
+    <h2 id="h-workers" class="m-0">{{ _('Background Workers') }}</h2>
+    <p class="help mt-4">{% if feature('scheduled-backups') %}{{ _('Workers carry out changes to databases, machines and buckets. One of them also runs the scheduled work: daily backups, status checks and metrics. Open a worker to see what it is running and what is waiting to run.') }}{% else %}{{ _('Workers carry out changes to databases, machines and buckets. One of them also runs the scheduled work: status checks and metrics. Open a worker to see what it is running and what is waiting to run.') }}{% endif %}</p>
+    <div id="workers" class="mt-12" hx-get="{{ url_for('console.api_workers') }}" hx-trigger="load, every 30s" hx-swap="innerHTML"></div>
+  </section>
+  <section class="card" aria-labelledby="h-lan-backups">
+    <h2 id="h-lan-backups" class="m-0">{{ _('Workstation backups') }}</h2>
+    <p class="help mt-4">{{ _('Each workstation that backs up to the LAN pool sends a copy of all its machines and databases every hour. The pool host keeps:') }}</p>
+    <dl class="kv kv-grid mt-12">
+      <div><dt>{{ _('Hourly copies') }}</dt><dd>{% trans n=lan.hourly %}The newest in each of the last {{ n }} hours{% endtrans %}</dd></div>
+      <div><dt>{{ _('Daily copies') }}</dt><dd>{% trans n=lan.daily %}The newest in each of the last {{ n }} days{% endtrans %}</dd></div>
+      <div><dt>{{ _('Monthly copies') }}</dt><dd>{% if lan.monthly %}{% trans n=lan.monthly %}The newest in each of the last {{ n }} months{% endtrans %}{% else %}{{ _('None') }}{% endif %}</dd></div>
+      <div><dt>{{ _('Removed machines') }}</dt><dd>{% trans n=lan.drop_after_days %}Their copies are deleted {{ n }} days after their last backup, while the workstation keeps backing up{% endtrans %}</dd></div>
+    </dl>
+    <p class="help mt-12">{{ _('The newest copy of each is always kept. What was deleted is under Activity, Workstation backups.') }}</p>
+  </section>
+</div>
+{% endblock %}

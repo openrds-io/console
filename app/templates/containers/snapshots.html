@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% from "macros.html" import polling %}
+{% block title %}{{ _('Machine snapshots') }}{% endblock %}
+{% block crumbs %}<a href="{{ url_for('containers.index') }}">{{ _('Compute') }}</a><span aria-hidden="true">/</span><span class="here">{{ _('Snapshots') }}</span>{% endblock %}
+{% block content %}
+{% from "macros.html" import service_tabs %}{{ service_tabs('compute', 'snapshots') }}
+<div class="mb-24"><h1 class="page-title">{{ _('Machine snapshots') }}</h1>
+  <p class="muted fs-15">{{ _('Snapshots outlive their machine. Open one to restore it to a new machine.') }}</p></div>
+{% if error %}<p class="alert" role="alert">{% trans %}Couldn't load snapshots: {{ error }}{% endtrans %}</p>
+{% else %}
+<section id="snap-list" class="card" {{ polling(url_for('containers.snapshots'), "#snap-list", poll) }}><div class="tbl-wrap"><table>
+  <thead><tr><th scope="col">{{ _('Snapshot') }}</th>{% if show_team %}<th scope="col">{{ _('Team') }}</th>{% endif %}<th scope="col">{{ _('Machine') }}</th><th scope="col">{{ _('Image') }}</th><th scope="col">{{ _('Size') }}</th><th scope="col">{{ _('Created') }}</th><th scope="col">{{ _('Status') }}</th></tr></thead>
+  <tbody>{% with show_source = true %}{% include "containers/snapshot_rows.html" %}{% endwith %}</tbody></table></div></section>
+{% endif %}
+{% endblock %}

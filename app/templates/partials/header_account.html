@@ -1,0 +1,10 @@
+{# Who is logged in, as user:team and (admin) for an administrator: "denis:denis (admin)". The team is the one
+   chosen in the header, else their own. It opens a menu with Log out. Or a Log in button. In every page header. #}
+{% if current_user %}{% set team = chosen_team or default_team %}{% set who %}{{ current_user }}{% if team %}:{{ team }}{% endif %}{% if is_admin %} ({{ _('admin') }}){% endif %}{% endset %}<details class="tools account">
+      <summary class="navlink" title="{{ who }}"><span class="account-name">{{ who }}</span><span class="sr-only"> {{ _('Account menu') }}</span></summary>
+      <ul class="tools-menu">
+        <li class="small muted p-8-12">{% trans %}Logged in as {{ current_user }}{% endtrans %}</li>
+        <li><a href="{{ url_for('users.account') }}">{{ _('My account') }}</a></li>
+        <li><form method="post" action="{{ url_for('auth.logout') }}"><button type="submit" class="linkish">{{ _('Log out') }}</button></form></li>
+      </ul>
+    </details>{% elif require_logins and request.endpoint != 'auth.login' %}<a class="btn" href="{{ url_for('auth.login', next=request.path if request.path != '/' else None) }}">{{ _('Log in') }}</a>{% endif %}

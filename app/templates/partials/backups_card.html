@@ -1,0 +1,29 @@
+{% from "macros.html" import empty_row, status %}
+{# A database's backups into Object Storage: the list, Back up now, and the Daily backup setting (machines have
+   snapshots instead). Needs: kind ("databases"), name, backups, daily (bool), daily_hour (UTC or None), daily_days,
+   can_backup, backup_error. #}
+{% from "macros.html" import hour_select %}
+<details id="bdetails" class="card mcard" {{ 'open' if backups or backup_error }}>
+  <summary><h2 id="h-backups" class="m-0">{{ _('Backups') }}</h2><span class="small muted">{{ backups|length }}</span>
+    <a class="small ml-auto" href="{{ url_for('backups.database_backups') }}">{{ _('All backups') }}</a></summary>
+  {% if backup_error %}<p class="alert m-0 mt-12" role="alert">{{ backup_error }}</p>{% endif %}
+  <div class="tbl-wrap mt-12"><table>
+    <thead><tr><th scope="col">{{ _('Backup') }}</th><th scope="col">{{ _('Made') }}</th><th scope="col">{{ _('Size') }}</th><th scope="col">{{ _('Created') }}</th><th scope="col">{{ _('Status') }}</th></tr></thead>
+    <tbody>{% for b in backups[:10] %}<tr>
+      <td><a class="mono fs-13" href="{{ url_for('backups.detail', bid=b.id) }}">{{ b.id }}</a></td>
+      <td>{{ b.made }}</td>
+      <td>{{ b.size_bytes|filesizeformat(true) if b.size_bytes is not none else '—' }}</td>
+      <td class="muted">{{ b.created|when if b.created else '—' }}</td>
+      <td>{{ status(b.dot, b.status_label) }}</td>
+    </tr>{% else %}{% call empty_row(5) %}{{ _('No backups yet.') }}{% endcall %}{% endfor %}</tbody>
+  </table></div>
+  <div class="row gap-12 mt-12 items-end flex-wrap">
+    <form method="post" action="{{ url_for('backups.back_up_now', kind=kind, name=name) }}"><button type="submit" class="btn" {{ 'disabled' if not can_backup }}>{{ _('Back up now') }}</button></form>
+    {% if feature('scheduled-backups') %}<form method="post" action="{{ url_for('backups.daily_backup', kind=kind, name=name) }}" class="row gap-8 items-end flex-wrap">
+      <label class="check m-0 mb-12"><input type="checkbox" name="daily_backup" value="1" {{ 'checked' if daily }}><span>{{ _('Daily backup at') }}</span></label>
+      {{ hour_select("hour_utc", daily_hour, "d-hour-" ~ name) }}
+      <button type="submit" class="btn">{{ _('Save') }}</button>
+    </form>{% endif %}
+  </div>
+  <p class="help mt-12">{% if not feature('scheduled-backups') %}{{ _('Backups made with Back up now are kept until you delete them.') }}{% else %}{% trans count=daily_days %}Backups made with Back up now are kept until you delete them. Daily backups are kept for {{ count }} day; the newest is always kept.{% pluralize %}Backups made with Back up now are kept until you delete them. Daily backups are kept for {{ count }} days; the newest is always kept.{% endtrans %} {% if daily %}{% trans utc=daily_hour, hour='%02d'|format(daily_hour) %}Daily backup is on, at <span data-utc-hour="{{ utc }}">{{ hour }}:00 UTC</span>.{% endtrans %}{% else %}{{ _('Daily backup is off.') }}{% endif %}{% endif %}</p>
+</details>

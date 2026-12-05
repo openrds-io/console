@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block title %}{{ k.name }}{% endblock %}
+{% block crumbs %}<a href="{{ url_for('sshkeys.index') }}">{{ _('Secrets') }}</a><span aria-hidden="true">/</span><a href="{{ url_for('sshkeys.index') }}">{{ _('SSH keys') }}</a><span aria-hidden="true">/</span><span class="here">{{ k.name }}</span>{% endblock %}
+{% block content %}
+<div class="stack gap-20 maxw-960">
+  <div class="stack gap-8">
+    <div class="row"><h1 class="mono detail-title">{{ k.name }}</h1><span class="badge off">{{ k.algorithm_label }}</span></div>
+    {% if k.description %}<span class="muted fs-13">{{ k.description }}</span>{% endif %}
+  </div>
+
+  <section class="card" aria-labelledby="h-pub">
+    <h2 id="h-pub">{{ _('Public key') }}</h2>
+    <code class="keyblock">{{ k.public_key }}</code>
+    <div class="row gap-8 mt-12"><button type="button" class="btn" data-copy="{{ k.public_key }}">{{ _('Copy public key') }}</button></div>
+    <dl class="kv kv-grid mt-12">
+      <div><dt>{{ _('Fingerprint (SHA-256)') }}</dt><dd class="mono fs-13 break-all">{{ k.fingerprint }}</dd></div>
+      <div><dt>{{ _('Created') }}</dt><dd>{{ k.created_at|when }}</dd></div>
+      <div><dt>{{ _('Updated') }}</dt><dd>{{ k.updated_at|when }}</dd></div>
+    </dl>
+  </section>
+
+  <form class="card stack gap-12" method="post" action="{{ url_for('sshkeys.update', name=k.name) }}" aria-labelledby="h-edit">
+    <h2 id="h-edit" class="m-0">{{ _('Edit') }}</h2>
+    <div class="field">
+      <label for="e-desc">{{ _('Description') }}</label>
+      <input id="e-desc" class="input" name="description" maxlength="200" value="{{ form.description if form and form.description is defined else k.description }}" aria-invalid="{{ 'true' if errors.description else 'false' }}">
+      {% if errors.description %}<span class="help bad">{{ errors.description }}</span>{% endif %}
+    </div>
+    <div><button type="submit" class="btn btn-primary">{{ _('Save changes') }}</button></div>
+  </form>
+
+  <section class="card danger" aria-labelledby="h-del">
+    <h2 id="h-del">{{ _('Delete') }}</h2>
+    {% if errors.delete %}<p class="alert m-0 mb-12" role="alert">{{ errors.delete }}</p>{% endif %}
+    {% if confirm %}
+    <div class="confirm danger" role="alertdialog" aria-labelledby="d-title">
+      <h2 id="d-title">{% trans name=k.name %}Delete “{{ name }}”?{% endtrans %}</h2>
+      <p>{{ _('The public key is removed. Machines that already have it keep it, and any private key you saved is unaffected.') }}</p>
+      <form method="post" action="{{ url_for('sshkeys.delete', name=k.name) }}" class="row gap-8">
+        <button type="submit" class="btn btn-danger-solid">{{ _('Delete key pair') }}</button>
+        <a class="btn" href="{{ url_for('sshkeys.detail', name=k.name) }}">{{ _('Cancel') }}</a>
+      </form>
+    </div>
+    {% else %}<a class="btn btn-danger" href="{{ url_for('sshkeys.detail', name=k.name, confirm='delete') }}">{{ _('Delete key pair…') }}</a>{% endif %}
+  </section>
+</div>
+{% endblock %}

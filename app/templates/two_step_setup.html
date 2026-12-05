@@ -1,0 +1,51 @@
+{# At sign-in this is a front-door page; from My account (`account`) it is a console page. #}
+{% extends "base.html" if account else "front/base.html" %}
+{% block title %}{{ _('Set up two-factor authentication') }}{% endblock %}
+{% block crumbs %}<span class="here">{{ _('Sign in') }}</span>{% endblock %}
+{% block content %}
+{# Setting up a second step, at the first sign-in or from My account (`account` set): an authenticator app (kind
+   totp: a QR code and its key, then a code) or text messages (kind sms: a number, then the code we text). #}
+<div class="signin">
+<div class="card signin-card signin-wide stack gap-16">
+  <div class="stack gap-4 text-center"><h1 class="signin-title">{{ _('Set up two-factor authentication') }}</h1>
+  <p class="muted m-0">{% if two.totp_required %}{{ _('Administrators use an authenticator app. Add one to keep your administrator rights.') }}{% elif two.setup_methods == ['totp'] %}{{ _('Administrators use an authenticator app.') }}{% else %}{{ _('Required for password sign-in. Choose how you get your codes.') }}{% endif %}</p></div>
+  {% if 'sms' in two.setup_methods %}<div class="choice" role="group" aria-label="{{ _('Second step') }}">
+    <a href="{{ app_url or action }}" class="choice-opt{{ ' on' if kind == 'totp' }}" {{ 'aria-current=true' if kind == 'totp' }}><b>{{ _('Authenticator app') }}</b><span>{{ _('Codes from an app') }}</span></a>
+    <a href="{{ sms_url or action }}" class="choice-opt{{ ' on' if kind == 'sms' }}" {{ 'aria-current=true' if kind == 'sms' }}><b>{{ _('Text message') }}</b><span>{{ _('SMS to your phone') }}</span></a>
+  </div>{% endif %}
+  {% if error %}<p class="alert m-0" role="alert">{{ error }}</p>{% endif %}
+  {% if kind == 'totp' and secret %}
+  <div class="row gap-16 items-center nowrap-md">
+    <div class="qr">{{ qr }}</div>
+    <div class="stack gap-8 small">
+      <span><b>1.</b> {{ _("Scan this with your phone's authenticator app.") }}</span>
+      <span class="muted">{% trans %}New to this? Get <a href="https://support.google.com/accounts/answer/1066447" target="_blank" rel="noopener">Google Authenticator</a> or <a href="https://www.microsoft.com/security/mobile-authenticator-app" target="_blank" rel="noopener">Microsoft Authenticator</a>. Both are free. On an iPhone or Mac, the built-in Passwords app works too.{% endtrans %}</span>
+      <span class="muted">{{ _("Can't scan? Enter this key:") }}</span>
+      <div class="row gap-8 nowrap"><code class="key mono">{{ secret.secret_grouped }}</code><button type="button" class="btn btn-sm" data-copy="{{ secret.secret }}">{{ _('Copy') }}</button></div>
+    </div>
+  </div>
+  <p class="info m-0">{% trans %}<b>Using 1Password?</b> Click 1Password in your browser toolbar, pick your {{ product }} login, then ⋯ › Scan 2FA QR code. It fills the code below, and at every sign-in after this.{% endtrans %}</p>
+  <form method="post" action="{{ action }}" class="stack gap-12">
+    <div class="field"><label for="t-code"><b>2.</b> {{ _('Enter the 6-digit code it shows') }}</label>
+      <input id="t-code" class="input otp" name="code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9 ]*" maxlength="7" placeholder="000000" required></div>
+    {% if not account %}<label class="check m-0"><input type="checkbox" name="trust" value="1"><span>{{ _('Trust this browser for 30 days') }}</span></label>{% endif %}
+    <button type="submit" class="btn btn-ink btn-lg btn-block">{{ _('Turn on two-factor authentication') }}</button>
+  </form>
+  {% elif kind == 'sms' %}
+  <form method="post" action="{{ action }}" class="stack gap-8">
+    <input type="hidden" name="action" value="send">
+    <label for="p-phone"><b>1.</b> {{ _('Mobile number, with + and the country code') }}</label>
+    <div class="row gap-8 nowrap"><input id="p-phone" class="input input-lg grow" type="tel" name="phone" value="{{ phone }}" autocomplete="tel" placeholder="+1 555 010 4821" required {{ 'autofocus' if not sent }}>
+    <button type="submit" class="btn btn-lg">{{ _('Text it again') if sent else _('Send code') }}</button></div>
+  </form>
+  {% if sent %}<form method="post" action="{{ action }}" class="stack gap-12">
+    <div class="field"><label for="p-code"><b>2.</b> {% if sent.phone_last4 %}{% trans digits=sent.phone_last4 %}Enter the 6-digit code we texted to the number ending {{ digits }}{% endtrans %}{% else %}{{ _('Enter the 6-digit code we texted you') }}{% endif %}</label>
+      <input id="p-code" class="input otp" name="code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9 ]*" maxlength="7" placeholder="000000" required autofocus></div>
+    {% if not account %}<label class="check m-0"><input type="checkbox" name="trust" value="1"><span>{{ _('Trust this browser for 30 days') }}</span></label>{% endif %}
+    <button type="submit" class="btn btn-ink btn-lg btn-block">{{ _('Turn on two-factor authentication') }}</button>
+  </form>{% endif %}
+  {% endif %}
+  <p class="small muted m-0">{{ _("Next you'll get recovery codes: each works once, for when you lose your phone.") }}</p>
+</div>
+</div>
+{% endblock %}

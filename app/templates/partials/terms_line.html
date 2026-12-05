@@ -1,0 +1,2 @@
+{# "By continuing you agree…", under the sign-in steps: the terms are the website's page when there is one (SITE_URL). #}
+{% if site_url %}{% trans url=site_url ~ '/terms.html' %}By continuing you agree to the {{ product }} <a href="{{ url }}">terms of use</a>.{% endtrans %}{% else %}{% trans %}By continuing you agree to the {{ product }} terms of use.{% endtrans %}{% endif %}

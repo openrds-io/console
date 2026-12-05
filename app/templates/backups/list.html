@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% from "macros.html" import empty_row, polling, status %}
+{% block title %}{{ title }}{% endblock %}
+{% block crumbs %}<a href="{{ url_for('console.databases') }}">{{ _('Database') }}</a><span aria-hidden="true">/</span><span class="here">{{ _('Backups') }}</span>{% endblock %}
+{% block content %}
+{% from "macros.html" import service_tabs %}{{ service_tabs(service, 'backups') }}
+<div id="bk-list" {{ polling(request.path, "#bk-list", poll) }}>
+<div class="mb-24"><h1 class="page-title">{{ title }}</h1>
+  <p class="muted fs-15">{% if feature('scheduled-backups') %}{{ _('Kept in Object Storage until the database is deleted: backups made with Back up now until you delete them, daily backups for a few days (the newest is always kept). Open one to restore it into a new database.') }}{% else %}{{ _('Kept in Object Storage until you delete them. Open one to restore it into a new database.') }}{% endif %}</p></div>
+<section class="card" aria-label="{{ title }}">
+  {% if api_error %}<p class="alert m-0" role="alert">{% trans %}Couldn't load backups: {{ api_error }}{% endtrans %}</p>
+  {% else %}<div class="tbl-wrap"><table>
+  <thead><tr><th scope="col">{{ _('Backup') }}</th>{% if show_team %}<th scope="col">{{ _('Team') }}</th>{% endif %}<th scope="col">{{ _('Database') }}</th><th scope="col">{{ _('Made') }}</th><th scope="col">{{ _('Size') }}</th><th scope="col">{{ _('Created') }}</th><th scope="col">{{ _('Status') }}</th></tr></thead>
+  <tbody>{% for b in rows %}<tr>
+    <td><a class="mono fs-13 fw-500" href="{{ url_for('backups.detail', bid=b.id) }}">{{ b.id }}</a></td>{% if show_team %}<td class="mono fs-13">{{ b.team or '—' }}</td>{% endif %}
+    <td class="mono fs-13">{{ b.source_identifier }}</td>
+    <td>{{ b.made }}</td>
+    <td>{{ b.size_bytes|filesizeformat(true) if b.size_bytes is not none else '—' }}</td>
+    <td class="muted">{{ b.created|when if b.created else '—' }}</td>
+    <td>{{ status(b.dot, b.status_label) }}</td>
+  </tr>{% else %}{% call empty_row(6 + (1 if show_team else 0)) %}{% if feature('scheduled-backups') %}{{ _("No backups yet. Use Back up now on a PostgreSQL database's page, or turn on its daily backup.") }}{% else %}{{ _("No backups yet. Use Back up now on a PostgreSQL database's page.") }}{% endif %}{% endcall %}{% endfor %}</tbody>
+  </table></div>{% endif %}
+</section>
+</div>
+{% endblock %}

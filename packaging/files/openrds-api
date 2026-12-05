@@ -1,0 +1,9 @@
+#!/bin/sh
+# openrds-api's own commands (db current, db upgrade, hash-token, geoip update, ...),
+# with this server's config, run as the openrds user so the files they make are its own.
+export OPENRDS_CONFIG="${OPENRDS_CONFIG:-/etc/openrds/openrds.yaml}"
+if [ "$(id -u)" = 0 ]; then
+  cd /var/lib/openrds 2>/dev/null || cd /
+  exec runuser -u openrds -- /opt/openrds/venv/bin/openrds-api "$@"
+fi
+exec /opt/openrds/venv/bin/openrds-api "$@"

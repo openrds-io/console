@@ -1,0 +1,12 @@
+#!/bin/sh
+set -e
+systemctl daemon-reload >/dev/null 2>&1 || true
+if [ "$1" = purge ]; then
+  # Settings, tokens, certificates and the metadata database. Incus, the ZFS pool and the
+  # database containers in it stay: they hold users' data. The user stays, as Debian advises.
+  rm -rf /etc/openrds /var/lib/openrds /var/lib/openrds-ui
+  rm -f /etc/nginx/conf.d/openrds.conf
+  if [ -d /etc/nginx/conf.d ] && command -v nginx >/dev/null; then
+    systemctl reload nginx >/dev/null 2>&1 || true
+  fi
+fi

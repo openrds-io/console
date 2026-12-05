@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% from "macros.html" import empty_row, page_header %}
+{% block title %}{{ _('SSH keys') }}{% endblock %}
+{% block crumbs %}<a href="{{ url_for('sshkeys.index') }}">{{ _('Secrets') }}</a><span aria-hidden="true">/</span><span class="here">{{ _('SSH keys') }}</span>{% endblock %}
+{% block content %}
+{% from "macros.html" import service_tabs %}{{ service_tabs('secrets', 'ssh-keys') }}
+{% set sub %}{{ _('Public keys for your machines. Private keys are never stored.') }}{% endset %}
+{% call page_header(_("SSH key pairs"), sub) %}
+  <a class="btn btn-primary" href="{{ url_for('sshkeys.new') }}">{{ _('Create key pair') }}</a>
+{% endcall %}
+{% if api_error %}<p class="alert" role="alert">{{ api_error }}</p>{% endif %}
+<section class="card"><div class="tbl-wrap"><table class="minw-720">
+  <thead><tr><th scope="col">{{ _('Name') }}</th>{% if show_team %}<th scope="col">{{ _('Team') }}</th>{% endif %}<th scope="col">{{ _('Type') }}</th><th scope="col">{{ _('Fingerprint') }}</th><th scope="col">{{ _('Created') }}</th></tr></thead>
+  <tbody>{% for k in rows %}<tr>
+    <td><a class="fw-600" href="{{ url_for('sshkeys.detail', name=k.name) }}">{{ k.name }}</a>{% if k.description %}<div class="small muted">{{ k.description }}</div>{% endif %}</td>{% if show_team %}<td class="mono fs-13">{{ k.team or '—' }}</td>{% endif %}
+    <td>{{ k.algorithm_label }}</td>
+    <td class="mono fs-13">{{ k.fingerprint }}</td>
+    <td class="muted">{{ k.created_at|when }}</td>
+  </tr>{% else %}{% call empty_row(4 + (1 if show_team else 0)) %}{{ _('No key pairs yet.') }}{% endcall %}{% endfor %}</tbody>
+</table></div></section>
+{% endblock %}

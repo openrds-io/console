@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block title %}{{ s.id }}{% endblock %}
+{% block crumbs %}<a href="{{ url_for('console.databases') }}">{{ _('Database') }}</a><span aria-hidden="true">/</span><a href="{{ url_for('console.snapshots_page') }}">{{ _('Snapshots') }}</a><span aria-hidden="true">/</span><span class="here mono">{{ s.id }}</span>{% endblock %}
+{% block content %}
+<div class="stack gap-20" {% if s.transitional %}hx-get="{{ url_for('console.snapshot_detail', sid=s.id) }}" hx-select="main > div" hx-target="this" hx-trigger="every 5s" hx-swap="outerHTML"{% endif %}>
+  <div class="stack gap-8">
+    <div class="row"><h1 class="mono detail-title">{{ s.id }}</h1><span class="badge {{ s.badge }}">{{ s.status_label }}</span></div>
+    <span class="muted fs-13">{% if s.automated %}{% trans source=s.source %}Automated snapshot of <span class="mono">{{ source }}</span>{% endtrans %}{% else %}{% trans source=s.source %}Manual snapshot of <span class="mono">{{ source }}</span>{% endtrans %}{% endif %} · {{ s.engine_label }} · {{ s.allocated_storage }} GiB · {{ s.location }}</span>
+    {% if error %}<p class="alert m-0 mt-4" role="alert">{{ error }}</p>{% endif %}
+  </div>
+
+  {% if confirm %}
+  <div class="confirm danger" role="alertdialog" aria-labelledby="del-title">
+    <h2 id="del-title">{% trans id=s.id %}Delete snapshot {{ id }}?{% endtrans %}</h2>
+    <p>{{ _("It can't be restored afterwards. Instances already restored from it aren't affected.") }}</p>
+    <form method="post" action="{{ url_for('console.snapshot_delete', sid=s.id) }}" class="row gap-8">
+      <button type="submit" class="btn btn-danger-solid">{{ _('Delete snapshot') }}</button>
+      <a class="btn" href="{{ url_for('console.snapshot_detail', sid=s.id) }}">{{ _('Cancel') }}</a>
+    </form>
+  </div>
+  {% endif %}
+
+  <div class="row items-start gap-20">
+    <section class="card flex-999-1-560 minw-0" aria-labelledby="h-snap">
+      <h2 id="h-snap">{{ _('Details') }}</h2>
+      <dl class="kv kv-grid">
+        <div><dt>{{ _('Source instance') }}</dt><dd class="mono">{{ s.source }}</dd></div>
+        <div><dt>{{ _('Type') }}</dt><dd>{{ _('Automated') if s.automated else _('Manual') }}</dd></div>
+        <div><dt>{{ _('Created') }}</dt><dd>{{ s.created|when if s.created else '—' }}</dd></div>
+        <div><dt>{{ _('Instance class') }}</dt><dd class="mono">{{ s.instance_template.db_instance_class if s.instance_template else '—' }}</dd></div>
+        <div><dt>{{ _('Master user') }}</dt><dd class="mono">{{ s.master_username }}</dd></div>
+        <div><dt>{{ _('Resource') }}</dt><dd class="mono">{{ s.provider_resource_id or '—' }}</dd></div>
+      </dl>
+      <div class="mt-12">{% if s.transitional %}<span class="btn btn-danger disabled" aria-disabled="true">{{ _('Delete…') }}</span>
+        {% elif s.status == 'failed' %}{# nothing to restore, so no warning: it only removes the record #}
+        <form method="post" action="{{ url_for('console.snapshot_delete', sid=s.id) }}"><button type="submit" class="btn btn-danger">{{ _('Delete') }}</button>
+          <span class="small muted ml-8">{{ _('It never finished, so this only removes it from the list.') }}</span></form>
+        {% else %}<a class="btn btn-danger" href="{{ url_for('console.snapshot_detail', sid=s.id, confirm='delete') }}">{{ _('Delete…') }}</a>{% endif %}</div>
+    </section>
+    <form class="card stack flex-1-1-320 minw-0 gap-12" method="post" action="{{ url_for('console.snapshot_restore', sid=s.id) }}" aria-labelledby="h-restore">
+      <h2 id="h-restore" class="m-0">{{ _('Restore to a new instance') }}</h2>
+      <p class="small muted m-0">{{ _('Same location, class and master user as the snapshot. The master password is the one the source had when the snapshot was taken.') }}</p>
+      <div class="field"><label for="r-name">{{ _('New instance name') }}</label>
+        <input id="r-name" class="input mono" name="name" value="{{ form.name or restore_default }}" required autocomplete="off"></div>
+      <label class="check"><input type="checkbox" name="public_access" value="1" {{ 'checked' if form.public_access or (not form and s.instance_template and s.instance_template.publicly_accessible) }}><span title="{{ _("Clients outside the private database network can connect, at the host's address. In most installs that's your LAN; it's the internet only if the host's address is public.") }}">{{ _('LAN access') }}</span></label>
+      <button type="submit" class="btn btn-primary" {{ 'disabled' if s.status != 'available' }}>{{ _('Restore') }}</button>
+    </form>
+  </div>
+</div>
+{% endblock %}

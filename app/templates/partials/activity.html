@@ -1,0 +1,15 @@
+<ol class="activity" aria-live="polite">
+{% for a in entries %}
+  <li{% if not a.ok %} class="bad"{% endif %}>
+    <span class="dot" role="img" aria-label="{{ _('Succeeded') if a.ok else _('Failed') }}"></span>
+    <div class="flex-1 minw-0">
+      <div class="what">{% if a.href %}<a href="{{ a.href }}">{{ a.text }}</a>{% else %}{{ a.text }}{% endif %}</div>
+      {% if not a.ok and a.detail %}<div class="small err">{{ a.detail }}</div>{% endif %}
+      <div class="small muted">{{ a.kind_label }}{% if a.actor %} · {{ a.actor }}{% endif %}</div>
+    </div>
+    <span class="small muted flex-none">{{ a.at|ago if a.at else '' }}</span>
+  </li>
+{% else %}
+  <li class="muted small">{{ _('Nothing yet. Changes you make, like creating a machine, show up in this list.') }}</li>
+{% endfor %}
+</ol>

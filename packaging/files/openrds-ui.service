@@ -1,0 +1,28 @@
+[Unit]
+Description=OpenRDS web console
+Documentation=https://github.com/openrds-io/console
+After=network-online.target openrds-api.service
+Wants=network-online.target
+
+[Service]
+User=openrds
+Group=openrds
+WorkingDirectory=/opt/openrds/ui
+# OPENRDS_ENDPOINT, OPENRDS_TOKEN (the console's), SECRET_KEY, BEHIND_PROXY: written by openrds-setup.
+EnvironmentFile=/etc/openrds/ui.env
+Environment=OPENRDS_UI_DATA=/var/lib/openrds-ui
+# Threads, not processes, carry the load: every open terminal and every page that
+# updates itself holds one for as long as it is open.
+ExecStart=/opt/openrds/venv/bin/gunicorn --workers 2 --threads 50 \
+    --bind 127.0.0.1:5003 --access-logfile - wsgi:app
+Restart=on-failure
+RestartSec=2
+StateDirectory=openrds-ui
+StateDirectoryMode=0700
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
+ProtectHome=true
+
+[Install]
+WantedBy=multi-user.target

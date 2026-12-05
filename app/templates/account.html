@@ -1,0 +1,100 @@
+{% extends "base.html" %}
+{% from "macros.html" import status %}
+{% block title %}{{ _('My account') }}{% endblock %}
+{% block crumbs %}<span class="here">{{ _('My account') }}</span>{% endblock %}
+{% block content %}
+<h1 class="page-title">{{ _('My account') }}</h1>
+<p class="page-sub">{% trans %}Logged in as {{ me }}.{% endtrans %}{% if user.email and feature('email-logins') %} {% trans email=user.email %}You sign in as {{ email }}.{% endtrans %}{% endif %}</p>
+{% if errors.page %}<p class="alert" role="alert">{{ errors.page }}</p>{% endif %}
+{% if notice %}<p class="notice" role="status">{{ notice }}</p>{% endif %}
+{% set ts = user.two_step or {} %}
+{% if my_teams %}<section class="card stack gap-8 maxw-760 mb-24" aria-labelledby="h-teams">
+  <h2 id="h-teams" class="m-0">{{ _('Your teams') }}</h2>
+  <p class="small muted m-0">{{ _('You see and manage what these teams own. Your own team has just you in it.') }}</p>
+  <div class="row gap-8">{% for t in my_teams %}<span class="pill mono">{{ t }}</span>{% endfor %}</div>
+</section>{% endif %}
+{% if feature('two-factor') %}<section class="card stack gap-12 maxw-760 mb-24" aria-labelledby="h-2fa">
+  <h2 id="h-2fa" class="m-0">{{ _('Two-factor authentication') }}</h2>
+  <p class="help m-0">{{ _('A password sign-in asks for a code too: from an authenticator app, a text message, or one of your recovery codes.') }}</p>
+  {% if errors.two_step %}<p class="alert m-0" role="alert">{{ errors.two_step }}</p>{% endif %}
+  <div class="tbl-wrap"><table><tbody>
+    <tr><th scope="row">{{ _('Authenticator app') }}</th>
+      <td>{% if ts.totp %}{{ status('var(--ok)', _('On')) }}{% else %}<span class="muted">{{ _('Not set up') }}</span>{% endif %}</td>
+      <td class="text-right nowrap"><a class="btn" href="{{ url_for('users.account_totp') }}">{{ _('Replace') if ts.totp else _('Set up') }}</a>
+        {% if ts.totp %}<form method="post" action="{{ url_for('users.account_remove', method='totp') }}" class="inline"><button type="submit" class="btn btn-danger">{{ _('Remove') }}</button></form>{% endif %}</td></tr>
+    {% if user.role != 'admin' %}<tr><th scope="row">{{ _('Text message') }}</th>
+      <td>{% if ts.sms %}{{ status('var(--ok)', _('On')) }} <span class="small muted">{% trans digits=ts.phone_last4 %}number ending {{ digits }}{% endtrans %}</span>{% else %}<span class="muted">{{ _('Not set up') }}</span>{% endif %}</td>
+      <td class="text-right nowrap"><a class="btn" href="{{ url_for('users.account_sms') }}">{{ _('Change number') if ts.sms else _('Set up') }}</a>
+        {% if ts.sms %}<form method="post" action="{{ url_for('users.account_remove', method='sms') }}" class="inline"><button type="submit" class="btn btn-danger">{{ _('Remove') }}</button></form>{% endif %}</td></tr>{% endif %}
+    <tr><th scope="row">{{ _('Recovery codes') }}</th><td class="muted">{{ _('Each works once, for a lost phone.') }}</td>
+      <td class="text-right nowrap">{% if ts.totp or ts.sms %}<form method="post" action="{{ url_for('users.account_recovery_codes') }}" class="inline"><button type="submit" class="btn">{{ _('Make new codes') }}</button></form>{% endif %}</td></tr>
+  </tbody></table></div>
+  {% if user.role == 'admin' and not ts.totp and user.has_password %}<p class="notice m-0">{{ _('Administrators use an authenticator app. Set one up to keep your administrator rights.') }}</p>{% endif %}
+</section>{% endif %}
+<form method="post" action="{{ url_for('users.account') }}" class="card stack gap-12 maxw-760" aria-labelledby="h-pw">
+  <h2 id="h-pw" class="m-0">{{ _('Change your password') }}</h2>
+  {% if done %}<p class="notice m-0" role="status">{{ _('Your password is changed.') }}</p>{% endif %}
+  <div class="field maxw-420">
+    <label for="a-cur">{{ _('Current password') }}</label>
+    <input id="a-cur" class="input" type="password" name="current_password" autocomplete="current-password" {{ 'required' if user.has_password }} aria-invalid="{{ 'true' if errors.current_password else 'false' }}">
+    {% if errors.current_password %}<span class="help bad">{{ errors.current_password }}</span>{% endif %}
+  </div>
+  <div class="field maxw-420">
+    <label for="a-new">{{ _('New password') }}</label>
+    <input id="a-new" class="input" type="password" name="new_password" autocomplete="new-password" required minlength="8" aria-invalid="{{ 'true' if errors.new_password else 'false' }}">
+    <span class="help{{ ' bad' if errors.new_password }}">{{ errors.new_password or _('8–128 characters.') }}</span>
+  </div>
+  <div class="field maxw-420">
+    <label for="a-new2">{{ _('Repeat it') }}</label>
+    <input id="a-new2" class="input" type="password" name="new_password2" autocomplete="new-password" required minlength="8">
+  </div>
+  <div><button type="submit" class="btn btn-primary">{{ _('Change password') }}</button></div>
+</form>
+{% if feature('personal-tokens') %}<section class="card mt-24 stack gap-12" aria-labelledby="h-tokens">
+  <h2 id="h-tokens" class="m-0">{{ _('Personal tokens') }}</h2>
+  <p class="help m-0">{% trans %}For the openrds CLI and scripts: set one as <code class="mono">OPENRDS_TOKEN</code>. A token acts as you, with your role, until it expires or you revoke it.{% endtrans %}</p>
+  {% if config.OPENRDS_DOCS_URL %}<p class="help m-0">{{ _('Browse the API, and try it with a token:') }} <a href="{{ config.OPENRDS_DOCS_URL }}" target="_blank" rel="noopener">{{ _('API docs') }}</a></p>{% endif %}
+  {% if new_token %}<div class="notice stack gap-8" role="alert">
+    <p class="m-0"><b>{% trans name=new_token.token_name %}Token “{{ name }}” created. Copy it now.{% endtrans %}</b> {{ _("This is the only time it is shown; it isn't stored and can't be recovered.") }}</p>
+    <label for="t-new" class="sr-only">{{ _('Token') }}</label>
+    <input id="t-new" class="input mono fs-13" value="{{ new_token.token }}" readonly>
+    <div><button type="button" class="btn" data-copy="{{ new_token.token }}">{{ _('Copy') }}</button></div>
+  </div>{% endif %}
+  {% if confirm %}<div class="confirm danger" role="alertdialog" aria-labelledby="t-confirm">
+    <h3 id="t-confirm" class="m-0">{% trans name=confirm.token_name %}Revoke token “{{ name }}”?{% endtrans %}</h3>
+    <p>{{ _("Scripts using it stop working at once. This can't be undone.") }}</p>
+    <form method="post" action="{{ url_for('users.account_revoke', token_id=confirm.token_id) }}" class="row gap-8">
+      <button type="submit" class="btn btn-danger-solid">{{ _('Revoke token') }}</button>
+      <a class="btn" href="{{ url_for('users.account') }}">{{ _('Cancel') }}</a>
+    </form>
+  </div>{% endif %}
+  {% if tokens %}<div class="tbl-wrap"><table>
+    <thead><tr><th scope="col">{{ _('Name') }}</th><th scope="col">{{ _('Created') }}</th><th scope="col">{{ _('Expires') }}</th><th scope="col">{{ _('Last used') }}</th><th scope="col"><span class="sr-only">{{ _('Actions') }}</span></th></tr></thead>
+    <tbody>{% for t in tokens %}<tr>
+      <td class="mono fs-13">{{ t.token_name }}</td>
+      <td class="muted">{{ t.created|when }}</td>
+      <td>{% if t.expired %}{{ status('#6B7280', _('Expired')) }}{% else %}{{ t.expires|date }}{% endif %}</td>
+      <td class="muted">{{ t.last|when if t.last else _('Never') }}</td>
+      <td class="text-right nowrap"><a class="btn btn-danger" href="{{ url_for('users.account', revoke=t.token_id) }}">{{ _('Revoke…') }}</a></td>
+    </tr>{% endfor %}</tbody>
+  </table></div>{% elif not api_error %}<p class="muted m-0">{{ _('No tokens yet.') }}</p>{% endif %}
+  <form method="post" action="{{ url_for('users.account_tokens') }}" class="row gap-8 flex-wrap items-end">
+    <div class="field">
+      <label for="t-name">{{ _('New token name') }}</label>
+      <input id="t-name" class="input" name="token_name" value="{{ token_form.token_name or '' }}" maxlength="64" required placeholder="{{ _('laptop') }}" aria-invalid="{{ 'true' if errors.token_name else 'false' }}">
+      {% if errors.token_name %}<span class="help bad">{{ errors.token_name }}</span>{% endif %}
+    </div>
+    <div class="field">
+      <label for="t-days">{{ _('Expires after') }}</label>
+      <select id="t-days" class="input w-auto" name="days">{% for d in token_days %}<option value="{{ d }}" {{ 'selected' if (token_form.days or '90')|int == d }}>{% trans count=d %}{{ count }} day{% pluralize %}{{ count }} days{% endtrans %}</option>{% endfor %}</select>
+    </div>
+    <div class="field"><button type="submit" class="btn btn-primary">{{ _('Create token') }}</button></div>
+  </form>
+</section>{% endif %}
+<section class="card mt-24" aria-labelledby="h-logins">
+  <h2 id="h-logins" class="m-0 mb-12">{{ _('Your recent logins') }}</h2>
+  {% if api_error %}<p class="alert" role="alert">{% trans %}Couldn't load your logins: {{ api_error }}{% endtrans %}</p>{% endif %}
+  {% set show_user = false %}{% include "partials/login_rows.html" %}
+  <p class="help mt-12">{{ _("If a sign-in here wasn't you, change your password and tell an admin.") }}</p>
+</section>
+{% endblock %}

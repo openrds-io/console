@@ -1,0 +1,38 @@
+{# The Metrics card body. One series per chart, one y-axis each; hover a point for its value.
+   `metrics_endpoint` is the view that serves it (a database instance's unless set). #}
+<div class="row mctl justify-end mb-12">
+  <div class="row gap-12">
+  <span class="refresh" data-countdown="{{ refresh }}" role="timer" aria-live="off" title="{% trans %}Refreshes every {{ refresh }} seconds{% endtrans %}">
+    <svg viewBox="0 0 20 20" aria-hidden="true" style="--refresh:{{ refresh }}s"><circle class="rtrack" cx="10" cy="10" r="8"/><circle class="rprog" cx="10" cy="10" r="8"/></svg>
+    <span class="rnum">{{ refresh }}</span><span class="sr-only"> {{ _('seconds until the charts refresh') }}</span></span>
+  <nav class="seg" aria-label="{{ _('Period') }}">{% for p in periods %}<a href="#" hx-get="{{ url_for(metrics_endpoint or 'console.instance_metrics', name=name, period=p) }}" hx-target="#metrics" hx-swap="innerHTML" {{ 'aria-current=true' if p == period }}>{{ p }}</a>{% endfor %}</nav>
+  </div>
+</div>
+<div hx-get="{{ url_for(metrics_endpoint or 'console.instance_metrics', name=name, period=period) }}" hx-trigger="every {{ refresh }}s [!document.getElementById('mdetails') || document.getElementById('mdetails').open]" hx-target="#metrics" hx-swap="innerHTML"></div>
+{% if error %}<p class="alert m-0" role="alert">{% trans %}Couldn't load metrics: {{ error }}{% endtrans %}</p>
+{% elif not tiles %}<p class="small muted m-0">{{ _("No samples yet. openrds-api samples every 5 seconds while it's available; the first points appear within 10 seconds.") }}</p>
+{% else %}
+<div class="mtiles">{% for t in tiles %}
+  <figure class="mtile" aria-labelledby="mt-{{ t.metric }}">
+    <figcaption><span id="mt-{{ t.metric }}" class="small muted">{{ t.title }}</span>
+      <span><b class="mval">{{ t.latest }}</b>{% if t.note %} <span class="small muted">{{ t.note }}</span>{% endif %}</span></figcaption>
+    <div class="mplot">
+    <div class="myaxis" aria-hidden="true">{% for k in t.ticks %}<span style="top:{{ k.pct }}%">{{ k.label }}</span>{% endfor %}</div>
+    <svg viewBox="0 0 300 72" preserveAspectRatio="none" class="mchart" role="img" aria-label="{{ t.title }} over the last {{ period }}, now {{ t.latest }}, scale 0 to {{ t.top }}">
+      {% for k in t.ticks %}<line x1="0" y1="{{ k.y }}" x2="300" y2="{{ k.y }}" class="mgrid"/>{% endfor %}
+      <path d="{{ t.area }}" class="marea"/><path d="{{ t.line }}" class="mline" vector-effect="non-scaling-stroke"/>
+      {% for h in t.hits %}<g class="mhit"><rect x="{{ h.x }}" y="0" width="{{ h.w }}" height="72" data-t="{{ h.t }}" data-v="{{ h.value }}"><title>{{ h.label }}</title></rect>
+        <circle cx="{{ h.cx }}" cy="{{ h.cy }}" r="3" vector-effect="non-scaling-stroke"/></g>{% endfor %}
+    </svg>
+    <div class="maxis small muted"><span>−{{ period }}</span><span>{{ _('now') }}</span></div>
+    </div>
+  </figure>{% endfor %}
+</div>
+<details class="mt-12"><summary class="small">{{ _('View data') }}</summary>
+  <div class="tbl-wrap mt-12"><table>
+    <thead><tr><th scope="col">{{ _('Metric') }}</th><th scope="col">{{ _('Time') }}</th><th scope="col">{{ _('Value') }}</th></tr></thead>
+    <tbody>{% for t in tiles %}{% for r in t.rows[-5:] %}<tr><td>{{ t.title }}</td><td class="muted"><time datetime="{{ r[2] }}" data-local="hhmm">{{ r[0] }}</time></td><td class="mono">{{ r[1] }}</td></tr>{% endfor %}{% endfor %}</tbody>
+  </table></div>
+  <p class="small muted">{% trans %}Latest five points per metric; averaged every {{ step }} s.{% endtrans %}</p>
+</details>
+{% endif %}

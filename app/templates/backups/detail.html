@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% from "macros.html" import polling %}
+{% block title %}{{ b.id }}{% endblock %}
+{% block crumbs %}<a href="{{ url_for('console.databases') }}">{{ _('Database') }}</a><span aria-hidden="true">/</span><a href="{{ url_for('backups.database_backups') }}">{{ _('Backups') }}</a><span aria-hidden="true">/</span><span class="here mono">{{ b.id }}</span>{% endblock %}
+{% block content %}
+<div id="bk-detail" class="stack gap-20 maxw-960" {{ polling(url_for('backups.detail', bid=b.id), "#bk-detail", poll) }}>
+  <div class="row"><h1 class="mono detail-title">{{ b.id }}</h1><span class="badge {{ b.badge }}">{{ b.status_label }}</span></div>
+  {% if b.status == 'creating' %}<p class="notice" role="status">{% trans name=b.source_identifier %}Backing up {{ name }}. This page updates by itself.{% endtrans %}</p>
+  {% elif b.status == 'failed' %}<p class="alert" role="alert">{{ b.status_reason or _('This backup failed.') }}</p>{% endif %}
+  {% if errors.page %}<p class="alert" role="alert">{{ errors.page }}</p>{% endif %}
+
+  <section class="card" aria-labelledby="h-about">
+    <h2 id="h-about">{{ _('Backup') }}</h2>
+    <dl class="kv kv-grid mt-12">
+      <div><dt>{{ _('Database') }}</dt><dd class="mono">{{ b.source_identifier }}</dd></div>
+      <div><dt>{{ _('What') }}</dt><dd>{% trans db=b.source.db_name %}Database {{ db }} and its roles (pg_dump){% endtrans %}</dd></div>
+      <div><dt>{{ _('Engine') }}</dt><dd>PostgreSQL {{ b.source.engine_version }}</dd></div>
+      <div><dt>{{ _('Class when backed up') }}</dt><dd class="mono">{{ b.source.db_instance_class }} · {{ b.source.allocated_storage }} GiB</dd></div>
+      <div><dt>{{ _('Backup size') }}</dt><dd>{{ b.size_bytes|filesizeformat(true) if b.size_bytes is not none else '—' }}</dd></div>
+      <div><dt>{{ _('Created') }}</dt><dd>{{ b.created|when if b.created else '—' }}</dd></div>
+      <div><dt>{{ _('Made') }}</dt><dd>{% if b.daily %}{{ _('By the daily backup') }}{% else %}{{ _('With Back up now') }}{% endif %}</dd></div>
+    </dl>
+  </section>
+
+  {% if b.status == 'available' %}
+  <form method="post" action="{{ url_for('backups.restore', bid=b.id) }}" class="card stack gap-12" aria-labelledby="h-restore">
+    <h2 id="h-restore" class="m-0">{{ _('Restore into a new database') }}</h2>
+    <div class="field maxw-420">
+      <label for="r-name">{{ _('Name') }}</label>
+      <input id="r-name" class="input mono" name="name" value="{{ form.name or default_name }}" required autocomplete="off" aria-invalid="{{ 'true' if errors.name else 'false' }}">
+      {% if errors.name %}<span class="help bad">{{ errors.name }}</span>{% endif %}
+    </div>
+    <div class="field maxw-420">
+      <label for="r-pw">{{ _('Master password for the new database') }}</label>
+      <input id="r-pw" class="input" type="password" name="master_password" autocomplete="new-password" required minlength="8" aria-invalid="{{ 'true' if errors.master_password else 'false' }}">
+      <span class="help{{ ' bad' if errors.master_password }}">{% if errors.master_password %}{{ errors.master_password }}{% else %}{% trans user=b.source.master_username %}For {{ user }}. The backup brings back the data and the roles you made, not the old passwords of openrds's own users.{% endtrans %}{% endif %}</span>
+    </div>
+    <div class="field maxw-220">
+      <label for="r-storage">{{ _('Storage (GiB)') }}</label>
+      <input id="r-storage" class="input" type="number" name="storage" min="{{ b.source.allocated_storage }}" value="{{ form.storage or b.source.allocated_storage }}" aria-invalid="{{ 'true' if errors.storage else 'false' }}">
+      <span class="help{{ ' bad' if errors.storage }}">{% if errors.storage %}{{ errors.storage }}{% else %}{% trans gib=b.source.allocated_storage %}At least {{ gib }} GiB.{% endtrans %}{% endif %}</span>
+    </div>
+    <div><button type="submit" class="btn btn-primary">{{ _('Restore') }}</button></div>
+  </form>
+  {% endif %}
+
+  {% if b.status in ('available', 'failed') %}
+  <section class="card danger" aria-labelledby="h-del">
+    <h2 id="h-del">{{ _('Delete') }}</h2>
+    {% if errors.delete %}<p class="alert m-0 mb-12" role="alert">{{ errors.delete }}</p>{% endif %}
+    {% if confirm %}
+    <div class="confirm danger" role="alertdialog" aria-labelledby="d-title">
+      <h2 id="d-title">{% trans id=b.id %}Delete backup {{ id }}?{% endtrans %}</h2>
+      <p>{{ _("It's removed from Object Storage. This can't be undone.") }}</p>
+      <form method="post" action="{{ url_for('backups.delete', bid=b.id) }}" class="row gap-8">
+        <button type="submit" class="btn btn-danger-solid">{{ _('Delete backup') }}</button>
+        <a class="btn" href="{{ url_for('backups.detail', bid=b.id) }}">{{ _('Cancel') }}</a>
+      </form>
+    </div>
+    {% else %}<a class="btn btn-danger" href="{{ url_for('backups.detail', bid=b.id, confirm='delete') }}">{{ _('Delete backup…') }}</a>{% endif %}
+  </section>
+  {% endif %}
+</div>
+{% endblock %}

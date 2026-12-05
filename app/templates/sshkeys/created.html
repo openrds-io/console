@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}{{ _('Save your private key') }}{% endblock %}
+{% block crumbs %}<a href="{{ url_for('sshkeys.index') }}">{{ _('Secrets') }}</a><span aria-hidden="true">/</span><a href="{{ url_for('sshkeys.index') }}">{{ _('SSH keys') }}</a><span aria-hidden="true">/</span><span class="here">{{ k.name }}</span>{% endblock %}
+{% block content %}
+<h1 class="page-title">{% trans name=k.name %}Key pair “{{ name }}” created{% endtrans %}</h1>
+<p class="page-sub">{{ _('Fingerprint') }} <span class="mono fs-13">{{ k.fingerprint }}</span></p>
+<div class="stack maxw-760 gap-12">
+  <p class="notice" role="alert"><b>{{ _('Save the private key now.') }}</b> {{ _("This is the only time it is shown. It is not stored here and can't be recovered; if you lose it, create a new key pair.") }}</p>
+  <section class="card">
+    <h2>{{ _('Private key') }}</h2>
+    <label for="pk" class="sr-only">{{ _('Private key') }}</label>
+    <textarea id="pk" class="input mono fs-13 w-100pct minh-260" readonly>{{ private }}</textarea>
+    <div class="row gap-8 mt-12">
+      <button type="button" class="btn" data-copy="{{ private }}">{{ _('Copy') }}</button>
+      <a class="btn btn-primary" download="{{ k.name }}.pem" href="data:application/x-pem-file;charset=utf-8,{{ private|urlencode }}">{% trans name=k.name %}Download {{ name }}.pem{% endtrans %}</a>
+    </div>
+    <p class="small muted mt-12">{% trans name=k.name %}Then run <code class="mono">chmod 400 ~/.ssh/{{ name }}.pem</code> so SSH will accept it.{% endtrans %}</p>
+  </section>
+  <div class="row"><a class="btn" href="{{ continue_url or url_for('sshkeys.detail', name=k.name) }}">{{ continue_label or _("I've saved it, continue") }}</a></div>
+</div>
+{% endblock %}

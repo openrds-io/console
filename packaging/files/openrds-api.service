@@ -1,0 +1,27 @@
+[Unit]
+Description=OpenRDS API and worker
+Documentation=https://github.com/openrds-io/api
+After=network-online.target incus.service
+Wants=network-online.target
+
+[Service]
+User=openrds
+Group=openrds
+WorkingDirectory=/var/lib/openrds
+Environment=OPENRDS_CONFIG=/etc/openrds/openrds.yaml
+# The API under gunicorn and, in the same process, the job worker (settings: gunicorn.conf.py).
+# It reaches Incus over its socket, as a member of incus-admin (openrds-setup adds the
+# openrds user to that group).
+ExecStart=/opt/openrds/venv/bin/gunicorn --config /opt/openrds/api/gunicorn.conf.py \
+    --pythonpath /opt/openrds/api wsgi:app
+Restart=on-failure
+RestartSec=2
+StateDirectory=openrds
+StateDirectoryMode=0750
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
+ProtectHome=true
+
+[Install]
+WantedBy=multi-user.target

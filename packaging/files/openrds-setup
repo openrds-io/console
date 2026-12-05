@@ -1,0 +1,371 @@
+#!/bin/sh
+# First-time setup of an installed OpenRDS (safe to run again: it keeps what is already there):
+#   1. Incus from Zabbly (LTS) and ZFS, with a storage pool and the "databases" project, and the
+#      newest OpenRDS base image, that databases and machines start from (openrds-io/base-images,
+#      built weekly); run again, it moves to a newer one if there is one
+#   2. /etc/openrds: the API's settings, the console's and root's tokens; then Incus's S3 server,
+#      on this address's port 8555 (Object Storage buckets, and backups)
+#   3. a self-signed certificate and the nginx site, on ports 80 and 443
+#   4. the services, the weekly base image check (openrds-base-image.timer), and the first admin
+#
+#   openrds-setup --base-image   only move to the newest base image, if there is a newer one (what
+#                                openrds-base-image.timer runs every week)
+#
+# OpenRDS keeps its databases on ZFS, so it installs only on a physical machine or a full VM:
+# in a container (which can't load the ZFS kernel module), setup stops before installing anything.
+#
+# Settings (environment):
+#   PUBLIC_ADDRESS  the address users and databases are reached at (default: this host's
+#                   address on its default route; on a Lima VM, pass the lima0 address)
+#   ZFS_SOURCE      "incus" (default): a pool made from a sparse file at ZPOOL_FILE
+#                   (ZPOOL_SIZE, default 200G); or "<pool>/<dataset>" on an existing pool
+#   INCUS_REPO      default https://pkgs.zabbly.com/incus/lts-7.0
+#   SKIP_INCUS=1    leave Incus alone (it is already set up as above); the base image is still imported
+#   BASE_IMAGE_URL  where to get the base image (default: the newest openrds-io/base-images release, for
+#                   this host's architecture); a file:// URL works too. Its sha256 is read from the
+#                   same URL plus ".sha256". One given here is kept in /etc/openrds/base-image.env,
+#                   for the weekly check.
+set -eu
+
+SHARE=/usr/share/openrds
+CONF=/etc/openrds
+TLS=$CONF/tls
+SITE=/etc/nginx/conf.d/openrds.conf
+ZFS_SOURCE=${ZFS_SOURCE:-incus}
+ZPOOL_FILE=${ZPOOL_FILE:-/var/lib/openrds-zfs/zpool.img}
+ZPOOL_SIZE=${ZPOOL_SIZE:-200G}
+INCUS_REPO=${INCUS_REPO:-https://pkgs.zabbly.com/incus/lts-7.0}
+ARCH=$(dpkg --print-architecture)
+# openrds-api starts databases and Debian 13 machines from whatever this alias points at.
+BASE_IMAGE_ALIAS=openrds/debian13-base
+BASE_IMAGE_URL_GIVEN=${BASE_IMAGE_URL:-}
+BASE_IMAGE_URL=${BASE_IMAGE_URL:-https://github.com/openrds-io/base-images/releases/latest/download/openrds-debian13-base-$ARCH.tar.gz}
+# The fingerprint Zabbly publishes for pkgs.zabbly.com/key.asc (expires 2030-08-17).
+ZABBLY_KEY_FPR=4EFC590696CB15B87C73A3AD82CC8797C838DCFD
+# The incus client keeps its config in $HOME: root's, not whoever ran sudo.
+export HOME=/root DEBIAN_FRONTEND=noninteractive
+
+say() { echo "==> $*"; }
+
+# Before anything is installed: OpenRDS needs ZFS, which a container can't have.
+check_machine() {
+  if systemd-detect-virt -cq 2>/dev/null; then
+    cat >&2 <<MSG
+openrds-setup: this is a container ($(systemd-detect-virt -c)). OpenRDS keeps its databases on ZFS,
+and a container can't load the ZFS kernel module: it shares its host's kernel.
+Install OpenRDS on a physical machine or a full VM (for a test VM on an Incus host:
+incus launch images:debian/13 <name> --vm).
+MSG
+    exit 1
+  fi
+}
+
+setup_zfs() {
+  say "Debian contrib (for zfs-dkms), kernel headers and ZFS"
+  if ! grep -rhs '^[^#]*contrib' /etc/apt/sources.list /etc/apt/sources.list.d/ | grep -q . \
+     && ! grep -rqs '^Components:.*contrib' /etc/apt/sources.list.d/; then
+    cat > /etc/apt/sources.list.d/debian-contrib.sources <<SRC
+Types: deb
+URIs: http://deb.debian.org/debian
+Suites: trixie trixie-updates
+Components: contrib
+Signed-By: /usr/share/keyrings/debian-archive-keyring.gpg
+SRC
+  fi
+  apt-get update -q
+  apt-get install -y -q "linux-headers-$(uname -r)" "linux-headers-$ARCH"
+  echo "    (zfs-dkms builds the ZFS module for this kernel: several minutes)"
+  apt-get install -y -q zfs-dkms zfsutils-linux
+  modprobe zfs
+}
+
+setup_zfs_pool() {
+  if [ "${ZFS_SOURCE%/*}" != "$ZFS_SOURCE" ]; then
+    say "ZFS dataset $ZFS_SOURCE"
+    zpool list "${ZFS_SOURCE%%/*}" >/dev/null
+    zfs list "$ZFS_SOURCE" >/dev/null 2>&1 || zfs create -o mountpoint=none "$ZFS_SOURCE"
+  else
+    say "ZFS pool $ZFS_SOURCE ($ZPOOL_SIZE sparse file at $ZPOOL_FILE)"
+    if ! zpool list "$ZFS_SOURCE" >/dev/null 2>&1; then
+      mkdir -p "$(dirname "$ZPOOL_FILE")"
+      [ -e "$ZPOOL_FILE" ] || truncate -s "$ZPOOL_SIZE" "$ZPOOL_FILE"
+      zpool create -f -o ashift=12 -O compression=lz4 -O atime=off -O mountpoint=none \
+        "$ZFS_SOURCE" "$ZPOOL_FILE"
+    fi
+    # A file vdev is not imported again at boot by itself.
+    cat > /etc/systemd/system/openrds-zpool.service <<UNIT
+[Unit]
+Description=Import the OpenRDS file-backed ZFS pool
+Before=incus.service
+After=zfs-import.target local-fs.target
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/bin/sh -c 'zpool list $ZFS_SOURCE >/dev/null 2>&1 || zpool import -d $(dirname "$ZPOOL_FILE") $ZFS_SOURCE'
+[Install]
+WantedBy=multi-user.target incus.service
+UNIT
+    systemctl daemon-reload
+    systemctl enable openrds-zpool.service
+  fi
+}
+
+setup_incus() {
+  say "Incus from Zabbly ($INCUS_REPO)"
+  if [ ! -f /etc/apt/sources.list.d/zabbly-incus.sources ]; then
+    mkdir -p /etc/apt/keyrings
+    key=$(mktemp)
+    curl -fsSL https://pkgs.zabbly.com/key.asc -o "$key"
+    fpr=$(gpg --show-keys --with-colons "$key" | awk -F: '$1 == "fpr" { print $10; exit }')
+    if [ "$fpr" != "$ZABBLY_KEY_FPR" ]; then
+      rm -f "$key"
+      echo "openrds-setup: Zabbly's key is '$fpr', expected '$ZABBLY_KEY_FPR'; not trusting it" >&2
+      exit 1
+    fi
+    install -m 0644 "$key" /etc/apt/keyrings/zabbly.asc
+    rm -f "$key"
+    cat > /etc/apt/sources.list.d/zabbly-incus.sources <<SRC
+Enabled: yes
+Types: deb
+URIs: $INCUS_REPO
+Suites: trixie
+Components: main
+Architectures: $ARCH
+Signed-By: /etc/apt/keyrings/zabbly.asc
+SRC
+    apt-get update -q
+  fi
+  apt-get install -y -q incus
+
+  setup_zfs_pool
+
+  say "Incus: storage, network and the databases project"
+  # (The base image ships these disabled, so that only a host runs them; elsewhere they already are enabled.)
+  systemctl enable incus.socket incus-startup.service incus-lxcfs.service >/dev/null 2>&1 || true
+  systemctl enable --now incus.service
+  # Each piece on its own, so a run that stopped halfway carries on where it left off.
+  # (The same as /usr/share/openrds/incus-preseed.yaml, which a hand install can use.)
+  if ! incus storage show default >/dev/null 2>&1; then
+    incus storage create default zfs source="$ZFS_SOURCE"
+  fi
+  incus network show incusbr0 >/dev/null 2>&1 \
+    || incus network create incusbr0 ipv4.address=auto ipv6.address=none
+  incus project show databases >/dev/null 2>&1 \
+    || incus project create databases -c features.images=false -c features.profiles=true
+  # Both default profiles (the default project's, and the databases project's own) get a
+  # root disk and a network card.
+  for project in default databases; do
+    for dev in "root disk path=/ pool=default" "eth0 nic name=eth0 network=incusbr0"; do
+      # shellcheck disable=SC2086
+      set -- $dev
+      incus profile device get default "$1" type --project "$project" >/dev/null 2>&1 \
+        || incus profile device add default "$@" --project "$project"
+    done
+  done
+}
+
+# The newest base image, under $BASE_IMAGE_ALIAS. An image's Incus fingerprint is its tarball's sha256, so the
+# release's .sha256 (a few bytes) says whether there is anything new: the image itself (~1 GB) is downloaded only
+# when it is not here yet.
+import_base_image() {
+  current=$(incus image info "$BASE_IMAGE_ALIAS" 2>/dev/null | sed -n 's/^Fingerprint: //p')
+  dir=$(mktemp -d /var/tmp/openrds-base-image.XXXXXX)
+  file=${BASE_IMAGE_URL##*/}
+  if ! curl -fsSL --retry 3 -o "$dir/$file.sha256" "$BASE_IMAGE_URL.sha256"; then
+    rm -rf "$dir"
+    if [ -n "$current" ]; then
+      say "Could not look for a newer base image ($BASE_IMAGE_URL.sha256): keeping the one here"
+      return 0
+    fi
+    echo "openrds-setup: could not download $BASE_IMAGE_URL.sha256 (set BASE_IMAGE_URL to another copy)" >&2
+    # Base images are released for amd64 only, for now.
+    [ "$ARCH" = amd64 ] || echo "openrds-setup: no base image may be released for $ARCH yet: build one with" \
+      "openrds-io/base-images's build.sh on an $ARCH Incus host, which imports it here" >&2
+    exit 1
+  fi
+  want=$(cut -d' ' -f1 "$dir/$file.sha256")
+  if ! echo "$want" | grep -Eqx '[0-9a-f]{64}'; then
+    rm -rf "$dir"
+    echo "openrds-setup: $BASE_IMAGE_URL.sha256 holds no sha256" >&2
+    exit 1
+  fi
+  if [ "$want" = "$current" ]; then
+    rm -rf "$dir"
+    say "The base image is the newest"
+    return 0
+  fi
+  if ! incus image info "$want" >/dev/null 2>&1; then
+    say "Downloading the newest base image ($ARCH) from $BASE_IMAGE_URL"
+    if ! curl -fL --retry 3 -o "$dir/$file" "$BASE_IMAGE_URL"; then
+      rm -rf "$dir"
+      echo "openrds-setup: could not download $BASE_IMAGE_URL (set BASE_IMAGE_URL to another copy)" >&2
+      exit 1
+    fi
+    got=$(sha256sum "$dir/$file" | cut -d' ' -f1)
+    if [ "$got" != "$want" ]; then
+      rm -rf "$dir"
+      echo "openrds-setup: the base image's sha256 is $got, its .sha256 says $want: not importing it" >&2
+      exit 1
+    fi
+    incus image import "$dir/$file"
+  fi
+  rm -rf "$dir"
+  arch=$(incus image get-property "$want" openrds.arch 2>/dev/null || true)
+  if [ "$arch" != "$ARCH" ]; then
+    incus image delete "$want"
+    echo "openrds-setup: that base image is for '$arch', this host is $ARCH: removed it again" >&2
+    exit 1
+  fi
+  incus image alias delete "$BASE_IMAGE_ALIAS" >/dev/null 2>&1 || true
+  incus image alias create "$BASE_IMAGE_ALIAS" "$want"
+  say "Base image $(incus image get-property "$want" openrds.base_version 2>/dev/null || echo "$want") is $BASE_IMAGE_ALIAS"
+  # The one before: new containers no longer start from it, and the containers made from it don't need it.
+  if [ -n "$current" ]; then
+    incus image delete "$current" >/dev/null 2>&1 || true
+  fi
+}
+
+token() { openssl rand -hex 32; }
+# openrds-api's secret_key is a Fernet key: 32 random bytes, URL-safe base64 (as Fernet.generate_key()).
+fernet_key() { openssl rand 32 | base64 | tr '+/' '-_'; }
+sha256() { printf %s "$1" | sha256sum | cut -d' ' -f1; }
+
+config() {
+  if [ -z "${PUBLIC_ADDRESS:-}" ]; then
+    PUBLIC_ADDRESS=$(ip -4 route get 1.1.1.1 2>/dev/null | sed -n 's/.* src \([0-9.]*\).*/\1/p')
+  fi
+  [ -n "$PUBLIC_ADDRESS" ] || { echo "openrds-setup: no address found; set PUBLIC_ADDRESS" >&2; exit 1; }
+  install -d -m 0750 -o root -g openrds "$CONF"
+  if [ ! -f "$CONF/openrds.yaml" ]; then
+    say "Writing $CONF (address $PUBLIC_ADDRESS)"
+    console=$(token)
+    cli=$(token)
+    sed -e "s|__SECRET_KEY__|$(fernet_key)|" -e "s|__ADDRESS__|$PUBLIC_ADDRESS|g" \
+        -e "s|__CONSOLE_TOKEN_SHA256__|$(sha256 "$console")|" -e "s|__CLI_TOKEN_SHA256__|$(sha256 "$cli")|" \
+        "$SHARE/openrds.yaml" > "$CONF/openrds.yaml.new"
+    chown root:openrds "$CONF/openrds.yaml.new"
+    chmod 0640 "$CONF/openrds.yaml.new"
+    (umask 027
+     printf 'OPENRDS_ENDPOINT=http://127.0.0.1:8080\nOPENRDS_TOKEN=%s\nSECRET_KEY=%s\nBEHIND_PROXY=true\n' \
+       "$console" "$(token)" > "$CONF/ui.env")
+    chown root:openrds "$CONF/ui.env"
+    (umask 077
+     printf 'OPENRDS_ENDPOINT=http://127.0.0.1:8080\nOPENRDS_TOKEN=%s\n' "$cli" > "$CONF/cli.env")
+    mv "$CONF/openrds.yaml.new" "$CONF/openrds.yaml"
+  else
+    PUBLIC_ADDRESS=$(sed -n 's/^ *public_address: *//p' "$CONF/openrds.yaml" | head -n1)
+  fi
+}
+
+# Incus's built-in S3 server: Object Storage buckets and openrds-managed, where backups go. Without it Incus still
+# makes buckets, but gives them no S3 address. One already set (by hand, or an earlier run) is kept.
+object_storage() {
+  [ -z "$(incus config get core.storage_buckets_address 2>/dev/null || true)" ] || return 0
+  if [ "${SKIP_INCUS:-}" = 1 ]; then
+    echo "openrds-setup: Incus's S3 server is off, so there are no buckets or backups; turn it on with:" >&2
+    echo "  incus config set core.storage_buckets_address $PUBLIC_ADDRESS:8555" >&2
+    return 0
+  fi
+  say "Incus's S3 server, for buckets and backups: $PUBLIC_ADDRESS:8555"
+  incus config set core.storage_buckets_address "$PUBLIC_ADDRESS:8555"
+}
+
+nginx_site() {
+  if [ ! -f "$TLS/server.crt" ]; then
+    say "A self-signed certificate in $TLS"
+    install -d -m 0750 "$TLS"
+    name=$(hostname -f 2>/dev/null || hostname)
+    openssl req -x509 -newkey rsa:2048 -nodes -days 825 \
+      -keyout "$TLS/server.key" -out "$TLS/server.crt" -subj "/CN=$name" \
+      -addext "subjectAltName=DNS:$name,DNS:localhost,IP:$PUBLIC_ADDRESS" 2>/dev/null
+    chmod 0600 "$TLS/server.key"
+  fi
+  if [ ! -f "$SITE" ]; then
+    say "The nginx site: $SITE"
+    # Debian's default site also answers on port 80; ours redirects to HTTPS instead.
+    rm -f /etc/nginx/sites-enabled/default
+    install -m 0644 "$SHARE/nginx-site.conf" "$SITE"
+    # Ours takes the requests that name no particular site, unless another site
+    # here (Incus Console, say) has already claimed that.
+    for port in 80 443; do
+      if ! nginx -T 2>/dev/null | grep -Eq "^[[:space:]]*listen[[:space:]]+([^;]*:)?$port([[:space:]][^;]*)?[[:space:]]default_server"; then
+        sed -i -E "s/^([[:space:]]*listen[[:space:]]+(\\[::\\]:)?$port)([[:space:]]+ssl)?;/\\1\\3 default_server;/" "$SITE"
+      fi
+    done
+  fi
+  nginx -t
+}
+
+services() {
+  if getent group incus-admin >/dev/null && ! id -nG openrds | tr ' ' '\n' | grep -qx incus-admin; then
+    say "Adding the openrds user to incus-admin"
+    usermod -a -G incus-admin openrds
+  fi
+  say "Starting openrds-api, openrds-ui and nginx"
+  systemctl enable openrds-api openrds-ui nginx >/dev/null 2>&1
+  systemctl restart openrds-api
+  for _ in $(seq 1 30); do
+    curl -fsS -o /dev/null http://127.0.0.1:8080/healthz 2>/dev/null && break
+    sleep 1
+  done
+  curl -fsS -o /dev/null http://127.0.0.1:8080/healthz || {
+    journalctl --no-pager -n 30 -u openrds-api
+    echo "openrds-setup: openrds-api does not answer (see above)" >&2
+    exit 1
+  }
+  systemctl restart openrds-ui
+  systemctl reload-or-restart nginx
+}
+
+# The weekly check for a newer base image, with the same BASE_IMAGE_URL as this setup.
+base_image_timer() {
+  if [ -n "$BASE_IMAGE_URL_GIVEN" ]; then
+    (umask 022; printf 'BASE_IMAGE_URL=%s\n' "$BASE_IMAGE_URL_GIVEN" > "$CONF/base-image.env")
+  fi
+  systemctl enable --now openrds-base-image.timer >/dev/null 2>&1
+}
+
+first_admin() {
+  [ -t 0 ] || return 0
+  if openrds -o json describe-users 2>/dev/null | grep -q '"role": *"admin"'; then
+    return 0
+  fi
+  printf "Create the first admin now? User name (empty to skip): "
+  read -r name
+  [ -n "$name" ] || return 0
+  printf "Their email (they sign in with it): "
+  read -r email
+  openrds add-user "$name" --admin --email "$email"
+}
+
+# (OPENRDS_SETUP_FUNCTIONS=1: define the functions and stop, for packaging/test-openrds-setup.sh.)
+[ "${OPENRDS_SETUP_FUNCTIONS:-}" != 1 ] || return 0
+[ "$(id -u)" = 0 ] || { echo "openrds-setup: run this as root (sudo)" >&2; exit 1; }
+
+case "${1:-}" in
+  "") ;;
+  --base-image)
+    command -v incus >/dev/null 2>&1 || { echo "openrds-setup: Incus is not set up: run openrds-setup first" >&2; exit 1; }
+    import_base_image
+    exit 0 ;;
+  *) echo "usage: openrds-setup [--base-image]" >&2; exit 2 ;;
+esac
+
+check_machine
+if [ "${SKIP_INCUS:-}" != 1 ]; then
+  setup_zfs
+  setup_incus
+fi
+import_base_image
+config
+object_storage
+nginx_site
+services
+base_image_timer
+first_admin
+
+echo
+echo "OpenRDS is at https://$PUBLIC_ADDRESS/ (self-signed certificate: your browser will ask)."
+echo "Email links and text-message codes go to the log for now: journalctl -u openrds-api"
+echo "The openrds command: as root here, or from elsewhere: openrds --endpoint https://$PUBLIC_ADDRESS login"
+echo "Settings: $CONF/openrds.yaml (then: systemctl restart openrds-api)"

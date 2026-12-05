@@ -1,0 +1,6023 @@
+# Spanish translations for OpenRDS console.
+# Copyright (C) 2026 ORGANIZATION
+# This file is distributed under the same license as the OpenRDS console
+# project.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: OpenRDS console 0.1\n"
+"Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
+"POT-Creation-Date: 2026-12-05 00:45-0500\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: es\n"
+"Language-Team: es <LL@li.org>\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+#, fuzzy
+msgid "Sign-ins"
+msgstr "Iniciar sesión como"
+
+msgid "Databases"
+msgstr "Bases de datos"
+
+msgid "Snapshots"
+msgstr "Instantáneas"
+
+msgid "Parameter groups"
+msgstr "Grupos de parámetros"
+
+msgid "Machines"
+msgstr "Máquinas"
+
+msgid "Machine snapshots"
+msgstr "Instantáneas de máquinas"
+
+msgid "Buckets"
+msgstr "Buckets"
+
+msgid "pgAdmins"
+msgstr "pgAdmins"
+
+msgid "Users"
+msgstr "Usuarios"
+
+msgid "Workstation backups"
+msgstr "Copias de seguridad de estaciones de trabajo"
+
+msgid "daily backup"
+msgstr "copia diaria"
+
+msgid "backup prune"
+msgstr "depuración de copias"
+
+msgid "Lowercase letters, digits and hyphens; starts with a letter."
+msgstr "Letras minúsculas, dígitos y guiones; empieza con una letra."
+
+msgid ""
+"Use 1–63 characters: start with a letter, then lowercase letters, digits "
+"or hyphens. No trailing hyphen, no two hyphens in a row."
+msgstr ""
+"Use de 1 a 63 caracteres: empiece con una letra y siga con letras "
+"minúsculas, dígitos o guiones. Sin guion al final ni dos guiones "
+"seguidos."
+
+msgid "SQL Server"
+msgstr ""
+
+#. RDS-1073
+msgid "Coming soon"
+msgstr ""
+
+#, python-format
+msgid "Compute (%(n)s × %(cls)s)"
+msgstr "Cómputo (%(n)s × %(cls)s)"
+
+#, python-format
+msgid "Storage (%(n)s × %(gib)s GiB)"
+msgstr "Almacenamiento (%(n)s × %(gib)s GiB)"
+
+#, python-format
+msgid "Backups (%(days)s day)"
+msgid_plural "Backups (%(days)s days)"
+msgstr[0] "Copias de seguridad (%(days)s día)"
+msgstr[1] "Copias de seguridad (%(days)s días)"
+
+msgid "Included"
+msgstr "Incluido"
+
+msgid ""
+"Too many failed attempts. Try again later, or ask an administrator to "
+"unlock your account."
+msgstr ""
+"Demasiados intentos fallidos. Inténtelo más tarde o pida a un "
+"administrador que desbloquee su cuenta."
+
+#, fuzzy
+msgid "Wrong email or password."
+msgstr "Usuario o contraseña incorrectos."
+
+#, fuzzy
+msgid "That code isn't right. Try again."
+msgstr "Esperando para reintentar"
+
+msgid "That took too long. Sign in again."
+msgstr ""
+
+msgid "8–128 characters."
+msgstr "De 8 a 128 caracteres."
+
+#, fuzzy
+msgid "Continue with Google"
+msgstr "Iniciar sesión con Google"
+
+#, fuzzy
+msgid ""
+"This Google account can't sign in here. Ask an administrator to add its "
+"email."
+msgstr ""
+"Esta cuenta de Google no puede iniciar sesión aquí. Pida a un "
+"administrador que añada su correo."
+
+#, fuzzy
+msgid "Signing in didn't complete. Try again."
+msgstr "El inicio de sesión no se completó. Inténtelo de nuevo."
+
+msgid "Enter your email."
+msgstr ""
+
+msgid "Enter your username."
+msgstr ""
+
+msgid "The two passwords don't match."
+msgstr "Las dos contraseñas no coinciden."
+
+#, fuzzy
+msgid "Your password is set. Sign in with it."
+msgstr "no hay contraseña establecida: este usuario inicia sesión con Google"
+
+msgid "This link has expired or was already used. Create your password again."
+msgstr ""
+
+#, fuzzy
+msgid "Your email is confirmed. Sign in with your new password."
+msgstr "Inicie sesión con su contraseña"
+
+msgid "This link has expired or was already used. Ask for a new one."
+msgstr ""
+
+#, fuzzy
+msgid "Your password is changed. Sign in with it."
+msgstr "Su contraseña se ha cambiado."
+
+msgid "Database backups"
+msgstr "Copias de seguridad de bases de datos"
+
+msgid "Managed Databases"
+msgstr "Bases de datos administradas"
+
+msgid "Managed PostgreSQL, MariaDB, Oracle and SQL Server"
+msgstr ""
+
+msgid "Create database"
+msgstr "Crear base de datos"
+
+msgid "Compute"
+msgstr "Cómputo"
+
+msgid "General-purpose Linux machines"
+msgstr "Máquinas Linux de uso general"
+
+msgid "Create machine"
+msgstr "Crear máquina"
+
+msgid "Secrets"
+msgstr "Secretos"
+
+msgid "SSH keys"
+msgstr "Claves SSH"
+
+msgid "SSH key pairs for your machines"
+msgstr "Pares de claves SSH para sus máquinas"
+
+msgid "Create SSH key"
+msgstr "Crear clave SSH"
+
+msgid "CPU"
+msgstr "CPU"
+
+msgid "Memory"
+msgstr "Memoria"
+
+msgid "Connections"
+msgstr "Conexiones"
+
+msgid "Transactions"
+msgstr "Transacciones"
+
+msgid "Storage"
+msgstr "Almacenamiento"
+
+msgid "Cache hit ratio"
+msgstr "Tasa de aciertos de caché"
+
+msgid "Network in"
+msgstr "Red entrante"
+
+msgid "Network out"
+msgstr "Red saliente"
+
+msgid "Replica lag"
+msgstr "Retraso de réplica"
+
+#, python-format
+msgid "of %(max)s max"
+msgstr "de un máx. de %(max)s"
+
+msgid "Name"
+msgstr "Nombre"
+
+msgid "Image"
+msgstr "Imagen"
+
+msgid "Class"
+msgstr "Clase"
+
+msgid "Location"
+msgstr "Ubicación"
+
+msgid "SSH"
+msgstr "SSH"
+
+msgid "Status"
+msgstr "Estado"
+
+#, python-format
+msgid "Compute (%(cls)s)"
+msgstr "Cómputo (%(cls)s)"
+
+#, python-format
+msgid "Storage (%(gib)s GiB)"
+msgstr "Almacenamiento (%(gib)s GiB)"
+
+#, python-format
+msgid "A machine named “%(name)s” already exists."
+msgstr "Ya existe una máquina llamada «%(name)s»."
+
+msgid "openrds-api has no location that offers machines."
+msgstr "openrds-api no tiene ninguna ubicación que ofrezca máquinas."
+
+#, python-format
+msgid ""
+"Logged in as <span class=\"mono\">%(user)s</span>, with sudo. <span "
+"class=\"mono\">exit</span> ends the session."
+msgstr ""
+"Sesión iniciada como <span class=\"mono\">%(user)s</span>, con sudo. "
+"<span class=\"mono\">exit</span> cierra la sesión."
+
+msgid "Console"
+msgstr "Consola"
+
+#, python-format
+msgid "%(name)s is %(status)s: the console needs it available."
+msgstr "%(name)s está %(status)s: la consola necesita que esté disponible."
+
+msgid "Create read replica"
+msgstr "Crear réplica de lectura"
+
+msgid "Restore database from snapshot"
+msgstr "Restaurar base de datos desde una instantánea"
+
+msgid "Restore database to a point in time"
+msgstr "Restaurar base de datos a un momento dado"
+
+msgid "Restore database from backup"
+msgstr "Restaurar base de datos desde una copia de seguridad"
+
+msgid "Modify database"
+msgstr "Modificar base de datos"
+
+msgid "Apply parameter group"
+msgstr "Aplicar grupo de parámetros"
+
+msgid "Reboot database"
+msgstr "Reiniciar base de datos"
+
+msgid "Automatic reboot"
+msgstr "Reinicio automático"
+
+msgid "Stop database"
+msgstr "Detener base de datos"
+
+msgid "Start database"
+msgstr "Iniciar base de datos"
+
+msgid "Promote read replica"
+msgstr "Promover réplica de lectura"
+
+msgid "Delete database"
+msgstr "Eliminar base de datos"
+
+msgid "Take snapshot"
+msgstr "Tomar instantánea"
+
+msgid "Delete snapshot"
+msgstr "Eliminar instantánea"
+
+msgid "Back up database"
+msgstr "Hacer copia de seguridad de la base de datos"
+
+msgid "Delete backup"
+msgstr "Eliminar copia"
+
+msgid "Start machine"
+msgstr "Iniciar máquina"
+
+msgid "Stop machine"
+msgstr "Detener máquina"
+
+msgid "Reboot machine"
+msgstr "Reiniciar máquina"
+
+msgid "Modify machine"
+msgstr "Modificar máquina"
+
+msgid "Restore machine from snapshot"
+msgstr "Restaurar máquina desde una instantánea"
+
+msgid "Delete machine"
+msgstr "Eliminar máquina"
+
+msgid "Take machine snapshot"
+msgstr "Tomar instantánea de la máquina"
+
+msgid "Delete machine snapshot"
+msgstr "Eliminar instantánea de la máquina"
+
+msgid "Create pgAdmin"
+msgstr "Crear pgAdmin"
+
+msgid "Start pgAdmin"
+msgstr "Iniciar pgAdmin"
+
+msgid "Stop pgAdmin"
+msgstr "Detener pgAdmin"
+
+msgid "Reboot pgAdmin"
+msgstr "Reiniciar pgAdmin"
+
+msgid "Modify pgAdmin"
+msgstr "Modificar pgAdmin"
+
+msgid "Delete pgAdmin"
+msgstr "Eliminar pgAdmin"
+
+msgid "Move pgAdmin data to its own volume"
+msgstr "Mover los datos de pgAdmin a un volumen propio"
+
+msgid "Create bucket"
+msgstr "Crear bucket"
+
+msgid "Delete bucket"
+msgstr "Eliminar bucket"
+
+msgid "Daily backups and status checks"
+msgstr "Copias de seguridad diarias y comprobaciones de estado"
+
+msgid ""
+"Starts the daily backups that are due, deletes expired ones and checks "
+"each resource's status."
+msgstr ""
+"Inicia las copias de seguridad diarias pendientes, elimina las caducadas "
+"y comprueba el estado de cada recurso."
+
+msgid "Metrics"
+msgstr "Métricas"
+
+msgid "Samples the charts on each resource's Monitoring tab."
+msgstr "Muestrea los gráficos de la pestaña Monitoreo de cada recurso."
+
+msgid "Status checks"
+msgstr ""
+
+msgid "Checks each resource's status."
+msgstr ""
+
+msgid "Team"
+msgstr ""
+
+msgid "Engine"
+msgstr "Motor"
+
+msgid "Topology"
+msgstr "Topología"
+
+msgid "Endpoint"
+msgstr "Punto de conexión"
+
+#, python-format
+msgid "An instance named “%(name)s” already exists."
+msgstr "Ya existe una instancia llamada «%(name)s»."
+
+msgid "Logs can be read while the database is running."
+msgstr "Los registros se pueden leer mientras la base de datos está en ejecución."
+
+msgid ""
+"SQL*Plus as <span class=\"mono\">SYS</span> in <span "
+"class=\"mono\">FREEPDB1</span>. <span class=\"mono\">exit</span> ends the"
+" session."
+msgstr ""
+"SQL*Plus como <span class=\"mono\">SYS</span> en <span "
+"class=\"mono\">FREEPDB1</span>. <span class=\"mono\">exit</span> finaliza"
+" la sesión."
+
+msgid ""
+"sqlcmd as an administrator login. <span class=\"mono\">exit</span> ends "
+"the session."
+msgstr ""
+
+#, fuzzy, python-format
+msgid ""
+"mariadb as <span class=\"mono\">%(user)s</span>. <span "
+"class=\"mono\">exit</span> ends the session."
+msgstr ""
+"mysql como <span class=\"mono\">%(user)s</span>. <span "
+"class=\"mono\">exit</span> finaliza la sesión."
+
+#, python-format
+msgid ""
+"psql on <span class=\"mono\">%(db)s</span> as <span "
+"class=\"mono\">%(user)s</span>. <span class=\"mono\">\\q</span> ends the "
+"session."
+msgstr ""
+"psql en <span class=\"mono\">%(db)s</span> como <span "
+"class=\"mono\">%(user)s</span>. <span class=\"mono\">\\q</span> finaliza "
+"la sesión."
+
+msgid "SQL console"
+msgstr "Consola SQL"
+
+msgid "Database"
+msgstr "Base de datos"
+
+#, python-format
+msgid "%(name)s is %(status)s: the SQL console needs it available."
+msgstr "%(name)s está %(status)s: la consola SQL necesita que esté disponible."
+
+#, python-format
+msgid "%(n)s instance"
+msgid_plural "%(n)s instances"
+msgstr[0] "%(n)s instancia"
+msgstr[1] "%(n)s instancias"
+
+#, python-format
+msgid "%(n)s machine"
+msgid_plural "%(n)s machines"
+msgstr[0] "%(n)s máquina"
+msgstr[1] "%(n)s máquinas"
+
+#, python-format
+msgid "%(n)s key"
+msgid_plural "%(n)s keys"
+msgstr[0] "%(n)s clave"
+msgstr[1] "%(n)s claves"
+
+msgid "openrds-api unreachable"
+msgstr "openrds-api no es accesible"
+
+#, python-format
+msgid "%(n)s available"
+msgstr "%(n)s disponibles"
+
+msgid "Copied"
+msgstr "Copiado"
+
+msgid "Just now"
+msgstr "Ahora mismo"
+
+msgid "Yesterday"
+msgstr "Ayer"
+
+#, python-format
+msgid "%(n)s min ago"
+msgstr "hace %(n)s min"
+
+#, python-format
+msgid "%(n)s hr ago"
+msgstr "hace %(n)s h"
+
+msgid "Now"
+msgstr "Ahora"
+
+msgid "In under a minute"
+msgstr "En menos de un minuto"
+
+#, python-format
+msgid "In %(n)s min"
+msgstr "En %(n)s min"
+
+#, python-format
+msgid "Tomorrow, %(time)s"
+msgstr "Mañana, %(time)s"
+
+#, python-format
+msgid "%(time)s your time"
+msgstr "%(time)s, su hora"
+
+#, python-format
+msgid "%(value)s at %(time)s"
+msgstr "%(value)s a las %(time)s"
+
+msgid "Connecting…"
+msgstr "Conectando…"
+
+msgid "Connected"
+msgstr "Conectado"
+
+msgid "Session ended"
+msgstr "Sesión finalizada"
+
+msgid "Couldn't connect"
+msgstr "No se pudo conectar"
+
+msgid "Disconnected"
+msgstr "Desconectado"
+
+msgid "[session ended]"
+msgstr "[sesión finalizada]"
+
+msgid "[disconnected]"
+msgstr "[desconectado]"
+
+msgid "Following"
+msgstr "Siguiendo"
+
+msgid "Stop following"
+msgstr "Dejar de seguir"
+
+msgid "Follow"
+msgstr "Seguir"
+
+msgid "Reconnect"
+msgstr "Reconectar"
+
+msgid "The log ended."
+msgstr "El registro ha terminado."
+
+msgid "The connection ended."
+msgstr "La conexión ha terminado."
+
+#. RDS-1002
+msgid "request body must be a JSON object"
+msgstr "el cuerpo de la solicitud debe ser un objeto JSON"
+
+#. RDS-1003
+msgid "invalid token"
+msgstr "token no válido"
+
+#. RDS-1004
+msgid "missing bearer token"
+msgstr "falta el token bearer"
+
+#. RDS-1005
+msgid "only the console's token may check logins"
+msgstr "solo el token de la consola puede comprobar inicios de sesión"
+
+#. RDS-1006
+msgid "no such route"
+msgstr "la ruta no existe"
+
+#. RDS-1007
+msgid "method not allowed"
+msgstr "método no permitido"
+
+#. RDS-1008
+#, python-brace-format
+msgid "unknown action {action!r}"
+msgstr "acción desconocida {action!r}"
+
+#. RDS-1009
+msgid "limit and offset must be integers"
+msgstr "limit y offset deben ser números enteros"
+
+#. RDS-1010
+#, python-brace-format
+msgid "period must be one of {periods}"
+msgstr "period debe ser uno de: {periods}"
+
+#. RDS-1011
+#, python-brace-format
+msgid "unknown resource type {type!r}"
+msgstr "tipo de recurso desconocido {type!r}"
+
+#. RDS-1012
+msgid "at most 50 tags per resource"
+msgstr "como máximo 50 etiquetas por recurso"
+
+#. RDS-1013
+msgid "at most 50 tags"
+msgstr "como máximo 50 etiquetas"
+
+#. RDS-1014
+#, python-brace-format
+msgid "invalid tag key {key!r}"
+msgstr "clave de etiqueta no válida {key!r}"
+
+#. RDS-1015
+#, python-brace-format
+msgid "tag {key!r} value too long"
+msgstr "el valor de la etiqueta {key!r} es demasiado largo"
+
+#. RDS-1016
+msgid "no modifications requested"
+msgstr "no se solicitó ninguna modificación"
+
+#. RDS-1017
+#, python-brace-format
+msgid "allocated storage must be {min}-{max} GiB"
+msgstr "el almacenamiento asignado debe ser de {min}–{max} GiB"
+
+#. RDS-1018
+msgid "allocated storage can only be increased"
+msgstr "el almacenamiento asignado solo se puede aumentar"
+
+#. RDS-1019
+#, python-brace-format
+msgid "allocated storage must be at least {min} GiB"
+msgstr "el almacenamiento asignado debe ser de al menos {min} GiB"
+
+#. RDS-1020
+#, python-brace-format
+msgid "operation {id!r} not found"
+msgstr "operación {id!r} no encontrada"
+
+#. RDS-1021
+msgid "the console is a websocket: connect with Upgrade: websocket"
+msgstr "la consola es un websocket: conéctese con Upgrade: websocket"
+
+#. RDS-1022
+msgid "cols and rows must be integers"
+msgstr "cols y rows deben ser números enteros"
+
+#. RDS-1023
+#, python-brace-format
+msgid "this token expired on {date}; make a new one on My account"
+msgstr "este token caducó el {date}; cree uno nuevo en Mi cuenta"
+
+#. RDS-1024
+msgid "this token's user is disabled"
+msgstr "el usuario de este token está deshabilitado"
+
+#. RDS-1025
+#, python-brace-format
+msgid "unknown activity kind {kind!r}; known: {known}"
+msgstr "tipo de actividad desconocido {kind!r}; conocidos: {known}"
+
+#. RDS-1026
+msgid "since and until must be timestamps like 2026-11-30T17:00:00Z"
+msgstr ""
+
+#. RDS-1027
+#, python-brace-format
+msgid "unknown sort column {sort!r}; known: {known}"
+msgstr ""
+
+#. RDS-1030
+#, python-brace-format
+msgid "location {location!r} is not configured"
+msgstr "la ubicación {location!r} no está configurada"
+
+#. RDS-1031
+#, python-brace-format
+msgid "location {location!r} only supports port {port}"
+msgstr "la ubicación {location!r} solo admite el puerto {port}"
+
+#. RDS-1032
+#, python-brace-format
+msgid "location {location!r}: unknown provider {kind!r}; known: {known}"
+msgstr "ubicación {location!r}: proveedor desconocido {kind!r}; conocidos: {known}"
+
+#. RDS-1033
+#, python-brace-format
+msgid "config references unset environment variable {name}"
+msgstr ""
+"la configuración hace referencia a la variable de entorno no definida "
+"{name}"
+
+#. RDS-1034
+#, python-brace-format
+msgid "invalid location name {name!r}"
+msgstr "nombre de ubicación no válido {name!r}"
+
+#. RDS-1035
+#, python-brace-format
+msgid "location {name!r} needs a 'provider' key"
+msgstr "la ubicación {name!r} necesita una clave «provider»"
+
+#. RDS-1051
+#, python-brace-format
+msgid "Multi-AZ is not supported at location {location!r}"
+msgstr "Multi-AZ no es compatible en la ubicación {location!r}"
+
+#. RDS-1052
+#, python-brace-format
+msgid "Read replicas are not supported at location {location!r}"
+msgstr "Las réplicas de lectura no son compatibles en la ubicación {location!r}"
+
+#. RDS-1053
+#, python-brace-format
+msgid "Point-in-time restore is not supported at location {location!r}"
+msgstr ""
+"La restauración a un momento dado no es compatible en la ubicación "
+"{location!r}"
+
+#. RDS-1054
+#, python-brace-format
+msgid "Snapshots are not supported at location {location!r}"
+msgstr "Las instantáneas no son compatibles en la ubicación {location!r}"
+
+#. RDS-1055
+#, python-brace-format
+msgid "Stopping and starting are not supported at location {location!r}"
+msgstr "Detener e iniciar no son compatibles en la ubicación {location!r}"
+
+#. RDS-1056
+#, python-brace-format
+msgid "Public accessibility is not supported at location {location!r}"
+msgstr "La accesibilidad pública no es compatible en la ubicación {location!r}"
+
+#. RDS-1057
+#, python-brace-format
+msgid "Machines are not supported at location {location!r}"
+msgstr "Las máquinas no son compatibles en la ubicación {location!r}"
+
+#. RDS-1058
+#, python-brace-format
+msgid "Consoles are not supported at location {location!r}"
+msgstr "Las consolas no son compatibles en la ubicación {location!r}"
+
+#. RDS-1059
+#, python-brace-format
+msgid "Oracle 26ai Free is not supported at location {location!r}"
+msgstr "Oracle 26ai Free no es compatible en la ubicación {location!r}"
+
+#. RDS-1060
+#, python-brace-format
+msgid "Object Storage is not supported at location {location!r}"
+msgstr "El almacenamiento de objetos no es compatible en la ubicación {location!r}"
+
+#. RDS-1062
+#, python-brace-format
+msgid "worker {name!r} not found"
+msgstr "worker {name!r} no encontrado"
+
+#. RDS-1064
+#, python-brace-format
+msgid "Database logs are not supported at location {location!r}"
+msgstr ""
+"Los registros de bases de datos no son compatibles en la ubicación "
+"{location!r}"
+
+#. RDS-1070
+#, fuzzy, python-brace-format
+msgid "MariaDB is not supported at location {location!r}"
+msgstr "Multi-AZ no es compatible en la ubicación {location!r}"
+
+#. RDS-1072
+msgid "Not supported on ARM platform"
+msgstr ""
+
+#. RDS-1074
+msgid "Needs OCI container support on the host"
+msgstr ""
+
+#. RDS-1075
+#, python-brace-format
+msgid "SQL Server 2025 Express is not supported at location {location!r}"
+msgstr ""
+
+#. RDS-1076
+#, python-brace-format
+msgid "the host at location {location!r} can't be reached"
+msgstr ""
+
+#. RDS-1063
+#, python-brace-format
+msgid "state must be one of {states}"
+msgstr "state debe ser uno de: {states}"
+
+#. RDS-1069
+msgid ""
+"workstation name must be 1-23 lowercase letters, numbers or hyphens, "
+"starting with a letter or number"
+msgstr ""
+"el nombre de la estación de trabajo debe tener de 1 a 23 letras "
+"minúsculas, números o guiones, y empezar por una letra o un número"
+
+#. RDS-1066
+#, python-brace-format
+msgid "LAN pool workstation {name!r} not found"
+msgstr "no se encontró la estación de trabajo {name!r} del pool LAN"
+
+#. RDS-1067
+#, python-brace-format
+msgid "LAN pool workstation {name!r} already exists"
+msgstr "la estación de trabajo {name!r} del pool LAN ya existe"
+
+#. RDS-1068
+msgid "only administrators can manage the LAN pool's backup retention"
+msgstr ""
+"solo los administradores pueden gestionar la retención de copias del pool"
+" LAN"
+
+#. RDS-2001
+#, python-brace-format
+msgid "DB instance {id!r} already exists"
+msgstr "la instancia de BD {id!r} ya existe"
+
+#. RDS-2002
+#, python-brace-format
+msgid "DB instance {id!r} not found"
+msgstr "instancia de BD {id!r} no encontrada"
+
+#. RDS-2003
+#, python-brace-format
+msgid "DB instance {id!r} is {status!r}; operation requires one of {expect}"
+msgstr ""
+"la instancia de BD {id!r} está en estado {status!r}; la operación "
+"requiere uno de: {expect}"
+
+#. RDS-2004
+msgid ""
+"DB instance identifier must be 1-63 chars of lowercase letters, digits or"
+" hyphens, start with a letter, and not end with a hyphen or contain two "
+"consecutive hyphens"
+msgstr ""
+"el identificador de la instancia de BD debe tener de 1 a 63 caracteres "
+"(letras minúsculas, dígitos o guiones), empezar por una letra y no "
+"terminar en guion ni contener dos guiones seguidos"
+
+#. RDS-2005
+msgid ""
+"target DB instance identifier must be 1-63 chars of lowercase letters, "
+"digits or hyphens, start with a letter, and not end with a hyphen or "
+"contain two consecutive hyphens"
+msgstr ""
+"el identificador de la instancia de BD de destino debe tener de 1 a 63 "
+"caracteres (letras minúsculas, dígitos o guiones), empezar por una letra "
+"y no terminar en guion ni contener dos guiones seguidos"
+
+#. RDS-2006
+msgid ""
+"DB snapshot identifier must be 1-63 chars of lowercase letters, digits or"
+" hyphens, start with a letter, and not end with a hyphen or contain two "
+"consecutive hyphens"
+msgstr ""
+"el identificador de la instantánea de BD debe tener de 1 a 63 caracteres "
+"(letras minúsculas, dígitos o guiones), empezar por una letra y no "
+"terminar en guion ni contener dos guiones seguidos"
+
+#. RDS-2007
+msgid ""
+"snapshot identifier must be 1-63 chars of lowercase letters, digits or "
+"hyphens, start with a letter, and not end with a hyphen or contain two "
+"consecutive hyphens"
+msgstr ""
+"el identificador de la instantánea debe tener de 1 a 63 caracteres "
+"(letras minúsculas, dígitos o guiones), empezar por una letra y no "
+"terminar en guion ni contener dos guiones seguidos"
+
+#. RDS-2008
+msgid ""
+"parameter group name must be 1-63 chars of lowercase letters, digits or "
+"hyphens, start with a letter, and not end with a hyphen or contain two "
+"consecutive hyphens"
+msgstr ""
+"el nombre del grupo de parámetros debe tener de 1 a 63 caracteres (letras"
+" minúsculas, dígitos o guiones), empezar por una letra y no terminar en "
+"guion ni contener dos guiones seguidos"
+
+#. RDS-2010
+msgid "master user password must be 8-128 characters"
+msgstr "la contraseña del usuario maestro debe tener de 8 a 128 caracteres"
+
+#. RDS-2011
+msgid ""
+"master user password must be printable ASCII and may not contain '/', "
+"'\"', '@' or space"
+msgstr ""
+"la contraseña del usuario maestro debe ser ASCII imprimible y no puede "
+"contener «/», «\"», «@» ni espacios"
+
+#. RDS-2012
+#, python-brace-format
+msgid "engine must be one of {engines}"
+msgstr "engine debe ser uno de: {engines}"
+
+#. RDS-2013
+#, python-brace-format
+msgid "Oracle 26ai Free is version {version}"
+msgstr "Oracle 26ai Free es la versión {version}"
+
+#. RDS-2014
+#, python-brace-format
+msgid "invalid or reserved master username {name!r}"
+msgstr "nombre de usuario maestro no válido o reservado {name!r}"
+
+#. RDS-2017
+#, python-brace-format
+msgid "invalid or reserved database name {name!r}"
+msgstr "nombre de base de datos no válido o reservado {name!r}"
+
+#. RDS-2018
+msgid "port must be 1150-65535"
+msgstr "port debe estar entre 1150 y 65535"
+
+#. RDS-2019
+msgid "specify exactly one of restore_time or use_latest_restorable_time"
+msgstr "especifique exactamente uno de restore_time o use_latest_restorable_time"
+
+#. RDS-2020
+#, python-brace-format
+msgid "Unsupported engine version {version!r}; supported majors: {majors}"
+msgstr ""
+"Versión de motor no compatible {version!r}; versiones principales "
+"compatibles: {majors}"
+
+#. RDS-2021
+#, python-brace-format
+msgid "Unknown DB instance class {name!r}; valid: {valid}"
+msgstr "Clase de instancia de BD desconocida {name!r}; válidas: {valid}"
+
+#. RDS-2030
+#, python-brace-format
+msgid "DB snapshot {id!r} already exists"
+msgstr "la instantánea de BD {id!r} ya existe"
+
+#. RDS-2031
+#, python-brace-format
+msgid "DB snapshot {id!r} not found"
+msgstr "instantánea de BD {id!r} no encontrada"
+
+#. RDS-2032
+#, python-brace-format
+msgid "DB snapshot {id!r} is {status!r}; operation requires one of {expect}"
+msgstr ""
+"la instantánea de BD {id!r} está en estado {status!r}; la operación "
+"requiere uno de: {expect}"
+
+#. RDS-2033
+#. RDS-3013
+#, python-brace-format
+msgid "snapshot {id!r} is {status!r}"
+msgstr "la instantánea {id!r} está en estado {status!r}"
+
+#. RDS-2034
+msgid "snapshot identifiers starting with 'rds' are reserved"
+msgstr "los identificadores de instantánea que empiezan por «rds» están reservados"
+
+#. RDS-2035
+msgid "automated snapshots are managed by the retention period"
+msgstr "las instantáneas automáticas las gestiona el período de retención"
+
+#. RDS-2036
+#, python-brace-format
+msgid "DB instance is {status!r}; must be available"
+msgstr "la instancia de BD está en estado {status!r}; debe estar disponible"
+
+#. RDS-2040
+#, python-brace-format
+msgid "DB parameter group {name!r} already exists"
+msgstr "el grupo de parámetros de BD {name!r} ya existe"
+
+#. RDS-2041
+#, python-brace-format
+msgid "DB parameter group {name!r} not found"
+msgstr "grupo de parámetros de BD {name!r} no encontrado"
+
+#. RDS-2042
+#, python-brace-format
+msgid "parameter group {name!r} is family {family}, engine version needs {needs}"
+msgstr ""
+"el grupo de parámetros {name!r} es de la familia {family}, la versión del"
+" motor necesita {needs}"
+
+#. RDS-2043
+msgid "parameter group names starting with 'default' are reserved"
+msgstr ""
+"los nombres de grupos de parámetros que empiezan por «default» están "
+"reservados"
+
+#. RDS-2044
+msgid "default parameter groups cannot be modified"
+msgstr "los grupos de parámetros predeterminados no se pueden modificar"
+
+#. RDS-2045
+#, python-brace-format
+msgid "{name} is a static parameter; use apply_method=pending-reboot"
+msgstr "{name} es un parámetro estático; use apply_method=pending-reboot"
+
+#. RDS-2046
+#, python-brace-format
+msgid "unknown parameters: {names}"
+msgstr "parámetros desconocidos: {names}"
+
+#. RDS-2047
+#, python-brace-format
+msgid "parameter group {name!r} is in use by: {users}"
+msgstr "el grupo de parámetros {name!r} está en uso por: {users}"
+
+#. RDS-2048
+#, python-brace-format
+msgid "family must be one of {families}"
+msgstr "family debe ser una de: {families}"
+
+#. RDS-2049
+msgid "apply_method must be 'immediate' or 'pending-reboot'"
+msgstr "apply_method debe ser «immediate» o «pending-reboot»"
+
+#. RDS-2050
+msgid "specify reset_all_parameters or parameter_names (not both)"
+msgstr "especifique reset_all_parameters o parameter_names (no ambos)"
+
+#. RDS-2051
+#, python-brace-format
+msgid "Parameter {name!r} is not modifiable"
+msgstr "El parámetro {name!r} no es modificable"
+
+#. RDS-2052
+#, python-brace-format
+msgid "{name}: expected on/off, got {value!r}"
+msgstr "{name}: se esperaba on/off, se obtuvo {value!r}"
+
+#. RDS-2053
+#, python-brace-format
+msgid "{name}: expected one of {allowed}, got {value!r}"
+msgstr "{name}: se esperaba uno de {allowed}, se obtuvo {value!r}"
+
+#. RDS-2054
+#, python-brace-format
+msgid "{name}: expected {type}, got {value!r}"
+msgstr "{name}: se esperaba {type}, se obtuvo {value!r}"
+
+#. RDS-2055
+#, python-brace-format
+msgid "{name}: {value} outside allowed range {allowed}"
+msgstr "{name}: {value} está fuera del rango permitido {allowed}"
+
+#. RDS-2056
+#, python-brace-format
+msgid "{name}: invalid characters in value"
+msgstr "{name}: caracteres no válidos en el valor"
+
+#. RDS-2060
+#, python-brace-format
+msgid ""
+"location {location!r} has no automated backups; set "
+"backup_retention_period=0"
+msgstr ""
+"la ubicación {location!r} no tiene copias de seguridad automáticas; "
+"establezca backup_retention_period=0"
+
+#. RDS-2061
+msgid "cannot change master password or backups on a read replica"
+msgstr ""
+"no se puede cambiar la contraseña maestra ni las copias de seguridad de "
+"una réplica de lectura"
+
+#. RDS-2062
+msgid "this location has no automated backups"
+msgstr "esta ubicación no tiene copias de seguridad automáticas"
+
+#. RDS-2063
+#, python-brace-format
+msgid "{engine} runs on {classes}"
+msgstr "{engine} se ejecuta en: {classes}"
+
+#. RDS-2064
+#, python-brace-format
+msgid "{engine} databases have no parameter groups"
+msgstr "las bases de datos {engine} no tienen grupos de parámetros"
+
+#. RDS-2065
+msgid "DB instance has deletion protection enabled"
+msgstr "la instancia de BD tiene activada la protección contra eliminación"
+
+#. RDS-2066
+#, python-brace-format
+msgid "DB instance has read replicas: {replicas}; promote or delete them first"
+msgstr ""
+"la instancia de BD tiene réplicas de lectura: {replicas}; promuévalas o "
+"elimínelas primero"
+
+#. RDS-2067
+msgid "final_db_snapshot_identifier is required unless skip_final_snapshot"
+msgstr "final_db_snapshot_identifier es obligatorio salvo con skip_final_snapshot"
+
+#. RDS-2068
+msgid "read replicas cannot be stopped"
+msgstr "las réplicas de lectura no se pueden detener"
+
+#. RDS-2069
+msgid "instances with read replicas cannot be stopped"
+msgstr "las instancias con réplicas de lectura no se pueden detener"
+
+#. RDS-2070
+#, python-brace-format
+msgid "Read replicas are not available for {engine}"
+msgstr "Las réplicas de lectura no están disponibles para {engine}"
+
+#. RDS-2071
+msgid "cascading replicas are not supported; replicate from the primary"
+msgstr "las réplicas en cascada no son compatibles; replique desde la principal"
+
+#. RDS-2072
+#, python-brace-format
+msgid "source DB instance is {status!r}"
+msgstr "la instancia de BD de origen está en estado {status!r}"
+
+#. RDS-2073
+#, python-brace-format
+msgid "{id!r} is not a read replica"
+msgstr "{id!r} no es una réplica de lectura"
+
+#. RDS-2074
+#, python-brace-format
+msgid "Point-in-time restore is not available for {engine}"
+msgstr "La restauración a un momento dado no está disponible para {engine}"
+
+#. RDS-2075
+msgid "source has automated backups disabled"
+msgstr "el origen tiene desactivadas las copias de seguridad automáticas"
+
+#. RDS-2076
+#, python-brace-format
+msgid "DB instance {id!r} is {status!r}; a SQL console needs it available"
+msgstr ""
+"la instancia de BD {id!r} está en estado {status!r}; una consola SQL "
+"necesita que esté disponible"
+
+#. RDS-2077
+#, python-brace-format
+msgid ""
+"Multi-AZ is not available at location {location!r}; use a read replica on"
+" another cluster member for redundancy"
+msgstr ""
+"Multi-AZ no está disponible en la ubicación {location!r}; use una réplica"
+" de lectura en otro miembro del clúster para tener redundancia"
+
+#. RDS-2078
+#, python-brace-format
+msgid "location {location!r} has no public_address configured for public access"
+msgstr ""
+"la ubicación {location!r} no tiene public_address configurada para el "
+"acceso público"
+
+#. RDS-2080
+#, python-brace-format
+msgid "accept Oracle's Free Use Terms to create an Oracle database ({url})"
+msgstr ""
+"acepte los Free Use Terms de Oracle para crear una base de datos Oracle "
+"({url})"
+
+#. RDS-2081
+#, python-brace-format
+msgid "Oracle 26ai Free needs at least {min} GiB"
+msgstr "Oracle 26ai Free necesita al menos {min} GiB"
+
+#. RDS-2082
+#, python-brace-format
+msgid "Oracle's master user is {user}"
+msgstr "El usuario maestro de Oracle es {user}"
+
+#. RDS-2083
+#, python-brace-format
+msgid "Oracle 26ai Free's database is {name}"
+msgstr "La base de datos de Oracle 26ai Free es {name}"
+
+#. RDS-2084
+#, fuzzy, python-brace-format
+msgid "{engine} listens on port {port}"
+msgstr "El listener de Oracle está en el puerto {port}"
+
+#. RDS-2085
+#, python-brace-format
+msgid "Multi-AZ is not available for {engine}"
+msgstr "Multi-AZ no está disponible para {engine}"
+
+#. RDS-2087
+msgid "for Oracle, use upper- and lowercase letters and at least one digit"
+msgstr "para Oracle, use mayúsculas y minúsculas y al menos un dígito"
+
+#. RDS-2088
+#, python-brace-format
+msgid "logical replication is not available for {engine}"
+msgstr "la replicación lógica no está disponible para {engine}"
+
+#. RDS-2089
+msgid "a read replica has no logical replication setting of its own"
+msgstr "una réplica de lectura no tiene un ajuste de replicación lógica propio"
+
+#. RDS-2090
+#, python-brace-format
+msgid ""
+"instance {id!r} is {status!r}; logical replication can be changed only "
+"while it's available"
+msgstr ""
+"la instancia {id!r} está en estado {status!r}; la replicación lógica solo"
+" se puede cambiar mientras está disponible"
+
+#. RDS-2092
+msgid "automatic reboot is for PostgreSQL databases only"
+msgstr "el reinicio automático es solo para bases de datos PostgreSQL"
+
+#. RDS-2093
+msgid "logs are for PostgreSQL databases only"
+msgstr "los registros son solo para bases de datos PostgreSQL"
+
+#. RDS-2094
+#, python-brace-format
+msgid "DB instance {id!r} is stopped; start it to read its logs"
+msgstr "la instancia de BD {id!r} está detenida; iníciela para leer sus registros"
+
+#. RDS-2103
+#, python-brace-format
+msgid ""
+"accept Microsoft's license terms for SQL Server 2025 Express to create a "
+"SQL Server database ({url})"
+msgstr ""
+
+#. RDS-2105
+#, python-brace-format
+msgid "SQL Server 2025 Express needs at least {min} GiB"
+msgstr ""
+
+#. RDS-2106
+#, python-brace-format
+msgid "SQL Server's master user is {user}"
+msgstr ""
+
+#. RDS-2107
+msgid ""
+"for SQL Server, use at least 8 characters and three of: uppercase, "
+"lowercase, digits, symbols"
+msgstr ""
+
+#. RDS-2108
+#, python-brace-format
+msgid "{name!r} is a SQL Server system database"
+msgstr ""
+
+#. RDS-2102
+#, python-brace-format
+msgid "{engine} is version {versions}"
+msgstr "{engine} está en la versión {versions}"
+
+#. RDS-2095
+#, python-brace-format
+msgid "DB instance {id!r} is {status!r}; its logs can't be read right now"
+msgstr ""
+"la instancia de BD {id!r} está en estado {status!r}; sus registros no se "
+"pueden leer ahora"
+
+#. RDS-2096
+#, python-brace-format
+msgid "DB instance {id!r} has no log file {name!r}"
+msgstr "la instancia de BD {id!r} no tiene el archivo de registro {name!r}"
+
+#. RDS-2097
+msgid ""
+"before and max_bytes must be whole numbers: before 0 or more, max_bytes 1"
+" or more"
+msgstr ""
+"before y max_bytes deben ser números enteros: before 0 o más, max_bytes 1"
+" o más"
+
+#. RDS-2098
+msgid "lines must be a whole number, 0 or more"
+msgstr "lines debe ser un número entero, 0 o más"
+
+#. RDS-2091
+#, python-brace-format
+msgid ""
+"instance {id!r} still has logical replication slots ({slots}); drop them "
+"before turning logical replication off"
+msgstr ""
+"la instancia {id!r} aún tiene ranuras de replicación lógica ({slots}); "
+"elimínelas antes de desactivar la replicación lógica"
+
+#. RDS-3001
+#, python-brace-format
+msgid "machine {id!r} already exists"
+msgstr "la máquina {id!r} ya existe"
+
+#. RDS-3002
+#, python-brace-format
+msgid "machine {id!r} not found"
+msgstr "máquina {id!r} no encontrada"
+
+#. RDS-3003
+#, python-brace-format
+msgid "machine {id!r} is {status!r}; operation requires one of {expect}"
+msgstr ""
+"la máquina {id!r} está en estado {status!r}; la operación requiere uno "
+"de: {expect}"
+
+#. RDS-3004
+msgid ""
+"machine identifier must be 1-63 chars of lowercase letters, digits or "
+"hyphens, start with a letter, and not end with a hyphen or contain two "
+"consecutive hyphens"
+msgstr ""
+"el identificador de la máquina debe tener de 1 a 63 caracteres (letras "
+"minúsculas, dígitos o guiones), empezar por una letra y no terminar en "
+"guion ni contener dos guiones seguidos"
+
+#. RDS-3005
+msgid ""
+"machine snapshot identifier must be 1-63 chars of lowercase letters, "
+"digits or hyphens, start with a letter, and not end with a hyphen or "
+"contain two consecutive hyphens"
+msgstr ""
+"el identificador de la instantánea de la máquina debe tener de 1 a 63 "
+"caracteres (letras minúsculas, dígitos o guiones), empezar por una letra "
+"y no terminar en guion ni contener dos guiones seguidos"
+
+#. RDS-3010
+#, python-brace-format
+msgid "machine snapshot {id!r} already exists"
+msgstr "la instantánea de máquina {id!r} ya existe"
+
+#. RDS-3011
+#, python-brace-format
+msgid "machine snapshot {id!r} not found"
+msgstr "instantánea de máquina {id!r} no encontrada"
+
+#. RDS-3012
+#, python-brace-format
+msgid "machine snapshot {id!r} is {status!r}; operation requires one of {expect}"
+msgstr ""
+"la instantánea de máquina {id!r} está en estado {status!r}; la operación "
+"requiere uno de: {expect}"
+
+#. RDS-3020
+#, python-brace-format
+msgid "Unsupported OS image {alias!r}; only {os} is supported"
+msgstr "Imagen de SO no compatible {alias!r}; solo se admite {os}"
+
+#. RDS-3021
+#, python-brace-format
+msgid "Unknown container class {name!r}; valid: {valid}"
+msgstr "Clase de contenedor desconocida {name!r}; válidas: {valid}"
+
+#. RDS-3022
+#, python-brace-format
+msgid "Unknown image {name!r}; valid: {valid}"
+msgstr "Imagen desconocida {name!r}; válidas: {valid}"
+
+#. RDS-3023
+#, python-brace-format
+msgid "unknown image {name!r}; valid: {valid}"
+msgstr "imagen desconocida {name!r}; válidas: {valid}"
+
+#. RDS-3024
+#, python-brace-format
+msgid "unknown container class {name!r}; valid: {valid}"
+msgstr "clase de contenedor desconocida {name!r}; válidas: {valid}"
+
+#. RDS-3030
+msgid "machine has deletion protection enabled"
+msgstr "la máquina tiene activada la protección contra eliminación"
+
+#. RDS-3031
+#, python-brace-format
+msgid "machine is {status!r}; must be available or stopped"
+msgstr "la máquina está en estado {status!r}; debe estar disponible o detenida"
+
+#. RDS-3032
+#, python-brace-format
+msgid "machine {id!r} is {status!r}; a console needs it available"
+msgstr ""
+"la máquina {id!r} está en estado {status!r}; una consola necesita que "
+"esté disponible"
+
+#. RDS-4001
+#, python-brace-format
+msgid "a bucket named {name!r} already exists"
+msgstr "ya existe un bucket llamado {name!r}"
+
+#. RDS-4002
+#, python-brace-format
+msgid "bucket {name!r} not found"
+msgstr "bucket {name!r} no encontrado"
+
+#. RDS-4003
+msgid ""
+"bucket name must be 3-63 characters of lowercase letters, numbers, dots "
+"or hyphens, and start and end with a letter or number"
+msgstr ""
+"el nombre del bucket debe tener de 3 a 63 caracteres (letras minúsculas, "
+"números, puntos o guiones) y empezar y terminar por una letra o un número"
+
+#. RDS-4004
+#, python-brace-format
+msgid "bucket names starting with {prefix!r} are reserved"
+msgstr "los nombres de bucket que empiezan por {prefix!r} están reservados"
+
+#. RDS-4005
+#, python-brace-format
+msgid "bucket {name!r} is {status}"
+msgstr "el bucket {name!r} está {status}"
+
+#. RDS-4006
+#, python-brace-format
+msgid "bucket {name!r} is openrds's own and can't be deleted"
+msgstr "el bucket {name!r} es del propio openrds y no se puede eliminar"
+
+#. RDS-4007
+#, python-brace-format
+msgid "bucket {name!r} still holds {count} object; delete them first"
+msgstr "el bucket {name!r} todavía contiene {count} objeto; elimínelo primero"
+
+#. RDS-4008
+#, python-brace-format
+msgid "bucket {name!r} still holds {count} objects; delete them first"
+msgstr "el bucket {name!r} todavía contiene {count} objetos; elimínelos primero"
+
+#. RDS-4009
+#, python-brace-format
+msgid "bucket {name!r} is openrds's own; it takes no access keys"
+msgstr "el bucket {name!r} es del propio openrds; no admite claves de acceso"
+
+#. RDS-4011
+#, python-brace-format
+msgid "bucket {name!r} is openrds's own and is read-only"
+msgstr "el bucket {name!r} es del propio openrds y es de solo lectura"
+
+#. RDS-4010
+msgid "Object Storage isn't set up: name its location in object_storage.location"
+msgstr ""
+"El almacenamiento de objetos no está configurado: indique su ubicación en"
+" object_storage.location"
+
+#. RDS-4012
+msgid ""
+"this location's S3 server is off, so buckets have no S3 address: set "
+"core.storage_buckets_address (sudo openrds-setup does)"
+msgstr ""
+
+#. RDS-4020
+#, python-brace-format
+msgid "bucket {bucket!r} already has a key named {name!r}"
+msgstr "el bucket {bucket!r} ya tiene una clave llamada {name!r}"
+
+#. RDS-4021
+#, python-brace-format
+msgid "bucket {bucket!r} has no key named {name!r}"
+msgstr "el bucket {bucket!r} no tiene ninguna clave llamada {name!r}"
+
+#. RDS-4022
+msgid ""
+"key name must be 1-63 characters of lowercase letters, numbers or "
+"hyphens, starting with a letter or number"
+msgstr ""
+"el nombre de la clave debe tener de 1 a 63 caracteres (letras minúsculas,"
+" números o guiones) y empezar por una letra o un número"
+
+#. RDS-4023
+msgid "'admin' is reserved"
+msgstr "«admin» está reservado"
+
+#. RDS-4024
+#, python-brace-format
+msgid "role must be one of {roles}"
+msgstr "role debe ser uno de: {roles}"
+
+#. RDS-4030
+msgid "object key must be 1-1024 characters and not start with '/'"
+msgstr "la clave del objeto debe tener de 1 a 1024 caracteres y no empezar por «/»"
+
+#. RDS-4031
+#, python-brace-format
+msgid "{what}: not found"
+msgstr "{what}: no encontrado"
+
+#. RDS-5001
+#, python-brace-format
+msgid "SSH key {name!r} already exists"
+msgstr "la clave SSH {name!r} ya existe"
+
+#. RDS-5002
+#, python-brace-format
+msgid "SSH key {name!r} not found"
+msgstr "clave SSH {name!r} no encontrada"
+
+#. RDS-5003
+msgid ""
+"SSH key name must be 1-63 characters: letters, numbers, dots, hyphens or "
+"underscores"
+msgstr ""
+"el nombre de la clave SSH debe tener de 1 a 63 caracteres: letras, "
+"números, puntos, guiones o guiones bajos"
+
+#. RDS-5004
+msgid "public_key is required"
+msgstr "public_key es obligatorio"
+
+#. RDS-5005
+msgid "that looks like a private key; send the public key (the .pub file)"
+msgstr "parece una clave privada; envíe la clave pública (el archivo .pub)"
+
+#. RDS-5006
+msgid ""
+"not a valid OpenSSH public key; expected a line like 'ssh-ed25519 AAAA..."
+" comment'"
+msgstr ""
+"no es una clave pública OpenSSH válida; se esperaba una línea como «ssh-"
+"ed25519 AAAA... comentario»"
+
+#. RDS-5007
+#, python-brace-format
+msgid "RSA keys must be at least {bits} bits"
+msgstr "las claves RSA deben tener al menos {bits} bits"
+
+#. RDS-5008
+msgid ""
+"the key data is corrupt or truncated; copy the whole line from the .pub "
+"file"
+msgstr ""
+"los datos de la clave están dañados o truncados; copie la línea completa "
+"del archivo .pub"
+
+#. RDS-5009
+msgid ""
+"SSH public key must be one OpenSSH line: '<type> <base64> [comment]' "
+"(ed25519, rsa, ecdsa or a security-key type)"
+msgstr ""
+"la clave pública SSH debe ser una línea OpenSSH: «<tipo> <base64> "
+"[comentario]» (ed25519, rsa, ecdsa o un tipo de clave de seguridad)"
+
+#. RDS-5010
+msgid "give public_key, or generate: true (not both)"
+msgstr "indique public_key o generate: true (no ambos)"
+
+#. RDS-5020
+#, python-brace-format
+msgid "user {name!r} already exists"
+msgstr "el usuario {name!r} ya existe"
+
+#. RDS-5021
+#, python-brace-format
+msgid "user {name!r} not found"
+msgstr "usuario {name!r} no encontrado"
+
+#. RDS-5022
+msgid ""
+"not a valid user name: lowercase letters, digits, '_' and '-', starting "
+"with a letter or '_', up to 20"
+msgstr ""
+
+#. RDS-5023
+msgid "password must be 8-128 characters"
+msgstr "la contraseña debe tener de 8 a 128 caracteres"
+
+#. RDS-5024
+msgid "wrong user name or password"
+msgstr "nombre de usuario o contraseña incorrectos"
+
+#. RDS-5025
+#, python-brace-format
+msgid "email {email!r} already belongs to another user"
+msgstr "el correo {email!r} ya pertenece a otro usuario"
+
+#. RDS-5026
+msgid "give a password, an email for Google sign-in, or both"
+msgstr "indique una contraseña, un correo para iniciar sesión con Google, o ambos"
+
+#. RDS-5027
+#, python-brace-format
+msgid ""
+"{name!r} is the last administrator: make another user an administrator "
+"first"
+msgstr ""
+"{name!r} es el último administrador: haga primero administrador a otro "
+"usuario"
+
+#. RDS-5028
+msgid "only administrators can manage users and teams"
+msgstr ""
+
+#. RDS-5029
+msgid "the current password is wrong"
+msgstr "la contraseña actual es incorrecta"
+
+#. RDS-5030
+msgid "email must look like name@example.com"
+msgstr "el correo debe tener el formato nombre@example.com"
+
+#. RDS-5031
+msgid "nothing to change: give a password, role, email or enabled"
+msgstr "nada que cambiar: indique contraseña, rol, correo o enabled"
+
+#. RDS-5040
+msgid "unknown user"
+msgstr "usuario desconocido"
+
+#. RDS-5041
+msgid "account disabled"
+msgstr "cuenta deshabilitada"
+
+#. RDS-5042
+msgid "account locked after too many failed attempts"
+msgstr "cuenta bloqueada tras demasiados intentos fallidos"
+
+#. RDS-5043
+msgid "no password set: this user signs in with Google"
+msgstr "no hay contraseña establecida: este usuario inicia sesión con Google"
+
+#. RDS-5044
+msgid "wrong password"
+msgstr "contraseña incorrecta"
+
+#. RDS-5045
+msgid "too many failed attempts; try again later or ask an administrator"
+msgstr ""
+"demasiados intentos fallidos; inténtelo más tarde o consulte a un "
+"administrador"
+
+#. RDS-5046
+msgid "Google's token couldn't be verified"
+msgstr "No se pudo verificar el token de Google"
+
+#. RDS-5047
+msgid ""
+"this Google account can't log in here; ask an administrator to add its "
+"email"
+msgstr ""
+"esta cuenta de Google no puede iniciar sesión aquí; pida a un "
+"administrador que añada su correo"
+
+#. RDS-5048
+msgid "the Google account's email isn't verified"
+msgstr "el correo de la cuenta de Google no está verificado"
+
+#. RDS-5049
+msgid "no user has this Google account's email"
+msgstr "ningún usuario tiene el correo de esta cuenta de Google"
+
+#. RDS-5050
+msgid "Google sign-in isn't set up: set auth.google_client_id"
+msgstr ""
+"El inicio de sesión con Google no está configurado: establezca "
+"auth.google_client_id"
+
+#. RDS-5051
+msgid ""
+"GitHub sign-in isn't set up: set auth.github_client_id and "
+"auth.github_client_secret"
+msgstr ""
+"El inicio de sesión con GitHub no está configurado: establezca "
+"auth.github_client_id y auth.github_client_secret"
+
+#. RDS-5052
+msgid "GitHub didn't confirm the token"
+msgstr "GitHub no confirmó el token"
+
+#. RDS-5053
+msgid ""
+"this GitHub account can't log in here; ask an administrator to add its "
+"email"
+msgstr ""
+"esta cuenta de GitHub no puede iniciar sesión aquí; pida a un "
+"administrador que añada su correo"
+
+#. RDS-5054
+msgid "no user has any of this GitHub account's verified emails"
+msgstr ""
+"ningún usuario tiene ninguno de los correos verificados de esta cuenta de"
+" GitHub"
+
+#. RDS-5055
+msgid "the GitHub account has no verified email"
+msgstr "la cuenta de GitHub no tiene ningún correo verificado"
+
+#. RDS-5056
+msgid "password logins are for administrators"
+msgstr "el inicio de sesión con contraseña es para administradores"
+
+#. RDS-5057
+msgid ""
+"only administrators have passwords; ordinary users log in with Google or "
+"GitHub"
+msgstr ""
+"solo los administradores tienen contraseña; los usuarios normales inician"
+" sesión con Google o GitHub"
+
+#. RDS-5058
+msgid ""
+"a personal token belongs to a user: make it on My account, or with "
+"another personal token"
+msgstr ""
+"un token personal pertenece a un usuario: créelo en Mi cuenta o con otro "
+"token personal"
+
+#. RDS-5059
+#, python-brace-format
+msgid "you already have a token named {name!r}"
+msgstr "ya tiene un token llamado {name!r}"
+
+#. RDS-5060
+#, python-brace-format
+msgid "no token {id!r}"
+msgstr "no existe el token {id!r}"
+
+#. RDS-5061
+msgid "this sign-in step has expired; sign in again"
+msgstr ""
+
+#. RDS-5062
+#, fuzzy
+msgid "that code isn't right; try again"
+msgstr "Esperando para reintentar"
+
+#. RDS-5063
+msgid "this link has expired or was already used; ask for a new one"
+msgstr ""
+
+#. RDS-5064
+msgid "set up an authenticator app or text messages first"
+msgstr ""
+
+#. RDS-5065
+msgid ""
+"administrators use an authenticator app; text-message codes aren't "
+"available to them"
+msgstr ""
+
+#. RDS-5066
+#, python-brace-format
+msgid ""
+"{phone!r} isn't a mobile number we can text: start it with + and the "
+"country code"
+msgstr ""
+
+#. RDS-5067
+#, python-brace-format
+msgid "wait {seconds} seconds before asking for another code"
+msgstr ""
+
+#. RDS-5068
+#, fuzzy
+msgid "too many text messages this hour; try again later or use another way"
+msgstr ""
+"demasiados intentos fallidos; inténtelo más tarde o consulte a un "
+"administrador"
+
+#. RDS-5069
+msgid ""
+"two-step sign-in needs secret_key set in the configuration, so its "
+"secrets survive a restart"
+msgstr ""
+
+#. RDS-5070
+msgid "that password has appeared in a data breach; choose another one"
+msgstr ""
+
+#. RDS-5071
+#, fuzzy
+msgid "this Google account is linked to another user"
+msgstr "el correo de la cuenta de Google no está verificado"
+
+#. RDS-5072
+msgid "this needs a signed-in user or a sign-in step in progress"
+msgstr ""
+
+#. RDS-5073
+#, python-brace-format
+msgid "{name} has no {method} to remove"
+msgstr ""
+
+#. RDS-5074
+msgid "two-step sign-in is required: set up another way before removing this one"
+msgstr ""
+
+#. RDS-5075
+msgid "no mobile number is set up for text-message codes"
+msgstr ""
+
+#. RDS-5076
+#, python-brace-format
+msgid "the email couldn't be sent: {detail}"
+msgstr ""
+
+#. RDS-5077
+#, python-brace-format
+msgid "the text message couldn't be sent: {detail}"
+msgstr ""
+
+#. RDS-5078
+msgid "no setup is in progress; start again"
+msgstr ""
+
+#. RDS-5079
+msgid "wrong authenticator code"
+msgstr ""
+
+#. RDS-5080
+msgid "wrong text-message code"
+msgstr ""
+
+#. RDS-5081
+msgid "wrong recovery code"
+msgstr ""
+
+#. RDS-5082
+msgid "too many wrong codes for this sign-in"
+msgstr ""
+
+#. RDS-5084
+msgid "waiting for you to approve this sign-in in the browser"
+msgstr ""
+
+#. RDS-5085
+msgid "this sign-in was cancelled in the browser"
+msgstr ""
+
+#. RDS-5086
+#, python-brace-format
+msgid "no CLI sign-in is waiting for the code {code}; it may have expired"
+msgstr ""
+
+#. RDS-5301
+#, python-brace-format
+msgid "no team named {name}"
+msgstr ""
+
+#. RDS-5302
+#, python-brace-format
+msgid "the name {name} is already a team's or a user's"
+msgstr ""
+
+#. RDS-5303
+#, python-brace-format
+msgid "the team {name} still owns resources; delete or keep them first"
+msgstr ""
+
+#. RDS-5304
+#, python-brace-format
+msgid "{name} is a personal team: its only member is its user"
+msgstr ""
+
+#. RDS-5305
+msgid "the team default cannot be deleted"
+msgstr ""
+
+#. RDS-5306
+#, python-brace-format
+msgid "{user} is not a member of {name}"
+msgstr ""
+
+#. RDS-5307
+#, python-brace-format
+msgid "{user} can't be deleted while their team owns resources"
+msgstr ""
+
+#. RDS-5309
+msgid ""
+"not a valid team name: lowercase letters, digits, '_' and '-', starting "
+"with a letter or '_', up to 32"
+msgstr ""
+
+#. RDS-5310
+msgid "say which team it goes in: team"
+msgstr ""
+
+#. RDS-5311
+#, python-brace-format
+msgid "the user {old} was renamed {new}: user names now follow Linux's rules"
+msgstr ""
+
+#. RDS-5312
+#, python-brace-format
+msgid "the name {name} belonged to a deleted user and can't be used again"
+msgstr ""
+
+#. RDS-6001
+#, python-brace-format
+msgid "a backup of {source!r} was started this second; try again"
+msgstr ""
+"se inició una copia de seguridad de {source!r} en este segundo; inténtelo"
+" de nuevo"
+
+#. RDS-6002
+#, python-brace-format
+msgid "backup {id!r} not found"
+msgstr "copia de seguridad {id!r} no encontrada"
+
+#. RDS-6003
+msgid "backups need Object Storage, and openrds's own bucket isn't there yet"
+msgstr ""
+"las copias de seguridad necesitan Almacenamiento de objetos, y el bucket "
+"propio de openrds aún no existe"
+
+#. RDS-6005
+msgid "backups to Object Storage are for PostgreSQL databases"
+msgstr ""
+"las copias de seguridad en Almacenamiento de objetos son solo para bases "
+"de datos PostgreSQL"
+
+#. RDS-6006
+#, python-brace-format
+msgid "DB instance {id!r} is {status!r}"
+msgstr "la instancia de BD {id!r} está en estado {status!r}"
+
+#. RDS-6007
+#, python-brace-format
+msgid "backup {id!r} is of a machine, not a database"
+msgstr "la copia de seguridad {id!r} es de una máquina, no de una base de datos"
+
+#. RDS-6008
+#, python-brace-format
+msgid "backup {id!r} is {status}"
+msgstr "la copia de seguridad {id!r} está {status}"
+
+#. RDS-6009
+msgid "daily_backup_hour_utc is required to turn daily backups on"
+msgstr "daily_backup_hour_utc es obligatorio para activar las copias diarias"
+
+#. RDS-6010
+msgid "daily backups to Object Storage are for PostgreSQL databases"
+msgstr ""
+"las copias diarias en Almacenamiento de objetos son solo para bases de "
+"datos PostgreSQL"
+
+#. RDS-6012
+#, python-brace-format
+msgid "source_type must be one of {types}"
+msgstr "source_type debe ser uno de: {types}"
+
+#. RDS-6106
+msgid ""
+"master username must be 1-63 letters, digits or underscores, starting "
+"with a letter"
+msgstr ""
+"el nombre de usuario maestro debe tener de 1 a 63 letras, dígitos o "
+"guiones bajos, y empezar por una letra"
+
+#. RDS-6111
+msgid ""
+"topic name must be 1-249 letters, digits, dots, underscores or hyphens, "
+"and not . or .."
+msgstr ""
+"el nombre del topic debe tener de 1 a 249 letras, dígitos, puntos, "
+"guiones bajos o guiones, y no ser . ni .."
+
+#. RDS-6112
+#, python-brace-format
+msgid "topic names starting with {prefix!r} are reserved"
+msgstr "los nombres de topic que empiezan por {prefix!r} están reservados"
+
+#. RDS-6115
+#, python-brace-format
+msgid "partitions must be between 1 and {max}"
+msgstr "partitions debe estar entre 1 y {max}"
+
+#. RDS-7001
+#, python-brace-format
+msgid "Modification requested: {fields}"
+msgstr "Modificación solicitada: {fields}"
+
+#. RDS-7002
+#, python-brace-format
+msgid "Restore from snapshot {id} requested"
+msgstr "Restauración desde la instantánea {id} solicitada"
+
+#. RDS-7003
+#, python-brace-format
+msgid "Restore from backup {id} requested"
+msgstr "Restauración desde la copia de seguridad {id} solicitada"
+
+#. RDS-7004
+#, python-brace-format
+msgid "Daily backup on, at {hour}:00 UTC"
+msgstr "Copia diaria activada, a las {hour}:00 UTC"
+
+#. RDS-7005
+msgid "Daily backup off"
+msgstr "Copia diaria desactivada"
+
+#. RDS-7006
+msgid "Backing resource disappeared"
+msgstr "El recurso subyacente desapareció"
+
+#. RDS-7007
+#, python-brace-format
+msgid "Status drift detected: {old} -> {new}"
+msgstr "Desviación de estado detectada: {old} -> {new}"
+
+#. RDS-7008
+#, python-brace-format
+msgid "{operation} failed: {reason}"
+msgstr "{operation} falló: {reason}"
+
+#. RDS-7010
+#, python-brace-format
+msgid "Daily backups kept for {days} days"
+msgstr "Las copias diarias se conservan {days} días"
+
+#. RDS-7011
+msgid "DB instance creation requested"
+msgstr "Creación de la instancia de BD solicitada"
+
+#. RDS-7012
+msgid "DB instance created"
+msgstr "Instancia de BD creada"
+
+#. RDS-7013
+#, python-brace-format
+msgid "Read replica of {source} requested"
+msgstr "Réplica de lectura de {source} solicitada"
+
+#. RDS-7014
+#, python-brace-format
+msgid "Read replica of {source} created"
+msgstr "Réplica de lectura de {source} creada"
+
+#. RDS-7015
+msgid "DB instance restored from snapshot"
+msgstr "Instancia de BD restaurada desde una instantánea"
+
+#. RDS-7016
+#, python-brace-format
+msgid "Point-in-time restore of {source} requested"
+msgstr "Restauración de {source} a un momento dado solicitada"
+
+#. RDS-7017
+msgid "DB instance restored to point in time"
+msgstr "Instancia de BD restaurada a un momento dado"
+
+#. RDS-7018
+#, python-brace-format
+msgid "DB instance modified: {fields}"
+msgstr "Instancia de BD modificada: {fields}"
+
+#. RDS-7019
+msgid "DB instance deletion requested"
+msgstr "Eliminación de la instancia de BD solicitada"
+
+#. RDS-7020
+msgid "DB instance deleted"
+msgstr "Instancia de BD eliminada"
+
+#. RDS-7021
+msgid "DB instance reboot requested"
+msgstr "Reinicio de la instancia de BD solicitado"
+
+#. RDS-7022
+msgid "DB instance rebooted"
+msgstr "Instancia de BD reiniciada"
+
+#. RDS-7023
+msgid "DB instance stop requested"
+msgstr "Detención de la instancia de BD solicitada"
+
+#. RDS-7024
+msgid "DB instance stopped"
+msgstr "Instancia de BD detenida"
+
+#. RDS-7025
+msgid "DB instance start requested"
+msgstr "Inicio de la instancia de BD solicitado"
+
+#. RDS-7026
+msgid "DB instance started"
+msgstr "Instancia de BD iniciada"
+
+#. RDS-7027
+msgid "Read replica promotion requested"
+msgstr "Promoción de la réplica de lectura solicitada"
+
+#. RDS-7028
+msgid "Read replica promoted to standalone"
+msgstr "Réplica de lectura promovida a independiente"
+
+#. RDS-7029
+#, python-brace-format
+msgid "DB instance restored from backup {id}"
+msgstr "Instancia de BD restaurada desde la copia de seguridad {id}"
+
+#. RDS-7030
+msgid "SQL console opened"
+msgstr "Consola SQL abierta"
+
+#. RDS-7031
+msgid "SQL console closed"
+msgstr "Consola SQL cerrada"
+
+#. RDS-7032
+#, python-brace-format
+msgid "Parameter group {name} applied ({status})"
+msgstr "Grupo de parámetros {name} aplicado ({status})"
+
+#. RDS-7033
+#, python-brace-format
+msgid "Logical replication turned on ({status})"
+msgstr "Replicación lógica activada ({status})"
+
+#. RDS-7034
+#, python-brace-format
+msgid "Logical replication turned off ({status})"
+msgstr "Replicación lógica desactivada ({status})"
+
+#. RDS-7035
+#, python-brace-format
+msgid "Rebooting automatically to apply parameter group {name}"
+msgstr "Reinicio automático para aplicar el grupo de parámetros {name}"
+
+#. RDS-7036
+msgid "Rebooting automatically to apply logical replication"
+msgstr "Reinicio automático para aplicar la replicación lógica"
+
+#. RDS-7037
+#, python-brace-format
+msgid ""
+"Automatic reboot waits for read replica {replica} to apply its parameter "
+"group"
+msgstr ""
+"El reinicio automático espera a que la réplica de lectura {replica} "
+"aplique su grupo de parámetros"
+
+#. RDS-7038
+#, python-brace-format
+msgid "Automatic reboot turned {state}"
+msgstr "Reinicio automático: {state}"
+
+#. RDS-7101
+#, python-brace-format
+msgid "Snapshot of {source} requested"
+msgstr "Instantánea de {source} solicitada"
+
+#. RDS-7102
+msgid "Snapshot created"
+msgstr "Instantánea creada"
+
+#. RDS-7103
+msgid "Snapshot deletion requested"
+msgstr "Eliminación de la instantánea solicitada"
+
+#. RDS-7104
+msgid "Snapshot deleted"
+msgstr "Instantánea eliminada"
+
+#. RDS-7105
+#, python-brace-format
+msgid "Snapshot operation failed: {reason}"
+msgstr "La operación de instantánea falló: {reason}"
+
+#. RDS-7106
+msgid ""
+"Snapshot removed with its instance (snapshots at this location do not "
+"outlive it)"
+msgstr ""
+"Instantánea eliminada junto con su instancia (las instantáneas de esta "
+"ubicación no la sobreviven)"
+
+#. RDS-7107
+msgid ""
+"Snapshot removed with its machine (snapshots at this location do not "
+"outlive it)"
+msgstr ""
+"Instantánea eliminada junto con su máquina (las instantáneas de esta "
+"ubicación no la sobreviven)"
+
+#. RDS-7201
+msgid "Machine creation requested"
+msgstr "Creación de la máquina solicitada"
+
+#. RDS-7202
+msgid "Machine created"
+msgstr "Máquina creada"
+
+#. RDS-7203
+msgid "Machine start requested"
+msgstr "Inicio de la máquina solicitado"
+
+#. RDS-7204
+msgid "Machine started"
+msgstr "Máquina iniciada"
+
+#. RDS-7205
+msgid "Machine stop requested"
+msgstr "Detención de la máquina solicitada"
+
+#. RDS-7206
+msgid "Machine stopped"
+msgstr "Máquina detenida"
+
+#. RDS-7207
+msgid "Machine reboot requested"
+msgstr "Reinicio de la máquina solicitado"
+
+#. RDS-7208
+msgid "Machine rebooted"
+msgstr "Máquina reiniciada"
+
+#. RDS-7209
+msgid "Machine deletion requested"
+msgstr "Eliminación de la máquina solicitada"
+
+#. RDS-7210
+msgid "Machine deleted"
+msgstr "Máquina eliminada"
+
+#. RDS-7211
+#, python-brace-format
+msgid "Machine modified: {fields}"
+msgstr "Máquina modificada: {fields}"
+
+#. RDS-7212
+msgid "Machine restored from snapshot"
+msgstr "Máquina restaurada desde una instantánea"
+
+#. RDS-7213
+#, python-brace-format
+msgid "Machine restored from backup {id}"
+msgstr "Máquina restaurada desde la copia de seguridad {id}"
+
+#. RDS-7214
+msgid "Deletion protection on"
+msgstr "Protección contra eliminación activada"
+
+#. RDS-7215
+msgid "Deletion protection off"
+msgstr "Protección contra eliminación desactivada"
+
+#. RDS-7216
+#, python-brace-format
+msgid "Console session opened as {user}"
+msgstr "Sesión de consola abierta como {user}"
+
+#. RDS-7217
+msgid "Console session closed"
+msgstr "Sesión de consola cerrada"
+
+#. RDS-7301
+msgid "Parameter group created"
+msgstr "Grupo de parámetros creado"
+
+#. RDS-7302
+#, python-brace-format
+msgid "Updated parameters: {names}"
+msgstr "Parámetros actualizados: {names}"
+
+#. RDS-7303
+msgid "Parameters reset"
+msgstr "Parámetros restablecidos"
+
+#. RDS-7304
+msgid "Parameter group deleted"
+msgstr "Grupo de parámetros eliminado"
+
+#. RDS-7401
+msgid "Bucket creation requested"
+msgstr "Creación del bucket solicitada"
+
+#. RDS-7402
+msgid "Bucket created"
+msgstr "Bucket creado"
+
+#. RDS-7403
+msgid "Bucket deletion requested"
+msgstr "Eliminación del bucket solicitada"
+
+#. RDS-7404
+msgid "Bucket deleted"
+msgstr "Bucket eliminado"
+
+#. RDS-7405
+msgid "openrds's own bucket found and adopted"
+msgstr "Bucket propio de openrds encontrado y adoptado"
+
+#. RDS-7406
+#, python-brace-format
+msgid "Access key {name} created ({role})"
+msgstr "Clave de acceso {name} creada ({role})"
+
+#. RDS-7407
+#, python-brace-format
+msgid "Access key {name} deleted"
+msgstr "Clave de acceso {name} eliminada"
+
+#. RDS-7601
+#, python-brace-format
+msgid "Backup of machine {source} requested"
+msgstr "Copia de seguridad de la máquina {source} solicitada"
+
+#. RDS-7602
+#, python-brace-format
+msgid "Backup of database {source} requested"
+msgstr "Copia de seguridad de la base de datos {source} solicitada"
+
+#. RDS-7603
+#, python-brace-format
+msgid "Backup of machine {source} created"
+msgstr "Copia de seguridad de la máquina {source} creada"
+
+#. RDS-7604
+#, python-brace-format
+msgid "Backup of database {source} created"
+msgstr "Copia de seguridad de la base de datos {source} creada"
+
+#. RDS-7605
+#, python-brace-format
+msgid "Daily backup of {source} started"
+msgstr "Copia diaria de {source} iniciada"
+
+#. RDS-7606
+msgid "Backup deletion requested"
+msgstr "Eliminación de la copia de seguridad solicitada"
+
+#. RDS-7607
+msgid "Backup deleted"
+msgstr "Copia de seguridad eliminada"
+
+#. RDS-7608
+#, python-brace-format
+msgid "Daily backup older than {days} days; deletion requested"
+msgstr "Copia diaria con más de {days} días; eliminación solicitada"
+
+#. RDS-7609
+#, python-brace-format
+msgid "Database {source} deleted; backup deletion requested"
+msgstr ""
+"Base de datos {source} eliminada; eliminación de la copia de seguridad "
+"solicitada"
+
+#. RDS-7512
+msgid "Master password changed"
+msgstr "Contraseña maestra cambiada"
+
+#. RDS-7513
+#, python-brace-format
+msgid "Topic {name} created, partitions: {partitions}"
+msgstr "Topic {name} creado, particiones: {partitions}"
+
+#. RDS-7514
+#, python-brace-format
+msgid "Topic {name} deleted"
+msgstr "Topic {name} eliminado"
+
+#. RDS-7813
+#, fuzzy
+msgid "Connections refresh requested"
+msgstr "Refresco de las bases de datos solicitado"
+
+#. RDS-7701
+msgid "pgAdmin creation requested"
+msgstr "Creación del pgAdmin solicitada"
+
+#. RDS-7702
+msgid "pgAdmin created"
+msgstr "pgAdmin creado"
+
+#. RDS-7703
+msgid "pgAdmin start requested"
+msgstr "Inicio del pgAdmin solicitado"
+
+#. RDS-7704
+msgid "pgAdmin started"
+msgstr "pgAdmin iniciado"
+
+#. RDS-7705
+msgid "pgAdmin stop requested"
+msgstr "Detención del pgAdmin solicitada"
+
+#. RDS-7706
+msgid "pgAdmin stopped"
+msgstr "pgAdmin detenido"
+
+#. RDS-7707
+msgid "pgAdmin reboot requested"
+msgstr "Reinicio del pgAdmin solicitado"
+
+#. RDS-7708
+msgid "pgAdmin rebooted"
+msgstr "pgAdmin reiniciado"
+
+#. RDS-7709
+msgid "pgAdmin deletion requested"
+msgstr "Eliminación del pgAdmin solicitada"
+
+#. RDS-7710
+msgid "pgAdmin deleted"
+msgstr "pgAdmin eliminado"
+
+#. RDS-7711
+msgid "Password change requested"
+msgstr "Cambio de contraseña solicitado"
+
+#. RDS-7712
+msgid "Password changed"
+msgstr "Contraseña cambiada"
+
+#. RDS-7713
+#, python-brace-format
+msgid "pgAdmin upgrade from {old} to {new} requested"
+msgstr "Actualización del pgAdmin de {old} a {new} solicitada"
+
+#. RDS-7714
+#, python-brace-format
+msgid "pgAdmin upgraded to {version}"
+msgstr "pgAdmin actualizado a {version}"
+
+#. RDS-7715
+msgid "Moving pgAdmin's data to a volume of its own"
+msgstr "Moviendo los datos de pgAdmin a un volumen propio"
+
+#. RDS-7716
+msgid "pgAdmin's data moved to a volume of its own"
+msgstr "Datos de pgAdmin movidos a un volumen propio"
+
+#. RDS-7717
+msgid "Databases refresh requested"
+msgstr "Refresco de las bases de datos solicitado"
+
+#. RDS-7718
+#, python-brace-format
+msgid "Added to pgAdmin: {names}"
+msgstr "Añadido a pgAdmin: {names}"
+
+#. RDS-7719
+msgid "pgAdmin already lists every database in its location"
+msgstr "pgAdmin ya lista todas las bases de datos de su ubicación"
+
+#. RDS-7720
+#, python-brace-format
+msgid "Change requested: {fields}"
+msgstr "Cambio solicitado: {fields}"
+
+#. RDS-7721
+#, python-brace-format
+msgid "Changed: {fields}"
+msgstr "Cambiado: {fields}"
+
+#. RDS-7722
+#, python-brace-format
+msgid "Snapshot {name} requested"
+msgstr "Instantánea {name} solicitada"
+
+#. RDS-7723
+#, python-brace-format
+msgid "Snapshot {name} taken"
+msgstr "Instantánea {name} tomada"
+
+#. RDS-7724
+#, python-brace-format
+msgid "Restore from snapshot {name} requested"
+msgstr "Restauración desde la instantánea {name} solicitada"
+
+#. RDS-7725
+#, python-brace-format
+msgid "Restored from snapshot {name}"
+msgstr "Restaurado desde la instantánea {name}"
+
+#. RDS-7726
+#, python-brace-format
+msgid "Snapshot {name} deleted"
+msgstr "Instantánea {name} eliminada"
+
+#. RDS-7727
+#, python-brace-format
+msgid "User {email} added ({role})"
+msgstr "Usuario {email} añadido ({role})"
+
+#. RDS-7728
+#, python-brace-format
+msgid "User {email} changed: {fields}"
+msgstr "Usuario {email} cambiado: {fields}"
+
+#. RDS-7729
+#, python-brace-format
+msgid "User {email} deleted"
+msgstr "Usuario {email} eliminado"
+
+#. RDS-7730
+msgid "Certificate renewal requested"
+msgstr "Renovación del certificado solicitada"
+
+#. RDS-7731
+#, python-brace-format
+msgid "Certificate renewed ({kind})"
+msgstr "Certificado renovado ({kind})"
+
+#. RDS-7732
+msgid "Sign-in settings update requested"
+msgstr "Actualización de la configuración de inicio de sesión solicitada"
+
+#. RDS-7733
+#, python-brace-format
+msgid "Sign-in settings applied: {providers}"
+msgstr "Configuración de inicio de sesión aplicada: {providers}"
+
+#. RDS-8001
+#, python-brace-format
+msgid "Resized {name} to {cls}"
+msgstr "{name} redimensionado a {cls}"
+
+#. RDS-8002
+#, python-brace-format
+msgid "Couldn't resize {name} to {cls}"
+msgstr "No se pudo redimensionar {name} a {cls}"
+
+#. RDS-8003
+#, python-brace-format
+msgid "Grew {name}'s storage to {gib} GiB"
+msgstr "Almacenamiento de {name} ampliado a {gib} GiB"
+
+#. RDS-8004
+#, python-brace-format
+msgid "Couldn't grow {name}'s storage to {gib} GiB"
+msgstr "No se pudo ampliar el almacenamiento de {name} a {gib} GiB"
+
+#. RDS-8005
+#, python-brace-format
+msgid "Switched {name} to parameter group {group}"
+msgstr "{name} cambiado al grupo de parámetros {group}"
+
+#. RDS-8006
+#, python-brace-format
+msgid "Couldn't switch {name} to parameter group {group}"
+msgstr "No se pudo cambiar {name} al grupo de parámetros {group}"
+
+#. RDS-8007
+#, python-brace-format
+msgid "Turned deletion protection on for {name}"
+msgstr "Protección contra eliminación activada para {name}"
+
+#. RDS-8008
+#, python-brace-format
+msgid "Turned deletion protection off for {name}"
+msgstr "Protección contra eliminación desactivada para {name}"
+
+#. RDS-8009
+#, python-brace-format
+msgid "Couldn't turn deletion protection on for {name}"
+msgstr "No se pudo activar la protección contra eliminación para {name}"
+
+#. RDS-8010
+#, python-brace-format
+msgid "Couldn't turn deletion protection off for {name}"
+msgstr "No se pudo desactivar la protección contra eliminación para {name}"
+
+#. RDS-8011
+#, python-brace-format
+msgid "Daily backup on, at {hour}:00 UTC for {name}"
+msgstr "Copia diaria activada, a las {hour}:00 UTC para {name}"
+
+#. RDS-8012
+#, python-brace-format
+msgid "Daily backup on for {name}"
+msgstr "Copia diaria activada para {name}"
+
+#. RDS-8013
+#, python-brace-format
+msgid "Daily backup off for {name}"
+msgstr "Copia diaria desactivada para {name}"
+
+#. RDS-8014
+#, python-brace-format
+msgid "Couldn't change the daily backup for {name}"
+msgstr "No se pudo cambiar la copia diaria de {name}"
+
+#. RDS-8015
+#, python-brace-format
+msgid "Changed the master password of {name}"
+msgstr "Contraseña maestra de {name} cambiada"
+
+#. RDS-8016
+#, python-brace-format
+msgid "Couldn't change the master password of {name}"
+msgstr "No se pudo cambiar la contraseña maestra de {name}"
+
+#. RDS-8017
+#, python-brace-format
+msgid "Set {name}'s backup retention to {days} days"
+msgstr "Retención de copias de {name} establecida en {days} días"
+
+#. RDS-8018
+#. RDS-8902
+#, python-brace-format
+msgid "Couldn't change {name}'s backup retention"
+msgstr "No se pudo cambiar la retención de copias de {name}"
+
+#. RDS-8019
+#, python-brace-format
+msgid "Changed {name}"
+msgstr "{name} modificado"
+
+#. RDS-8020
+#. RDS-8810
+#, python-brace-format
+msgid "Couldn't change {name}"
+msgstr "No se pudo modificar {name}"
+
+#. RDS-8021
+#, python-brace-format
+msgid "Deleted {name}"
+msgstr "{name} eliminado"
+
+#. RDS-8022
+#, python-brace-format
+msgid "Couldn't delete {name}"
+msgstr "No se pudo eliminar {name}"
+
+#. RDS-8023
+#, python-brace-format
+msgid "Set {name}'s daily backups to be kept for {days} days"
+msgstr "Las copias diarias de {name} se conservarán {days} días"
+
+#. RDS-8024
+#, python-brace-format
+msgid "Couldn't change how long {name}'s daily backups are kept"
+msgstr "No se pudo cambiar cuánto se conservan las copias diarias de {name}"
+
+#. RDS-8031
+#, python-brace-format
+msgid "Stopped {name}"
+msgstr "{name} detenido"
+
+#. RDS-8032
+#, python-brace-format
+msgid "Started {name}"
+msgstr "{name} iniciado"
+
+#. RDS-8033
+#, python-brace-format
+msgid "Rebooted {name}"
+msgstr "{name} reiniciado"
+
+#. RDS-8034
+#, python-brace-format
+msgid "Couldn't stop {name}"
+msgstr "No se pudo detener {name}"
+
+#. RDS-8035
+#, python-brace-format
+msgid "Couldn't start {name}"
+msgstr "No se pudo iniciar {name}"
+
+#. RDS-8036
+#, python-brace-format
+msgid "Couldn't reboot {name}"
+msgstr "No se pudo reiniciar {name}"
+
+#. RDS-8041
+#, python-brace-format
+msgid "Took snapshot {id} of {source}"
+msgstr "Instantánea {id} de {source} tomada"
+
+#. RDS-8042
+#, python-brace-format
+msgid "Couldn't snapshot {source}"
+msgstr "No se pudo tomar una instantánea de {source}"
+
+#. RDS-8043
+#, python-brace-format
+msgid "Deleted snapshot {id}"
+msgstr "Instantánea {id} eliminada"
+
+#. RDS-8044
+#, python-brace-format
+msgid "Couldn't delete snapshot {id}"
+msgstr "No se pudo eliminar la instantánea {id}"
+
+#. RDS-8045
+#, python-brace-format
+msgid "Couldn't restore {id} to {new}"
+msgstr "No se pudo restaurar {id} en {new}"
+
+#. RDS-8101
+#, python-brace-format
+msgid "Created instance {id} ({engine}, {cls}, {location})"
+msgstr "Instancia {id} creada ({engine}, {cls}, {location})"
+
+#. RDS-8102
+#, python-brace-format
+msgid "Couldn't create instance {id}"
+msgstr "No se pudo crear la instancia {id}"
+
+#. RDS-8104
+#, python-brace-format
+msgid "Deleted {name} (final snapshot {snapshot})"
+msgstr "{name} eliminado (instantánea final {snapshot})"
+
+#. RDS-8106
+#, python-brace-format
+msgid "Created read replica {new} of {id}"
+msgstr "Réplica de lectura {new} de {id} creada"
+
+#. RDS-8107
+#, python-brace-format
+msgid "Couldn't create read replica {new} of {id}"
+msgstr "No se pudo crear la réplica de lectura {new} de {id}"
+
+#. RDS-8108
+#, python-brace-format
+msgid "Restored {id} to {time} as a new instance {new}"
+msgstr "{id} restaurado a {time} como nueva instancia {new}"
+
+#. RDS-8109
+#, python-brace-format
+msgid "Restored {id} to the latest restorable time as a new instance {new}"
+msgstr "{id} restaurado al último momento restaurable como nueva instancia {new}"
+
+#. RDS-8110
+#, python-brace-format
+msgid "Couldn't restore {id} to a point in time"
+msgstr "No se pudo restaurar {id} a un momento dado"
+
+#. RDS-8111
+#, python-brace-format
+msgid "Promoted {id} to a standalone instance"
+msgstr "{id} promovida a instancia independiente"
+
+#. RDS-8112
+#, python-brace-format
+msgid "Couldn't promote {id}"
+msgstr "No se pudo promover {id}"
+
+#. RDS-8113
+#, python-brace-format
+msgid "Opened a SQL console on {id}"
+msgstr "Consola SQL abierta en {id}"
+
+#. RDS-8114
+#, python-brace-format
+msgid "Couldn't open a SQL console on {id}"
+msgstr "No se pudo abrir una consola SQL en {id}"
+
+#. RDS-8115
+#, python-brace-format
+msgid "Turned logical replication on for {name}"
+msgstr "Replicación lógica activada para {name}"
+
+#. RDS-8116
+#, python-brace-format
+msgid "Turned logical replication off for {name}"
+msgstr "Replicación lógica desactivada para {name}"
+
+#. RDS-8117
+#, python-brace-format
+msgid "Couldn't turn logical replication on for {name}"
+msgstr "No se pudo activar la replicación lógica para {name}"
+
+#. RDS-8118
+#, python-brace-format
+msgid "Couldn't turn logical replication off for {name}"
+msgstr "No se pudo desactivar la replicación lógica para {name}"
+
+#. RDS-8119
+#, python-brace-format
+msgid "Turned automatic reboot on for {name}"
+msgstr "Reinicio automático activado para {name}"
+
+#. RDS-8120
+#, python-brace-format
+msgid "Turned automatic reboot off for {name}"
+msgstr "Reinicio automático desactivado para {name}"
+
+#. RDS-8121
+#, python-brace-format
+msgid "Couldn't turn automatic reboot on for {name}"
+msgstr "No se pudo activar el reinicio automático para {name}"
+
+#. RDS-8122
+#, python-brace-format
+msgid "Couldn't turn automatic reboot off for {name}"
+msgstr "No se pudo desactivar el reinicio automático para {name}"
+
+#. RDS-8123
+#, python-brace-format
+msgid "Followed the log of {id}"
+msgstr "Registro de {id} seguido"
+
+#. RDS-8124
+#, python-brace-format
+msgid "Couldn't follow the log of {id}"
+msgstr "No se pudo seguir el registro de {id}"
+
+#. RDS-8125
+#, python-brace-format
+msgid "Restored {id} to a new instance {new}"
+msgstr "{id} restaurado en la nueva instancia {new}"
+
+#. RDS-8131
+#, python-brace-format
+msgid "Created parameter group {name}"
+msgstr "Grupo de parámetros {name} creado"
+
+#. RDS-8132
+#, python-brace-format
+msgid "Couldn't create parameter group {name}"
+msgstr "No se pudo crear el grupo de parámetros {name}"
+
+#. RDS-8133
+#, python-brace-format
+msgid "Changed {changes} in {name}"
+msgstr "{changes} cambiado en {name}"
+
+#. RDS-8134
+#, python-brace-format
+msgid "Couldn't change parameters in {name}"
+msgstr "No se pudieron cambiar los parámetros en {name}"
+
+#. RDS-8135
+#, python-brace-format
+msgid "Reset all parameters in {name} to the default"
+msgstr "Todos los parámetros de {name} restablecidos al valor predeterminado"
+
+#. RDS-8136
+#, python-brace-format
+msgid "Couldn't reset all parameters in {name}"
+msgstr "No se pudieron restablecer todos los parámetros de {name}"
+
+#. RDS-8137
+#, python-brace-format
+msgid "Reset {names} in {name} to the default"
+msgstr "{names} de {name} restablecidos al valor predeterminado"
+
+#. RDS-8138
+#, python-brace-format
+msgid "Couldn't reset {names} in {name}"
+msgstr "No se pudieron restablecer {names} de {name}"
+
+#. RDS-8139
+#, python-brace-format
+msgid "Deleted parameter group {name}"
+msgstr "Grupo de parámetros {name} eliminado"
+
+#. RDS-8140
+#, python-brace-format
+msgid "Couldn't delete parameter group {name}"
+msgstr "No se pudo eliminar el grupo de parámetros {name}"
+
+#. RDS-8201
+#, python-brace-format
+msgid "Created machine {id} ({image}, {cls}, {location})"
+msgstr "Máquina {id} creada ({image}, {cls}, {location})"
+
+#. RDS-8202
+#, python-brace-format
+msgid "Couldn't create machine {id}"
+msgstr "No se pudo crear la máquina {id}"
+
+#. RDS-8203
+#, python-brace-format
+msgid "Restored {id} to a new machine {new}"
+msgstr "{id} restaurada en la nueva máquina {new}"
+
+#. RDS-8204
+#, python-brace-format
+msgid "Opened a console on {id}"
+msgstr "Consola abierta en {id}"
+
+#. RDS-8205
+#, python-brace-format
+msgid "Couldn't open a console on {id}"
+msgstr "No se pudo abrir una consola en {id}"
+
+#. RDS-8401
+#, python-brace-format
+msgid "Created bucket {name}"
+msgstr "Bucket {name} creado"
+
+#. RDS-8402
+#, python-brace-format
+msgid "Couldn't create bucket {name}"
+msgstr "No se pudo crear el bucket {name}"
+
+#. RDS-8403
+#, python-brace-format
+msgid "Deleted bucket {name}"
+msgstr "Bucket {name} eliminado"
+
+#. RDS-8404
+#, python-brace-format
+msgid "Couldn't delete bucket {name}"
+msgstr "No se pudo eliminar el bucket {name}"
+
+#. RDS-8405
+#, python-brace-format
+msgid "Created access key {key} on bucket {bucket} (read and write)"
+msgstr "Clave de acceso {key} creada en el bucket {bucket} (lectura y escritura)"
+
+#. RDS-8406
+#, python-brace-format
+msgid "Created access key {key} on bucket {bucket} (read only)"
+msgstr "Clave de acceso {key} creada en el bucket {bucket} (solo lectura)"
+
+#. RDS-8407
+#, python-brace-format
+msgid "Couldn't create access key {key} on bucket {bucket}"
+msgstr "No se pudo crear la clave de acceso {key} en el bucket {bucket}"
+
+#. RDS-8408
+#, python-brace-format
+msgid "Deleted access key {key} on bucket {bucket}"
+msgstr "Clave de acceso {key} eliminada del bucket {bucket}"
+
+#. RDS-8409
+#, python-brace-format
+msgid "Couldn't delete access key {key} on bucket {bucket}"
+msgstr "No se pudo eliminar la clave de acceso {key} del bucket {bucket}"
+
+#. RDS-8410
+#, python-brace-format
+msgid "Uploaded {key} to bucket {bucket}"
+msgstr "{key} subido al bucket {bucket}"
+
+#. RDS-8411
+#, python-brace-format
+msgid "Couldn't upload {key} to bucket {bucket}"
+msgstr "No se pudo subir {key} al bucket {bucket}"
+
+#. RDS-8412
+#, python-brace-format
+msgid "Deleted {key} from bucket {bucket}"
+msgstr "{key} eliminado del bucket {bucket}"
+
+#. RDS-8413
+#, python-brace-format
+msgid "Couldn't delete {key} from bucket {bucket}"
+msgstr "No se pudo eliminar {key} del bucket {bucket}"
+
+#. RDS-8501
+#, python-brace-format
+msgid "Added user {name}"
+msgstr "Usuario {name} añadido"
+
+#. RDS-8502
+#, python-brace-format
+msgid "Couldn't add user {name}"
+msgstr "No se pudo añadir al usuario {name}"
+
+#. RDS-8503
+#. RDS-8803
+#, python-brace-format
+msgid "Changed the password of {name}"
+msgstr "Contraseña de {name} cambiada"
+
+#. RDS-8504
+#. RDS-8804
+#, python-brace-format
+msgid "Couldn't change the password of {name}"
+msgstr "No se pudo cambiar la contraseña de {name}"
+
+#. RDS-8505
+#, python-brace-format
+msgid "Deleted user {name}"
+msgstr "Usuario {name} eliminado"
+
+#. RDS-8506
+#, python-brace-format
+msgid "Couldn't delete user {name}"
+msgstr "No se pudo eliminar al usuario {name}"
+
+#. RDS-8507
+#, python-brace-format
+msgid "Made {name} an administrator"
+msgstr "{name} ahora es administrador"
+
+#. RDS-8508
+#, python-brace-format
+msgid "Made {name} an ordinary user"
+msgstr "{name} ahora es usuario normal"
+
+#. RDS-8509
+#, python-brace-format
+msgid "Couldn't change {name}'s role"
+msgstr "No se pudo cambiar el rol de {name}"
+
+#. RDS-8510
+#, python-brace-format
+msgid "Enabled {name}"
+msgstr "{name} habilitado"
+
+#. RDS-8511
+#, python-brace-format
+msgid "Disabled {name}"
+msgstr "{name} deshabilitado"
+
+#. RDS-8512
+#, python-brace-format
+msgid "Couldn't enable or disable {name}"
+msgstr "No se pudo habilitar o deshabilitar a {name}"
+
+#. RDS-8513
+#, python-brace-format
+msgid "Set {name}'s email to {email}"
+msgstr "Correo de {name} establecido en {email}"
+
+#. RDS-8514
+#, python-brace-format
+msgid "Removed {name}'s email"
+msgstr "Correo de {name} eliminado"
+
+#. RDS-8515
+#, python-brace-format
+msgid "Couldn't change {name}'s email"
+msgstr "No se pudo cambiar el correo de {name}"
+
+#. RDS-8516
+#, python-brace-format
+msgid "Unlocked {name}"
+msgstr "{name} desbloqueado"
+
+#. RDS-8517
+#, python-brace-format
+msgid "Couldn't unlock {name}"
+msgstr "No se pudo desbloquear a {name}"
+
+#. RDS-8518
+#, python-brace-format
+msgid "Created {name} on first login with {provider}"
+msgstr "{name} creado en el primer inicio de sesión con {provider}"
+
+#. RDS-8519
+#, python-brace-format
+msgid "Created the personal token {token}"
+msgstr "Token personal {token} creado"
+
+#. RDS-8520
+#, python-brace-format
+msgid "Couldn't create the personal token {token}"
+msgstr "No se pudo crear el token personal {token}"
+
+#. RDS-8521
+#, python-brace-format
+msgid "Revoked the personal token {token}"
+msgstr "Token personal {token} revocado"
+
+#. RDS-8522
+#, python-brace-format
+msgid "Couldn't revoke the personal token {token}"
+msgstr "No se pudo revocar el token personal {token}"
+
+#. RDS-8301
+#, fuzzy
+msgid "Signed in with a password"
+msgstr "Inicie sesión con su contraseña"
+
+#. RDS-8302
+#, fuzzy
+msgid "Couldn't sign in with a password"
+msgstr "Inicie sesión con su contraseña"
+
+#. RDS-8303
+#, fuzzy
+msgid "Signed in with Google"
+msgstr "Iniciar sesión con Google"
+
+#. RDS-8304
+#, fuzzy
+msgid "Couldn't sign in with Google"
+msgstr "Iniciar sesión con Google"
+
+#. RDS-8305
+#, fuzzy
+msgid "Signed in with GitHub"
+msgstr "Iniciar sesión con GitHub"
+
+#. RDS-8306
+#, fuzzy
+msgid "Couldn't sign in with GitHub"
+msgstr "Iniciar sesión con GitHub"
+
+#. RDS-8307
+msgid "Turned on two-step sign-in with an authenticator app"
+msgstr ""
+
+#. RDS-8308
+#, python-brace-format
+msgid ""
+"Turned on two-step sign-in with text messages to the number ending "
+"{digits}"
+msgstr ""
+
+#. RDS-8309
+#, fuzzy, python-brace-format
+msgid "Removed the authenticator app from {name}"
+msgstr "Certificado de {name} renovado"
+
+#. RDS-8310
+#, python-brace-format
+msgid "Removed text-message codes from {name}"
+msgstr ""
+
+#. RDS-8311
+msgid "Made new recovery codes"
+msgstr ""
+
+#. RDS-8312
+#, fuzzy
+msgid "Couldn't confirm the second step"
+msgstr "GitHub no confirmó el token"
+
+#. RDS-8313
+#, python-brace-format
+msgid "Texted a sign-in code to the number ending {digits}"
+msgstr ""
+
+#. RDS-8314
+#, python-brace-format
+msgid "Set a password and confirmed the email {email}"
+msgstr ""
+
+#. RDS-8315
+#, fuzzy
+msgid "Reset the password"
+msgstr "Repita la contraseña"
+
+#. RDS-8316
+#, python-brace-format
+msgid "Sent a password reset link to {email}"
+msgstr ""
+
+#. RDS-8317
+#, python-brace-format
+msgid "Approved a CLI sign-in on {device}"
+msgstr ""
+
+#. RDS-8318
+#, python-brace-format
+msgid "Cancelled a CLI sign-in on {device}"
+msgstr ""
+
+#. RDS-8319
+msgid "Set a password (the email wasn't confirmed: auth.verify_email is off)"
+msgstr ""
+
+#. RDS-8601
+#, python-brace-format
+msgid "Started backup {id}"
+msgstr "Copia de seguridad {id} iniciada"
+
+#. RDS-8602
+#, python-brace-format
+msgid "Couldn't back up {source}"
+msgstr "No se pudo hacer una copia de seguridad de {source}"
+
+#. RDS-8603
+#, python-brace-format
+msgid "Deleted backup {id}"
+msgstr "Copia de seguridad {id} eliminada"
+
+#. RDS-8604
+#, python-brace-format
+msgid "Couldn't delete backup {id}"
+msgstr "No se pudo eliminar la copia de seguridad {id}"
+
+#. RDS-8605
+#, python-brace-format
+msgid "Restored backup {id} into a new database {new}"
+msgstr "Copia de seguridad {id} restaurada en la nueva base de datos {new}"
+
+#. RDS-8606
+#, python-brace-format
+msgid "Restored backup {id} into a new machine {new}"
+msgstr "Copia de seguridad {id} restaurada en la nueva máquina {new}"
+
+#. RDS-8607
+#, python-brace-format
+msgid "Couldn't restore backup {id} into {new}"
+msgstr "No se pudo restaurar la copia de seguridad {id} en {new}"
+
+#. RDS-8608
+#, python-brace-format
+msgid "Deleted backup {id}, older than {days} days"
+msgstr "Copia de seguridad {id} eliminada, con más de {days} días"
+
+#. RDS-8703
+#, python-brace-format
+msgid "Turned public access on for {name}"
+msgstr "Acceso público activado para {name}"
+
+#. RDS-8704
+#, python-brace-format
+msgid "Turned public access off for {name}"
+msgstr "Acceso público desactivado para {name}"
+
+#. RDS-8705
+#, python-brace-format
+msgid "Couldn't change public access for {name}"
+msgstr "No se pudo cambiar el acceso público de {name}"
+
+#. RDS-8706
+#, python-brace-format
+msgid "Created topic {topic} on {name}"
+msgstr "Topic {topic} creado en {name}"
+
+#. RDS-8707
+#, python-brace-format
+msgid "Couldn't create topic {topic} on {name}"
+msgstr "No se pudo crear el topic {topic} en {name}"
+
+#. RDS-8708
+#, python-brace-format
+msgid "Deleted topic {topic} on {name}"
+msgstr "Topic {topic} eliminado en {name}"
+
+#. RDS-8709
+#, python-brace-format
+msgid "Couldn't delete topic {topic} on {name}"
+msgstr "No se pudo eliminar el topic {topic} en {name}"
+
+#. RDS-9103
+#, fuzzy, python-brace-format
+msgid "Refreshed the connections of {name}"
+msgstr "Bases de datos de {name} refrescadas"
+
+#. RDS-9104
+#, fuzzy, python-brace-format
+msgid "Couldn't refresh the connections of {name}"
+msgstr "No se pudieron refrescar las bases de datos de {name}"
+
+#. RDS-9201
+#, python-brace-format
+msgid "Created team {name}"
+msgstr ""
+
+#. RDS-9202
+#, python-brace-format
+msgid "Couldn't create team {name}"
+msgstr ""
+
+#. RDS-9203
+#, python-brace-format
+msgid "Deleted team {name}"
+msgstr ""
+
+#. RDS-9204
+#, python-brace-format
+msgid "Couldn't delete team {name}"
+msgstr ""
+
+#. RDS-9205
+#, python-brace-format
+msgid "Added {user} to team {name}"
+msgstr ""
+
+#. RDS-9206
+#, python-brace-format
+msgid "Removed {user} from team {name}"
+msgstr ""
+
+#. RDS-9207
+#, python-brace-format
+msgid "Couldn't add {user} to team {name}"
+msgstr ""
+
+#. RDS-9208
+#, python-brace-format
+msgid "Couldn't remove {user} from team {name}"
+msgstr ""
+
+#. RDS-8801
+#, python-brace-format
+msgid "Created pgAdmin {id} ({location})"
+msgstr "pgAdmin {id} creado ({location})"
+
+#. RDS-8802
+#, python-brace-format
+msgid "Couldn't create pgAdmin {id}"
+msgstr "No se pudo crear el pgAdmin {id}"
+
+#. RDS-8805
+#, python-brace-format
+msgid "Upgraded {name} to pgAdmin {version}"
+msgstr "{name} actualizado a pgAdmin {version}"
+
+#. RDS-8806
+#, python-brace-format
+msgid "Couldn't upgrade {name} to pgAdmin {version}"
+msgstr "No se pudo actualizar {name} a pgAdmin {version}"
+
+#. RDS-8807
+#, python-brace-format
+msgid "Refreshed the databases of {name}"
+msgstr "Bases de datos de {name} refrescadas"
+
+#. RDS-8808
+#, python-brace-format
+msgid "Couldn't refresh the databases of {name}"
+msgstr "No se pudieron refrescar las bases de datos de {name}"
+
+#. RDS-8809
+#, python-brace-format
+msgid "Changed {name}: {fields}"
+msgstr "{name} cambiado: {fields}"
+
+#. RDS-8811
+#, python-brace-format
+msgid "Took snapshot {snapshot} of {name}"
+msgstr "Instantánea {snapshot} de {name} tomada"
+
+#. RDS-8812
+#, python-brace-format
+msgid "Couldn't take a snapshot of {name}"
+msgstr "No se pudo tomar una instantánea de {name}"
+
+#. RDS-8813
+#, python-brace-format
+msgid "Restored {name} from snapshot {snapshot}"
+msgstr "{name} restaurado desde la instantánea {snapshot}"
+
+#. RDS-8814
+#, python-brace-format
+msgid "Couldn't restore {name} from snapshot {snapshot}"
+msgstr "No se pudo restaurar {name} desde la instantánea {snapshot}"
+
+#. RDS-8815
+#, python-brace-format
+msgid "Deleted snapshot {snapshot} of {name}"
+msgstr "Instantánea {snapshot} de {name} eliminada"
+
+#. RDS-8816
+#, python-brace-format
+msgid "Couldn't delete snapshot {snapshot} of {name}"
+msgstr "No se pudo eliminar la instantánea {snapshot} de {name}"
+
+#. RDS-8817
+#, python-brace-format
+msgid "Added user {email} to {name}"
+msgstr "Usuario {email} añadido a {name}"
+
+#. RDS-8818
+#, python-brace-format
+msgid "Couldn't add user {email} to {name}"
+msgstr "No se pudo añadir el usuario {email} a {name}"
+
+#. RDS-8819
+#, python-brace-format
+msgid "Changed user {email} of {name}"
+msgstr "Usuario {email} de {name} cambiado"
+
+#. RDS-8820
+#, python-brace-format
+msgid "Couldn't change user {email} of {name}"
+msgstr "No se pudo cambiar el usuario {email} de {name}"
+
+#. RDS-8821
+#, python-brace-format
+msgid "Deleted user {email} of {name}"
+msgstr "Usuario {email} de {name} eliminado"
+
+#. RDS-8822
+#, python-brace-format
+msgid "Couldn't delete user {email} of {name}"
+msgstr "No se pudo eliminar el usuario {email} de {name}"
+
+#. RDS-8823
+#, python-brace-format
+msgid "Renewed the certificate of {name}"
+msgstr "Certificado de {name} renovado"
+
+#. RDS-8824
+#, python-brace-format
+msgid "Couldn't renew the certificate of {name}"
+msgstr "No se pudo renovar el certificado de {name}"
+
+#. RDS-8825
+#, python-brace-format
+msgid "Applied the sign-in settings of {name}"
+msgstr "Configuración de inicio de sesión de {name} aplicada"
+
+#. RDS-8826
+#, python-brace-format
+msgid "Couldn't apply the sign-in settings of {name}"
+msgstr "No se pudo aplicar la configuración de inicio de sesión de {name}"
+
+#. RDS-8901
+#, python-brace-format
+msgid ""
+"Set {name}'s backups to keep {hourly} hourly, {daily} daily and {monthly}"
+" monthly snapshots"
+msgstr ""
+"Las copias de {name} conservan ahora {hourly} instantáneas por hora, "
+"{daily} diarias y {monthly} mensuales"
+
+#. RDS-8903
+#, python-brace-format
+msgid "Set {name}'s backup retention back to the defaults"
+msgstr "Retención de copias de {name} restablecida a los valores predeterminados"
+
+#. RDS-8904
+#, python-brace-format
+msgid "Couldn't reset {name}'s backup retention"
+msgstr "No se pudo restablecer la retención de copias de {name}"
+
+#. RDS-8905
+#, python-brace-format
+msgid "Deleted backup snapshot {snapshot}"
+msgstr "Instantánea de copia {snapshot} eliminada"
+
+#. RDS-8906
+#, python-brace-format
+msgid "Deleted {dataset}, a backup copy without a push for {days} days"
+msgstr ""
+"{dataset} eliminado: una copia de seguridad sin push desde hace {days} "
+"días"
+
+#. RDS-8907
+#, python-brace-format
+msgid "Couldn't prune {name}'s backups"
+msgstr "No se pudieron depurar las copias de {name}"
+
+#. RDS-9003
+msgid "backing resource no longer exists"
+msgstr "el recurso subyacente ya no existe"
+
+#. RDS-9004
+#, python-brace-format
+msgid ""
+"the database is at version {db}, newer than this openrds-api knows "
+"({head}); upgrade openrds-api"
+msgstr ""
+"la base de datos está en la versión {db}, más reciente de lo que conoce "
+"este openrds-api ({head}); actualice openrds-api"
+
+#. RDS-9005
+#, python-brace-format
+msgid ""
+"the database to copy into already has records ({table}); copy only into "
+"an empty one"
+msgstr ""
+"la base de datos de destino ya tiene registros ({table}); copie solo en "
+"una vacía"
+
+#. RDS-9006
+msgid "no caller is set for this operation"
+msgstr ""
+
+#. RDS-9007
+msgid "a new resource wasn't given a team"
+msgstr ""
+
+msgid "Nothing changed."
+msgstr "No se cambió nada."
+
+msgid "The openrds-api client isn't installed. Run: pip install -e ../api"
+msgstr ""
+"El cliente de openrds-api no está instalado. Ejecute: pip install -e "
+"../api"
+
+#, python-format
+msgid "Can't reach the openrds-api API at %(url)s. Is openrds server running?"
+msgstr ""
+"No se puede conectar con la API de openrds-api en %(url)s. ¿Está en "
+"ejecución openrds server?"
+
+msgid "The openrds-api API refused the console's token. Check OPENRDS_TOKEN."
+msgstr ""
+"La API de openrds-api rechazó el token de la consola. Compruebe "
+"OPENRDS_TOKEN."
+
+#, python-format
+msgid "The openrds-api API call failed: %(error)s"
+msgstr "Falló la llamada a la API de openrds-api: %(error)s"
+
+msgid "The API has no locations configured."
+msgstr "La API no tiene ubicaciones configuradas."
+
+msgid "Available"
+msgstr "Disponible"
+
+msgid "Stopped"
+msgstr "Detenida"
+
+msgid "Failed"
+msgstr "Fallido"
+
+msgid "Inaccessible"
+msgstr "Inaccesible"
+
+msgid "Incompatible parameters"
+msgstr "Parámetros incompatibles"
+
+msgid "Creating"
+msgstr "Creando"
+
+msgid "Backing up"
+msgstr "Haciendo copia"
+
+msgid "Modifying"
+msgstr "Modificando"
+
+msgid "Rebooting"
+msgstr "Reiniciando"
+
+msgid "Starting"
+msgstr "Iniciando"
+
+msgid "Stopping"
+msgstr "Deteniendo"
+
+msgid "Deleting"
+msgstr "Eliminando"
+
+msgid "Multi-AZ"
+msgstr "Multi-AZ"
+
+msgid "Single-AZ"
+msgstr "Single-AZ"
+
+msgid "Daily"
+msgstr "Diaria"
+
+msgid "Manual"
+msgstr "Manual"
+
+msgid "Local network"
+msgstr "Red local"
+
+msgid "Jan"
+msgstr "ene"
+
+msgid "Feb"
+msgstr "feb"
+
+msgid "Mar"
+msgstr "mar"
+
+msgid "Apr"
+msgstr "abr"
+
+msgid "May"
+msgstr "may"
+
+msgid "Jun"
+msgstr "jun"
+
+msgid "Jul"
+msgstr "jul"
+
+msgid "Aug"
+msgstr "ago"
+
+msgid "Sep"
+msgstr "sep"
+
+msgid "Oct"
+msgstr "oct"
+
+msgid "Nov"
+msgstr "nov"
+
+msgid "Dec"
+msgstr "dic"
+
+msgid "Snapshot"
+msgstr "Instantánea"
+
+msgid "Instance"
+msgstr "Instancia"
+
+msgid "Type"
+msgstr "Tipo"
+
+msgid "Size"
+msgstr "Tamaño"
+
+msgid "Created"
+msgstr "Creado"
+
+msgid "1–63 characters: letters, numbers, dots, hyphens or underscores."
+msgstr "De 1 a 63 caracteres: letras, números, puntos, guiones o guiones bajos."
+
+msgid ""
+"Up to 20 characters: lowercase letters, numbers, _ or -, starting with a "
+"letter or _."
+msgstr ""
+
+msgid "You can't delete the user you're logged in as."
+msgstr "No puede eliminar al usuario con el que ha iniciado sesión."
+
+msgid "pgAdmin"
+msgstr "pgAdmin"
+
+msgid "Time"
+msgstr "Hora"
+
+msgid "Who"
+msgstr ""
+
+msgid "What"
+msgstr "Qué"
+
+msgid "Result"
+msgstr "Resultado"
+
+msgid "IP address"
+msgstr "Dirección IP"
+
+msgid "Place"
+msgstr "Lugar"
+
+msgid "1–64 characters."
+msgstr "De 1 a 64 caracteres."
+
+msgid "You already have a token with this name."
+msgstr "Ya tiene un token con este nombre."
+
+msgid "That isn't your current password."
+msgstr "Esa no es su contraseña actual."
+
+msgid "Your authenticator app is set up."
+msgstr ""
+
+msgid "Text-message codes are set up."
+msgstr ""
+
+msgid "My account"
+msgstr "Mi cuenta"
+
+#, python-format
+msgid "Logged in as %(me)s."
+msgstr "Sesión iniciada como %(me)s."
+
+#, fuzzy, python-format
+msgid "You sign in as %(email)s."
+msgstr "Sesión iniciada como %(me)s."
+
+msgid "Your teams"
+msgstr ""
+
+msgid "You see and manage what these teams own. Your own team has just you in it."
+msgstr ""
+
+msgid "Two-factor authentication"
+msgstr ""
+
+msgid ""
+"A password sign-in asks for a code too: from an authenticator app, a text"
+" message, or one of your recovery codes."
+msgstr ""
+
+msgid "Authenticator app"
+msgstr ""
+
+msgid "On"
+msgstr "Activada"
+
+msgid "Not set up"
+msgstr ""
+
+#, fuzzy
+msgid "Replace"
+msgstr "Lugar"
+
+#, fuzzy
+msgid "Set up"
+msgstr "Establecer"
+
+msgid "Remove"
+msgstr "Quitar"
+
+msgid "Text message"
+msgstr ""
+
+#, python-format
+msgid "number ending %(digits)s"
+msgstr ""
+
+#, fuzzy
+msgid "Change number"
+msgstr "{name} modificado"
+
+msgid "Recovery codes"
+msgstr ""
+
+msgid "Each works once, for a lost phone."
+msgstr ""
+
+msgid "Make new codes"
+msgstr ""
+
+msgid ""
+"Administrators use an authenticator app. Set one up to keep your "
+"administrator rights."
+msgstr ""
+
+msgid "Change your password"
+msgstr "Cambiar su contraseña"
+
+msgid "Your password is changed."
+msgstr "Su contraseña se ha cambiado."
+
+msgid "Current password"
+msgstr "Contraseña actual"
+
+msgid "New password"
+msgstr "Contraseña nueva"
+
+msgid "Repeat it"
+msgstr "Repítala"
+
+msgid "Change password"
+msgstr "Cambiar contraseña"
+
+msgid "Personal tokens"
+msgstr "Tokens personales"
+
+msgid ""
+"For the openrds CLI and scripts: set one as <code "
+"class=\"mono\">OPENRDS_TOKEN</code>. A token acts as you, with your role,"
+" until it expires or you revoke it."
+msgstr ""
+"Para la CLI de openrds y scripts: defina uno como <code "
+"class=\"mono\">OPENRDS_TOKEN</code>. Un token actúa como usted, con su "
+"rol, hasta que caduca o lo revoca."
+
+msgid "Browse the API, and try it with a token:"
+msgstr "Explore la API y pruébela con un token:"
+
+msgid "API docs"
+msgstr "Documentación de la API"
+
+#, python-format
+msgid "Token “%(name)s” created. Copy it now."
+msgstr "Token «%(name)s» creado. Cópielo ahora."
+
+msgid "This is the only time it is shown; it isn't stored and can't be recovered."
+msgstr "Solo se muestra esta vez; no se guarda y no se puede recuperar."
+
+msgid "Token"
+msgstr "Token"
+
+msgid "Copy"
+msgstr "Copiar"
+
+#, python-format
+msgid "Revoke token “%(name)s”?"
+msgstr "¿Revocar el token «%(name)s»?"
+
+msgid "Scripts using it stop working at once. This can't be undone."
+msgstr ""
+"Los scripts que lo usan dejan de funcionar al instante. No se puede "
+"deshacer."
+
+msgid "Revoke token"
+msgstr "Revocar token"
+
+msgid "Cancel"
+msgstr "Cancelar"
+
+msgid "Expires"
+msgstr "Caduca"
+
+msgid "Last used"
+msgstr "Último uso"
+
+msgid "Actions"
+msgstr "Acciones"
+
+msgid "Expired"
+msgstr "Caducado"
+
+msgid "Never"
+msgstr "Nunca"
+
+msgid "Revoke…"
+msgstr "Revocar…"
+
+msgid "No tokens yet."
+msgstr "Aún no hay tokens."
+
+msgid "New token name"
+msgstr "Nombre del nuevo token"
+
+msgid "laptop"
+msgstr "portátil"
+
+msgid "Expires after"
+msgstr "Caduca tras"
+
+#, python-format
+msgid "%(count)s day"
+msgid_plural "%(count)s days"
+msgstr[0] "%(count)s día"
+msgstr[1] "%(count)s días"
+
+msgid "Create token"
+msgstr "Crear token"
+
+msgid "Your recent logins"
+msgstr "Sus inicios de sesión recientes"
+
+#, python-format
+msgid "Couldn't load your logins: %(api_error)s"
+msgstr "No se pudieron cargar sus inicios de sesión: %(api_error)s"
+
+msgid "If a sign-in here wasn't you, change your password and tell an admin."
+msgstr ""
+
+#, fuzzy
+msgid "Action log"
+msgstr "Acción"
+
+msgid ""
+"Every sign-in and every change made through the console, the API or the "
+"CLI: who, whether it worked and why not. Kept for 90 days."
+msgstr ""
+
+msgid "Kind"
+msgstr "Tipo"
+
+#, fuzzy
+msgid "Everything"
+msgstr "Eliminando"
+
+msgid "User"
+msgstr "Usuario"
+
+msgid "Any user"
+msgstr "Cualquier usuario"
+
+msgid "Refused only"
+msgstr "Solo rechazados"
+
+msgid "Filter"
+msgstr "Filtrar"
+
+#, python-format
+msgid "%(count)s entry"
+msgid_plural "%(count)s entries"
+msgstr[0] "%(count)s entrada"
+msgstr[1] "%(count)s entradas"
+
+#, fuzzy, python-format
+msgid "Couldn't load the action log: %(api_error)s"
+msgstr "No se pudieron cargar las máquinas: %(api_error)s"
+
+#, fuzzy
+msgid "Done"
+msgstr "Ninguna"
+
+msgid "Refused"
+msgstr "Rechazado"
+
+#, fuzzy
+msgid "Nothing yet."
+msgstr "No se cambió nada."
+
+msgid "Pages"
+msgstr "Páginas"
+
+msgid "Newer"
+msgstr "Más recientes"
+
+#, python-format
+msgid "Page %(page)s of %(pages)s"
+msgstr "Página %(page)s de %(pages)s"
+
+msgid "Older"
+msgstr "Más antiguas"
+
+msgid ""
+"Places come from <a href=\"https://db-ip.com\" target=\"_blank\" "
+"rel=\"noopener\">IP geolocation by DB-IP</a> (CC BY 4.0), looked up on "
+"the openrds-api server."
+msgstr ""
+"Los lugares proceden de la <a href=\"https://db-ip.com\" "
+"target=\"_blank\" rel=\"noopener\">geolocalización IP de DB-IP</a> (CC BY"
+" 4.0) y se consultan en el servidor openrds-api."
+
+msgid "Activity"
+msgstr "Actividad"
+
+msgid ""
+"What was done, by whom, and whether it worked. The newest 500 entries are"
+" kept."
+msgstr ""
+"Qué se hizo, quién lo hizo y si funcionó. Se conservan las 500 entradas "
+"más recientes."
+
+msgid "Resource type"
+msgstr "Tipo de recurso"
+
+msgid "All resources"
+msgstr "Todos los recursos"
+
+msgid "Any result"
+msgstr "Cualquier resultado"
+
+msgid "Succeeded"
+msgstr "Correcto"
+
+#, python-format
+msgid "Couldn't load activity: %(api_error)s"
+msgstr "No se pudo cargar la actividad: %(api_error)s"
+
+#, python-format
+msgid "%(product)s home"
+msgstr "Inicio de %(product)s"
+
+msgid "Breadcrumb"
+msgstr "Ruta de navegación"
+
+msgid "Services"
+msgstr "Servicios"
+
+msgid "Approve CLI sign-in"
+msgstr ""
+
+#, fuzzy
+msgid "CLI signed in"
+msgstr "Sesión iniciada"
+
+msgid "Go back to your terminal. You can revoke its token any time on My account."
+msgstr ""
+
+msgid "Go to the console"
+msgstr ""
+
+msgid "Sign-in cancelled"
+msgstr ""
+
+msgid "The CLI won't get a token."
+msgstr ""
+
+#, python-format
+msgid "Sign in to the %(product)s CLI?"
+msgstr ""
+
+#, python-format
+msgid ""
+"Signed in as %(current_user)s. Check that this code matches the one in "
+"your terminal."
+msgstr ""
+
+#, fuzzy
+msgid "Device"
+msgstr "Servicio"
+
+#, fuzzy
+msgid "Requested"
+msgstr "Rechazado"
+
+msgid "Token lifetime"
+msgstr ""
+
+#, fuzzy
+msgid "Approve"
+msgstr "Quitar"
+
+msgid "Only approve if you just ran <code class=\"mono\">openrds login</code>."
+msgstr ""
+
+msgid "Enter the code your terminal shows."
+msgstr ""
+
+#, fuzzy
+msgid "Code"
+msgstr "Más antiguas"
+
+#, fuzzy
+msgid "Continue"
+msgstr "Conexión"
+
+#, python-format
+msgid "Back to %(name)s"
+msgstr "Volver a %(name)s"
+
+#, python-format
+msgid "%(title)s for %(name)s"
+msgstr "%(title)s de %(name)s"
+
+msgid "Control Plane"
+msgstr "Plano de control"
+
+msgid "Background Workers"
+msgstr "Workers en segundo plano"
+
+msgid ""
+"Workers carry out changes to databases, machines and buckets. One of them"
+" also runs the scheduled work: daily backups, status checks and metrics. "
+"Open a worker to see what it is running and what is waiting to run."
+msgstr ""
+"Los workers ejecutan los cambios en bases de datos, máquinas y buckets. "
+"Uno de ellos también ejecuta el trabajo programado: copias de seguridad "
+"diarias, comprobaciones de estado y métricas. Abra un worker para ver qué"
+" ejecuta y qué espera su turno."
+
+msgid ""
+"Workers carry out changes to databases, machines and buckets. One of them"
+" also runs the scheduled work: status checks and metrics. Open a worker "
+"to see what it is running and what is waiting to run."
+msgstr ""
+
+msgid ""
+"Each workstation that backs up to the LAN pool sends a copy of all its "
+"machines and databases every hour. The pool host keeps:"
+msgstr ""
+"Cada estación de trabajo que hace copias en el pool de la LAN envía cada "
+"hora una copia de todas sus máquinas y bases de datos. El host del pool "
+"conserva:"
+
+msgid "Hourly copies"
+msgstr "Copias por hora"
+
+#, python-format
+msgid "The newest in each of the last %(n)s hours"
+msgstr "La más reciente de cada una de las últimas %(n)s horas"
+
+msgid "Daily copies"
+msgstr "Copias diarias"
+
+#, python-format
+msgid "The newest in each of the last %(n)s days"
+msgstr "La más reciente de cada uno de los últimos %(n)s días"
+
+msgid "Monthly copies"
+msgstr "Copias mensuales"
+
+#, python-format
+msgid "The newest in each of the last %(n)s months"
+msgstr "La más reciente de cada uno de los últimos %(n)s meses"
+
+msgid "None"
+msgstr "Ninguna"
+
+msgid "Removed machines"
+msgstr "Máquinas eliminadas"
+
+#, python-format
+msgid ""
+"Their copies are deleted %(n)s days after their last backup, while the "
+"workstation keeps backing up"
+msgstr ""
+"Sus copias se eliminan %(n)s días después de su última copia de "
+"seguridad, mientras la estación de trabajo sigue haciendo copias"
+
+msgid ""
+"The newest copy of each is always kept. What was deleted is under "
+"Activity, Workstation backups."
+msgstr ""
+"La copia más reciente de cada una siempre se conserva. Lo eliminado "
+"aparece en Actividad, Copias de seguridad de estaciones de trabajo."
+
+#, python-format
+msgid "%(count)s instance, in every location."
+msgid_plural "%(count)s instances, in every location."
+msgstr[0] "%(count)s instancia, en todas las ubicaciones."
+msgstr[1] "%(count)s instancias, en todas las ubicaciones."
+
+msgid "Instances"
+msgstr "Instancias"
+
+#, python-format
+msgid "Couldn't load instances: %(api_error)s"
+msgstr "No se pudieron cargar las instancias: %(api_error)s"
+
+#, python-format
+msgid "Replica of <a class=\"mono fs-13\" href=\"%(url)s\">%(name)s</a>"
+msgstr "Réplica de <a class=\"mono fs-13\" href=\"%(url)s\">%(name)s</a>"
+
+msgid "No instances yet."
+msgstr "Aún no hay instancias."
+
+msgid "Create one"
+msgstr "Crear una"
+
+msgid "OpenRDS: Managed Relational DBMS Services"
+msgstr ""
+
+#, python-format
+msgid "%(name)s created"
+msgstr "%(name)s creado"
+
+#, python-format
+msgid ""
+"openrds-api is creating it in <b class=\"mono\">%(location)s</b>. The "
+"first one takes a few minutes."
+msgstr ""
+"openrds-api la está creando en <b class=\"mono\">%(location)s</b>. La "
+"primera tarda unos minutos."
+
+msgid "Save the master password now"
+msgstr "Guarde la contraseña maestra ahora"
+
+msgid ""
+"It was generated for you. This is the only time it's shown, and it isn't "
+"stored in the console."
+msgstr ""
+"Se generó para usted. Solo se muestra esta vez y no se guarda en la "
+"consola."
+
+msgid "Sign in with your password"
+msgstr "Inicie sesión con su contraseña"
+
+msgid "The master user's password is the one you entered."
+msgstr "La contraseña del usuario maestro es la que usted introdujo."
+
+msgid "Master user"
+msgstr "Usuario maestro"
+
+msgid "Copy password"
+msgstr "Copiar contraseña"
+
+#, python-format
+msgid "Go to %(name)s"
+msgstr "Ir a %(name)s"
+
+msgid "Couldn't load this machine from openrds-api."
+msgstr "No se pudo cargar esta máquina desde openrds-api."
+
+msgid "Couldn't load this instance from openrds-api."
+msgstr "No se pudo cargar esta instancia desde openrds-api."
+
+#, python-format
+msgid "Back to %(list_label)s"
+msgstr "Volver a %(list_label)s"
+
+msgid ""
+"Logs can hold SQL text and the names of roles and databases. A password "
+"after PASSWORD is shown as '***'."
+msgstr ""
+"Los registros pueden contener texto SQL y nombres de roles y bases de "
+"datos. Una contraseña después de PASSWORD se muestra como '***'."
+
+#, python-format
+msgid "The log %(file)s of %(name)s"
+msgstr "El registro %(file)s de %(name)s"
+
+msgid "Follow adds lines as they are written, and keeps the last 5,000 of them."
+msgstr "Seguir añade líneas a medida que se escriben y conserva las últimas 5000."
+
+#, fuzzy
+msgid "Sign in"
+msgstr "Iniciar sesión como"
+
+msgid "Your databases, managed."
+msgstr ""
+
+#, python-format
+msgid "Log in to your %(product)s account."
+msgstr ""
+
+#, python-format
+msgid "Create your secure %(product)s account."
+msgstr ""
+
+#, fuzzy
+msgid "OR"
+msgstr "Trabajo"
+
+msgid "Work email"
+msgstr ""
+
+msgid "Username"
+msgstr "Nombre de usuario"
+
+msgid "you@company.com"
+msgstr ""
+
+msgid "Continue with email"
+msgstr ""
+
+#, fuzzy
+msgid "Welcome back"
+msgstr "Eliminar copia"
+
+#, fuzzy, python-format
+msgid "Enter your %(product)s password."
+msgstr "Cambiar su contraseña"
+
+msgid "Password"
+msgstr "Contraseña"
+
+#, fuzzy
+msgid "Forgot password?"
+msgstr "contraseña incorrecta"
+
+#, fuzzy
+msgid "Signed up with Google?"
+msgstr "Iniciar sesión con Google"
+
+#, fuzzy
+msgid "Create your account"
+msgstr "Crear una máquina"
+
+#, python-format
+msgid "Choose a password just for %(product)s."
+msgstr ""
+
+#, fuzzy
+msgid "Create account"
+msgstr "Crear una"
+
+msgid ""
+"We'll email you a link to confirm this address. Then sign in, and set up "
+"your second step: an authenticator app or text messages."
+msgstr ""
+
+msgid "Check your email"
+msgstr ""
+
+#, python-format
+msgid ""
+"If %(email)s can have an account here, we sent it a link to confirm the "
+"address. Open it to finish creating your account."
+msgstr ""
+
+#, fuzzy
+msgid "Back to sign in"
+msgstr "Volver al plano de control"
+
+#, fuzzy
+msgid "Reset your password"
+msgstr "Cambiar su contraseña"
+
+msgid "We'll email you a link to choose a new one."
+msgstr ""
+
+msgid "Email"
+msgstr "Correo electrónico"
+
+msgid "Enter your email"
+msgstr ""
+
+msgid "Email me a link"
+msgstr ""
+
+#, python-format
+msgid "If %(email)s has an account here, we sent it a link to reset the password."
+msgstr ""
+
+#, fuzzy
+msgid "Choose a new password"
+msgstr "Cambiar contraseña"
+
+msgid "Your second sign-in step stays as it is."
+msgstr ""
+
+msgid "Backups"
+msgstr "Copias de seguridad"
+
+#, python-format
+msgid "kept for %(count)s day"
+msgid_plural "kept for %(count)s days"
+msgstr[0] "se conserva %(count)s día"
+msgstr[1] "se conservan %(count)s días"
+
+msgid "Hour"
+msgstr "Hora"
+
+msgid "Default"
+msgstr "Predeterminado"
+
+msgid "· used by"
+msgstr "· usado por"
+
+msgid "no instances"
+msgstr "sin instancias"
+
+#, python-format
+msgid ""
+"Default groups can't be changed. <a href=\"%(url)s\">Create your own</a> "
+"to tune these settings."
+msgstr ""
+"Los grupos predeterminados no se pueden modificar. <a "
+"href=\"%(url)s\">Cree uno propio</a> para ajustar estos valores."
+
+#, python-format
+msgid "Delete %(name)s?"
+msgstr "¿Eliminar %(name)s?"
+
+#, python-format
+msgid "It's in use by %(count)s instance: switch them to another group first."
+msgid_plural "It's in use by %(count)s instances: switch them to another group first."
+msgstr[0] "La usa %(count)s instancia: cámbiela primero a otro grupo."
+msgstr[1] "La usan %(count)s instancias: cámbielas primero a otro grupo."
+
+msgid "Its settings are lost."
+msgstr "Se perderán sus valores."
+
+msgid "Delete parameter group"
+msgstr "Eliminar grupo de parámetros"
+
+msgid "Reset every parameter to its default?"
+msgstr "¿Restablecer todos los parámetros a sus valores predeterminados?"
+
+msgid ""
+"Dynamic settings change on the instances using this group right away; "
+"static ones after their next reboot, or right away on databases with "
+"automatic reboot on."
+msgstr ""
+"Los ajustes dinámicos se aplican de inmediato en las instancias que usan "
+"este grupo; los estáticos, tras su próximo reinicio, o de inmediato en "
+"las bases de datos con reinicio automático activado."
+
+msgid "Reset all"
+msgstr "Restablecer todo"
+
+msgid "Save"
+msgstr "Guardar"
+
+msgid "Parameters"
+msgstr "Parámetros"
+
+msgid "Reboot"
+msgstr "Reiniciar"
+
+msgid ""
+"static: applies after the instance reboots, or right away with automatic "
+"reboot on · others apply right away"
+msgstr ""
+"estático: se aplica tras reiniciar la instancia, o de inmediato con el "
+"reinicio automático activado · los demás se aplican de inmediato"
+
+msgid "Parameter"
+msgstr "Parámetro"
+
+msgid "Value"
+msgstr "Valor"
+
+msgid "Allowed"
+msgstr "Permitido"
+
+msgid "Changed"
+msgstr "Modificado"
+
+msgid "Reset"
+msgstr "Restablecer"
+
+msgid "Reset all…"
+msgstr "Restablecer todo…"
+
+msgid "Delete…"
+msgstr "Eliminar…"
+
+msgid "Save changes"
+msgstr "Guardar cambios"
+
+msgid ""
+"PostgreSQL settings you can attach to instances. The default group can't "
+"be changed: create your own to tune settings."
+msgstr ""
+"Ajustes de PostgreSQL que puede asociar a las instancias. El grupo "
+"predeterminado no se puede modificar: cree uno propio para ajustar los "
+"valores."
+
+msgid "Family"
+msgstr "Familia"
+
+msgid "Description"
+msgstr "Descripción"
+
+msgid "Used by"
+msgstr "Usado por"
+
+#, python-format
+msgid "%(count)s instance"
+msgid_plural "%(count)s instances"
+msgstr[0] "%(count)s instancia"
+msgstr[1] "%(count)s instancias"
+
+msgid "New parameter group"
+msgstr "Nuevo grupo de parámetros"
+
+msgid "(optional)"
+msgstr "(opcional)"
+
+msgid "Create parameter group"
+msgstr "Crear grupo de parámetros"
+
+msgid "It starts with the default values; change them on its page."
+msgstr "Empieza con los valores predeterminados; cámbielos en su página."
+
+#, fuzzy
+msgid "Your recovery codes"
+msgstr "Sus inicios de sesión recientes"
+
+#, fuzzy
+msgid "Save your recovery codes"
+msgstr "Guarde su clave privada"
+
+msgid ""
+"If you lose your phone, each of these signs you in once. This is the only"
+" time they're shown."
+msgstr ""
+
+msgid "Download"
+msgstr "Descargar"
+
+#, fuzzy
+msgid "I've saved them: continue"
+msgstr "Ya la guardé, continuar"
+
+#, python-format
+msgid "Automated snapshot of <span class=\"mono\">%(source)s</span>"
+msgstr "Instantánea automática de <span class=\"mono\">%(source)s</span>"
+
+#, python-format
+msgid "Manual snapshot of <span class=\"mono\">%(source)s</span>"
+msgstr "Instantánea manual de <span class=\"mono\">%(source)s</span>"
+
+#, python-format
+msgid "Delete snapshot %(id)s?"
+msgstr "¿Eliminar la instantánea %(id)s?"
+
+msgid ""
+"It can't be restored afterwards. Instances already restored from it "
+"aren't affected."
+msgstr ""
+"Después no se podrá restaurar. Las instancias ya restauradas a partir de "
+"ella no se ven afectadas."
+
+msgid "Details"
+msgstr "Detalles"
+
+msgid "Source instance"
+msgstr "Instancia de origen"
+
+msgid "Automated"
+msgstr "Automática"
+
+msgid "Instance class"
+msgstr "Clase de instancia"
+
+msgid "Resource"
+msgstr "Recurso"
+
+msgid "Delete"
+msgstr "Eliminar"
+
+msgid "It never finished, so this only removes it from the list."
+msgstr "Nunca se completó, así que esto solo la quita de la lista."
+
+msgid "Restore to a new instance"
+msgstr "Restaurar en una instancia nueva"
+
+msgid ""
+"Same location, class and master user as the snapshot. The master password"
+" is the one the source had when the snapshot was taken."
+msgstr ""
+"Misma ubicación, clase y usuario maestro que la instantánea. La "
+"contraseña maestra es la que tenía el origen cuando se tomó la "
+"instantánea."
+
+msgid "New instance name"
+msgstr "Nombre de la instancia nueva"
+
+msgid ""
+"Clients outside the private database network can connect, at the host's "
+"address. In most installs that's your LAN; it's the internet only if the "
+"host's address is public."
+msgstr ""
+
+msgid "LAN access"
+msgstr ""
+
+msgid "Restore"
+msgstr "Restaurar"
+
+msgid ""
+"Every snapshot openrds-api keeps, including final snapshots of deleted "
+"instances. Open one to restore it to a new instance."
+msgstr ""
+"Todas las instantáneas que conserva openrds-api, incluidas las finales de"
+" instancias eliminadas. Abra una para restaurarla en una instancia nueva."
+
+#, python-format
+msgid "Couldn't load snapshots: %(error)s"
+msgstr "No se pudieron cargar las instantáneas: %(error)s"
+
+msgid "Teams"
+msgstr ""
+
+msgid ""
+"Everything belongs to a team, and people see only what their teams own. "
+"Each user also has a team of their own."
+msgstr ""
+
+msgid "New team"
+msgstr ""
+
+msgid "Team name"
+msgstr ""
+
+msgid "Lowercase letters, digits, _ and -, starting with a letter or _; up to 32."
+msgstr ""
+
+msgid "Create team"
+msgstr ""
+
+msgid "Members"
+msgstr ""
+
+msgid "Personal"
+msgstr ""
+
+#, python-format
+msgid "Take %(user)s out of %(team)s"
+msgstr ""
+
+msgid "Nobody yet"
+msgstr ""
+
+msgid "Add member"
+msgstr ""
+
+msgid "Add"
+msgstr ""
+
+msgid "Delete team"
+msgstr ""
+
+msgid "Enter the 6-digit code from your authenticator app."
+msgstr ""
+
+#, python-format
+msgid ""
+"We texted a 6-digit code to the number ending %(digits)s. It expires in 5"
+" minutes."
+msgstr ""
+
+#, python-format
+msgid "We'll text a 6-digit code to the number ending %(digits)s."
+msgstr ""
+
+msgid "Enter one of your recovery codes. Each works once."
+msgstr ""
+
+msgid "Text me a code"
+msgstr ""
+
+msgid "Recovery code"
+msgstr ""
+
+#, fuzzy
+msgid "Authentication code"
+msgstr "El proveedor de la ubicación"
+
+msgid "Trust this browser for 30 days"
+msgstr ""
+
+#, fuzzy
+msgid "Verify"
+msgstr "Versión"
+
+msgid "Didn't get it?"
+msgstr ""
+
+#, fuzzy
+msgid "Text it again"
+msgstr "Leerlo de nuevo"
+
+msgid "Use your authenticator app"
+msgstr ""
+
+#, python-format
+msgid "Text a code to the number ending %(digits)s instead"
+msgstr ""
+
+msgid "Lost your device?"
+msgstr ""
+
+msgid "Use a recovery code"
+msgstr ""
+
+msgid "Set up two-factor authentication"
+msgstr ""
+
+msgid ""
+"Administrators use an authenticator app. Add one to keep your "
+"administrator rights."
+msgstr ""
+
+msgid "Administrators use an authenticator app."
+msgstr ""
+
+msgid "Required for password sign-in. Choose how you get your codes."
+msgstr ""
+
+msgid "Second step"
+msgstr ""
+
+msgid "Codes from an app"
+msgstr ""
+
+msgid "SMS to your phone"
+msgstr ""
+
+msgid "Scan this with your phone's authenticator app."
+msgstr ""
+
+msgid ""
+"New to this? Get <a "
+"href=\"https://support.google.com/accounts/answer/1066447\" "
+"target=\"_blank\" rel=\"noopener\">Google Authenticator</a> or <a "
+"href=\"https://www.microsoft.com/security/mobile-authenticator-app\" "
+"target=\"_blank\" rel=\"noopener\">Microsoft Authenticator</a>. Both are "
+"free. On an iPhone or Mac, the built-in Passwords app works too."
+msgstr ""
+
+msgid "Can't scan? Enter this key:"
+msgstr ""
+
+#, python-format
+msgid ""
+"<b>Using 1Password?</b> Click 1Password in your browser toolbar, pick "
+"your %(product)s login, then ⋯ › Scan 2FA QR code. It fills the code "
+"below, and at every sign-in after this."
+msgstr ""
+
+msgid "Enter the 6-digit code it shows"
+msgstr ""
+
+msgid "Turn on two-factor authentication"
+msgstr ""
+
+msgid "Mobile number, with + and the country code"
+msgstr ""
+
+msgid "Send code"
+msgstr ""
+
+#, python-format
+msgid "Enter the 6-digit code we texted to the number ending %(digits)s"
+msgstr ""
+
+msgid "Enter the 6-digit code we texted you"
+msgstr ""
+
+msgid ""
+"Next you'll get recovery codes: each works once, for when you lose your "
+"phone."
+msgstr ""
+
+#, fuzzy
+msgid ""
+"People who can sign in to this console. Administrators manage users and "
+"see the whole action log."
+msgstr ""
+"Personas que pueden iniciar sesión en esta consola. Los administradores "
+"gestionan usuarios y ven el historial de inicios de sesión."
+
+#, python-format
+msgid "Couldn't load users: %(api_error)s"
+msgstr "No se pudieron cargar los usuarios: %(api_error)s"
+
+#, python-format
+msgid "Delete user %(confirm)s?"
+msgstr "¿Eliminar al usuario %(confirm)s?"
+
+msgid "They can no longer log in. This can't be undone."
+msgstr "Ya no podrá iniciar sesión. No se puede deshacer."
+
+msgid "Delete user"
+msgstr "Eliminar usuario"
+
+msgid "Role"
+msgstr "Rol"
+
+msgid "Last login"
+msgstr "Último inicio de sesión"
+
+msgid "You"
+msgstr "Usted"
+
+msgid "Administrator"
+msgstr "Administrador"
+
+msgid "Disabled"
+msgstr "Desactivado"
+
+msgid "Locked"
+msgstr "Bloqueado"
+
+msgid "Active"
+msgstr "Activo"
+
+msgid "App and text"
+msgstr ""
+
+msgid "Unlock"
+msgstr "Desbloquear"
+
+msgid "For a lost phone: they set up a second step again at their next sign-in."
+msgstr ""
+
+msgid "Reset second step"
+msgstr ""
+
+msgid "Edit"
+msgstr "Editar"
+
+msgid "Can log in"
+msgstr "Puede iniciar sesión"
+
+#, python-format
+msgid "New password for %(name)s"
+msgstr "Contraseña nueva para %(name)s"
+
+msgid "New password (optional)"
+msgstr "Contraseña nueva (opcional)"
+
+msgid "No users yet."
+msgstr "Aún no hay usuarios."
+
+msgid "Add a user"
+msgstr "Añadir un usuario"
+
+msgid ""
+"The address they sign in with: with a password they create, or as their "
+"Google account."
+msgstr ""
+
+msgid ""
+"Optional: leave it empty and they create their own on the sign-in page, "
+"confirming their email."
+msgstr ""
+
+msgid "Repeat the password"
+msgstr "Repita la contraseña"
+
+msgid "Add user"
+msgstr "Añadir usuario"
+
+msgid "New database"
+msgstr "Nueva base de datos"
+
+msgid "Create a database"
+msgstr "Crear una base de datos"
+
+msgid "Couldn't load the options from openrds-api."
+msgstr "No se pudieron cargar las opciones desde openrds-api."
+
+msgid ""
+"openrds-api has no locations configured, so there's nowhere to create an "
+"instance."
+msgstr ""
+"openrds-api no tiene ubicaciones configuradas, así que no hay dónde crear"
+" una instancia."
+
+msgid "Fix this to create the instance:"
+msgid_plural "Fix these to create the instance:"
+msgstr[0] "Corrija esto para crear la instancia:"
+msgstr[1] "Corrija estos puntos para crear la instancia:"
+
+msgid ""
+"Created in the location you pick. You can change its class and storage, "
+"and stop or delete it."
+msgstr ""
+
+msgid "Creating…"
+msgstr "Creando…"
+
+msgid "Asking openrds-api to create your instance."
+msgstr "Pidiendo a openrds-api que cree su instancia."
+
+msgid "1. Engine"
+msgstr ""
+
+msgid "Can't break it, can't break-in"
+msgstr ""
+
+msgid "The world's most popular open source database"
+msgstr ""
+
+msgid "Enterprise data, built for speed and scale"
+msgstr ""
+
+msgid "The world's most advanced open source relational database"
+msgstr ""
+
+msgid "Version"
+msgstr "Versión"
+
+msgid ""
+"Oracle 26ai: its own <span class=\"mono\">SYSTEM</span> user, the <span "
+"class=\"mono\">FREEPDB1</span> database on port 1521, snapshots and "
+"metrics. No read replicas or parameter groups."
+msgstr ""
+
+#, python-format
+msgid ""
+"SQL Server 2025: its own <span class=\"mono\">sa</span> login on port "
+"%(port)s, snapshots and metrics. No read replicas or parameter groups."
+msgstr ""
+
+msgid "2. Instance class"
+msgstr ""
+
+msgid "CPU and memory."
+msgstr ""
+
+#, python-format
+msgid ""
+"Oracle runs on db.medium: the database uses at most %(cpus)s CPUs and "
+"%(gb)s GB of memory, and the rest is room for the system."
+msgstr ""
+"Oracle se ejecuta en db.medium: la base de datos usa como máximo %(cpus)s"
+" CPU y %(gb)s GB de memoria, y el resto queda para el sistema."
+
+#, python-format
+msgid ""
+"SQL Server runs on db.medium: Express uses at most %(mb)s MB of memory "
+"for its buffer pool, and the rest is room for the system."
+msgstr ""
+
+msgid "3. Storage"
+msgstr "3. Almacenamiento"
+
+msgid "Storage can grow later but not shrink."
+msgstr "El almacenamiento puede crecer más adelante, pero no reducirse."
+
+#, python-format
+msgid ""
+"Oracle needs at least 25 GiB for its software and files; the Free edition"
+" holds up to %(gb)s GB of user data."
+msgstr ""
+"Oracle necesita al menos 25 GiB para su software y archivos; la edición "
+"Free admite hasta %(gb)s GB de datos de usuario."
+
+#, python-format
+msgid "Express holds up to %(gb)s GB in each database."
+msgstr ""
+
+msgid "Backup retention"
+msgstr "Retención de copias de seguridad"
+
+msgid "4. Name and access"
+msgstr "4. Nombre y acceso"
+
+msgid "Instance name"
+msgstr "Nombre de la instancia"
+
+msgid "Admin user"
+msgstr "Usuario administrador"
+
+msgid "Oracle’s own administrator account; fixed."
+msgstr "La cuenta de administrador propia de Oracle; fija."
+
+msgid "Admin password"
+msgstr "Contraseña de administrador"
+
+msgid "Generated if empty"
+msgstr ""
+
+msgid ""
+"For SYS, SYSTEM and PDBADMIN: upper- and lowercase letters and a digit. "
+"Leave empty and one is generated and shown once."
+msgstr ""
+"Para SYS, SYSTEM y PDBADMIN: letras mayúsculas y minúsculas y un dígito. "
+"Si lo deja vacío, se genera una y se muestra una sola vez."
+
+msgid "Pluggable database"
+msgstr "Base de datos conectable"
+
+#, python-format
+msgid "The Free edition’s database; clients connect to it on port %(port)s."
+msgstr ""
+"La base de datos de la edición Free; los clientes se conectan a ella por "
+"el puerto %(port)s."
+
+msgid "SQL Server’s own administrator login; fixed."
+msgstr ""
+
+#, fuzzy
+msgid "The instance’s MariaDB root: it’s your server."
+msgstr "El root de MySQL de la instancia: es su servidor."
+
+msgid "A user with every privilege, and GRANT OPTION."
+msgstr "Un usuario con todos los privilegios y GRANT OPTION."
+
+msgid "The instance’s PostgreSQL superuser: it’s your server."
+msgstr "El superusuario de PostgreSQL de la instancia: es su servidor."
+
+msgid "A regular user with CREATEDB and CREATEROLE."
+msgstr "Un usuario normal con CREATEDB y CREATEROLE."
+
+msgid "Master password"
+msgstr "Contraseña maestra"
+
+msgid ""
+"For sa: at least 8 characters and three of uppercase, lowercase, digits "
+"and symbols; no / \" @ or spaces. Leave empty and one is generated and "
+"shown once."
+msgstr ""
+
+msgid ""
+"Leave empty and one is generated and shown once. 8–128 characters; no / "
+"\" @ or spaces."
+msgstr ""
+"Si lo deja vacío, se genera una y se muestra una sola vez. 8–128 "
+"caracteres; sin / \" @ ni espacios."
+
+msgid "Database name"
+msgstr "Nombre de la base de datos"
+
+msgid "Created for you."
+msgstr ""
+
+msgid "Created for you. Leave empty to use the postgres database."
+msgstr "Se crea por usted. Déjela vacía para usar la base de datos postgres."
+
+#, python-format
+msgid ""
+"I accept the <a href=\"%(url)s\" target=\"_blank\" "
+"rel=\"noopener\">Oracle Free Use Terms</a>"
+msgstr ""
+"Acepto los <a href=\"%(url)s\" target=\"_blank\" rel=\"noopener\">Oracle "
+"Free Use Terms</a>"
+
+msgid "— needed for Oracle 26ai Free"
+msgstr "— necesario para Oracle 26ai Free"
+
+#, python-format
+msgid ""
+"I accept <a href=\"%(url)s\" target=\"_blank\" "
+"rel=\"noopener\">Microsoft’s license terms for SQL Server 2025 "
+"Express</a>"
+msgstr ""
+
+msgid "— you bring the license"
+msgstr ""
+
+msgid ""
+"Clients outside the private database network can connect, at the host's "
+"address. In most installs that's your LAN; it's the internet only if the "
+"host's address is public. Always on for now."
+msgstr ""
+
+msgid "The instance can't be deleted until you turn this off"
+msgstr ""
+
+msgid "Deletion protection"
+msgstr "Protección contra eliminación"
+
+msgid "Into Object Storage, every day at the hour you pick"
+msgstr ""
+
+msgid "Daily backup"
+msgstr "Copia de seguridad diaria"
+
+msgid "Hour (UTC)"
+msgstr ""
+
+#, python-format
+msgid "Backing up %(name)s. This page updates by itself."
+msgstr "Haciendo copia de seguridad de %(name)s. Esta página se actualiza sola."
+
+msgid "This backup failed."
+msgstr "Esta copia de seguridad falló."
+
+msgid "Backup"
+msgstr "Copia de seguridad"
+
+#, python-format
+msgid "Database %(db)s and its roles (pg_dump)"
+msgstr "Base de datos %(db)s y sus roles (pg_dump)"
+
+msgid "Class when backed up"
+msgstr "Clase al hacer la copia"
+
+msgid "Backup size"
+msgstr "Tamaño de la copia"
+
+msgid "Made"
+msgstr "Realizada"
+
+msgid "By the daily backup"
+msgstr "Por la copia diaria"
+
+msgid "With Back up now"
+msgstr "Con «Hacer copia ahora»"
+
+msgid "Restore into a new database"
+msgstr "Restaurar en una base de datos nueva"
+
+msgid "Master password for the new database"
+msgstr "Contraseña maestra de la base de datos nueva"
+
+#, python-format
+msgid ""
+"For %(user)s. The backup brings back the data and the roles you made, not"
+" the old passwords of openrds's own users."
+msgstr ""
+"Para %(user)s. La copia recupera los datos y los roles que creó, no las "
+"contraseñas antiguas de los usuarios propios de openrds."
+
+msgid "Storage (GiB)"
+msgstr "Almacenamiento (GiB)"
+
+#, python-format
+msgid "At least %(gib)s GiB."
+msgstr "Al menos %(gib)s GiB."
+
+#, python-format
+msgid "Delete backup %(id)s?"
+msgstr "¿Eliminar la copia %(id)s?"
+
+msgid "It's removed from Object Storage. This can't be undone."
+msgstr "Se quita de Almacenamiento de objetos. No se puede deshacer."
+
+msgid "Delete backup…"
+msgstr "Eliminar copia…"
+
+msgid ""
+"Kept in Object Storage until the database is deleted: backups made with "
+"Back up now until you delete them, daily backups for a few days (the "
+"newest is always kept). Open one to restore it into a new database."
+msgstr ""
+"Se guardan en Almacenamiento de objetos hasta que se elimine la base de "
+"datos: las copias hechas con «Hacer copia ahora» hasta que las elimine y "
+"las diarias durante unos días (la más reciente siempre se conserva). Abra"
+" una para restaurarla en una base de datos nueva."
+
+msgid ""
+"Kept in Object Storage until you delete them. Open one to restore it into"
+" a new database."
+msgstr ""
+
+#, python-format
+msgid "Couldn't load backups: %(api_error)s"
+msgstr "No se pudieron cargar las copias de seguridad: %(api_error)s"
+
+msgid ""
+"No backups yet. Use Back up now on a PostgreSQL database's page, or turn "
+"on its daily backup."
+msgstr ""
+"Aún no hay copias de seguridad. Use «Hacer copia ahora» en la página de "
+"una base de datos PostgreSQL o active su copia diaria."
+
+msgid "No backups yet. Use Back up now on a PostgreSQL database's page."
+msgstr ""
+
+#, python-format
+msgid "%(count)s machine, in every location. Linux machines you reach over SSH."
+msgid_plural "%(count)s machines, in every location. Linux machines you reach over SSH."
+msgstr[0] ""
+"%(count)s máquina, en todas las ubicaciones. Máquinas Linux a las que "
+"accede por SSH."
+msgstr[1] ""
+"%(count)s máquinas, en todas las ubicaciones. Máquinas Linux a las que "
+"accede por SSH."
+
+#, python-format
+msgid "Couldn't load machines: %(api_error)s"
+msgstr "No se pudieron cargar las máquinas: %(api_error)s"
+
+msgid "No machines yet."
+msgstr "Aún no hay máquinas."
+
+msgid "Restored from snapshot"
+msgstr "Restaurada desde una instantánea"
+
+#, python-format
+msgid "Stop %(name)s?"
+msgstr "¿Detener %(name)s?"
+
+msgid ""
+"It shuts down and SSH sessions drop. Its disk is kept; start it again "
+"from this page."
+msgstr ""
+"Se apaga y las sesiones SSH se cierran. Su disco se conserva; puede "
+"volver a iniciarla desde esta página."
+
+msgid ""
+"The machine and its disk are deleted. Its snapshots are kept: you can "
+"restore one to a new machine."
+msgstr ""
+"La máquina y su disco se eliminan. Sus instantáneas se conservan: puede "
+"restaurar una en una máquina nueva."
+
+msgid "Take a final snapshot first"
+msgstr "Tomar antes una instantánea final"
+
+msgid "Loading…"
+msgstr "Cargando…"
+
+msgid "Configuration"
+msgstr "Configuración"
+
+msgid "Private address"
+msgstr "Dirección privada"
+
+msgid "Off"
+msgstr "Desactivada"
+
+msgid "All snapshots"
+msgstr "Todas las instantáneas"
+
+msgid "Snapshot name"
+msgstr "Nombre de la instantánea"
+
+msgid "Recent events"
+msgstr "Eventos recientes"
+
+msgid "No events yet."
+msgstr "Aún no hay eventos."
+
+msgid "Connect"
+msgstr "Conectar"
+
+msgid "Open browser console"
+msgstr "Abrir la consola del navegador"
+
+msgid "Copy the SSH command"
+msgstr "Copiar el comando SSH"
+
+#, python-format
+msgid ""
+"Log in with key pair <a class=\"mono\" href=\"%(url)s\">%(key)s</a>; "
+"<span class=\"mono\">sudo</span> needs no password."
+msgstr ""
+"Inicie sesión con el par de claves <a class=\"mono\" "
+"href=\"%(url)s\">%(key)s</a>; <span class=\"mono\">sudo</span> no "
+"necesita contraseña."
+
+msgid ""
+"No SSH key was given at creation: use the browser console, where you can "
+"add one to <span class=\"mono\">~/.ssh/authorized_keys</span>."
+msgstr ""
+"No se indicó ninguna clave SSH al crearla: use la consola del navegador, "
+"donde puede añadir una a <span "
+"class=\"mono\">~/.ssh/authorized_keys</span>."
+
+msgid "“Remote host identification has changed”?"
+msgstr "¿«Remote host identification has changed»?"
+
+msgid ""
+"A new machine can get the address and port an earlier one had, with new "
+"host keys. Forget the old one:"
+msgstr ""
+"Una máquina nueva puede recibir la dirección y el puerto de una anterior,"
+" con claves de host nuevas. Olvide la antigua:"
+
+msgid "Copy the ssh-keygen command"
+msgstr "Copiar el comando ssh-keygen"
+
+msgid "Stopped: start it to connect."
+msgstr "Detenida: inícela para conectarse."
+
+#, python-format
+msgid "SSH comes back on <span class=\"mono\">%(address)s:%(port)s</span>."
+msgstr ""
+"SSH vuelve a estar disponible en <span "
+"class=\"mono\">%(address)s:%(port)s</span>."
+
+msgid "The SSH command appears once the machine is available."
+msgstr "El comando SSH aparece cuando la máquina está disponible."
+
+msgid "This machine has no SSH endpoint right now."
+msgstr "Esta máquina no tiene un punto de conexión SSH por ahora."
+
+msgid "Changes are available again once it settles."
+msgstr "Los cambios vuelven a estar disponibles cuando se estabilice."
+
+msgid "Start"
+msgstr "Iniciar"
+
+msgid "Stop"
+msgstr "Detener"
+
+msgid "Turn off deletion protection first"
+msgstr "Desactive primero la protección contra eliminación"
+
+msgid "Wait until it settles"
+msgstr "Espere a que se estabilice"
+
+msgid "Deletion protection is on: turn it off to delete."
+msgstr "La protección contra eliminación está activada: desactívela para eliminar."
+
+msgid " (current)"
+msgstr " (actual)"
+
+msgid "Resize"
+msgstr "Cambiar tamaño"
+
+msgid "Applies while it runs; no restart."
+msgstr "Se aplica mientras se ejecuta; sin reinicio."
+
+msgid "Grow"
+msgstr "Aumentar"
+
+#, python-format
+msgid "Now %(gib)s GiB. Storage can grow but not shrink."
+msgstr "Ahora %(gib)s GiB. El almacenamiento puede crecer, pero no reducirse."
+
+msgid "New machine"
+msgstr "Nueva máquina"
+
+msgid "Create a machine"
+msgstr "Crear una máquina"
+
+msgid "openrds-api has no location that offers Machines."
+msgstr "openrds-api no tiene ninguna ubicación que ofrezca máquinas."
+
+msgid "Fix this to create the machine:"
+msgid_plural "Fix these to create the machine:"
+msgstr[0] "Corrija esto para crear la máquina:"
+msgstr[1] "Corrija esto para crear la máquina:"
+
+msgid ""
+"A Linux box that you reach over SSH, with sudo. You can resize it, "
+"snapshot it, and stop or delete it from its page."
+msgstr ""
+"Una máquina Linux a la que accede por SSH, con sudo. Desde su página "
+"puede cambiar su tamaño, tomar instantáneas y detenerla o eliminarla."
+
+msgid "Asking openrds-api to create your container."
+msgstr "Se está pidiendo a openrds-api que cree su contenedor."
+
+msgid "1. Operating system"
+msgstr ""
+
+msgid "You log in as the image's own user, with passwordless sudo."
+msgstr ""
+"Inicia sesión como el usuario propio de la imagen, con sudo sin "
+"contraseña."
+
+#, python-format
+msgid "%(image)s · user %(user)s"
+msgstr "%(image)s · usuario %(user)s"
+
+msgid "2. Size"
+msgstr "2. Tamaño"
+
+msgid "CPU and memory. You can change it later, even while it runs."
+msgstr "CPU y memoria. Puede cambiarlos después, incluso mientras se ejecuta."
+
+msgid "3. NVMe storage"
+msgstr ""
+
+msgid "It can grow later but not shrink."
+msgstr ""
+
+msgid "Monthly total"
+msgstr "Total mensual"
+
+msgid "Machine name"
+msgstr "Nombre de la máquina"
+
+msgid "SSH key pair"
+msgstr "Par de claves SSH"
+
+msgid "Its public key goes into the login user’s authorized_keys."
+msgstr ""
+"Su clave pública se añade a authorized_keys del usuario de inicio de "
+"sesión."
+
+msgid "No key"
+msgstr "Sin clave"
+
+#, python-format
+msgid ""
+"You have no key pairs yet: <a href=\"%(url)s\">add one</a> first, or the "
+"machine can't be reached over SSH."
+msgstr ""
+"Aún no tiene pares de claves: <a href=\"%(url)s\">añada uno</a> primero, "
+"o no se podrá acceder a la máquina por SSH."
+
+msgid "The machine can't be deleted until you turn this off"
+msgstr ""
+
+#, python-format
+msgid "Snapshot of <span class=\"mono\">%(source)s</span>"
+msgstr "Instantánea de <span class=\"mono\">%(source)s</span>"
+
+msgid ""
+"It can't be restored afterwards. Machines already restored from it aren't"
+" affected."
+msgstr ""
+"Después no se podrá restaurar. Las máquinas ya restauradas a partir de "
+"ella no se ven afectadas."
+
+msgid "Source machine"
+msgstr "Máquina de origen"
+
+#, python-format
+msgid "%(image)s (user %(user)s)"
+msgstr "%(image)s (usuario %(user)s)"
+
+msgid "Restore to a new machine"
+msgstr "Restaurar en una máquina nueva"
+
+msgid ""
+"Its files as they were, in a new machine with its own address, port and "
+"host keys."
+msgstr ""
+"Sus archivos tal como estaban, en una máquina nueva con su propia "
+"dirección, puerto y claves de host."
+
+msgid "New machine name"
+msgstr "Nombre de la máquina nueva"
+
+#, python-format
+msgid "Same as the snapshot (%(cls)s)"
+msgstr "Igual que la instantánea (%(cls)s)"
+
+#, python-format
+msgid "Same as the snapshot (%(key)s)"
+msgstr "Igual que la instantánea (%(key)s)"
+
+msgid "Same as the snapshot"
+msgstr "Igual que la instantánea"
+
+msgid "No snapshots yet."
+msgstr "Aún no hay instantáneas."
+
+msgid "Snapshots outlive their machine. Open one to restore it to a new machine."
+msgstr ""
+"Las instantáneas sobreviven a su máquina. Abra una para restaurarla en "
+"una máquina nueva."
+
+msgid "Machine"
+msgstr "Máquina"
+
+msgid "© 2026 OpenRDS IO"
+msgstr ""
+
+msgid "Terms"
+msgstr ""
+
+msgid "Privacy"
+msgstr ""
+
+msgid ""
+"Nothing yet. Changes you make, like creating a machine, show up in this "
+"list."
+msgstr ""
+"Aún no hay nada. Los cambios que haga, como crear una máquina, aparecerán"
+" en esta lista."
+
+msgid "openrds-api API"
+msgstr "API de openrds-api"
+
+msgid "ok"
+msgstr "correcto"
+
+msgid "unhealthy"
+msgstr "con problemas"
+
+msgid "All backups"
+msgstr "Todas las copias"
+
+msgid "No backups yet."
+msgstr "Aún no hay copias de seguridad."
+
+msgid "Back up now"
+msgstr "Hacer copia ahora"
+
+msgid "Daily backup at"
+msgstr "Copia diaria a las"
+
+msgid "Backups made with Back up now are kept until you delete them."
+msgstr ""
+
+#, python-format
+msgid ""
+"Backups made with Back up now are kept until you delete them. Daily "
+"backups are kept for %(count)s day; the newest is always kept."
+msgid_plural ""
+"Backups made with Back up now are kept until you delete them. Daily "
+"backups are kept for %(count)s days; the newest is always kept."
+msgstr[0] ""
+"Las copias hechas con «Hacer copia ahora» se conservan hasta que las "
+"elimine. Las copias diarias se conservan %(count)s día; la más reciente "
+"siempre se conserva."
+msgstr[1] ""
+"Las copias hechas con «Hacer copia ahora» se conservan hasta que las "
+"elimine. Las copias diarias se conservan %(count)s días; la más reciente "
+"siempre se conserva."
+
+#, python-format
+msgid ""
+"Daily backup is on, at <span data-utc-hour=\"%(utc)s\">%(hour)s:00 "
+"UTC</span>."
+msgstr ""
+"La copia diaria está activada, a las <span data-utc-"
+"hour=\"%(utc)s\">%(hour)s:00 UTC</span>."
+
+msgid "Daily backup is off."
+msgstr "La copia diaria está desactivada."
+
+msgid "Change"
+msgstr "Cambiar"
+
+msgid "admin"
+msgstr ""
+
+msgid "Account menu"
+msgstr "Menú de la cuenta"
+
+#, python-format
+msgid "Logged in as %(current_user)s"
+msgstr "Sesión iniciada como %(current_user)s"
+
+msgid "Log out"
+msgstr "Cerrar sesión"
+
+msgid "Log in"
+msgstr "Iniciar sesión"
+
+msgid "All my teams"
+msgstr ""
+
+msgid "Show"
+msgstr ""
+
+msgid "Tools"
+msgstr "Herramientas"
+
+msgid "Console Activity"
+msgstr "Actividad de la consola"
+
+msgid "Control Plane Status"
+msgstr "Estado del plano de control"
+
+#, python-format
+msgid ""
+"Read replica of <a class=\"mono\" href=\"%(url)s\">%(name)s</a>: read-"
+"only, kept up to date from it. Promote it to make it a standalone "
+"instance."
+msgstr ""
+"Réplica de lectura de <a class=\"mono\" href=\"%(url)s\">%(name)s</a>: "
+"solo lectura, mantenida al día desde ella. Promuévala para convertirla en"
+" una instancia independiente."
+
+#, python-format
+msgid ""
+"%(engine)s shuts down and open connections drop. Data and settings are "
+"kept; start it again from this page."
+msgstr ""
+"%(engine)s se apaga y se cierran las conexiones abiertas. Los datos y la "
+"configuración se conservan; puede volver a iniciarla desde esta página."
+
+msgid "Stop instance"
+msgstr "Detener instancia"
+
+#, python-format
+msgid "Promote %(name)s?"
+msgstr "¿Promover %(name)s?"
+
+#, python-format
+msgid ""
+"It stops following %(source)s and becomes a standalone instance that "
+"accepts writes. This can't be undone: to replicate again, create a new "
+"read replica."
+msgstr ""
+"Deja de seguir a %(source)s y se convierte en una instancia independiente"
+" que acepta escrituras. No se puede deshacer: para replicar de nuevo, "
+"cree una nueva réplica de lectura."
+
+msgid "Promote"
+msgstr "Promover"
+
+msgid ""
+"The instance and its data are deleted, with its daily and failed backups."
+" Backups you made yourself are kept. Keep a final snapshot to restore it "
+"later."
+msgstr ""
+"Se eliminan la instancia y sus datos, junto con sus copias de seguridad "
+"diarias y fallidas. Las copias de seguridad que hizo usted se conservan. "
+"Conserve una instantánea final para restaurarla más adelante."
+
+msgid ""
+"The instance and its data are deleted, with its failed backups. Backups "
+"you made yourself are kept. Keep a final snapshot to restore it later."
+msgstr ""
+
+msgid "Delete instance"
+msgstr "Eliminar instancia"
+
+msgid "Parameter group"
+msgstr "Grupo de parámetros"
+
+msgid "Yes"
+msgstr "Sí"
+
+msgid "No"
+msgstr "No"
+
+msgid "Logical replication"
+msgstr "Replicación lógica"
+
+msgid "waiting for a reboot"
+msgstr "esperando un reinicio"
+
+msgid "Read replicas"
+msgstr "Réplicas de lectura"
+
+msgid "Replica"
+msgstr "Réplica"
+
+msgid ""
+"No read replicas. A replica is a read-only copy kept up to date from this"
+" instance."
+msgstr ""
+"No hay réplicas de lectura. Una réplica es una copia de solo lectura "
+"mantenida al día desde esta instancia."
+
+msgid "Replica name"
+msgstr "Nombre de la réplica"
+
+#, python-format
+msgid "Same as %(name)s (%(cls)s)"
+msgstr "Igual que %(name)s (%(cls)s)"
+
+#, python-format
+msgid "%(location)s doesn't support read replicas."
+msgstr "%(location)s no admite réplicas de lectura."
+
+msgid "Promote…"
+msgstr "Promover…"
+
+msgid "Parameter changes are waiting for a reboot."
+msgstr "Los cambios de parámetros están esperando un reinicio."
+
+msgid "Logical replication is waiting for a reboot."
+msgstr "La replicación lógica está esperando un reinicio."
+
+msgid "Automatic reboot is on: it reboots by itself shortly."
+msgstr "El reinicio automático está activado: se reiniciará por sí solo en breve."
+
+msgid "Reboot now"
+msgstr "Reiniciar ahora"
+
+msgid "Switch"
+msgstr "Cambiar"
+
+#, python-format
+msgid "View %(name)s"
+msgstr "Ver %(name)s"
+
+msgid "Oracle runs on db.medium."
+msgstr "Oracle se ejecuta en db.medium."
+
+msgid "SQL Server runs on db.medium."
+msgstr ""
+
+#, python-format
+msgid "%(c)s (current)"
+msgstr "%(c)s (actual)"
+
+msgid "Logical replication on"
+msgstr "Replicación lógica activada"
+
+msgid "Logical replication off"
+msgstr "Replicación lógica desactivada"
+
+msgid "Automatic reboot on"
+msgstr "Reinicio automático activado"
+
+msgid "Automatic reboot off"
+msgstr "Reinicio automático desactivado"
+
+msgid ""
+"Reboots the database when a parameter group or logical replication change"
+" needs it."
+msgstr ""
+"Reinicia la base de datos cuando lo necesita un cambio del grupo de "
+"parámetros o de la replicación lógica."
+
+msgid "Reboots the database when a parameter group change needs it."
+msgstr ""
+
+msgid "Connection"
+msgstr "Conexión"
+
+msgid "Open SQL console"
+msgstr "Abrir consola SQL"
+
+msgid "Copy the EZConnect string"
+msgstr "Copiar la cadena EZConnect"
+
+msgid "Copy the sqlplus command"
+msgstr "Copiar el comando sqlplus"
+
+msgid "JDBC URL"
+msgstr "JDBC URL"
+
+msgid "Copy the JDBC URL"
+msgstr "Copiar la URL JDBC"
+
+msgid "Passwords aren't in these: use the master password you set at creation."
+msgstr ""
+"Las contraseñas no están incluidas: use la contraseña maestra que definió"
+" al crear la instancia."
+
+msgid "Host"
+msgstr "Host"
+
+msgid "Port"
+msgstr "Puerto"
+
+msgid "Service"
+msgstr "Servicio"
+
+msgid "App user"
+msgstr "Usuario de aplicación"
+
+msgid "Copy the sqlcmd command"
+msgstr ""
+
+msgid "Copy the ADO.NET connection string"
+msgstr ""
+
+msgid "Copy endpoint"
+msgstr "Copiar el punto de conexión"
+
+#, fuzzy
+msgid "Copy the mariadb command"
+msgstr "Copiar el comando mysql"
+
+msgid "Connection URI"
+msgstr "URI de conexión"
+
+msgid "Copy connection URI"
+msgstr "Copiar el URI de conexión"
+
+msgid "Open PSQL console"
+msgstr ""
+
+msgid "No password in it: use the master password you set at creation."
+msgstr ""
+"No incluye contraseña: use la contraseña maestra que definió al crear la "
+"instancia."
+
+msgid "SSL"
+msgstr "SSL"
+
+msgid "The endpoint appears once the instance is available."
+msgstr "El punto de conexión aparece cuando la instancia está disponible."
+
+msgid "This instance has no endpoint right now."
+msgstr "Esta instancia no tiene un punto de conexión por ahora."
+
+msgid "Retention"
+msgstr "Retención"
+
+msgid "Latest restorable time"
+msgstr "Última hora restaurable"
+
+msgid "File"
+msgstr "Archivo"
+
+msgid "Last written"
+msgstr "Última escritura"
+
+msgid "being written"
+msgstr "en escritura"
+
+msgid "compressed"
+msgstr "comprimido"
+
+msgid "No log files yet."
+msgstr "Aún no hay archivos de registro."
+
+msgid "The file was rotated since this page loaded."
+msgstr "El archivo se rotó desde que se cargó esta página."
+
+msgid "Read it again"
+msgstr "Leerlo de nuevo"
+
+msgid "Try again"
+msgstr "Reintentar"
+
+msgid "The file is empty."
+msgstr "El archivo está vacío."
+
+msgid "Start of the file."
+msgstr "Inicio del archivo."
+
+msgid "Method"
+msgstr "Método"
+
+msgid "Logged in"
+msgstr "Sesión iniciada"
+
+msgid "No logins yet."
+msgstr "Aún no hay inicios de sesión."
+
+msgid "Logs"
+msgstr "Registros"
+
+#, python-format
+msgid "Refreshes every %(refresh)s seconds"
+msgstr "Se actualiza cada %(refresh)s segundos"
+
+msgid "seconds until the charts refresh"
+msgstr "segundos hasta que se actualicen los gráficos"
+
+msgid "Period"
+msgstr "Período"
+
+#, python-format
+msgid "Couldn't load metrics: %(error)s"
+msgstr "No se pudieron cargar las métricas: %(error)s"
+
+msgid ""
+"No samples yet. openrds-api samples every 5 seconds while it's available;"
+" the first points appear within 10 seconds."
+msgstr ""
+"Aún no hay muestras. openrds-api toma muestras cada 5 segundos mientras "
+"está disponible; los primeros puntos aparecen en 10 segundos."
+
+msgid "now"
+msgstr "ahora"
+
+msgid "View data"
+msgstr "Ver datos"
+
+msgid "Metric"
+msgstr "Métrica"
+
+#, python-format
+msgid "Latest five points per metric; averaged every %(step)s s."
+msgstr "Los últimos cinco puntos por métrica; promedio cada %(step)s s."
+
+msgid "View all"
+msgstr "Ver todo"
+
+msgid "authenticator app"
+msgstr ""
+
+msgid "text message"
+msgstr ""
+
+msgid "recovery code"
+msgstr ""
+
+msgid "trusted browser"
+msgstr ""
+
+#, python-format
+msgid ""
+"By continuing you agree to the %(product)s <a href=\"%(url)s\">terms of "
+"use</a>."
+msgstr ""
+
+#, python-format
+msgid "By continuing you agree to the %(product)s terms of use."
+msgstr ""
+
+#, python-format
+msgid "Every %(n)s min"
+msgstr "Cada %(n)s min"
+
+#, python-format
+msgid "Every %(n)s s"
+msgstr "Cada %(n)s s"
+
+msgid "This worker isn't running any more."
+msgstr "Este worker ya no se está ejecutando."
+
+msgid "Back to Control Plane"
+msgstr "Volver al plano de control"
+
+#, python-format
+msgid "Couldn't load the worker: %(error)s"
+msgstr "No se pudo cargar el worker: %(error)s"
+
+msgid "Summary"
+msgstr "Resumen"
+
+msgid "Started"
+msgstr "Iniciado"
+
+msgid "Last seen"
+msgstr "Visto por última vez"
+
+msgid "Threads"
+msgstr "Hilos"
+
+msgid "Running"
+msgstr "En ejecución"
+
+msgid "Scheduled work"
+msgstr "Trabajo programado"
+
+msgid "Not seen recently"
+msgstr "No visto recientemente"
+
+msgid "Running now"
+msgstr "En ejecución ahora"
+
+msgid "Action"
+msgstr "Acción"
+
+msgid "Attempt"
+msgstr "Intento"
+
+msgid "Nothing running on this worker right now."
+msgstr "No hay nada en ejecución en este worker ahora mismo."
+
+msgid "Waiting to run"
+msgstr "Esperando para ejecutarse"
+
+msgid ""
+"Every worker shares these jobs; whichever is free picks up the next one. "
+"Jobs for the same resource run one at a time, in order."
+msgstr ""
+"Todos los workers comparten estos trabajos; el siguiente lo toma el que "
+"esté libre. Los trabajos del mismo recurso se ejecutan de uno en uno, en "
+"orden."
+
+msgid "Attempts"
+msgstr "Intentos"
+
+msgid "Runs"
+msgstr "Ejecuciones"
+
+msgid "Waiting to be picked up again"
+msgstr "Esperando a ser retomado"
+
+#, python-format
+msgid "Running on %(worker)s"
+msgstr "En ejecución en %(worker)s"
+
+msgid "Waiting to try again"
+msgstr "Esperando para reintentar"
+
+msgid "Scheduled"
+msgstr "Programado"
+
+msgid "Waiting"
+msgstr "En espera"
+
+msgid "No jobs waiting."
+msgstr "No hay trabajos en espera."
+
+msgid ""
+"This worker runs the scheduled work for every worker. If it stops, "
+"another takes it over within a minute."
+msgstr ""
+"Este worker ejecuta el trabajo programado de todos los workers. Si se "
+"detiene, otro lo asume en un minuto."
+
+msgid "Work"
+msgstr "Trabajo"
+
+msgid "How often"
+msgstr "Frecuencia"
+
+msgid "Last run"
+msgstr "Última ejecución"
+
+msgid "Next run"
+msgstr "Próxima ejecución"
+
+msgid "Not run yet"
+msgstr "Aún no se ha ejecutado"
+
+msgid "OK"
+msgstr "OK"
+
+msgid "Within a minute"
+msgstr "En menos de un minuto"
+
+msgid "Next daily backups"
+msgstr "Próximas copias de seguridad diarias"
+
+msgid "Daily at"
+msgstr "Diariamente a las"
+
+msgid "Next backup"
+msgstr "Próxima copia de seguridad"
+
+msgid "When the database is available again"
+msgstr "Cuando la base de datos vuelva a estar disponible"
+
+msgid "At the next run"
+msgstr "En la próxima ejecución"
+
+#, python-format
+msgid "(try %(n)s of 3)"
+msgstr "(intento %(n)s de 3)"
+
+msgid "No database has daily backups on."
+msgstr "Ninguna base de datos tiene activadas las copias de seguridad diarias."
+
+#, python-format
+msgid "Couldn't load the workers: %(error)s"
+msgstr "No se pudieron cargar los workers: %(error)s"
+
+msgid ""
+"No worker is running the scheduled work right now. Another takes it over "
+"within a minute."
+msgstr ""
+"Ningún worker está ejecutando el trabajo programado ahora mismo. Otro lo "
+"asume en un minuto."
+
+msgid "Worker"
+msgstr "Worker"
+
+msgid "No worker is running, so changes wait until one starts."
+msgstr ""
+"No se está ejecutando ningún worker, así que los cambios esperan hasta "
+"que se inicie uno."
+
+msgid "Save your private key"
+msgstr "Guarde su clave privada"
+
+#, python-format
+msgid "Key pair “%(name)s” created"
+msgstr "Par de claves «%(name)s» creado"
+
+msgid "Fingerprint"
+msgstr "Huella digital"
+
+msgid "Save the private key now."
+msgstr "Guarde la clave privada ahora."
+
+msgid ""
+"This is the only time it is shown. It is not stored here and can't be "
+"recovered; if you lose it, create a new key pair."
+msgstr ""
+"Solo se muestra esta vez. No se guarda aquí y no se puede recuperar; si "
+"lo pierde, cree un nuevo par de claves."
+
+msgid "Private key"
+msgstr "Clave privada"
+
+#, python-format
+msgid "Download %(name)s.pem"
+msgstr "Descargar %(name)s.pem"
+
+#, python-format
+msgid ""
+"Then run <code class=\"mono\">chmod 400 ~/.ssh/%(name)s.pem</code> so SSH"
+" will accept it."
+msgstr ""
+"Después ejecute <code class=\"mono\">chmod 400 ~/.ssh/%(name)s.pem</code>"
+" para que SSH la acepte."
+
+msgid "I've saved it, continue"
+msgstr "Ya la guardé, continuar"
+
+msgid "Public key"
+msgstr "Clave pública"
+
+msgid "Copy public key"
+msgstr "Copiar la clave pública"
+
+msgid "Fingerprint (SHA-256)"
+msgstr "Huella digital (SHA-256)"
+
+msgid "Updated"
+msgstr "Actualizado"
+
+#, python-format
+msgid "Delete “%(name)s”?"
+msgstr "¿Eliminar «%(name)s»?"
+
+msgid ""
+"The public key is removed. Machines that already have it keep it, and any"
+" private key you saved is unaffected."
+msgstr ""
+"La clave pública se elimina. Las máquinas que ya la tienen la conservan, "
+"y cualquier clave privada que haya guardado no se ve afectada."
+
+msgid "Delete key pair"
+msgstr "Eliminar par de claves"
+
+msgid "Delete key pair…"
+msgstr "Eliminar par de claves…"
+
+msgid "Public keys for your machines. Private keys are never stored."
+msgstr "Claves públicas para sus máquinas. Las claves privadas nunca se guardan."
+
+msgid "SSH key pairs"
+msgstr "Pares de claves SSH"
+
+msgid "Create key pair"
+msgstr "Crear par de claves"
+
+msgid "No key pairs yet."
+msgstr "Aún no hay pares de claves."
+
+msgid "New key pair"
+msgstr "Nuevo par de claves"
+
+msgid "Create a key pair"
+msgstr "Crear un par de claves"
+
+msgid ""
+"Generate a new key here, or import the public half of one you already "
+"have."
+msgstr ""
+"Genere aquí una clave nueva o importe la mitad pública de una que ya "
+"tenga."
+
+msgid "How do you want to add it?"
+msgstr "¿Cómo quiere añadirla?"
+
+msgid "Generate a new ED25519 key"
+msgstr "Generar una clave ED25519 nueva"
+
+msgid "Import a public key"
+msgstr "Importar una clave pública"
+
+msgid ""
+"The private key is shown once, right after creation. Save it then; it "
+"can't be recovered."
+msgstr ""
+"La clave privada se muestra una sola vez, justo después de crearla. "
+"Guárdela entonces; no se puede recuperar."
+
+msgid ""
+"Paste the contents of your .pub file. Supported: ED25519, RSA (2048+ "
+"bits), ECDSA."
+msgstr ""
+"Pegue el contenido de su archivo .pub. Compatibles: ED25519, RSA (2048+ "
+"bits), ECDSA."
+

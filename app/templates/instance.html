@@ -1,0 +1,4 @@
+{% extends "base.html" %}
+{% block title %}{{ i.name }}{% endblock %}
+{% block crumbs %}<a href="{{ url_for('console.databases') }}">{{ _('Database') }}</a><span aria-hidden="true">/</span><span class="here mono">{{ i.name }}</span>{% endblock %}
+{% block content %}{% include "partials/instance_live.html" %}{% endblock %}

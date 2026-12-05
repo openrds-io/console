@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}{{ _('Teams') }}{% endblock %}
+{% block crumbs %}<span class="here">{{ _('Teams') }}</span>{% endblock %}
+{% block content %}
+{# Tools -> Teams, for administrators (users.teams): make and delete shared teams, put people in them and take them
+   out. Every user also has a team of their own, listed last, which can't be changed here. #}
+<div class="mb-24"><h1 class="page-title">{{ _('Teams') }}</h1>
+  <p class="muted fs-15">{{ _('Everything belongs to a team, and people see only what their teams own. Each user also has a team of their own.') }}</p></div>
+{% if error %}<p class="alert" role="alert">{{ error }}</p>{% endif %}
+<form method="post" action="{{ url_for('users.create_team') }}" class="card row gap-12 items-end mb-24" aria-labelledby="h-new-team">
+  <h2 id="h-new-team" class="sr-only">{{ _('New team') }}</h2>
+  <div class="field"><label for="t-name">{{ _('Team name') }}</label>
+    <input id="t-name" class="input mono" name="team_name" value="{{ form.team_name or '' }}" autocomplete="off" required maxlength="32"
+           title="{{ _('Lowercase letters, digits, _ and -, starting with a letter or _; up to 32.') }}"></div>
+  <button type="submit" class="btn btn-primary">{{ _('Create team') }}</button>
+</form>
+{# One row per team: its name, its members, and under them (shared teams) Add member and Delete team, so nothing hides
+   off the side of a narrow window. #}
+<section class="card"><div class="tbl-wrap"><table class="fits">
+  <thead><tr><th scope="col">{{ _('Team') }}</th><th scope="col">{{ _('Members') }}</th></tr></thead>
+  <tbody>{% for t in rows %}<tr>
+    <td class="mono fs-13 nowrap">{{ t.team_name }}{% if t.personal %} <span class="tag">{{ _('Personal') }}</span>{% endif %}</td>
+    <td><div class="stack gap-8">
+      <div class="row gap-8">{% for m in t.members %}<span class="pill mono">{{ m }}{% if not t.personal %}<form method="post" action="{{ url_for('users.remove_team_member', name=t.team_name, user=m) }}" class="inline"><button type="submit" class="linkish small" aria-label="{% trans team=t.team_name, user=m %}Take {{ user }} out of {{ team }}{% endtrans %}">×</button></form>{% endif %}</span>{% else %}<span class="muted">{{ _('Nobody yet') }}</span>{% endfor %}</div>
+      {% if not t.personal %}<div class="row gap-8">
+        {% set out = users|reject('in', t.members)|list %}
+        {% if out %}<form method="post" action="{{ url_for('users.add_team_member', name=t.team_name) }}" class="row gap-8">
+          <label for="add-{{ t.team_name }}" class="small muted">{{ _('Add member') }}</label>
+          <select id="add-{{ t.team_name }}" class="input mono w-auto" name="user_name">{% for u in out %}<option>{{ u }}</option>{% endfor %}</select>
+          <button type="submit" class="btn">{{ _('Add') }}</button></form>{% endif %}
+        {% if t.team_name != 'default' %}<form method="post" action="{{ url_for('users.delete_team', name=t.team_name) }}"><button type="submit" class="btn btn-danger">{{ _('Delete team') }}</button></form>{% endif %}
+      </div>{% endif %}
+    </div></td>
+  </tr>{% endfor %}</tbody></table></div></section>
+{% endblock %}

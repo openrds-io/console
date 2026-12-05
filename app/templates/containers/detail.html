@@ -1,0 +1,4 @@
+{% extends "base.html" %}
+{% block title %}{{ c.name }}{% endblock %}
+{% block crumbs %}<a href="{{ url_for('containers.index') }}">{{ _('Compute') }}</a><span aria-hidden="true">/</span><span class="here mono">{{ c.name }}</span>{% endblock %}
+{% block content %}{% include "containers/live.html" %}{% endblock %}

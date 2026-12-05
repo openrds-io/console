@@ -1,0 +1,38 @@
+{% extends "front/base.html" %}
+{% block title %}{{ _('Two-factor authentication') }}{% endblock %}
+{% block content %}
+{# A sign-in's second step (app/auth.py second_step): the authenticator app's code (totp), a texted code (sms) or a
+   recovery code. #}
+<div class="signin">
+<div class="card signin-card stack gap-16">
+  <div class="stack gap-8 text-center">
+    <div class="badge-round" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6l8-3z"/><path d="M9 12l2 2 4-4"/></svg></div>
+    <h1 class="signin-title">{{ _('Two-factor authentication') }}</h1>
+    {% if method == 'totp' %}<p class="muted m-0">{{ _('Enter the 6-digit code from your authenticator app.') }}</p>
+    {% elif method == 'sms' %}<p class="muted m-0">{% if sent %}{% trans digits=two.phone_last4 %}We texted a 6-digit code to the number ending {{ digits }}. It expires in 5 minutes.{% endtrans %}{% else %}{% trans digits=two.phone_last4 %}We'll text a 6-digit code to the number ending {{ digits }}.{% endtrans %}{% endif %}</p>
+    {% else %}<p class="muted m-0">{{ _('Enter one of your recovery codes. Each works once.') }}</p>{% endif %}
+  </div>
+  {% if error %}<p class="alert m-0" role="alert">{{ error }}</p>{% endif %}
+  {% if method == 'sms' and not sent %}
+  <form method="post" action="{{ url_for('auth.second_step', method='sms') }}"><input type="hidden" name="action" value="send">
+    <button type="submit" class="btn btn-ink btn-lg btn-block">{{ _('Text me a code') }}</button></form>
+  {% else %}
+  <form method="post" action="{{ url_for('auth.second_step', method=method) }}" class="stack gap-12">
+    <div class="field">
+      <label for="s-code">{{ _('Recovery code') if method == 'recovery' else _('Authentication code') }}</label>
+      {% if method == 'recovery' %}<input id="s-code" class="input input-lg mono" name="code" autocomplete="off" placeholder="xxxx-xxxx" required autofocus>
+      {% else %}<input id="s-code" class="input otp" name="code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9 ]*" maxlength="7" placeholder="000000" required autofocus>{% endif %}
+    </div>
+    <label class="check m-0"><input type="checkbox" name="trust" value="1"><span>{{ _('Trust this browser for 30 days') }}</span></label>
+    <button type="submit" class="btn btn-ink btn-lg btn-block">{{ _('Verify') }}</button>
+  </form>
+  {% endif %}
+  <div class="small muted text-center stack gap-4">
+    {% if method == 'sms' and sent %}<form method="post" action="{{ url_for('auth.second_step', method='sms') }}"><input type="hidden" name="action" value="send"><span>{{ _("Didn't get it?") }}</span> <button type="submit" class="linkish">{{ _('Text it again') }}</button></form>{% endif %}
+    {% if method != 'totp' and 'totp' in two.methods %}<a href="{{ url_for('auth.second_step', method='totp') }}">{{ _('Use your authenticator app') }}</a>{% endif %}
+    {% if method != 'sms' and 'sms' in two.methods %}<a href="{{ url_for('auth.second_step', method='sms') }}">{% trans digits=two.phone_last4 %}Text a code to the number ending {{ digits }} instead{% endtrans %}</a>{% endif %}
+    {% if method != 'recovery' %}<span>{{ _('Lost your device?') }} <a href="{{ url_for('auth.second_step', method='recovery') }}">{{ _('Use a recovery code') }}</a></span>{% endif %}
+  </div>
+</div>
+</div>
+{% endblock %}

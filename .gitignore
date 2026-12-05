@@ -1,0 +1,9 @@
+instance/
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+image/manifest.json
+.DS_Store
+dist/
+

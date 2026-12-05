@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% from "macros.html" import radio %}
+{% block title %}{{ _('Create key pair') }}{% endblock %}
+{% block crumbs %}<a href="{{ url_for('sshkeys.index') }}">{{ _('Secrets') }}</a><span aria-hidden="true">/</span><a href="{{ url_for('sshkeys.index') }}">{{ _('SSH keys') }}</a><span aria-hidden="true">/</span><span class="here">{{ _('New key pair') }}</span>{% endblock %}
+{% block content %}
+<h1 class="page-title">{{ _('Create a key pair') }}</h1>
+<p class="page-sub">{{ _('Generate a new key here, or import the public half of one you already have.') }}</p>
+{% if errors.page %}<p class="alert" role="alert">{{ errors.page }}</p>{% endif %}
+<form method="post" action="{{ url_for('sshkeys.create') }}" class="stack maxw-760 gap-20">
+  <section class="card sec stack gap-12">
+    <div class="field maxw-420">
+      <label for="kp-name">{{ _('Name') }}</label>
+      <input id="kp-name" class="input mono" name="name" value="{{ form.name or '' }}" autocomplete="off" required aria-invalid="{{ 'true' if errors.name else 'false' }}" aria-describedby="kp-name-help">
+      <span id="kp-name-help" class="help{{ ' bad' if errors.name }}">{{ errors.name or name_help }}</span>
+    </div>
+    {% include "partials/team_field.html" %}
+    <div class="field">
+      <label for="kp-desc">{{ _('Description') }} <span class="muted fw-400">{{ _('(optional)') }}</span></label>
+      <input id="kp-desc" class="input" name="description" maxlength="200" value="{{ form.description or '' }}">
+    </div>
+    <div class="field">
+      <span class="lbl" id="lbl-mode">{{ _('How do you want to add it?') }}</span>
+      <div class="opts" role="group" aria-labelledby="lbl-mode">
+        {% if can_generate %}<label class="opt pill-opt"><input id="mode-generate" type="radio" name="mode" value="generate" {{ 'checked' if form.mode != 'import' }}><span class="body">{{ _('Generate a new ED25519 key') }}</span></label>{% endif %}
+        <label class="opt pill-opt"><input id="mode-import" type="radio" name="mode" value="import" {{ 'checked' if form.mode == 'import' or not can_generate }}><span class="body">{{ _('Import a public key') }}</span></label>
+      </div>
+    </div>
+    <p class="help gen-only">{{ _("The private key is shown once, right after creation. Save it then; it can't be recovered.") }}</p>
+    <div class="field import-only gap-8">
+      <label for="kp-pub">{{ _('Public key') }}</label>
+      <textarea id="kp-pub" class="input mono fs-13" name="public_key" rows="4" placeholder="ssh-ed25519 AAAAC3Nz… you@laptop" aria-invalid="{{ 'true' if errors.public_key else 'false' }}" aria-describedby="kp-pub-help">{{ form.public_key or '' }}</textarea>
+      <span id="kp-pub-help" class="help{{ ' bad' if errors.public_key }}">{{ errors.public_key or _('Paste the contents of your .pub file. Supported: ED25519, RSA (2048+ bits), ECDSA.') }}</span>
+    </div>
+    {% if errors.public_key and form.mode != 'import' %}<p class="alert" role="alert">{{ errors.public_key }}</p>{% endif %}
+  </section>
+  <div class="row gap-8"><button type="submit" class="btn btn-primary btn-lg">{{ _('Create key pair') }}</button><a class="btn btn-lg" href="{{ url_for('sshkeys.index') }}">{{ _('Cancel') }}</a></div>
+</form>
+{% endblock %}

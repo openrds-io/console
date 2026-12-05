@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{# A PostgreSQL log file, from its end: Older adds the portion before, above. Needs: name,
+   file, portion (or None), error. #}
+{% block title %}{{ file }} · {{ name }}{% endblock %}
+{% block crumbs %}<a href="{{ url_for('console.databases') }}">{{ _('Database') }}</a><span aria-hidden="true">/</span><a class="mono" href="{{ url_for('console.detail', name=name) }}">{{ name }}</a><span aria-hidden="true">/</span><span class="here mono">{{ file }}</span>{% endblock %}
+{% block content %}
+<div class="stack gap-12">
+  <div class="row justify-between flex-wrap gap-8">
+    <h1 class="mono detail-title">{{ file }}</h1>
+    <div class="row gap-8">
+      {% if follow and not error %}<span id="follow-state" class="badge off" role="status" hidden></span>
+      <button type="button" class="btn btn-primary" data-follow="{{ follow }}" {{ 'data-autofollow' if autofollow }}>{{ _('Follow') }}</button>{% endif %}
+      <a class="btn" href="{{ url_for('console.detail', name=name) }}">{% trans %}Back to {{ name }}{% endtrans %}</a>
+    </div>
+  </div>
+  <p class="small muted m-0">{% if portion %}{{ portion.size|filesizeformat(true) }}. {% endif %}{{ _("Logs can hold SQL text and the names of roles and databases. A password after PASSWORD is shown as '***'.") }}</p>
+  {% if error %}<p class="alert m-0" role="alert">{{ error }}</p>
+  {% else %}
+  <div class="log-box" data-scroll-end aria-label="{% trans %}The log {{ file }} of {{ name }}{% endtrans %}">
+    {% with size = portion.size, rotated = false, before = none %}{% include "partials/log_portion.html" %}{% endwith %}
+    {% if follow %}<pre class="log" data-live></pre>{% endif %}
+  </div>
+  {% if follow %}<p class="help m-0">{{ _('Follow adds lines as they are written, and keeps the last 5,000 of them.') }}</p>{% endif %}
+  {% endif %}
+</div>
+{% endblock %}

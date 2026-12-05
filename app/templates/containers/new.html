@@ -1,0 +1,85 @@
+{% extends "base.html" %}
+{% macro radio(name, value, checked, cls="pill-opt") %}
+<label class="opt {{ cls }}"><input type="radio" name="{{ name }}" value="{{ value }}" {{ 'checked' if checked }}><span class="body">{{ caller() }}</span></label>
+{% endmacro %}
+{% macro err(field) %}{% if errors[field] %}<span class="help bad" role="alert">{{ errors[field] }}</span>{% endif %}{% endmacro %}
+{% block title %}{{ _('Create machine') }}{% endblock %}
+{% block crumbs %}<a href="{{ url_for('containers.index') }}">{{ _('Compute') }}</a><span aria-hidden="true">/</span><span class="here">{{ _('New machine') }}</span>{% endblock %}
+{% block content %}
+{% if cat_error %}
+<h1 class="page-title">{{ _('Create a machine') }}</h1>
+<p class="alert" role="alert">{{ _("Couldn't load the options from openrds-api.") }} {{ cat_error }}</p>
+{% elif not opts %}
+<h1 class="page-title">{{ _('Create a machine') }}</h1>
+<p class="alert" role="alert">{{ _('openrds-api has no location that offers Machines.') }}</p>
+{% else %}
+{% if errors %}<div id="form-errors" class="alert mb-12" role="alert" tabindex="-1"><b>{% trans count=errors|length %}Fix this to create the machine:{% pluralize %}Fix these to create the machine:{% endtrans %}</b>
+  <ul class="m-6-0-0-18">{% for e in errors.values() %}<li>{{ e }}</li>{% endfor %}</ul></div>
+<script>window.scrollTo(0, 0); document.getElementById('form-errors').focus({preventScroll: true});</script>{% endif %}
+<h1 class="page-title">{{ _('Create a machine') }}</h1>
+<p class="page-sub">{{ _('A Linux box that you reach over SSH, with sudo. You can resize it, snapshot it, and stop or delete it from its page.') }}</p>
+<form id="sc-form" class="layout" method="post" data-submit-once="{{ _('Creating…') }}" data-busy="{{ _('Asking openrds-api to create your container.') }}" action="{{ url_for('containers.create') }}">
+  {# One column, as the database form: the location is a dropdown in the first card's header, each size has its
+     price, and the monthly total (#summary) sits in the storage card. The live total hangs off this column, not the
+     form: on the form, htmx would validate it first and skip the update while the (required) name is still empty.
+     A location change redraws the whole form (images, sizes and storage come from the location). #}
+  <div class="main-col solo" hx-post="{{ url_for('containers.preview') }}" hx-trigger="change[target.name != 'location']" hx-select="#summary" hx-target="#summary" hx-swap="outerHTML">
+    <section class="card sec" aria-labelledby="h-image">
+      <div class="row justify-between mb-12">
+        <h2 id="h-image" class="tight m-0">{{ _('1. Operating system') }}</h2>
+        <div class="row gap-8"><label for="f-loc" class="lbl">{{ _('Location') }}</label>
+          <select id="f-loc" class="input w-auto" name="location" hx-post="{{ url_for('containers.preview') }}" hx-trigger="change" hx-select="#sc-form" hx-target="#sc-form" hx-swap="outerHTML">{% for l in opts.locations %}<option value="{{ l.location }}" {{ 'selected' if cfg.location == l.location }}>{{ l.location }}{% if l.description %} · {{ l.description }}{% endif %}</option>{% endfor %}</select></div>
+      </div>
+      {{ err('location') }}
+      <p class="sub">{{ _("You log in as the image's own user, with passwordless sudo.") }}</p>
+      <div class="grid-s">{% for i in opts.images %}{% call radio('image', i.image, cfg.image == i.image, 'size') %}
+        <b class="fs-13">{{ i.description }}</b><span class="small muted mono">{% trans image=i.image, user=i.login_user %}{{ image }} · user {{ user }}{% endtrans %}</span>{% endcall %}{% endfor %}</div>
+      {{ err('image') }}
+    </section>
+    <section class="card sec" aria-labelledby="h-size">
+      <h2 id="h-size" class="tight">{{ _('2. Size') }}</h2><p class="sub">{{ _('CPU and memory. You can change it later, even while it runs.') }}</p>
+      <div class="grid-cls">{% for c in opts.classes %}{% set price = class_price(c.container_class) %}{% call radio('container_class', c.container_class, cfg.container_class == c.container_class, 'size') %}
+        <b class="mono fs-13">{{ c.container_class }}</b>
+        <span class="small muted">{{ c.vcpu }} vCPU · {{ '%g'|format(c.memory_gib) }} GiB</span>
+        {% if price %}<span class="fs-13 fw-600 mt-4">${{ '{:,.2f}'.format(price) }}<span class="muted fw-400">/mo</span></span>{% endif %}{% endcall %}{% endfor %}</div>
+      {{ err('container_class') }}
+    </section>
+    <section class="card sec" aria-labelledby="h-storage">
+      <h2 id="h-storage" class="tight">{{ _('3. NVMe storage') }}</h2><p class="sub">{{ _('It can grow later but not shrink.') }}</p>
+      <div class="cost-row">
+        <div><div class="opts">{% for g in opts.storages %}{% call radio('storage', g, cfg.storage == g, 'size price') %}<b class="fs-13">{{ g|gib }}</b>
+          {% if opts.storage_price %}<span class="fs-13 fw-600">${{ '{:,.2f}'.format(g * opts.storage_price) }}<span class="muted fw-400">/mo</span></span>{% endif %}{% endcall %}{% endfor %}</div>
+          {{ err('storage') }}</div>
+        <div id="summary" class="cost-total"><span class="fs-13 fw-600">{{ _('Monthly total') }}</span><b>{{ quote.total }}</b></div>
+      </div>
+    </section>
+    <section class="card sec" aria-labelledby="h-net">
+      <h2 id="h-net" class="tight">{{ _('4. Name and access') }}</h2>
+      <div class="grid-f tight">
+        {% include "partials/team_field.html" %}
+        <div class="field">
+          <label for="db-name">{{ _('Machine name') }}</label>
+          <input id="db-name" class="input mono" type="text" name="name" value="{{ cfg.name }}" autocomplete="off" required
+                 aria-invalid="{{ 'false' if name_help.ok else 'true' }}" aria-describedby="db-name-help"
+                 hx-post="{{ url_for('containers.validate_name') }}" hx-trigger="input changed delay:250ms" hx-target="#db-name-help" hx-swap="outerHTML">
+          {% include "partials/name_help.html" %}
+        </div>
+        <div class="field">
+          <label for="sc-key">{{ _('SSH key pair') }}</label>
+          <select id="sc-key" name="key" class="input mono" title="{{ _('Its public key goes into the login user’s authorized_keys.') }}">
+            <option value="" {{ 'selected' if not cfg.key }}>{{ _('No key') }}</option>
+            {% for k in keys %}<option value="{{ k.name }}" {{ 'selected' if cfg.key == k.name }}>{{ k.name }} ({{ k.algorithm_label }})</option>{% endfor %}</select>
+          {% if errors.key %}<span class="help bad" role="alert">{{ errors.key }}</span>
+          {% elif not keys %}<span class="help">{% trans url=url_for('sshkeys.new') %}You have no key pairs yet: <a href="{{ url }}">add one</a> first, or the machine can't be reached over SSH.{% endtrans %}</span>{% endif %}
+        </div>
+      </div>
+      <div class="chips mt-12">
+        <label class="chip-opt" title="{{ _("The machine can't be deleted until you turn this off") }}"><input type="checkbox" name="deletion_protection" value="1" {{ 'checked' if cfg.deletion_protection }}><span>{{ _('Deletion protection') }}</span></label>
+      </div>
+    </section>
+    {% if errors.launch %}<p class="alert m-0" role="alert">{{ errors.launch }}</p>{% endif %}
+    <div><button type="submit" class="btn btn-primary btn-lg">{{ _('Create machine') }}</button></div>
+  </div>
+</form>
+{% endif %}
+{% endblock %}

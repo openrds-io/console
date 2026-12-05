@@ -1,0 +1,17 @@
+{# At sign-in this is a front-door page; from My account (`account`) it is a console page. #}
+{% extends "base.html" if account else "front/base.html" %}
+{% block title %}{{ _('Your recovery codes') }}{% endblock %}
+{% block crumbs %}<span class="here">{{ _('Your recovery codes') }}</span>{% endblock %}
+{% block content %}
+{# Recovery codes, shown this once (after setting up a second step, or making new ones on My account). #}
+<div class="signin">
+<div class="card signin-card signin-wide stack gap-16">
+  <div class="stack gap-4 text-center"><h1 class="signin-title">{{ _('Save your recovery codes') }}</h1>
+  <p class="muted m-0">{{ _("If you lose your phone, each of these signs you in once. This is the only time they're shown.") }}</p></div>
+  <ul class="codes mono" aria-label="{{ _('Recovery codes') }}">{% for c in codes %}<li>{{ c }}</li>{% endfor %}</ul>
+  <div class="row gap-8 justify-center"><button type="button" class="btn" data-copy="{{ codes|join('\n') }}">{{ _('Copy') }}</button>
+    <a class="btn" download="openrds-recovery-codes.txt" href="data:text/plain;charset=utf-8,{{ codes|join('%0A') }}">{{ _('Download') }}</a></div>
+  <a class="btn btn-ink btn-lg btn-block" href="{{ next }}">{{ _("I've saved them: continue") }}</a>
+</div>
+</div>
+{% endblock %}

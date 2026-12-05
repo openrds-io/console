@@ -1,0 +1,40 @@
+{% extends "front/base.html" %}
+{% block title %}{{ _('Approve CLI sign-in') }}{% endblock %}
+{% block content %}
+{# `openrds login` (app/auth.py cli_approve): the signed-in user checks the code matches their terminal. #}
+<div class="signin">
+<div class="card signin-card stack gap-16">
+{% if done == 'approved' %}
+  <div class="stack gap-4 text-center"><h1 class="signin-title">{{ _('CLI signed in') }}</h1>
+  <p class="muted m-0">{{ _('Go back to your terminal. You can revoke its token any time on My account.') }}</p></div>
+  <a class="btn btn-block" href="{{ url_for('console.home') }}">{{ _('Go to the console') }}</a>
+{% elif done == 'cancelled' %}
+  <div class="stack gap-4 text-center"><h1 class="signin-title">{{ _('Sign-in cancelled') }}</h1>
+  <p class="muted m-0">{{ _("The CLI won't get a token.") }}</p></div>
+  <a class="btn btn-block" href="{{ url_for('console.home') }}">{{ _('Go to the console') }}</a>
+{% elif device %}
+  <div class="stack gap-4 text-center"><h1 class="signin-title">{% trans %}Sign in to the {{ product }} CLI?{% endtrans %}</h1>
+  <p class="muted m-0">{% trans %}Signed in as {{ current_user }}. Check that this code matches the one in your terminal.{% endtrans %}</p></div>
+  <div class="code-box mono">{{ code }}</div>
+  <dl class="kv small"><dt>{{ _('Device') }}</dt><dd>{{ device.device_name }}</dd>
+    <dt>{{ _('Requested') }}</dt><dd>{{ device.requested_at }}</dd>
+    <dt>{{ _('Token lifetime') }}</dt><dd>{% trans count=device.token_days %}{{ count }} day{% pluralize %}{{ count }} days{% endtrans %}</dd></dl>
+  <form method="post" action="{{ url_for('auth.cli_approve') }}" class="row gap-12 nowrap">
+    <input type="hidden" name="code" value="{{ code }}">
+    <button type="submit" name="action" value="cancel" class="btn btn-lg grow">{{ _('Cancel') }}</button>
+    <button type="submit" name="action" value="approve" class="btn btn-ink btn-lg grow">{{ _('Approve') }}</button>
+  </form>
+  <p class="small muted text-center m-0">{% trans %}Only approve if you just ran <code class="mono">openrds login</code>.{% endtrans %}</p>
+{% else %}
+  <div class="stack gap-4 text-center"><h1 class="signin-title">{{ _('Approve CLI sign-in') }}</h1>
+  <p class="muted m-0">{{ _('Enter the code your terminal shows.') }}</p></div>
+  {% if error %}<p class="alert m-0" role="alert">{{ error }}</p>{% endif %}
+  <form method="get" action="{{ url_for('auth.cli_approve') }}" class="stack gap-12">
+    <label for="d-code" class="sr-only">{{ _('Code') }}</label>
+    <input id="d-code" class="input otp" name="code" value="{{ code }}" placeholder="XXXX-XXXX" maxlength="9" autocomplete="off" required autofocus>
+    <button type="submit" class="btn btn-ink btn-lg btn-block">{{ _('Continue') }}</button>
+  </form>
+{% endif %}
+</div>
+</div>
+{% endblock %}

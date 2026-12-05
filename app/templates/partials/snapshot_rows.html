@@ -1,0 +1,10 @@
+{% from "macros.html" import empty_row, status %}
+{# Snapshot table rows; `show_source` adds the instance column. #}
+{% for s in snaps %}<tr>
+  <td><a class="mono fs-13 fw-500" href="{{ url_for('console.snapshot_detail', sid=s.id) }}">{{ s.id }}</a></td>{% if show_team and show_source %}<td class="mono fs-13">{{ s.team or '—' }}</td>{% endif %}
+  {% if show_source %}<td class="mono fs-13">{{ s.source }}</td>{% endif %}
+  <td>{{ _('Automated') if s.automated else _('Manual') }}</td>
+  <td>{{ s.allocated_storage }} GiB</td>
+  <td class="muted">{{ s.created|when if s.created else '—' }}</td>
+  <td>{{ status(s.dot, s.status_label) }}</td>
+</tr>{% else %}{% call empty_row((6 if show_source else 5) + (1 if show_team and show_source else 0)) %}{{ _('No snapshots yet.') }}{% endcall %}{% endfor %}

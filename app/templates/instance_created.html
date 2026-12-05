@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}{% trans name=i.name %}{{ name }} created{% endtrans %}{% endblock %}
+{% block crumbs %}<a href="{{ url_for('console.databases') }}">{{ _('Database') }}</a><span aria-hidden="true">/</span><span class="here mono">{{ i.name }}</span>{% endblock %}
+{% block content %}
+<div class="stack gap-20 maxw-760">
+  <div class="stack gap-8">
+    <div class="row"><h1 class="mono detail-title">{{ i.name }}</h1><span class="badge {{ i.badge }}">{{ i.status_label }}</span></div>
+    <p class="page-sub m-0">{% trans location=i.location %}openrds-api is creating it in <b class="mono">{{ location }}</b>. The first one takes a few minutes.{% endtrans %}</p>
+  </div>
+  <section class="card" aria-labelledby="h-pw">
+    {% if password %}
+    <h2 id="h-pw">{{ _('Save the master password now') }}</h2>
+    <p class="fs-13 m-0 mb-12">{{ _("It was generated for you. This is the only time it's shown, and it isn't stored in the console.") }}</p>
+    {% else %}
+    <h2 id="h-pw">{{ _('Sign in with your password') }}</h2>
+    <p class="fs-13 m-0 mb-12">{{ _("The master user's password is the one you entered.") }}</p>
+    {% endif %}
+    <dl class="dl2{% if password %} mb-12{% endif %}"><div><dt>{{ _('Master user') }}</dt><dd>{{ i.user }}</dd></div><div><dt>{{ _('Database') }}</dt><dd>{{ i.dbname }}</dd></div></dl>
+    {% if password %}<div class="ep"><code>{{ password }}</code><button type="button" class="btn" data-copy="{{ password }}" aria-label="{{ _('Copy password') }}">{{ _('Copy') }}</button></div>{% endif %}
+  </section>
+  <p><a class="btn btn-primary" href="{{ url_for('console.detail', name=i.name) }}">{% trans name=i.name %}Go to {{ name }}{% endtrans %}</a></p>
+</div>
+{% endblock %}

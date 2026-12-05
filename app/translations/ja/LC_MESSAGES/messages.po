@@ -1,0 +1,5761 @@
+# Japanese translations for OpenRDS console.
+# Copyright (C) 2026 ORGANIZATION
+# This file is distributed under the same license as the OpenRDS console
+# project.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: OpenRDS console 0.1\n"
+"Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
+"POT-Creation-Date: 2026-12-05 00:45-0500\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: ja\n"
+"Language-Team: ja <LL@li.org>\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+#, fuzzy
+msgid "Sign-ins"
+msgstr "サインインするユーザー"
+
+msgid "Databases"
+msgstr "データベース"
+
+msgid "Snapshots"
+msgstr "スナップショット"
+
+msgid "Parameter groups"
+msgstr "パラメータグループ"
+
+msgid "Machines"
+msgstr "マシン"
+
+msgid "Machine snapshots"
+msgstr "マシンのスナップショット"
+
+msgid "Buckets"
+msgstr "バケット"
+
+msgid "pgAdmins"
+msgstr "pgAdmin"
+
+msgid "Users"
+msgstr "ユーザー"
+
+msgid "Workstation backups"
+msgstr "ワークステーションのバックアップ"
+
+msgid "daily backup"
+msgstr "日次バックアップ"
+
+msgid "backup prune"
+msgstr "バックアップの整理"
+
+msgid "Lowercase letters, digits and hyphens; starts with a letter."
+msgstr "小文字、数字、ハイフン。先頭は英字にしてください。"
+
+msgid ""
+"Use 1–63 characters: start with a letter, then lowercase letters, digits "
+"or hyphens. No trailing hyphen, no two hyphens in a row."
+msgstr "1～63 文字で、先頭は英字、続けて小文字、数字、ハイフンを使えます。末尾のハイフンや連続するハイフンは使えません。"
+
+msgid "SQL Server"
+msgstr ""
+
+#. RDS-1073
+msgid "Coming soon"
+msgstr ""
+
+#, python-format
+msgid "Compute (%(n)s × %(cls)s)"
+msgstr "コンピューティング (%(n)s × %(cls)s)"
+
+#, python-format
+msgid "Storage (%(n)s × %(gib)s GiB)"
+msgstr "ストレージ (%(n)s × %(gib)s GiB)"
+
+#, python-format
+msgid "Backups (%(days)s day)"
+msgid_plural "Backups (%(days)s days)"
+msgstr[0] "バックアップ (%(days)s 日)"
+
+msgid "Included"
+msgstr "含まれています"
+
+msgid ""
+"Too many failed attempts. Try again later, or ask an administrator to "
+"unlock your account."
+msgstr "失敗した試行が多すぎます。しばらくしてからやり直すか、管理者にアカウントのロック解除を依頼してください。"
+
+#, fuzzy
+msgid "Wrong email or password."
+msgstr "ユーザー名またはパスワードが正しくありません。"
+
+#, fuzzy
+msgid "That code isn't right. Try again."
+msgstr "再試行を待機中"
+
+msgid "That took too long. Sign in again."
+msgstr ""
+
+msgid "8–128 characters."
+msgstr "8～128 文字。"
+
+#, fuzzy
+msgid "Continue with Google"
+msgstr "Google でログイン"
+
+#, fuzzy
+msgid ""
+"This Google account can't sign in here. Ask an administrator to add its "
+"email."
+msgstr "この Google アカウントはここにログインできません。管理者にメールアドレスの追加を依頼してください。"
+
+#, fuzzy
+msgid "Signing in didn't complete. Try again."
+msgstr "ログインが完了しませんでした。もう一度お試しください。"
+
+msgid "Enter your email."
+msgstr ""
+
+msgid "Enter your username."
+msgstr ""
+
+msgid "The two passwords don't match."
+msgstr "2 つのパスワードが一致しません。"
+
+#, fuzzy
+msgid "Your password is set. Sign in with it."
+msgstr "パスワードが設定されていません。このユーザーは Google でサインインします"
+
+msgid "This link has expired or was already used. Create your password again."
+msgstr ""
+
+#, fuzzy
+msgid "Your email is confirmed. Sign in with your new password."
+msgstr "パスワードでサインイン"
+
+msgid "This link has expired or was already used. Ask for a new one."
+msgstr ""
+
+#, fuzzy
+msgid "Your password is changed. Sign in with it."
+msgstr "パスワードを変更しました。"
+
+msgid "Database backups"
+msgstr "データベースのバックアップ"
+
+msgid "Managed Databases"
+msgstr "マネージドデータベース"
+
+msgid "Managed PostgreSQL, MariaDB, Oracle and SQL Server"
+msgstr ""
+
+msgid "Create database"
+msgstr "データベースを作成"
+
+msgid "Compute"
+msgstr "コンピューティング"
+
+msgid "General-purpose Linux machines"
+msgstr "汎用 Linux マシン"
+
+msgid "Create machine"
+msgstr "マシンを作成"
+
+msgid "Secrets"
+msgstr "シークレット"
+
+msgid "SSH keys"
+msgstr "SSH キー"
+
+msgid "SSH key pairs for your machines"
+msgstr "マシン用の SSH キーペア"
+
+msgid "Create SSH key"
+msgstr "SSH キーを作成"
+
+msgid "CPU"
+msgstr "CPU"
+
+msgid "Memory"
+msgstr "メモリ"
+
+msgid "Connections"
+msgstr "接続数"
+
+msgid "Transactions"
+msgstr "トランザクション"
+
+msgid "Storage"
+msgstr "ストレージ"
+
+msgid "Cache hit ratio"
+msgstr "キャッシュヒット率"
+
+msgid "Network in"
+msgstr "ネットワーク受信"
+
+msgid "Network out"
+msgstr "ネットワーク送信"
+
+msgid "Replica lag"
+msgstr "レプリカラグ"
+
+#, python-format
+msgid "of %(max)s max"
+msgstr "最大 %(max)s 中"
+
+msgid "Name"
+msgstr "名前"
+
+msgid "Image"
+msgstr "イメージ"
+
+msgid "Class"
+msgstr "クラス"
+
+msgid "Location"
+msgstr "ロケーション"
+
+msgid "SSH"
+msgstr "SSH"
+
+msgid "Status"
+msgstr "ステータス"
+
+#, python-format
+msgid "Compute (%(cls)s)"
+msgstr "コンピューティング (%(cls)s)"
+
+#, python-format
+msgid "Storage (%(gib)s GiB)"
+msgstr "ストレージ (%(gib)s GiB)"
+
+#, python-format
+msgid "A machine named “%(name)s” already exists."
+msgstr "「%(name)s」という名前のマシンはすでに存在します。"
+
+msgid "openrds-api has no location that offers machines."
+msgstr "openrds-api には、マシンを提供するロケーションがありません。"
+
+#, python-format
+msgid ""
+"Logged in as <span class=\"mono\">%(user)s</span>, with sudo. <span "
+"class=\"mono\">exit</span> ends the session."
+msgstr ""
+"<span class=\"mono\">%(user)s</span> としてログインしています (sudo 使用可)。<span "
+"class=\"mono\">exit</span> でセッションを終了します。"
+
+msgid "Console"
+msgstr "コンソール"
+
+#, python-format
+msgid "%(name)s is %(status)s: the console needs it available."
+msgstr "%(name)s は %(status)s です。コンソールを使うには利用可能な状態である必要があります。"
+
+msgid "Create read replica"
+msgstr "リードレプリカを作成"
+
+msgid "Restore database from snapshot"
+msgstr "スナップショットからデータベースを復元"
+
+msgid "Restore database to a point in time"
+msgstr "データベースを特定時点に復元"
+
+msgid "Restore database from backup"
+msgstr "バックアップからデータベースを復元"
+
+msgid "Modify database"
+msgstr "データベースを変更"
+
+msgid "Apply parameter group"
+msgstr "パラメータグループを適用"
+
+msgid "Reboot database"
+msgstr "データベースを再起動"
+
+msgid "Automatic reboot"
+msgstr "自動再起動"
+
+msgid "Stop database"
+msgstr "データベースを停止"
+
+msgid "Start database"
+msgstr "データベースを起動"
+
+msgid "Promote read replica"
+msgstr "リードレプリカを昇格"
+
+msgid "Delete database"
+msgstr "データベースを削除"
+
+msgid "Take snapshot"
+msgstr "スナップショットを作成"
+
+msgid "Delete snapshot"
+msgstr "スナップショットを削除"
+
+msgid "Back up database"
+msgstr "データベースをバックアップ"
+
+msgid "Delete backup"
+msgstr "バックアップを削除"
+
+msgid "Start machine"
+msgstr "マシンを起動"
+
+msgid "Stop machine"
+msgstr "マシンを停止"
+
+msgid "Reboot machine"
+msgstr "マシンを再起動"
+
+msgid "Modify machine"
+msgstr "マシンを変更"
+
+msgid "Restore machine from snapshot"
+msgstr "スナップショットからマシンを復元"
+
+msgid "Delete machine"
+msgstr "マシンを削除"
+
+msgid "Take machine snapshot"
+msgstr "マシンのスナップショットを作成"
+
+msgid "Delete machine snapshot"
+msgstr "マシンのスナップショットを削除"
+
+msgid "Create pgAdmin"
+msgstr "pgAdmin を作成"
+
+msgid "Start pgAdmin"
+msgstr "pgAdmin を起動"
+
+msgid "Stop pgAdmin"
+msgstr "pgAdmin を停止"
+
+msgid "Reboot pgAdmin"
+msgstr "pgAdmin を再起動"
+
+msgid "Modify pgAdmin"
+msgstr "pgAdmin を変更"
+
+msgid "Delete pgAdmin"
+msgstr "pgAdmin を削除"
+
+msgid "Move pgAdmin data to its own volume"
+msgstr "pgAdmin のデータを専用ボリュームに移動"
+
+msgid "Create bucket"
+msgstr "バケットを作成"
+
+msgid "Delete bucket"
+msgstr "バケットを削除"
+
+msgid "Daily backups and status checks"
+msgstr "日次バックアップとステータスチェック"
+
+msgid ""
+"Starts the daily backups that are due, deletes expired ones and checks "
+"each resource's status."
+msgstr "期限が来た日次バックアップを開始し、期限切れのものを削除し、各リソースのステータスを確認します。"
+
+msgid "Metrics"
+msgstr "メトリクス"
+
+msgid "Samples the charts on each resource's Monitoring tab."
+msgstr "各リソースの「モニタリング」タブのグラフ用にデータをサンプリングします。"
+
+msgid "Status checks"
+msgstr ""
+
+msgid "Checks each resource's status."
+msgstr ""
+
+msgid "Team"
+msgstr ""
+
+msgid "Engine"
+msgstr "エンジン"
+
+msgid "Topology"
+msgstr "トポロジー"
+
+msgid "Endpoint"
+msgstr "エンドポイント"
+
+#, python-format
+msgid "An instance named “%(name)s” already exists."
+msgstr "「%(name)s」という名前のインスタンスは既に存在します。"
+
+msgid "Logs can be read while the database is running."
+msgstr "データベースの実行中はログを読み取れます。"
+
+msgid ""
+"SQL*Plus as <span class=\"mono\">SYS</span> in <span "
+"class=\"mono\">FREEPDB1</span>. <span class=\"mono\">exit</span> ends the"
+" session."
+msgstr ""
+"<span class=\"mono\">FREEPDB1</span> で <span class=\"mono\">SYS</span> "
+"として SQL*Plus を実行します。<span class=\"mono\">exit</span> でセッションを終了します。"
+
+msgid ""
+"sqlcmd as an administrator login. <span class=\"mono\">exit</span> ends "
+"the session."
+msgstr ""
+
+#, fuzzy, python-format
+msgid ""
+"mariadb as <span class=\"mono\">%(user)s</span>. <span "
+"class=\"mono\">exit</span> ends the session."
+msgstr ""
+"<span class=\"mono\">%(user)s</span> として mysql を実行します。<span "
+"class=\"mono\">exit</span> でセッションを終了します。"
+
+#, python-format
+msgid ""
+"psql on <span class=\"mono\">%(db)s</span> as <span "
+"class=\"mono\">%(user)s</span>. <span class=\"mono\">\\q</span> ends the "
+"session."
+msgstr ""
+"<span class=\"mono\">%(db)s</span> に <span class=\"mono\">%(user)s</span>"
+" として psql で接続します。<span class=\"mono\">\\q</span> でセッションを終了します。"
+
+msgid "SQL console"
+msgstr "SQL コンソール"
+
+msgid "Database"
+msgstr "データベース"
+
+#, python-format
+msgid "%(name)s is %(status)s: the SQL console needs it available."
+msgstr "%(name)s は %(status)s です。SQL コンソールを使うには「利用可能」である必要があります。"
+
+#, python-format
+msgid "%(n)s instance"
+msgid_plural "%(n)s instances"
+msgstr[0] "%(n)s 個のインスタンス"
+
+#, python-format
+msgid "%(n)s machine"
+msgid_plural "%(n)s machines"
+msgstr[0] "%(n)s 台のマシン"
+
+#, python-format
+msgid "%(n)s key"
+msgid_plural "%(n)s keys"
+msgstr[0] "%(n)s 個のキー"
+
+msgid "openrds-api unreachable"
+msgstr "openrds-api に接続できません"
+
+#, python-format
+msgid "%(n)s available"
+msgstr "%(n)s 件利用可能"
+
+msgid "Copied"
+msgstr "コピーしました"
+
+msgid "Just now"
+msgstr "たった今"
+
+msgid "Yesterday"
+msgstr "昨日"
+
+#, python-format
+msgid "%(n)s min ago"
+msgstr "%(n)s 分前"
+
+#, python-format
+msgid "%(n)s hr ago"
+msgstr "%(n)s 時間前"
+
+msgid "Now"
+msgstr "今"
+
+msgid "In under a minute"
+msgstr "1 分以内"
+
+#, python-format
+msgid "In %(n)s min"
+msgstr "%(n)s 分後"
+
+#, python-format
+msgid "Tomorrow, %(time)s"
+msgstr "明日 %(time)s"
+
+#, python-format
+msgid "%(time)s your time"
+msgstr "現地時間 %(time)s"
+
+#, python-format
+msgid "%(value)s at %(time)s"
+msgstr "%(time)s: %(value)s"
+
+msgid "Connecting…"
+msgstr "接続しています…"
+
+msgid "Connected"
+msgstr "接続しました"
+
+msgid "Session ended"
+msgstr "セッションが終了しました"
+
+msgid "Couldn't connect"
+msgstr "接続できませんでした"
+
+msgid "Disconnected"
+msgstr "切断されました"
+
+msgid "[session ended]"
+msgstr "[セッション終了]"
+
+msgid "[disconnected]"
+msgstr "[切断]"
+
+msgid "Following"
+msgstr "追跡中"
+
+msgid "Stop following"
+msgstr "追跡を停止"
+
+msgid "Follow"
+msgstr "追跡"
+
+msgid "Reconnect"
+msgstr "再接続"
+
+msgid "The log ended."
+msgstr "ログが終了しました。"
+
+msgid "The connection ended."
+msgstr "接続が終了しました。"
+
+#. RDS-1002
+msgid "request body must be a JSON object"
+msgstr "リクエスト本文は JSON オブジェクトである必要があります"
+
+#. RDS-1003
+msgid "invalid token"
+msgstr "無効なトークンです"
+
+#. RDS-1004
+msgid "missing bearer token"
+msgstr "Bearer トークンがありません"
+
+#. RDS-1005
+msgid "only the console's token may check logins"
+msgstr "ログインを確認できるのはコンソールのトークンのみです"
+
+#. RDS-1006
+msgid "no such route"
+msgstr "ルートが存在しません"
+
+#. RDS-1007
+msgid "method not allowed"
+msgstr "許可されていないメソッドです"
+
+#. RDS-1008
+#, python-brace-format
+msgid "unknown action {action!r}"
+msgstr "不明なアクション {action!r}"
+
+#. RDS-1009
+msgid "limit and offset must be integers"
+msgstr "limit と offset は整数である必要があります"
+
+#. RDS-1010
+#, python-brace-format
+msgid "period must be one of {periods}"
+msgstr "period は次のいずれかである必要があります: {periods}"
+
+#. RDS-1011
+#, python-brace-format
+msgid "unknown resource type {type!r}"
+msgstr "不明なリソースタイプ {type!r}"
+
+#. RDS-1012
+msgid "at most 50 tags per resource"
+msgstr "タグはリソースごとに最大 50 個までです"
+
+#. RDS-1013
+msgid "at most 50 tags"
+msgstr "タグは最大 50 個までです"
+
+#. RDS-1014
+#, python-brace-format
+msgid "invalid tag key {key!r}"
+msgstr "無効なタグキー {key!r}"
+
+#. RDS-1015
+#, python-brace-format
+msgid "tag {key!r} value too long"
+msgstr "タグ {key!r} の値が長すぎます"
+
+#. RDS-1016
+msgid "no modifications requested"
+msgstr "変更が要求されていません"
+
+#. RDS-1017
+#, python-brace-format
+msgid "allocated storage must be {min}-{max} GiB"
+msgstr "割り当てストレージは {min}～{max} GiB である必要があります"
+
+#. RDS-1018
+msgid "allocated storage can only be increased"
+msgstr "割り当てストレージは増やすことのみ可能です"
+
+#. RDS-1019
+#, python-brace-format
+msgid "allocated storage must be at least {min} GiB"
+msgstr "割り当てストレージは {min} GiB 以上である必要があります"
+
+#. RDS-1020
+#, python-brace-format
+msgid "operation {id!r} not found"
+msgstr "操作 {id!r} が見つかりません"
+
+#. RDS-1021
+msgid "the console is a websocket: connect with Upgrade: websocket"
+msgstr "コンソールは WebSocket です。Upgrade: websocket で接続してください"
+
+#. RDS-1022
+msgid "cols and rows must be integers"
+msgstr "cols と rows は整数である必要があります"
+
+#. RDS-1023
+#, python-brace-format
+msgid "this token expired on {date}; make a new one on My account"
+msgstr "このトークンは {date} に期限切れになりました。マイアカウントで新しく作成してください"
+
+#. RDS-1024
+msgid "this token's user is disabled"
+msgstr "このトークンのユーザーは無効化されています"
+
+#. RDS-1025
+#, python-brace-format
+msgid "unknown activity kind {kind!r}; known: {known}"
+msgstr "不明なアクティビティ種別 {kind!r}。既知: {known}"
+
+#. RDS-1026
+msgid "since and until must be timestamps like 2026-11-30T17:00:00Z"
+msgstr ""
+
+#. RDS-1027
+#, python-brace-format
+msgid "unknown sort column {sort!r}; known: {known}"
+msgstr ""
+
+#. RDS-1030
+#, python-brace-format
+msgid "location {location!r} is not configured"
+msgstr "ロケーション {location!r} は設定されていません"
+
+#. RDS-1031
+#, python-brace-format
+msgid "location {location!r} only supports port {port}"
+msgstr "ロケーション {location!r} はポート {port} のみ対応しています"
+
+#. RDS-1032
+#, python-brace-format
+msgid "location {location!r}: unknown provider {kind!r}; known: {known}"
+msgstr "ロケーション {location!r}: 不明なプロバイダー {kind!r}。既知: {known}"
+
+#. RDS-1033
+#, python-brace-format
+msgid "config references unset environment variable {name}"
+msgstr "設定が未定義の環境変数 {name} を参照しています"
+
+#. RDS-1034
+#, python-brace-format
+msgid "invalid location name {name!r}"
+msgstr "無効なロケーション名 {name!r}"
+
+#. RDS-1035
+#, python-brace-format
+msgid "location {name!r} needs a 'provider' key"
+msgstr "ロケーション {name!r} には 'provider' キーが必要です"
+
+#. RDS-1051
+#, python-brace-format
+msgid "Multi-AZ is not supported at location {location!r}"
+msgstr "ロケーション {location!r} では Multi-AZ はサポートされていません"
+
+#. RDS-1052
+#, python-brace-format
+msgid "Read replicas are not supported at location {location!r}"
+msgstr "ロケーション {location!r} ではリードレプリカはサポートされていません"
+
+#. RDS-1053
+#, python-brace-format
+msgid "Point-in-time restore is not supported at location {location!r}"
+msgstr "ロケーション {location!r} ではポイントインタイムリストアはサポートされていません"
+
+#. RDS-1054
+#, python-brace-format
+msgid "Snapshots are not supported at location {location!r}"
+msgstr "ロケーション {location!r} ではスナップショットはサポートされていません"
+
+#. RDS-1055
+#, python-brace-format
+msgid "Stopping and starting are not supported at location {location!r}"
+msgstr "ロケーション {location!r} では停止と開始はサポートされていません"
+
+#. RDS-1056
+#, python-brace-format
+msgid "Public accessibility is not supported at location {location!r}"
+msgstr "ロケーション {location!r} ではパブリックアクセスはサポートされていません"
+
+#. RDS-1057
+#, python-brace-format
+msgid "Machines are not supported at location {location!r}"
+msgstr "ロケーション {location!r} ではマシンはサポートされていません"
+
+#. RDS-1058
+#, python-brace-format
+msgid "Consoles are not supported at location {location!r}"
+msgstr "ロケーション {location!r} ではコンソールはサポートされていません"
+
+#. RDS-1059
+#, python-brace-format
+msgid "Oracle 26ai Free is not supported at location {location!r}"
+msgstr "ロケーション {location!r} では Oracle 26ai Free はサポートされていません"
+
+#. RDS-1060
+#, python-brace-format
+msgid "Object Storage is not supported at location {location!r}"
+msgstr "ロケーション {location!r} ではオブジェクトストレージはサポートされていません"
+
+#. RDS-1062
+#, python-brace-format
+msgid "worker {name!r} not found"
+msgstr "ワーカー {name!r} が見つかりません"
+
+#. RDS-1064
+#, python-brace-format
+msgid "Database logs are not supported at location {location!r}"
+msgstr "ロケーション {location!r} ではデータベースログはサポートされていません"
+
+#. RDS-1070
+#, fuzzy, python-brace-format
+msgid "MariaDB is not supported at location {location!r}"
+msgstr "ロケーション {location!r} では Multi-AZ はサポートされていません"
+
+#. RDS-1072
+msgid "Not supported on ARM platform"
+msgstr ""
+
+#. RDS-1074
+msgid "Needs OCI container support on the host"
+msgstr ""
+
+#. RDS-1075
+#, python-brace-format
+msgid "SQL Server 2025 Express is not supported at location {location!r}"
+msgstr ""
+
+#. RDS-1076
+#, python-brace-format
+msgid "the host at location {location!r} can't be reached"
+msgstr ""
+
+#. RDS-1063
+#, python-brace-format
+msgid "state must be one of {states}"
+msgstr "state は次のいずれかである必要があります: {states}"
+
+#. RDS-1069
+msgid ""
+"workstation name must be 1-23 lowercase letters, numbers or hyphens, "
+"starting with a letter or number"
+msgstr "ワークステーション名は 1～23 文字の英小文字、数字、ハイフンで、英字または数字で始まる必要があります"
+
+#. RDS-1066
+#, python-brace-format
+msgid "LAN pool workstation {name!r} not found"
+msgstr "LAN プールのワークステーション {name!r} が見つかりません"
+
+#. RDS-1067
+#, python-brace-format
+msgid "LAN pool workstation {name!r} already exists"
+msgstr "LAN プールのワークステーション {name!r} はすでに存在します"
+
+#. RDS-1068
+msgid "only administrators can manage the LAN pool's backup retention"
+msgstr "LAN プールのバックアップ保持を管理できるのは管理者のみです"
+
+#. RDS-2001
+#, python-brace-format
+msgid "DB instance {id!r} already exists"
+msgstr "DB インスタンス {id!r} は既に存在します"
+
+#. RDS-2002
+#, python-brace-format
+msgid "DB instance {id!r} not found"
+msgstr "DB インスタンス {id!r} が見つかりません"
+
+#. RDS-2003
+#, python-brace-format
+msgid "DB instance {id!r} is {status!r}; operation requires one of {expect}"
+msgstr "DB インスタンス {id!r} は {status!r} です。この操作には次のいずれかが必要です: {expect}"
+
+#. RDS-2004
+msgid ""
+"DB instance identifier must be 1-63 chars of lowercase letters, digits or"
+" hyphens, start with a letter, and not end with a hyphen or contain two "
+"consecutive hyphens"
+msgstr ""
+"DB インスタンス識別子は、小文字・数字・ハイフンからなる 1～63 "
+"文字で、英字で始まり、ハイフンで終わらず、ハイフンが連続しないものにしてください"
+
+#. RDS-2005
+msgid ""
+"target DB instance identifier must be 1-63 chars of lowercase letters, "
+"digits or hyphens, start with a letter, and not end with a hyphen or "
+"contain two consecutive hyphens"
+msgstr ""
+"ターゲット DB インスタンス識別子は、小文字・数字・ハイフンからなる 1～63 "
+"文字で、英字で始まり、ハイフンで終わらず、ハイフンが連続しないものにしてください"
+
+#. RDS-2006
+msgid ""
+"DB snapshot identifier must be 1-63 chars of lowercase letters, digits or"
+" hyphens, start with a letter, and not end with a hyphen or contain two "
+"consecutive hyphens"
+msgstr ""
+"DB スナップショット識別子は、小文字・数字・ハイフンからなる 1～63 "
+"文字で、英字で始まり、ハイフンで終わらず、ハイフンが連続しないものにしてください"
+
+#. RDS-2007
+msgid ""
+"snapshot identifier must be 1-63 chars of lowercase letters, digits or "
+"hyphens, start with a letter, and not end with a hyphen or contain two "
+"consecutive hyphens"
+msgstr "スナップショット識別子は、小文字・数字・ハイフンからなる 1～63 文字で、英字で始まり、ハイフンで終わらず、ハイフンが連続しないものにしてください"
+
+#. RDS-2008
+msgid ""
+"parameter group name must be 1-63 chars of lowercase letters, digits or "
+"hyphens, start with a letter, and not end with a hyphen or contain two "
+"consecutive hyphens"
+msgstr "パラメータグループ名は、小文字・数字・ハイフンからなる 1～63 文字で、英字で始まり、ハイフンで終わらず、ハイフンが連続しないものにしてください"
+
+#. RDS-2010
+msgid "master user password must be 8-128 characters"
+msgstr "マスターユーザーのパスワードは 8～128 文字である必要があります"
+
+#. RDS-2011
+msgid ""
+"master user password must be printable ASCII and may not contain '/', "
+"'\"', '@' or space"
+msgstr "マスターユーザーのパスワードは印字可能な ASCII で、'/'、'\"'、'@'、スペースを含めることはできません"
+
+#. RDS-2012
+#, python-brace-format
+msgid "engine must be one of {engines}"
+msgstr "engine は次のいずれかである必要があります: {engines}"
+
+#. RDS-2013
+#, python-brace-format
+msgid "Oracle 26ai Free is version {version}"
+msgstr "Oracle 26ai Free のバージョンは {version} です"
+
+#. RDS-2014
+#, python-brace-format
+msgid "invalid or reserved master username {name!r}"
+msgstr "無効または予約済みのマスターユーザー名 {name!r}"
+
+#. RDS-2017
+#, python-brace-format
+msgid "invalid or reserved database name {name!r}"
+msgstr "無効または予約済みのデータベース名 {name!r}"
+
+#. RDS-2018
+msgid "port must be 1150-65535"
+msgstr "port は 1150～65535 である必要があります"
+
+#. RDS-2019
+msgid "specify exactly one of restore_time or use_latest_restorable_time"
+msgstr "restore_time と use_latest_restorable_time のどちらか一方のみを指定してください"
+
+#. RDS-2020
+#, python-brace-format
+msgid "Unsupported engine version {version!r}; supported majors: {majors}"
+msgstr "サポートされていないエンジンバージョン {version!r}。サポートされるメジャーバージョン: {majors}"
+
+#. RDS-2021
+#, python-brace-format
+msgid "Unknown DB instance class {name!r}; valid: {valid}"
+msgstr "不明な DB インスタンスクラス {name!r}。有効: {valid}"
+
+#. RDS-2030
+#, python-brace-format
+msgid "DB snapshot {id!r} already exists"
+msgstr "DB スナップショット {id!r} は既に存在します"
+
+#. RDS-2031
+#, python-brace-format
+msgid "DB snapshot {id!r} not found"
+msgstr "DB スナップショット {id!r} が見つかりません"
+
+#. RDS-2032
+#, python-brace-format
+msgid "DB snapshot {id!r} is {status!r}; operation requires one of {expect}"
+msgstr "DB スナップショット {id!r} は {status!r} です。この操作には次のいずれかが必要です: {expect}"
+
+#. RDS-2033
+#. RDS-3013
+#, python-brace-format
+msgid "snapshot {id!r} is {status!r}"
+msgstr "スナップショット {id!r} は {status!r} です"
+
+#. RDS-2034
+msgid "snapshot identifiers starting with 'rds' are reserved"
+msgstr "'rds' で始まるスナップショット識別子は予約されています"
+
+#. RDS-2035
+msgid "automated snapshots are managed by the retention period"
+msgstr "自動スナップショットは保持期間によって管理されます"
+
+#. RDS-2036
+#, python-brace-format
+msgid "DB instance is {status!r}; must be available"
+msgstr "DB インスタンスは {status!r} です。利用可能である必要があります"
+
+#. RDS-2040
+#, python-brace-format
+msgid "DB parameter group {name!r} already exists"
+msgstr "DB パラメータグループ {name!r} は既に存在します"
+
+#. RDS-2041
+#, python-brace-format
+msgid "DB parameter group {name!r} not found"
+msgstr "DB パラメータグループ {name!r} が見つかりません"
+
+#. RDS-2042
+#, python-brace-format
+msgid "parameter group {name!r} is family {family}, engine version needs {needs}"
+msgstr "パラメータグループ {name!r} はファミリー {family} ですが、エンジンバージョンには {needs} が必要です"
+
+#. RDS-2043
+msgid "parameter group names starting with 'default' are reserved"
+msgstr "'default' で始まるパラメータグループ名は予約されています"
+
+#. RDS-2044
+msgid "default parameter groups cannot be modified"
+msgstr "デフォルトのパラメータグループは変更できません"
+
+#. RDS-2045
+#, python-brace-format
+msgid "{name} is a static parameter; use apply_method=pending-reboot"
+msgstr "{name} は静的パラメータです。apply_method=pending-reboot を使用してください"
+
+#. RDS-2046
+#, python-brace-format
+msgid "unknown parameters: {names}"
+msgstr "不明なパラメータ: {names}"
+
+#. RDS-2047
+#, python-brace-format
+msgid "parameter group {name!r} is in use by: {users}"
+msgstr "パラメータグループ {name!r} は次で使用中です: {users}"
+
+#. RDS-2048
+#, python-brace-format
+msgid "family must be one of {families}"
+msgstr "family は次のいずれかである必要があります: {families}"
+
+#. RDS-2049
+msgid "apply_method must be 'immediate' or 'pending-reboot'"
+msgstr "apply_method は 'immediate' または 'pending-reboot' である必要があります"
+
+#. RDS-2050
+msgid "specify reset_all_parameters or parameter_names (not both)"
+msgstr "reset_all_parameters か parameter_names のどちらかを指定してください (両方は不可)"
+
+#. RDS-2051
+#, python-brace-format
+msgid "Parameter {name!r} is not modifiable"
+msgstr "パラメータ {name!r} は変更できません"
+
+#. RDS-2052
+#, python-brace-format
+msgid "{name}: expected on/off, got {value!r}"
+msgstr "{name}: on/off が必要ですが、{value!r} でした"
+
+#. RDS-2053
+#, python-brace-format
+msgid "{name}: expected one of {allowed}, got {value!r}"
+msgstr "{name}: {allowed} のいずれかが必要ですが、{value!r} でした"
+
+#. RDS-2054
+#, python-brace-format
+msgid "{name}: expected {type}, got {value!r}"
+msgstr "{name}: {type} が必要ですが、{value!r} でした"
+
+#. RDS-2055
+#, python-brace-format
+msgid "{name}: {value} outside allowed range {allowed}"
+msgstr "{name}: {value} は許容範囲 {allowed} の外です"
+
+#. RDS-2056
+#, python-brace-format
+msgid "{name}: invalid characters in value"
+msgstr "{name}: 値に無効な文字が含まれています"
+
+#. RDS-2060
+#, python-brace-format
+msgid ""
+"location {location!r} has no automated backups; set "
+"backup_retention_period=0"
+msgstr "ロケーション {location!r} には自動バックアップがありません。backup_retention_period=0 を設定してください"
+
+#. RDS-2061
+msgid "cannot change master password or backups on a read replica"
+msgstr "リードレプリカではマスターパスワードやバックアップを変更できません"
+
+#. RDS-2062
+msgid "this location has no automated backups"
+msgstr "このロケーションには自動バックアップがありません"
+
+#. RDS-2063
+#, python-brace-format
+msgid "{engine} runs on {classes}"
+msgstr "{engine} は次で動作します: {classes}"
+
+#. RDS-2064
+#, python-brace-format
+msgid "{engine} databases have no parameter groups"
+msgstr "{engine} データベースにはパラメータグループがありません"
+
+#. RDS-2065
+msgid "DB instance has deletion protection enabled"
+msgstr "DB インスタンスの削除保護が有効です"
+
+#. RDS-2066
+#, python-brace-format
+msgid "DB instance has read replicas: {replicas}; promote or delete them first"
+msgstr "DB インスタンスにリードレプリカがあります: {replicas}。先に昇格または削除してください"
+
+#. RDS-2067
+msgid "final_db_snapshot_identifier is required unless skip_final_snapshot"
+msgstr "skip_final_snapshot でない限り final_db_snapshot_identifier は必須です"
+
+#. RDS-2068
+msgid "read replicas cannot be stopped"
+msgstr "リードレプリカは停止できません"
+
+#. RDS-2069
+msgid "instances with read replicas cannot be stopped"
+msgstr "リードレプリカを持つインスタンスは停止できません"
+
+#. RDS-2070
+#, python-brace-format
+msgid "Read replicas are not available for {engine}"
+msgstr "{engine} ではリードレプリカは利用できません"
+
+#. RDS-2071
+msgid "cascading replicas are not supported; replicate from the primary"
+msgstr "カスケードレプリカはサポートされていません。プライマリからレプリケートしてください"
+
+#. RDS-2072
+#, python-brace-format
+msgid "source DB instance is {status!r}"
+msgstr "ソース DB インスタンスは {status!r} です"
+
+#. RDS-2073
+#, python-brace-format
+msgid "{id!r} is not a read replica"
+msgstr "{id!r} はリードレプリカではありません"
+
+#. RDS-2074
+#, python-brace-format
+msgid "Point-in-time restore is not available for {engine}"
+msgstr "{engine} ではポイントインタイムリストアは利用できません"
+
+#. RDS-2075
+msgid "source has automated backups disabled"
+msgstr "ソースの自動バックアップが無効です"
+
+#. RDS-2076
+#, python-brace-format
+msgid "DB instance {id!r} is {status!r}; a SQL console needs it available"
+msgstr "DB インスタンス {id!r} は {status!r} です。SQL コンソールを使うには利用可能である必要があります"
+
+#. RDS-2077
+#, python-brace-format
+msgid ""
+"Multi-AZ is not available at location {location!r}; use a read replica on"
+" another cluster member for redundancy"
+msgstr ""
+"ロケーション {location!r} では Multi-AZ "
+"は利用できません。冗長性のため、別のクラスターメンバー上のリードレプリカを使用してください"
+
+#. RDS-2078
+#, python-brace-format
+msgid "location {location!r} has no public_address configured for public access"
+msgstr "ロケーション {location!r} にはパブリックアクセス用の public_address が設定されていません"
+
+#. RDS-2080
+#, python-brace-format
+msgid "accept Oracle's Free Use Terms to create an Oracle database ({url})"
+msgstr "Oracle データベースを作成するには、Oracle の Free Use Terms に同意してください ({url})"
+
+#. RDS-2081
+#, python-brace-format
+msgid "Oracle 26ai Free needs at least {min} GiB"
+msgstr "Oracle 26ai Free には少なくとも {min} GiB が必要です"
+
+#. RDS-2082
+#, python-brace-format
+msgid "Oracle's master user is {user}"
+msgstr "Oracle のマスターユーザーは {user} です"
+
+#. RDS-2083
+#, python-brace-format
+msgid "Oracle 26ai Free's database is {name}"
+msgstr "Oracle 26ai Free のデータベースは {name} です"
+
+#. RDS-2084
+#, fuzzy, python-brace-format
+msgid "{engine} listens on port {port}"
+msgstr "Oracle のリスナーはポート {port} です"
+
+#. RDS-2085
+#, python-brace-format
+msgid "Multi-AZ is not available for {engine}"
+msgstr "{engine} ではMulti-AZ は利用できません"
+
+#. RDS-2087
+msgid "for Oracle, use upper- and lowercase letters and at least one digit"
+msgstr "Oracle では、大文字と小文字、および少なくとも 1 つの数字を使用してください"
+
+#. RDS-2088
+#, python-brace-format
+msgid "logical replication is not available for {engine}"
+msgstr "{engine} では論理レプリケーションは利用できません"
+
+#. RDS-2089
+msgid "a read replica has no logical replication setting of its own"
+msgstr "リードレプリカには独自の論理レプリケーション設定がありません"
+
+#. RDS-2090
+#, python-brace-format
+msgid ""
+"instance {id!r} is {status!r}; logical replication can be changed only "
+"while it's available"
+msgstr "インスタンス {id!r} は {status!r} です。論理レプリケーションは利用可能な間のみ変更できます"
+
+#. RDS-2092
+msgid "automatic reboot is for PostgreSQL databases only"
+msgstr "自動再起動は PostgreSQL データベース専用です"
+
+#. RDS-2093
+msgid "logs are for PostgreSQL databases only"
+msgstr "ログは PostgreSQL データベース専用です"
+
+#. RDS-2094
+#, python-brace-format
+msgid "DB instance {id!r} is stopped; start it to read its logs"
+msgstr "DB インスタンス {id!r} は停止中です。ログを読むには開始してください"
+
+#. RDS-2103
+#, python-brace-format
+msgid ""
+"accept Microsoft's license terms for SQL Server 2025 Express to create a "
+"SQL Server database ({url})"
+msgstr ""
+
+#. RDS-2105
+#, python-brace-format
+msgid "SQL Server 2025 Express needs at least {min} GiB"
+msgstr ""
+
+#. RDS-2106
+#, python-brace-format
+msgid "SQL Server's master user is {user}"
+msgstr ""
+
+#. RDS-2107
+msgid ""
+"for SQL Server, use at least 8 characters and three of: uppercase, "
+"lowercase, digits, symbols"
+msgstr ""
+
+#. RDS-2108
+#, python-brace-format
+msgid "{name!r} is a SQL Server system database"
+msgstr ""
+
+#. RDS-2102
+#, python-brace-format
+msgid "{engine} is version {versions}"
+msgstr "{engine} のバージョンは {versions} です"
+
+#. RDS-2095
+#, python-brace-format
+msgid "DB instance {id!r} is {status!r}; its logs can't be read right now"
+msgstr "DB インスタンス {id!r} は {status!r} です。現在ログは読み取れません"
+
+#. RDS-2096
+#, python-brace-format
+msgid "DB instance {id!r} has no log file {name!r}"
+msgstr "DB インスタンス {id!r} にはログファイル {name!r} がありません"
+
+#. RDS-2097
+msgid ""
+"before and max_bytes must be whole numbers: before 0 or more, max_bytes 1"
+" or more"
+msgstr "before と max_bytes は整数である必要があります: before は 0 以上、max_bytes は 1 以上"
+
+#. RDS-2098
+msgid "lines must be a whole number, 0 or more"
+msgstr "lines は 0 以上の整数である必要があります"
+
+#. RDS-2091
+#, python-brace-format
+msgid ""
+"instance {id!r} still has logical replication slots ({slots}); drop them "
+"before turning logical replication off"
+msgstr "インスタンス {id!r} には論理レプリケーションスロットが残っています ({slots})。論理レプリケーションをオフにする前に削除してください"
+
+#. RDS-3001
+#, python-brace-format
+msgid "machine {id!r} already exists"
+msgstr "マシン {id!r} は既に存在します"
+
+#. RDS-3002
+#, python-brace-format
+msgid "machine {id!r} not found"
+msgstr "マシン {id!r} が見つかりません"
+
+#. RDS-3003
+#, python-brace-format
+msgid "machine {id!r} is {status!r}; operation requires one of {expect}"
+msgstr "マシン {id!r} は {status!r} です。この操作には次のいずれかが必要です: {expect}"
+
+#. RDS-3004
+msgid ""
+"machine identifier must be 1-63 chars of lowercase letters, digits or "
+"hyphens, start with a letter, and not end with a hyphen or contain two "
+"consecutive hyphens"
+msgstr "マシン識別子は、小文字・数字・ハイフンからなる 1～63 文字で、英字で始まり、ハイフンで終わらず、ハイフンが連続しないものにしてください"
+
+#. RDS-3005
+msgid ""
+"machine snapshot identifier must be 1-63 chars of lowercase letters, "
+"digits or hyphens, start with a letter, and not end with a hyphen or "
+"contain two consecutive hyphens"
+msgstr ""
+"マシンスナップショット識別子は、小文字・数字・ハイフンからなる 1～63 "
+"文字で、英字で始まり、ハイフンで終わらず、ハイフンが連続しないものにしてください"
+
+#. RDS-3010
+#, python-brace-format
+msgid "machine snapshot {id!r} already exists"
+msgstr "マシンスナップショット {id!r} は既に存在します"
+
+#. RDS-3011
+#, python-brace-format
+msgid "machine snapshot {id!r} not found"
+msgstr "マシンスナップショット {id!r} が見つかりません"
+
+#. RDS-3012
+#, python-brace-format
+msgid "machine snapshot {id!r} is {status!r}; operation requires one of {expect}"
+msgstr "マシンスナップショット {id!r} は {status!r} です。この操作には次のいずれかが必要です: {expect}"
+
+#. RDS-3020
+#, python-brace-format
+msgid "Unsupported OS image {alias!r}; only {os} is supported"
+msgstr "サポートされていない OS イメージ {alias!r}。サポートされるのは {os} のみです"
+
+#. RDS-3021
+#, python-brace-format
+msgid "Unknown container class {name!r}; valid: {valid}"
+msgstr "不明なコンテナクラス {name!r}。有効: {valid}"
+
+#. RDS-3022
+#, python-brace-format
+msgid "Unknown image {name!r}; valid: {valid}"
+msgstr "不明なイメージ {name!r}。有効: {valid}"
+
+#. RDS-3023
+#, python-brace-format
+msgid "unknown image {name!r}; valid: {valid}"
+msgstr "不明なイメージ {name!r}。有効: {valid}"
+
+#. RDS-3024
+#, python-brace-format
+msgid "unknown container class {name!r}; valid: {valid}"
+msgstr "不明なコンテナクラス {name!r}。有効: {valid}"
+
+#. RDS-3030
+msgid "machine has deletion protection enabled"
+msgstr "マシンの削除保護が有効です"
+
+#. RDS-3031
+#, python-brace-format
+msgid "machine is {status!r}; must be available or stopped"
+msgstr "マシンは {status!r} です。利用可能または停止中である必要があります"
+
+#. RDS-3032
+#, python-brace-format
+msgid "machine {id!r} is {status!r}; a console needs it available"
+msgstr "マシン {id!r} は {status!r} です。コンソールを使うには利用可能である必要があります"
+
+#. RDS-4001
+#, python-brace-format
+msgid "a bucket named {name!r} already exists"
+msgstr "{name!r} という名前のバケットは既に存在します"
+
+#. RDS-4002
+#, python-brace-format
+msgid "bucket {name!r} not found"
+msgstr "バケット {name!r} が見つかりません"
+
+#. RDS-4003
+msgid ""
+"bucket name must be 3-63 characters of lowercase letters, numbers, dots "
+"or hyphens, and start and end with a letter or number"
+msgstr "バケット名は、小文字・数字・ドット・ハイフンからなる 3～63 文字で、英字または数字で始まり終わる必要があります"
+
+#. RDS-4004
+#, python-brace-format
+msgid "bucket names starting with {prefix!r} are reserved"
+msgstr "{prefix!r} で始まるバケット名は予約されています"
+
+#. RDS-4005
+#, python-brace-format
+msgid "bucket {name!r} is {status}"
+msgstr "バケット {name!r} は {status} です"
+
+#. RDS-4006
+#, python-brace-format
+msgid "bucket {name!r} is openrds's own and can't be deleted"
+msgstr "バケット {name!r} は openrds 自身のものであり、削除できません"
+
+#. RDS-4007
+#, python-brace-format
+msgid "bucket {name!r} still holds {count} object; delete them first"
+msgstr "バケット {name!r} にはまだ {count} 個のオブジェクトがあります。先に削除してください"
+
+#. RDS-4008
+#, python-brace-format
+msgid "bucket {name!r} still holds {count} objects; delete them first"
+msgstr "バケット {name!r} にはまだ {count} 個のオブジェクトがあります。先に削除してください"
+
+#. RDS-4009
+#, python-brace-format
+msgid "bucket {name!r} is openrds's own; it takes no access keys"
+msgstr "バケット {name!r} は openrds 自身のものです。アクセスキーは使用できません"
+
+#. RDS-4011
+#, python-brace-format
+msgid "bucket {name!r} is openrds's own and is read-only"
+msgstr "バケット {name!r} は openrds 自身のもので、読み取り専用です"
+
+#. RDS-4010
+msgid "Object Storage isn't set up: name its location in object_storage.location"
+msgstr "オブジェクトストレージが設定されていません。object_storage.location にそのロケーションを指定してください"
+
+#. RDS-4012
+msgid ""
+"this location's S3 server is off, so buckets have no S3 address: set "
+"core.storage_buckets_address (sudo openrds-setup does)"
+msgstr ""
+
+#. RDS-4020
+#, python-brace-format
+msgid "bucket {bucket!r} already has a key named {name!r}"
+msgstr "バケット {bucket!r} には既に {name!r} というキーがあります"
+
+#. RDS-4021
+#, python-brace-format
+msgid "bucket {bucket!r} has no key named {name!r}"
+msgstr "バケット {bucket!r} に {name!r} というキーはありません"
+
+#. RDS-4022
+msgid ""
+"key name must be 1-63 characters of lowercase letters, numbers or "
+"hyphens, starting with a letter or number"
+msgstr "キー名は、小文字・数字・ハイフンからなる 1～63 文字で、英字または数字で始まる必要があります"
+
+#. RDS-4023
+msgid "'admin' is reserved"
+msgstr "'admin' は予約されています"
+
+#. RDS-4024
+#, python-brace-format
+msgid "role must be one of {roles}"
+msgstr "role は次のいずれかである必要があります: {roles}"
+
+#. RDS-4030
+msgid "object key must be 1-1024 characters and not start with '/'"
+msgstr "オブジェクトキーは 1～1024 文字で、'/' で始まってはいけません"
+
+#. RDS-4031
+#, python-brace-format
+msgid "{what}: not found"
+msgstr "{what}: 見つかりません"
+
+#. RDS-5001
+#, python-brace-format
+msgid "SSH key {name!r} already exists"
+msgstr "SSH キー {name!r} は既に存在します"
+
+#. RDS-5002
+#, python-brace-format
+msgid "SSH key {name!r} not found"
+msgstr "SSH キー {name!r} が見つかりません"
+
+#. RDS-5003
+msgid ""
+"SSH key name must be 1-63 characters: letters, numbers, dots, hyphens or "
+"underscores"
+msgstr "SSH キー名は 1～63 文字 (英数字、ドット、ハイフン、アンダースコア) にしてください"
+
+#. RDS-5004
+msgid "public_key is required"
+msgstr "public_key は必須です"
+
+#. RDS-5005
+msgid "that looks like a private key; send the public key (the .pub file)"
+msgstr "秘密鍵のようです。公開鍵 (.pub ファイル) を送信してください"
+
+#. RDS-5006
+msgid ""
+"not a valid OpenSSH public key; expected a line like 'ssh-ed25519 AAAA..."
+" comment'"
+msgstr "有効な OpenSSH 公開鍵ではありません。'ssh-ed25519 AAAA... コメント' のような 1 行が必要です"
+
+#. RDS-5007
+#, python-brace-format
+msgid "RSA keys must be at least {bits} bits"
+msgstr "RSA キーは {bits} ビット以上である必要があります"
+
+#. RDS-5008
+msgid ""
+"the key data is corrupt or truncated; copy the whole line from the .pub "
+"file"
+msgstr "キーデータが破損しているか途中で切れています。.pub ファイルの行全体をコピーしてください"
+
+#. RDS-5009
+msgid ""
+"SSH public key must be one OpenSSH line: '<type> <base64> [comment]' "
+"(ed25519, rsa, ecdsa or a security-key type)"
+msgstr ""
+"SSH 公開鍵は OpenSSH の 1 行 '<種類> <base64> [コメント]' "
+"(ed25519、rsa、ecdsa、またはセキュリティキーの種類) である必要があります"
+
+#. RDS-5010
+msgid "give public_key, or generate: true (not both)"
+msgstr "public_key か generate: true のどちらかを指定してください (両方は不可)"
+
+#. RDS-5020
+#, python-brace-format
+msgid "user {name!r} already exists"
+msgstr "ユーザー {name!r} は既に存在します"
+
+#. RDS-5021
+#, python-brace-format
+msgid "user {name!r} not found"
+msgstr "ユーザー {name!r} が見つかりません"
+
+#. RDS-5022
+msgid ""
+"not a valid user name: lowercase letters, digits, '_' and '-', starting "
+"with a letter or '_', up to 20"
+msgstr ""
+
+#. RDS-5023
+msgid "password must be 8-128 characters"
+msgstr "パスワードは 8～128 文字である必要があります"
+
+#. RDS-5024
+msgid "wrong user name or password"
+msgstr "ユーザー名またはパスワードが違います"
+
+#. RDS-5025
+#, python-brace-format
+msgid "email {email!r} already belongs to another user"
+msgstr "メールアドレス {email!r} は既に別のユーザーのものです"
+
+#. RDS-5026
+msgid "give a password, an email for Google sign-in, or both"
+msgstr "パスワード、Google サインイン用のメールアドレス、またはその両方を指定してください"
+
+#. RDS-5027
+#, python-brace-format
+msgid ""
+"{name!r} is the last administrator: make another user an administrator "
+"first"
+msgstr "{name!r} は最後の管理者です。先に別のユーザーを管理者にしてください"
+
+#. RDS-5028
+msgid "only administrators can manage users and teams"
+msgstr ""
+
+#. RDS-5029
+msgid "the current password is wrong"
+msgstr "現在のパスワードが違います"
+
+#. RDS-5030
+msgid "email must look like name@example.com"
+msgstr "メールアドレスは name@example.com の形式である必要があります"
+
+#. RDS-5031
+msgid "nothing to change: give a password, role, email or enabled"
+msgstr "変更するものがありません。パスワード、ロール、メールアドレス、または enabled を指定してください"
+
+#. RDS-5040
+msgid "unknown user"
+msgstr "不明なユーザー"
+
+#. RDS-5041
+msgid "account disabled"
+msgstr "アカウントが無効です"
+
+#. RDS-5042
+msgid "account locked after too many failed attempts"
+msgstr "ログイン失敗が多すぎるためアカウントがロックされました"
+
+#. RDS-5043
+msgid "no password set: this user signs in with Google"
+msgstr "パスワードが設定されていません。このユーザーは Google でサインインします"
+
+#. RDS-5044
+msgid "wrong password"
+msgstr "パスワードが違います"
+
+#. RDS-5045
+msgid "too many failed attempts; try again later or ask an administrator"
+msgstr "失敗回数が多すぎます。しばらくしてからやり直すか、管理者に連絡してください"
+
+#. RDS-5046
+msgid "Google's token couldn't be verified"
+msgstr "Google のトークンを検証できませんでした"
+
+#. RDS-5047
+msgid ""
+"this Google account can't log in here; ask an administrator to add its "
+"email"
+msgstr "この Google アカウントはここにログインできません。管理者にメールアドレスの追加を依頼してください"
+
+#. RDS-5048
+msgid "the Google account's email isn't verified"
+msgstr "Google アカウントのメールアドレスが確認されていません"
+
+#. RDS-5049
+msgid "no user has this Google account's email"
+msgstr "この Google アカウントのメールアドレスを持つユーザーはいません"
+
+#. RDS-5050
+msgid "Google sign-in isn't set up: set auth.google_client_id"
+msgstr "Google サインインが設定されていません。auth.google_client_id を設定してください"
+
+#. RDS-5051
+msgid ""
+"GitHub sign-in isn't set up: set auth.github_client_id and "
+"auth.github_client_secret"
+msgstr ""
+"GitHub サインインが設定されていません。auth.github_client_id と auth.github_client_secret "
+"を設定してください"
+
+#. RDS-5052
+msgid "GitHub didn't confirm the token"
+msgstr "GitHub がトークンを確認しませんでした"
+
+#. RDS-5053
+msgid ""
+"this GitHub account can't log in here; ask an administrator to add its "
+"email"
+msgstr "この GitHub アカウントはここにログインできません。管理者にメールアドレスの追加を依頼してください"
+
+#. RDS-5054
+msgid "no user has any of this GitHub account's verified emails"
+msgstr "この GitHub アカウントの確認済みメールアドレスを持つユーザーはいません"
+
+#. RDS-5055
+msgid "the GitHub account has no verified email"
+msgstr "GitHub アカウントに確認済みのメールアドレスがありません"
+
+#. RDS-5056
+msgid "password logins are for administrators"
+msgstr "パスワードでのログインは管理者専用です"
+
+#. RDS-5057
+msgid ""
+"only administrators have passwords; ordinary users log in with Google or "
+"GitHub"
+msgstr "パスワードを持つのは管理者のみです。一般ユーザーは Google または GitHub でログインします"
+
+#. RDS-5058
+msgid ""
+"a personal token belongs to a user: make it on My account, or with "
+"another personal token"
+msgstr "個人用トークンはユーザーに属します。マイアカウントで、または別の個人用トークンで作成してください"
+
+#. RDS-5059
+#, python-brace-format
+msgid "you already have a token named {name!r}"
+msgstr "{name!r} という名前のトークンは既にあります"
+
+#. RDS-5060
+#, python-brace-format
+msgid "no token {id!r}"
+msgstr "トークン {id!r} はありません"
+
+#. RDS-5061
+msgid "this sign-in step has expired; sign in again"
+msgstr ""
+
+#. RDS-5062
+#, fuzzy
+msgid "that code isn't right; try again"
+msgstr "再試行を待機中"
+
+#. RDS-5063
+msgid "this link has expired or was already used; ask for a new one"
+msgstr ""
+
+#. RDS-5064
+msgid "set up an authenticator app or text messages first"
+msgstr ""
+
+#. RDS-5065
+msgid ""
+"administrators use an authenticator app; text-message codes aren't "
+"available to them"
+msgstr ""
+
+#. RDS-5066
+#, python-brace-format
+msgid ""
+"{phone!r} isn't a mobile number we can text: start it with + and the "
+"country code"
+msgstr ""
+
+#. RDS-5067
+#, python-brace-format
+msgid "wait {seconds} seconds before asking for another code"
+msgstr ""
+
+#. RDS-5068
+#, fuzzy
+msgid "too many text messages this hour; try again later or use another way"
+msgstr "失敗回数が多すぎます。しばらくしてからやり直すか、管理者に連絡してください"
+
+#. RDS-5069
+msgid ""
+"two-step sign-in needs secret_key set in the configuration, so its "
+"secrets survive a restart"
+msgstr ""
+
+#. RDS-5070
+msgid "that password has appeared in a data breach; choose another one"
+msgstr ""
+
+#. RDS-5071
+#, fuzzy
+msgid "this Google account is linked to another user"
+msgstr "Google アカウントのメールアドレスが確認されていません"
+
+#. RDS-5072
+msgid "this needs a signed-in user or a sign-in step in progress"
+msgstr ""
+
+#. RDS-5073
+#, python-brace-format
+msgid "{name} has no {method} to remove"
+msgstr ""
+
+#. RDS-5074
+msgid "two-step sign-in is required: set up another way before removing this one"
+msgstr ""
+
+#. RDS-5075
+msgid "no mobile number is set up for text-message codes"
+msgstr ""
+
+#. RDS-5076
+#, python-brace-format
+msgid "the email couldn't be sent: {detail}"
+msgstr ""
+
+#. RDS-5077
+#, python-brace-format
+msgid "the text message couldn't be sent: {detail}"
+msgstr ""
+
+#. RDS-5078
+msgid "no setup is in progress; start again"
+msgstr ""
+
+#. RDS-5079
+msgid "wrong authenticator code"
+msgstr ""
+
+#. RDS-5080
+msgid "wrong text-message code"
+msgstr ""
+
+#. RDS-5081
+msgid "wrong recovery code"
+msgstr ""
+
+#. RDS-5082
+msgid "too many wrong codes for this sign-in"
+msgstr ""
+
+#. RDS-5084
+msgid "waiting for you to approve this sign-in in the browser"
+msgstr ""
+
+#. RDS-5085
+msgid "this sign-in was cancelled in the browser"
+msgstr ""
+
+#. RDS-5086
+#, python-brace-format
+msgid "no CLI sign-in is waiting for the code {code}; it may have expired"
+msgstr ""
+
+#. RDS-5301
+#, python-brace-format
+msgid "no team named {name}"
+msgstr ""
+
+#. RDS-5302
+#, python-brace-format
+msgid "the name {name} is already a team's or a user's"
+msgstr ""
+
+#. RDS-5303
+#, python-brace-format
+msgid "the team {name} still owns resources; delete or keep them first"
+msgstr ""
+
+#. RDS-5304
+#, python-brace-format
+msgid "{name} is a personal team: its only member is its user"
+msgstr ""
+
+#. RDS-5305
+msgid "the team default cannot be deleted"
+msgstr ""
+
+#. RDS-5306
+#, python-brace-format
+msgid "{user} is not a member of {name}"
+msgstr ""
+
+#. RDS-5307
+#, python-brace-format
+msgid "{user} can't be deleted while their team owns resources"
+msgstr ""
+
+#. RDS-5309
+msgid ""
+"not a valid team name: lowercase letters, digits, '_' and '-', starting "
+"with a letter or '_', up to 32"
+msgstr ""
+
+#. RDS-5310
+msgid "say which team it goes in: team"
+msgstr ""
+
+#. RDS-5311
+#, python-brace-format
+msgid "the user {old} was renamed {new}: user names now follow Linux's rules"
+msgstr ""
+
+#. RDS-5312
+#, python-brace-format
+msgid "the name {name} belonged to a deleted user and can't be used again"
+msgstr ""
+
+#. RDS-6001
+#, python-brace-format
+msgid "a backup of {source!r} was started this second; try again"
+msgstr "{source!r} のバックアップはこの 1 秒以内に開始されました。もう一度お試しください"
+
+#. RDS-6002
+#, python-brace-format
+msgid "backup {id!r} not found"
+msgstr "バックアップ {id!r} が見つかりません"
+
+#. RDS-6003
+msgid "backups need Object Storage, and openrds's own bucket isn't there yet"
+msgstr "バックアップにはオブジェクトストレージが必要ですが、openrds 自身のバケットがまだありません"
+
+#. RDS-6005
+msgid "backups to Object Storage are for PostgreSQL databases"
+msgstr "オブジェクトストレージへのバックアップは PostgreSQL データベース専用です"
+
+#. RDS-6006
+#, python-brace-format
+msgid "DB instance {id!r} is {status!r}"
+msgstr "DB インスタンス {id!r} は {status!r} です"
+
+#. RDS-6007
+#, python-brace-format
+msgid "backup {id!r} is of a machine, not a database"
+msgstr "バックアップ {id!r} はマシンのもので、データベースのものではありません"
+
+#. RDS-6008
+#, python-brace-format
+msgid "backup {id!r} is {status}"
+msgstr "バックアップ {id!r} は {status} です"
+
+#. RDS-6009
+msgid "daily_backup_hour_utc is required to turn daily backups on"
+msgstr "日次バックアップをオンにするには daily_backup_hour_utc が必須です"
+
+#. RDS-6010
+msgid "daily backups to Object Storage are for PostgreSQL databases"
+msgstr "オブジェクトストレージへの日次バックアップは PostgreSQL データベース専用です"
+
+#. RDS-6012
+#, python-brace-format
+msgid "source_type must be one of {types}"
+msgstr "source_type は次のいずれかである必要があります: {types}"
+
+#. RDS-6106
+msgid ""
+"master username must be 1-63 letters, digits or underscores, starting "
+"with a letter"
+msgstr "マスターユーザー名は、英字・数字・アンダースコアからなる 1～63 文字で、英字で始まる必要があります"
+
+#. RDS-6111
+msgid ""
+"topic name must be 1-249 letters, digits, dots, underscores or hyphens, "
+"and not . or .."
+msgstr "トピック名は、英字・数字・ドット・アンダースコア・ハイフンからなる 1～249 文字で、. や .. であってはいけません"
+
+#. RDS-6112
+#, python-brace-format
+msgid "topic names starting with {prefix!r} are reserved"
+msgstr "{prefix!r} で始まるトピック名は予約されています"
+
+#. RDS-6115
+#, python-brace-format
+msgid "partitions must be between 1 and {max}"
+msgstr "partitions は 1～{max} の範囲である必要があります"
+
+#. RDS-7001
+#, python-brace-format
+msgid "Modification requested: {fields}"
+msgstr "変更を要求しました: {fields}"
+
+#. RDS-7002
+#, python-brace-format
+msgid "Restore from snapshot {id} requested"
+msgstr "スナップショット {id} からの復元を要求しました"
+
+#. RDS-7003
+#, python-brace-format
+msgid "Restore from backup {id} requested"
+msgstr "バックアップ {id} からの復元を要求しました"
+
+#. RDS-7004
+#, python-brace-format
+msgid "Daily backup on, at {hour}:00 UTC"
+msgstr "日次バックアップをオンにしました (毎日 {hour}:00 UTC)"
+
+#. RDS-7005
+msgid "Daily backup off"
+msgstr "日次バックアップをオフにしました"
+
+#. RDS-7006
+msgid "Backing resource disappeared"
+msgstr "基盤リソースが消失しました"
+
+#. RDS-7007
+#, python-brace-format
+msgid "Status drift detected: {old} -> {new}"
+msgstr "ステータスの不一致を検出しました: {old} -> {new}"
+
+#. RDS-7008
+#, python-brace-format
+msgid "{operation} failed: {reason}"
+msgstr "{operation} に失敗しました: {reason}"
+
+#. RDS-7010
+#, python-brace-format
+msgid "Daily backups kept for {days} days"
+msgstr "日次バックアップを {days} 日間保持します"
+
+#. RDS-7011
+msgid "DB instance creation requested"
+msgstr "DB インスタンスの作成を要求しました"
+
+#. RDS-7012
+msgid "DB instance created"
+msgstr "DB インスタンスを作成しました"
+
+#. RDS-7013
+#, python-brace-format
+msgid "Read replica of {source} requested"
+msgstr "{source} のリードレプリカを要求しました"
+
+#. RDS-7014
+#, python-brace-format
+msgid "Read replica of {source} created"
+msgstr "{source} のリードレプリカを作成しました"
+
+#. RDS-7015
+msgid "DB instance restored from snapshot"
+msgstr "スナップショットから DB インスタンスを復元しました"
+
+#. RDS-7016
+#, python-brace-format
+msgid "Point-in-time restore of {source} requested"
+msgstr "{source} のポイントインタイムリストアを要求しました"
+
+#. RDS-7017
+msgid "DB instance restored to point in time"
+msgstr "DB インスタンスを特定の時点に復元しました"
+
+#. RDS-7018
+#, python-brace-format
+msgid "DB instance modified: {fields}"
+msgstr "DB インスタンスを変更しました: {fields}"
+
+#. RDS-7019
+msgid "DB instance deletion requested"
+msgstr "DB インスタンスの削除を要求しました"
+
+#. RDS-7020
+msgid "DB instance deleted"
+msgstr "DB インスタンスを削除しました"
+
+#. RDS-7021
+msgid "DB instance reboot requested"
+msgstr "DB インスタンスの再起動を要求しました"
+
+#. RDS-7022
+msgid "DB instance rebooted"
+msgstr "DB インスタンスを再起動しました"
+
+#. RDS-7023
+msgid "DB instance stop requested"
+msgstr "DB インスタンスの停止を要求しました"
+
+#. RDS-7024
+msgid "DB instance stopped"
+msgstr "DB インスタンスを停止しました"
+
+#. RDS-7025
+msgid "DB instance start requested"
+msgstr "DB インスタンスの開始を要求しました"
+
+#. RDS-7026
+msgid "DB instance started"
+msgstr "DB インスタンスを開始しました"
+
+#. RDS-7027
+msgid "Read replica promotion requested"
+msgstr "リードレプリカの昇格を要求しました"
+
+#. RDS-7028
+msgid "Read replica promoted to standalone"
+msgstr "リードレプリカをスタンドアロンに昇格しました"
+
+#. RDS-7029
+#, python-brace-format
+msgid "DB instance restored from backup {id}"
+msgstr "バックアップ {id} から DB インスタンスを復元しました"
+
+#. RDS-7030
+msgid "SQL console opened"
+msgstr "SQL コンソールを開きました"
+
+#. RDS-7031
+msgid "SQL console closed"
+msgstr "SQL コンソールを閉じました"
+
+#. RDS-7032
+#, python-brace-format
+msgid "Parameter group {name} applied ({status})"
+msgstr "パラメータグループ {name} を適用しました ({status})"
+
+#. RDS-7033
+#, python-brace-format
+msgid "Logical replication turned on ({status})"
+msgstr "論理レプリケーションをオンにしました ({status})"
+
+#. RDS-7034
+#, python-brace-format
+msgid "Logical replication turned off ({status})"
+msgstr "論理レプリケーションをオフにしました ({status})"
+
+#. RDS-7035
+#, python-brace-format
+msgid "Rebooting automatically to apply parameter group {name}"
+msgstr "パラメータグループ {name} を適用するため自動的に再起動します"
+
+#. RDS-7036
+msgid "Rebooting automatically to apply logical replication"
+msgstr "論理レプリケーションを適用するため自動的に再起動します"
+
+#. RDS-7037
+#, python-brace-format
+msgid ""
+"Automatic reboot waits for read replica {replica} to apply its parameter "
+"group"
+msgstr "自動再起動は、リードレプリカ {replica} がパラメータグループを適用するのを待っています"
+
+#. RDS-7038
+#, python-brace-format
+msgid "Automatic reboot turned {state}"
+msgstr "自動再起動: {state}"
+
+#. RDS-7101
+#, python-brace-format
+msgid "Snapshot of {source} requested"
+msgstr "{source} のスナップショットを要求しました"
+
+#. RDS-7102
+msgid "Snapshot created"
+msgstr "スナップショットを作成しました"
+
+#. RDS-7103
+msgid "Snapshot deletion requested"
+msgstr "スナップショットの削除を要求しました"
+
+#. RDS-7104
+msgid "Snapshot deleted"
+msgstr "スナップショットを削除しました"
+
+#. RDS-7105
+#, python-brace-format
+msgid "Snapshot operation failed: {reason}"
+msgstr "スナップショット操作に失敗しました: {reason}"
+
+#. RDS-7106
+msgid ""
+"Snapshot removed with its instance (snapshots at this location do not "
+"outlive it)"
+msgstr "インスタンスとともにスナップショットを削除しました (このロケーションではスナップショットはインスタンスより長く存続しません)"
+
+#. RDS-7107
+msgid ""
+"Snapshot removed with its machine (snapshots at this location do not "
+"outlive it)"
+msgstr "マシンとともにスナップショットを削除しました (このロケーションではスナップショットはマシンより長く存続しません)"
+
+#. RDS-7201
+msgid "Machine creation requested"
+msgstr "マシンの作成を要求しました"
+
+#. RDS-7202
+msgid "Machine created"
+msgstr "マシンを作成しました"
+
+#. RDS-7203
+msgid "Machine start requested"
+msgstr "マシンの開始を要求しました"
+
+#. RDS-7204
+msgid "Machine started"
+msgstr "マシンを開始しました"
+
+#. RDS-7205
+msgid "Machine stop requested"
+msgstr "マシンの停止を要求しました"
+
+#. RDS-7206
+msgid "Machine stopped"
+msgstr "マシンを停止しました"
+
+#. RDS-7207
+msgid "Machine reboot requested"
+msgstr "マシンの再起動を要求しました"
+
+#. RDS-7208
+msgid "Machine rebooted"
+msgstr "マシンを再起動しました"
+
+#. RDS-7209
+msgid "Machine deletion requested"
+msgstr "マシンの削除を要求しました"
+
+#. RDS-7210
+msgid "Machine deleted"
+msgstr "マシンを削除しました"
+
+#. RDS-7211
+#, python-brace-format
+msgid "Machine modified: {fields}"
+msgstr "マシンを変更しました: {fields}"
+
+#. RDS-7212
+msgid "Machine restored from snapshot"
+msgstr "スナップショットからマシンを復元しました"
+
+#. RDS-7213
+#, python-brace-format
+msgid "Machine restored from backup {id}"
+msgstr "バックアップ {id} からマシンを復元しました"
+
+#. RDS-7214
+msgid "Deletion protection on"
+msgstr "削除保護: オン"
+
+#. RDS-7215
+msgid "Deletion protection off"
+msgstr "削除保護: オフ"
+
+#. RDS-7216
+#, python-brace-format
+msgid "Console session opened as {user}"
+msgstr "{user} としてコンソールセッションを開きました"
+
+#. RDS-7217
+msgid "Console session closed"
+msgstr "コンソールセッションを閉じました"
+
+#. RDS-7301
+msgid "Parameter group created"
+msgstr "パラメータグループを作成しました"
+
+#. RDS-7302
+#, python-brace-format
+msgid "Updated parameters: {names}"
+msgstr "パラメータを更新しました: {names}"
+
+#. RDS-7303
+msgid "Parameters reset"
+msgstr "パラメータをリセットしました"
+
+#. RDS-7304
+msgid "Parameter group deleted"
+msgstr "パラメータグループを削除しました"
+
+#. RDS-7401
+msgid "Bucket creation requested"
+msgstr "バケットの作成を要求しました"
+
+#. RDS-7402
+msgid "Bucket created"
+msgstr "バケットを作成しました"
+
+#. RDS-7403
+msgid "Bucket deletion requested"
+msgstr "バケットの削除を要求しました"
+
+#. RDS-7404
+msgid "Bucket deleted"
+msgstr "バケットを削除しました"
+
+#. RDS-7405
+msgid "openrds's own bucket found and adopted"
+msgstr "openrds 自身のバケットを見つけて取り込みました"
+
+#. RDS-7406
+#, python-brace-format
+msgid "Access key {name} created ({role})"
+msgstr "アクセスキー {name} を作成しました ({role})"
+
+#. RDS-7407
+#, python-brace-format
+msgid "Access key {name} deleted"
+msgstr "アクセスキー {name} を削除しました"
+
+#. RDS-7601
+#, python-brace-format
+msgid "Backup of machine {source} requested"
+msgstr "マシン {source} のバックアップを要求しました"
+
+#. RDS-7602
+#, python-brace-format
+msgid "Backup of database {source} requested"
+msgstr "データベース {source} のバックアップを要求しました"
+
+#. RDS-7603
+#, python-brace-format
+msgid "Backup of machine {source} created"
+msgstr "マシン {source} のバックアップを作成しました"
+
+#. RDS-7604
+#, python-brace-format
+msgid "Backup of database {source} created"
+msgstr "データベース {source} のバックアップを作成しました"
+
+#. RDS-7605
+#, python-brace-format
+msgid "Daily backup of {source} started"
+msgstr "{source} の日次バックアップを開始しました"
+
+#. RDS-7606
+msgid "Backup deletion requested"
+msgstr "バックアップの削除を要求しました"
+
+#. RDS-7607
+msgid "Backup deleted"
+msgstr "バックアップを削除しました"
+
+#. RDS-7608
+#, python-brace-format
+msgid "Daily backup older than {days} days; deletion requested"
+msgstr "{days} 日より古い日次バックアップです。削除を要求しました"
+
+#. RDS-7609
+#, python-brace-format
+msgid "Database {source} deleted; backup deletion requested"
+msgstr "データベース {source} を削除しました。バックアップの削除を要求しました"
+
+#. RDS-7512
+msgid "Master password changed"
+msgstr "マスターパスワードを変更しました"
+
+#. RDS-7513
+#, python-brace-format
+msgid "Topic {name} created, partitions: {partitions}"
+msgstr "トピック {name} を作成しました (パーティション数: {partitions})"
+
+#. RDS-7514
+#, python-brace-format
+msgid "Topic {name} deleted"
+msgstr "トピック {name} を削除しました"
+
+#. RDS-7813
+#, fuzzy
+msgid "Connections refresh requested"
+msgstr "データベースの更新を要求しました"
+
+#. RDS-7701
+msgid "pgAdmin creation requested"
+msgstr "pgAdmin の作成を要求しました"
+
+#. RDS-7702
+msgid "pgAdmin created"
+msgstr "pgAdmin を作成しました"
+
+#. RDS-7703
+msgid "pgAdmin start requested"
+msgstr "pgAdmin の起動を要求しました"
+
+#. RDS-7704
+msgid "pgAdmin started"
+msgstr "pgAdmin を起動しました"
+
+#. RDS-7705
+msgid "pgAdmin stop requested"
+msgstr "pgAdmin の停止を要求しました"
+
+#. RDS-7706
+msgid "pgAdmin stopped"
+msgstr "pgAdmin を停止しました"
+
+#. RDS-7707
+msgid "pgAdmin reboot requested"
+msgstr "pgAdmin の再起動を要求しました"
+
+#. RDS-7708
+msgid "pgAdmin rebooted"
+msgstr "pgAdmin を再起動しました"
+
+#. RDS-7709
+msgid "pgAdmin deletion requested"
+msgstr "pgAdmin の削除を要求しました"
+
+#. RDS-7710
+msgid "pgAdmin deleted"
+msgstr "pgAdmin を削除しました"
+
+#. RDS-7711
+msgid "Password change requested"
+msgstr "パスワードの変更を要求しました"
+
+#. RDS-7712
+msgid "Password changed"
+msgstr "パスワードを変更しました"
+
+#. RDS-7713
+#, python-brace-format
+msgid "pgAdmin upgrade from {old} to {new} requested"
+msgstr "pgAdmin の {old} から {new} へのアップグレードを要求しました"
+
+#. RDS-7714
+#, python-brace-format
+msgid "pgAdmin upgraded to {version}"
+msgstr "pgAdmin を {version} にアップグレードしました"
+
+#. RDS-7715
+msgid "Moving pgAdmin's data to a volume of its own"
+msgstr "pgAdmin のデータを専用ボリュームに移動しています"
+
+#. RDS-7716
+msgid "pgAdmin's data moved to a volume of its own"
+msgstr "pgAdmin のデータを専用ボリュームに移動しました"
+
+#. RDS-7717
+msgid "Databases refresh requested"
+msgstr "データベースの更新を要求しました"
+
+#. RDS-7718
+#, python-brace-format
+msgid "Added to pgAdmin: {names}"
+msgstr "pgAdmin に追加しました: {names}"
+
+#. RDS-7719
+msgid "pgAdmin already lists every database in its location"
+msgstr "pgAdmin はすでにロケーション内のすべてのデータベースを表示しています"
+
+#. RDS-7720
+#, python-brace-format
+msgid "Change requested: {fields}"
+msgstr "変更を要求しました: {fields}"
+
+#. RDS-7721
+#, python-brace-format
+msgid "Changed: {fields}"
+msgstr "変更しました: {fields}"
+
+#. RDS-7722
+#, python-brace-format
+msgid "Snapshot {name} requested"
+msgstr "スナップショット {name} を要求しました"
+
+#. RDS-7723
+#, python-brace-format
+msgid "Snapshot {name} taken"
+msgstr "スナップショット {name} を取得しました"
+
+#. RDS-7724
+#, python-brace-format
+msgid "Restore from snapshot {name} requested"
+msgstr "スナップショット {name} からの復元を要求しました"
+
+#. RDS-7725
+#, python-brace-format
+msgid "Restored from snapshot {name}"
+msgstr "スナップショット {name} から復元しました"
+
+#. RDS-7726
+#, python-brace-format
+msgid "Snapshot {name} deleted"
+msgstr "スナップショット {name} を削除しました"
+
+#. RDS-7727
+#, python-brace-format
+msgid "User {email} added ({role})"
+msgstr "ユーザー {email} を追加しました ({role})"
+
+#. RDS-7728
+#, python-brace-format
+msgid "User {email} changed: {fields}"
+msgstr "ユーザー {email} を変更しました: {fields}"
+
+#. RDS-7729
+#, python-brace-format
+msgid "User {email} deleted"
+msgstr "ユーザー {email} を削除しました"
+
+#. RDS-7730
+msgid "Certificate renewal requested"
+msgstr "証明書の更新を要求しました"
+
+#. RDS-7731
+#, python-brace-format
+msgid "Certificate renewed ({kind})"
+msgstr "証明書を更新しました ({kind})"
+
+#. RDS-7732
+msgid "Sign-in settings update requested"
+msgstr "サインイン設定の更新を要求しました"
+
+#. RDS-7733
+#, python-brace-format
+msgid "Sign-in settings applied: {providers}"
+msgstr "サインイン設定を適用しました: {providers}"
+
+#. RDS-8001
+#, python-brace-format
+msgid "Resized {name} to {cls}"
+msgstr "{name} を {cls} にリサイズしました"
+
+#. RDS-8002
+#, python-brace-format
+msgid "Couldn't resize {name} to {cls}"
+msgstr "{name} を {cls} にリサイズできませんでした"
+
+#. RDS-8003
+#, python-brace-format
+msgid "Grew {name}'s storage to {gib} GiB"
+msgstr "{name} のストレージを {gib} GiB に拡張しました"
+
+#. RDS-8004
+#, python-brace-format
+msgid "Couldn't grow {name}'s storage to {gib} GiB"
+msgstr "{name} のストレージを {gib} GiB に拡張できませんでした"
+
+#. RDS-8005
+#, python-brace-format
+msgid "Switched {name} to parameter group {group}"
+msgstr "{name} をパラメータグループ {group} に切り替えました"
+
+#. RDS-8006
+#, python-brace-format
+msgid "Couldn't switch {name} to parameter group {group}"
+msgstr "{name} をパラメータグループ {group} に切り替えられませんでした"
+
+#. RDS-8007
+#, python-brace-format
+msgid "Turned deletion protection on for {name}"
+msgstr "{name} の削除保護をオンにしました"
+
+#. RDS-8008
+#, python-brace-format
+msgid "Turned deletion protection off for {name}"
+msgstr "{name} の削除保護をオフにしました"
+
+#. RDS-8009
+#, python-brace-format
+msgid "Couldn't turn deletion protection on for {name}"
+msgstr "{name} の削除保護をオンにできませんでした"
+
+#. RDS-8010
+#, python-brace-format
+msgid "Couldn't turn deletion protection off for {name}"
+msgstr "{name} の削除保護をオフにできませんでした"
+
+#. RDS-8011
+#, python-brace-format
+msgid "Daily backup on, at {hour}:00 UTC for {name}"
+msgstr "{name} の日次バックアップをオンにしました (毎日 {hour}:00 UTC)"
+
+#. RDS-8012
+#, python-brace-format
+msgid "Daily backup on for {name}"
+msgstr "{name} の日次バックアップをオンにしました"
+
+#. RDS-8013
+#, python-brace-format
+msgid "Daily backup off for {name}"
+msgstr "{name} の日次バックアップをオフにしました"
+
+#. RDS-8014
+#, python-brace-format
+msgid "Couldn't change the daily backup for {name}"
+msgstr "{name} の日次バックアップを変更できませんでした"
+
+#. RDS-8015
+#, python-brace-format
+msgid "Changed the master password of {name}"
+msgstr "{name} のマスターパスワードを変更しました"
+
+#. RDS-8016
+#, python-brace-format
+msgid "Couldn't change the master password of {name}"
+msgstr "{name} のマスターパスワードを変更できませんでした"
+
+#. RDS-8017
+#, python-brace-format
+msgid "Set {name}'s backup retention to {days} days"
+msgstr "{name} のバックアップ保持期間を {days} 日に設定しました"
+
+#. RDS-8018
+#. RDS-8902
+#, python-brace-format
+msgid "Couldn't change {name}'s backup retention"
+msgstr "{name} のバックアップ保持期間を変更できませんでした"
+
+#. RDS-8019
+#, python-brace-format
+msgid "Changed {name}"
+msgstr "{name} を変更しました"
+
+#. RDS-8020
+#. RDS-8810
+#, python-brace-format
+msgid "Couldn't change {name}"
+msgstr "{name} を変更できませんでした"
+
+#. RDS-8021
+#, python-brace-format
+msgid "Deleted {name}"
+msgstr "{name} を削除しました"
+
+#. RDS-8022
+#, python-brace-format
+msgid "Couldn't delete {name}"
+msgstr "{name} を削除できませんでした"
+
+#. RDS-8023
+#, python-brace-format
+msgid "Set {name}'s daily backups to be kept for {days} days"
+msgstr "{name} の日次バックアップを {days} 日間保持するように設定しました"
+
+#. RDS-8024
+#, python-brace-format
+msgid "Couldn't change how long {name}'s daily backups are kept"
+msgstr "{name} の日次バックアップの保持期間を変更できませんでした"
+
+#. RDS-8031
+#, python-brace-format
+msgid "Stopped {name}"
+msgstr "{name} を停止しました"
+
+#. RDS-8032
+#, python-brace-format
+msgid "Started {name}"
+msgstr "{name} を開始しました"
+
+#. RDS-8033
+#, python-brace-format
+msgid "Rebooted {name}"
+msgstr "{name} を再起動しました"
+
+#. RDS-8034
+#, python-brace-format
+msgid "Couldn't stop {name}"
+msgstr "{name} を停止できませんでした"
+
+#. RDS-8035
+#, python-brace-format
+msgid "Couldn't start {name}"
+msgstr "{name} を開始できませんでした"
+
+#. RDS-8036
+#, python-brace-format
+msgid "Couldn't reboot {name}"
+msgstr "{name} を再起動できませんでした"
+
+#. RDS-8041
+#, python-brace-format
+msgid "Took snapshot {id} of {source}"
+msgstr "{source} のスナップショット {id} を取得しました"
+
+#. RDS-8042
+#, python-brace-format
+msgid "Couldn't snapshot {source}"
+msgstr "{source} のスナップショットを取得できませんでした"
+
+#. RDS-8043
+#, python-brace-format
+msgid "Deleted snapshot {id}"
+msgstr "スナップショット {id} を削除しました"
+
+#. RDS-8044
+#, python-brace-format
+msgid "Couldn't delete snapshot {id}"
+msgstr "スナップショット {id} を削除できませんでした"
+
+#. RDS-8045
+#, python-brace-format
+msgid "Couldn't restore {id} to {new}"
+msgstr "{id} を {new} に復元できませんでした"
+
+#. RDS-8101
+#, python-brace-format
+msgid "Created instance {id} ({engine}, {cls}, {location})"
+msgstr "インスタンス {id} を作成しました ({engine}、{cls}、{location})"
+
+#. RDS-8102
+#, python-brace-format
+msgid "Couldn't create instance {id}"
+msgstr "インスタンス {id} を作成できませんでした"
+
+#. RDS-8104
+#, python-brace-format
+msgid "Deleted {name} (final snapshot {snapshot})"
+msgstr "{name} を削除しました (最終スナップショット {snapshot})"
+
+#. RDS-8106
+#, python-brace-format
+msgid "Created read replica {new} of {id}"
+msgstr "{id} のリードレプリカ {new} を作成しました"
+
+#. RDS-8107
+#, python-brace-format
+msgid "Couldn't create read replica {new} of {id}"
+msgstr "{id} のリードレプリカ {new} を作成できませんでした"
+
+#. RDS-8108
+#, python-brace-format
+msgid "Restored {id} to {time} as a new instance {new}"
+msgstr "{id} を {time} の時点に復元し、新しいインスタンス {new} として作成しました"
+
+#. RDS-8109
+#, python-brace-format
+msgid "Restored {id} to the latest restorable time as a new instance {new}"
+msgstr "{id} を復元可能な最新時点に復元し、新しいインスタンス {new} として作成しました"
+
+#. RDS-8110
+#, python-brace-format
+msgid "Couldn't restore {id} to a point in time"
+msgstr "{id} を特定の時点に復元できませんでした"
+
+#. RDS-8111
+#, python-brace-format
+msgid "Promoted {id} to a standalone instance"
+msgstr "{id} をスタンドアロンインスタンスに昇格しました"
+
+#. RDS-8112
+#, python-brace-format
+msgid "Couldn't promote {id}"
+msgstr "{id} を昇格できませんでした"
+
+#. RDS-8113
+#, python-brace-format
+msgid "Opened a SQL console on {id}"
+msgstr "{id} で SQL コンソールを開きました"
+
+#. RDS-8114
+#, python-brace-format
+msgid "Couldn't open a SQL console on {id}"
+msgstr "{id} で SQL コンソールを開けませんでした"
+
+#. RDS-8115
+#, python-brace-format
+msgid "Turned logical replication on for {name}"
+msgstr "{name} の論理レプリケーションをオンにしました"
+
+#. RDS-8116
+#, python-brace-format
+msgid "Turned logical replication off for {name}"
+msgstr "{name} の論理レプリケーションをオフにしました"
+
+#. RDS-8117
+#, python-brace-format
+msgid "Couldn't turn logical replication on for {name}"
+msgstr "{name} の論理レプリケーションをオンにできませんでした"
+
+#. RDS-8118
+#, python-brace-format
+msgid "Couldn't turn logical replication off for {name}"
+msgstr "{name} の論理レプリケーションをオフにできませんでした"
+
+#. RDS-8119
+#, python-brace-format
+msgid "Turned automatic reboot on for {name}"
+msgstr "{name} の自動再起動をオンにしました"
+
+#. RDS-8120
+#, python-brace-format
+msgid "Turned automatic reboot off for {name}"
+msgstr "{name} の自動再起動をオフにしました"
+
+#. RDS-8121
+#, python-brace-format
+msgid "Couldn't turn automatic reboot on for {name}"
+msgstr "{name} の自動再起動をオンにできませんでした"
+
+#. RDS-8122
+#, python-brace-format
+msgid "Couldn't turn automatic reboot off for {name}"
+msgstr "{name} の自動再起動をオフにできませんでした"
+
+#. RDS-8123
+#, python-brace-format
+msgid "Followed the log of {id}"
+msgstr "{id} のログを追跡しました"
+
+#. RDS-8124
+#, python-brace-format
+msgid "Couldn't follow the log of {id}"
+msgstr "{id} のログを追跡できませんでした"
+
+#. RDS-8125
+#, python-brace-format
+msgid "Restored {id} to a new instance {new}"
+msgstr "{id} を新しいインスタンス {new} に復元しました"
+
+#. RDS-8131
+#, python-brace-format
+msgid "Created parameter group {name}"
+msgstr "パラメータグループ {name} を作成しました"
+
+#. RDS-8132
+#, python-brace-format
+msgid "Couldn't create parameter group {name}"
+msgstr "パラメータグループ {name} を作成できませんでした"
+
+#. RDS-8133
+#, python-brace-format
+msgid "Changed {changes} in {name}"
+msgstr "{name} の {changes} を変更しました"
+
+#. RDS-8134
+#, python-brace-format
+msgid "Couldn't change parameters in {name}"
+msgstr "{name} のパラメータを変更できませんでした"
+
+#. RDS-8135
+#, python-brace-format
+msgid "Reset all parameters in {name} to the default"
+msgstr "{name} のすべてのパラメータをデフォルトにリセットしました"
+
+#. RDS-8136
+#, python-brace-format
+msgid "Couldn't reset all parameters in {name}"
+msgstr "{name} のすべてのパラメータをリセットできませんでした"
+
+#. RDS-8137
+#, python-brace-format
+msgid "Reset {names} in {name} to the default"
+msgstr "{name} の {names} をデフォルトにリセットしました"
+
+#. RDS-8138
+#, python-brace-format
+msgid "Couldn't reset {names} in {name}"
+msgstr "{name} の {names} をリセットできませんでした"
+
+#. RDS-8139
+#, python-brace-format
+msgid "Deleted parameter group {name}"
+msgstr "パラメータグループ {name} を削除しました"
+
+#. RDS-8140
+#, python-brace-format
+msgid "Couldn't delete parameter group {name}"
+msgstr "パラメータグループ {name} を削除できませんでした"
+
+#. RDS-8201
+#, python-brace-format
+msgid "Created machine {id} ({image}, {cls}, {location})"
+msgstr "マシン {id} を作成しました ({image}、{cls}、{location})"
+
+#. RDS-8202
+#, python-brace-format
+msgid "Couldn't create machine {id}"
+msgstr "マシン {id} を作成できませんでした"
+
+#. RDS-8203
+#, python-brace-format
+msgid "Restored {id} to a new machine {new}"
+msgstr "{id} を新しいマシン {new} に復元しました"
+
+#. RDS-8204
+#, python-brace-format
+msgid "Opened a console on {id}"
+msgstr "{id} でコンソールを開きました"
+
+#. RDS-8205
+#, python-brace-format
+msgid "Couldn't open a console on {id}"
+msgstr "{id} でコンソールを開けませんでした"
+
+#. RDS-8401
+#, python-brace-format
+msgid "Created bucket {name}"
+msgstr "バケット {name} を作成しました"
+
+#. RDS-8402
+#, python-brace-format
+msgid "Couldn't create bucket {name}"
+msgstr "バケット {name} を作成できませんでした"
+
+#. RDS-8403
+#, python-brace-format
+msgid "Deleted bucket {name}"
+msgstr "バケット {name} を削除しました"
+
+#. RDS-8404
+#, python-brace-format
+msgid "Couldn't delete bucket {name}"
+msgstr "バケット {name} を削除できませんでした"
+
+#. RDS-8405
+#, python-brace-format
+msgid "Created access key {key} on bucket {bucket} (read and write)"
+msgstr "バケット {bucket} にアクセスキー {key} を作成しました (読み取りと書き込み)"
+
+#. RDS-8406
+#, python-brace-format
+msgid "Created access key {key} on bucket {bucket} (read only)"
+msgstr "バケット {bucket} にアクセスキー {key} を作成しました (読み取り専用)"
+
+#. RDS-8407
+#, python-brace-format
+msgid "Couldn't create access key {key} on bucket {bucket}"
+msgstr "バケット {bucket} にアクセスキー {key} を作成できませんでした"
+
+#. RDS-8408
+#, python-brace-format
+msgid "Deleted access key {key} on bucket {bucket}"
+msgstr "バケット {bucket} のアクセスキー {key} を削除しました"
+
+#. RDS-8409
+#, python-brace-format
+msgid "Couldn't delete access key {key} on bucket {bucket}"
+msgstr "バケット {bucket} のアクセスキー {key} を削除できませんでした"
+
+#. RDS-8410
+#, python-brace-format
+msgid "Uploaded {key} to bucket {bucket}"
+msgstr "{key} をバケット {bucket} にアップロードしました"
+
+#. RDS-8411
+#, python-brace-format
+msgid "Couldn't upload {key} to bucket {bucket}"
+msgstr "{key} をバケット {bucket} にアップロードできませんでした"
+
+#. RDS-8412
+#, python-brace-format
+msgid "Deleted {key} from bucket {bucket}"
+msgstr "バケット {bucket} から {key} を削除しました"
+
+#. RDS-8413
+#, python-brace-format
+msgid "Couldn't delete {key} from bucket {bucket}"
+msgstr "バケット {bucket} から {key} を削除できませんでした"
+
+#. RDS-8501
+#, python-brace-format
+msgid "Added user {name}"
+msgstr "ユーザー {name} を追加しました"
+
+#. RDS-8502
+#, python-brace-format
+msgid "Couldn't add user {name}"
+msgstr "ユーザー {name} を追加できませんでした"
+
+#. RDS-8503
+#. RDS-8803
+#, python-brace-format
+msgid "Changed the password of {name}"
+msgstr "{name} のパスワードを変更しました"
+
+#. RDS-8504
+#. RDS-8804
+#, python-brace-format
+msgid "Couldn't change the password of {name}"
+msgstr "{name} のパスワードを変更できませんでした"
+
+#. RDS-8505
+#, python-brace-format
+msgid "Deleted user {name}"
+msgstr "ユーザー {name} を削除しました"
+
+#. RDS-8506
+#, python-brace-format
+msgid "Couldn't delete user {name}"
+msgstr "ユーザー {name} を削除できませんでした"
+
+#. RDS-8507
+#, python-brace-format
+msgid "Made {name} an administrator"
+msgstr "{name} を管理者にしました"
+
+#. RDS-8508
+#, python-brace-format
+msgid "Made {name} an ordinary user"
+msgstr "{name} を一般ユーザーにしました"
+
+#. RDS-8509
+#, python-brace-format
+msgid "Couldn't change {name}'s role"
+msgstr "{name} のロールを変更できませんでした"
+
+#. RDS-8510
+#, python-brace-format
+msgid "Enabled {name}"
+msgstr "{name} を有効にしました"
+
+#. RDS-8511
+#, python-brace-format
+msgid "Disabled {name}"
+msgstr "{name} を無効にしました"
+
+#. RDS-8512
+#, python-brace-format
+msgid "Couldn't enable or disable {name}"
+msgstr "{name} を有効または無効にできませんでした"
+
+#. RDS-8513
+#, python-brace-format
+msgid "Set {name}'s email to {email}"
+msgstr "{name} のメールアドレスを {email} に設定しました"
+
+#. RDS-8514
+#, python-brace-format
+msgid "Removed {name}'s email"
+msgstr "{name} のメールアドレスを削除しました"
+
+#. RDS-8515
+#, python-brace-format
+msgid "Couldn't change {name}'s email"
+msgstr "{name} のメールアドレスを変更できませんでした"
+
+#. RDS-8516
+#, python-brace-format
+msgid "Unlocked {name}"
+msgstr "{name} のロックを解除しました"
+
+#. RDS-8517
+#, python-brace-format
+msgid "Couldn't unlock {name}"
+msgstr "{name} のロックを解除できませんでした"
+
+#. RDS-8518
+#, python-brace-format
+msgid "Created {name} on first login with {provider}"
+msgstr "{provider} での初回ログイン時に {name} を作成しました"
+
+#. RDS-8519
+#, python-brace-format
+msgid "Created the personal token {token}"
+msgstr "個人用トークン {token} を作成しました"
+
+#. RDS-8520
+#, python-brace-format
+msgid "Couldn't create the personal token {token}"
+msgstr "個人用トークン {token} を作成できませんでした"
+
+#. RDS-8521
+#, python-brace-format
+msgid "Revoked the personal token {token}"
+msgstr "個人用トークン {token} を失効させました"
+
+#. RDS-8522
+#, python-brace-format
+msgid "Couldn't revoke the personal token {token}"
+msgstr "個人用トークン {token} を失効させられませんでした"
+
+#. RDS-8301
+#, fuzzy
+msgid "Signed in with a password"
+msgstr "パスワードでサインイン"
+
+#. RDS-8302
+#, fuzzy
+msgid "Couldn't sign in with a password"
+msgstr "パスワードでサインイン"
+
+#. RDS-8303
+#, fuzzy
+msgid "Signed in with Google"
+msgstr "Google でログイン"
+
+#. RDS-8304
+#, fuzzy
+msgid "Couldn't sign in with Google"
+msgstr "Google でログイン"
+
+#. RDS-8305
+#, fuzzy
+msgid "Signed in with GitHub"
+msgstr "GitHub でログイン"
+
+#. RDS-8306
+#, fuzzy
+msgid "Couldn't sign in with GitHub"
+msgstr "GitHub でログイン"
+
+#. RDS-8307
+msgid "Turned on two-step sign-in with an authenticator app"
+msgstr ""
+
+#. RDS-8308
+#, python-brace-format
+msgid ""
+"Turned on two-step sign-in with text messages to the number ending "
+"{digits}"
+msgstr ""
+
+#. RDS-8309
+#, fuzzy, python-brace-format
+msgid "Removed the authenticator app from {name}"
+msgstr "{name} の証明書を更新しました"
+
+#. RDS-8310
+#, python-brace-format
+msgid "Removed text-message codes from {name}"
+msgstr ""
+
+#. RDS-8311
+msgid "Made new recovery codes"
+msgstr ""
+
+#. RDS-8312
+#, fuzzy
+msgid "Couldn't confirm the second step"
+msgstr "GitHub がトークンを確認しませんでした"
+
+#. RDS-8313
+#, python-brace-format
+msgid "Texted a sign-in code to the number ending {digits}"
+msgstr ""
+
+#. RDS-8314
+#, python-brace-format
+msgid "Set a password and confirmed the email {email}"
+msgstr ""
+
+#. RDS-8315
+#, fuzzy
+msgid "Reset the password"
+msgstr "パスワードをもう一度入力"
+
+#. RDS-8316
+#, python-brace-format
+msgid "Sent a password reset link to {email}"
+msgstr ""
+
+#. RDS-8317
+#, python-brace-format
+msgid "Approved a CLI sign-in on {device}"
+msgstr ""
+
+#. RDS-8318
+#, python-brace-format
+msgid "Cancelled a CLI sign-in on {device}"
+msgstr ""
+
+#. RDS-8319
+msgid "Set a password (the email wasn't confirmed: auth.verify_email is off)"
+msgstr ""
+
+#. RDS-8601
+#, python-brace-format
+msgid "Started backup {id}"
+msgstr "バックアップ {id} を開始しました"
+
+#. RDS-8602
+#, python-brace-format
+msgid "Couldn't back up {source}"
+msgstr "{source} をバックアップできませんでした"
+
+#. RDS-8603
+#, python-brace-format
+msgid "Deleted backup {id}"
+msgstr "バックアップ {id} を削除しました"
+
+#. RDS-8604
+#, python-brace-format
+msgid "Couldn't delete backup {id}"
+msgstr "バックアップ {id} を削除できませんでした"
+
+#. RDS-8605
+#, python-brace-format
+msgid "Restored backup {id} into a new database {new}"
+msgstr "バックアップ {id} を新しいデータベース {new} に復元しました"
+
+#. RDS-8606
+#, python-brace-format
+msgid "Restored backup {id} into a new machine {new}"
+msgstr "バックアップ {id} を新しいマシン {new} に復元しました"
+
+#. RDS-8607
+#, python-brace-format
+msgid "Couldn't restore backup {id} into {new}"
+msgstr "バックアップ {id} を {new} に復元できませんでした"
+
+#. RDS-8608
+#, python-brace-format
+msgid "Deleted backup {id}, older than {days} days"
+msgstr "{days} 日より古いバックアップ {id} を削除しました"
+
+#. RDS-8703
+#, python-brace-format
+msgid "Turned public access on for {name}"
+msgstr "{name} のパブリックアクセスをオンにしました"
+
+#. RDS-8704
+#, python-brace-format
+msgid "Turned public access off for {name}"
+msgstr "{name} のパブリックアクセスをオフにしました"
+
+#. RDS-8705
+#, python-brace-format
+msgid "Couldn't change public access for {name}"
+msgstr "{name} のパブリックアクセスを変更できませんでした"
+
+#. RDS-8706
+#, python-brace-format
+msgid "Created topic {topic} on {name}"
+msgstr "{name} にトピック {topic} を作成しました"
+
+#. RDS-8707
+#, python-brace-format
+msgid "Couldn't create topic {topic} on {name}"
+msgstr "{name} にトピック {topic} を作成できませんでした"
+
+#. RDS-8708
+#, python-brace-format
+msgid "Deleted topic {topic} on {name}"
+msgstr "{name} のトピック {topic} を削除しました"
+
+#. RDS-8709
+#, python-brace-format
+msgid "Couldn't delete topic {topic} on {name}"
+msgstr "{name} のトピック {topic} を削除できませんでした"
+
+#. RDS-9103
+#, fuzzy, python-brace-format
+msgid "Refreshed the connections of {name}"
+msgstr "{name} のデータベースを更新しました"
+
+#. RDS-9104
+#, fuzzy, python-brace-format
+msgid "Couldn't refresh the connections of {name}"
+msgstr "{name} のデータベースを更新できませんでした"
+
+#. RDS-9201
+#, python-brace-format
+msgid "Created team {name}"
+msgstr ""
+
+#. RDS-9202
+#, python-brace-format
+msgid "Couldn't create team {name}"
+msgstr ""
+
+#. RDS-9203
+#, python-brace-format
+msgid "Deleted team {name}"
+msgstr ""
+
+#. RDS-9204
+#, python-brace-format
+msgid "Couldn't delete team {name}"
+msgstr ""
+
+#. RDS-9205
+#, python-brace-format
+msgid "Added {user} to team {name}"
+msgstr ""
+
+#. RDS-9206
+#, python-brace-format
+msgid "Removed {user} from team {name}"
+msgstr ""
+
+#. RDS-9207
+#, python-brace-format
+msgid "Couldn't add {user} to team {name}"
+msgstr ""
+
+#. RDS-9208
+#, python-brace-format
+msgid "Couldn't remove {user} from team {name}"
+msgstr ""
+
+#. RDS-8801
+#, python-brace-format
+msgid "Created pgAdmin {id} ({location})"
+msgstr "pgAdmin {id} を作成しました ({location})"
+
+#. RDS-8802
+#, python-brace-format
+msgid "Couldn't create pgAdmin {id}"
+msgstr "pgAdmin {id} を作成できませんでした"
+
+#. RDS-8805
+#, python-brace-format
+msgid "Upgraded {name} to pgAdmin {version}"
+msgstr "{name} を pgAdmin {version} にアップグレードしました"
+
+#. RDS-8806
+#, python-brace-format
+msgid "Couldn't upgrade {name} to pgAdmin {version}"
+msgstr "{name} を pgAdmin {version} にアップグレードできませんでした"
+
+#. RDS-8807
+#, python-brace-format
+msgid "Refreshed the databases of {name}"
+msgstr "{name} のデータベースを更新しました"
+
+#. RDS-8808
+#, python-brace-format
+msgid "Couldn't refresh the databases of {name}"
+msgstr "{name} のデータベースを更新できませんでした"
+
+#. RDS-8809
+#, python-brace-format
+msgid "Changed {name}: {fields}"
+msgstr "{name} を変更しました: {fields}"
+
+#. RDS-8811
+#, python-brace-format
+msgid "Took snapshot {snapshot} of {name}"
+msgstr "{name} のスナップショット {snapshot} を取得しました"
+
+#. RDS-8812
+#, python-brace-format
+msgid "Couldn't take a snapshot of {name}"
+msgstr "{name} のスナップショットを取得できませんでした"
+
+#. RDS-8813
+#, python-brace-format
+msgid "Restored {name} from snapshot {snapshot}"
+msgstr "{name} をスナップショット {snapshot} から復元しました"
+
+#. RDS-8814
+#, python-brace-format
+msgid "Couldn't restore {name} from snapshot {snapshot}"
+msgstr "{name} をスナップショット {snapshot} から復元できませんでした"
+
+#. RDS-8815
+#, python-brace-format
+msgid "Deleted snapshot {snapshot} of {name}"
+msgstr "{name} のスナップショット {snapshot} を削除しました"
+
+#. RDS-8816
+#, python-brace-format
+msgid "Couldn't delete snapshot {snapshot} of {name}"
+msgstr "{name} のスナップショット {snapshot} を削除できませんでした"
+
+#. RDS-8817
+#, python-brace-format
+msgid "Added user {email} to {name}"
+msgstr "ユーザー {email} を {name} に追加しました"
+
+#. RDS-8818
+#, python-brace-format
+msgid "Couldn't add user {email} to {name}"
+msgstr "ユーザー {email} を {name} に追加できませんでした"
+
+#. RDS-8819
+#, python-brace-format
+msgid "Changed user {email} of {name}"
+msgstr "{name} のユーザー {email} を変更しました"
+
+#. RDS-8820
+#, python-brace-format
+msgid "Couldn't change user {email} of {name}"
+msgstr "{name} のユーザー {email} を変更できませんでした"
+
+#. RDS-8821
+#, python-brace-format
+msgid "Deleted user {email} of {name}"
+msgstr "{name} のユーザー {email} を削除しました"
+
+#. RDS-8822
+#, python-brace-format
+msgid "Couldn't delete user {email} of {name}"
+msgstr "{name} のユーザー {email} を削除できませんでした"
+
+#. RDS-8823
+#, python-brace-format
+msgid "Renewed the certificate of {name}"
+msgstr "{name} の証明書を更新しました"
+
+#. RDS-8824
+#, python-brace-format
+msgid "Couldn't renew the certificate of {name}"
+msgstr "{name} の証明書を更新できませんでした"
+
+#. RDS-8825
+#, python-brace-format
+msgid "Applied the sign-in settings of {name}"
+msgstr "{name} のサインイン設定を適用しました"
+
+#. RDS-8826
+#, python-brace-format
+msgid "Couldn't apply the sign-in settings of {name}"
+msgstr "{name} のサインイン設定を適用できませんでした"
+
+#. RDS-8901
+#, python-brace-format
+msgid ""
+"Set {name}'s backups to keep {hourly} hourly, {daily} daily and {monthly}"
+" monthly snapshots"
+msgstr ""
+"{name} のバックアップを、毎時 {hourly}、毎日 {daily}、毎月 {monthly} "
+"個のスナップショットを保持するよう設定しました"
+
+#. RDS-8903
+#, python-brace-format
+msgid "Set {name}'s backup retention back to the defaults"
+msgstr "{name} のバックアップ保持をデフォルトに戻しました"
+
+#. RDS-8904
+#, python-brace-format
+msgid "Couldn't reset {name}'s backup retention"
+msgstr "{name} のバックアップ保持をリセットできませんでした"
+
+#. RDS-8905
+#, python-brace-format
+msgid "Deleted backup snapshot {snapshot}"
+msgstr "バックアップのスナップショット {snapshot} を削除しました"
+
+#. RDS-8906
+#, python-brace-format
+msgid "Deleted {dataset}, a backup copy without a push for {days} days"
+msgstr "{days} 日間 push のないバックアップコピー {dataset} を削除しました"
+
+#. RDS-8907
+#, python-brace-format
+msgid "Couldn't prune {name}'s backups"
+msgstr "{name} のバックアップを整理できませんでした"
+
+#. RDS-9003
+msgid "backing resource no longer exists"
+msgstr "基盤リソースは存在しなくなりました"
+
+#. RDS-9004
+#, python-brace-format
+msgid ""
+"the database is at version {db}, newer than this openrds-api knows "
+"({head}); upgrade openrds-api"
+msgstr ""
+"データベースのバージョンは {db} で、この openrds-api が認識している ({head}) より新しいものです。openrds-"
+"api をアップグレードしてください"
+
+#. RDS-9005
+#, python-brace-format
+msgid ""
+"the database to copy into already has records ({table}); copy only into "
+"an empty one"
+msgstr "コピー先のデータベースには既にレコードがあります ({table})。空のデータベースにのみコピーしてください"
+
+#. RDS-9006
+msgid "no caller is set for this operation"
+msgstr ""
+
+#. RDS-9007
+msgid "a new resource wasn't given a team"
+msgstr ""
+
+msgid "Nothing changed."
+msgstr "変更はありません。"
+
+msgid "The openrds-api client isn't installed. Run: pip install -e ../api"
+msgstr "openrds-api クライアントがインストールされていません。次を実行してください: pip install -e ../api"
+
+#, python-format
+msgid "Can't reach the openrds-api API at %(url)s. Is openrds server running?"
+msgstr "%(url)s の openrds-api API に接続できません。openrds server は実行中ですか？"
+
+msgid "The openrds-api API refused the console's token. Check OPENRDS_TOKEN."
+msgstr "openrds-api API がコンソールのトークンを拒否しました。OPENRDS_TOKEN を確認してください。"
+
+#, python-format
+msgid "The openrds-api API call failed: %(error)s"
+msgstr "openrds-api API の呼び出しに失敗しました: %(error)s"
+
+msgid "The API has no locations configured."
+msgstr "API にロケーションが設定されていません。"
+
+msgid "Available"
+msgstr "利用可能"
+
+msgid "Stopped"
+msgstr "停止中"
+
+msgid "Failed"
+msgstr "失敗"
+
+msgid "Inaccessible"
+msgstr "アクセス不可"
+
+msgid "Incompatible parameters"
+msgstr "互換性のないパラメータ"
+
+msgid "Creating"
+msgstr "作成中"
+
+msgid "Backing up"
+msgstr "バックアップ中"
+
+msgid "Modifying"
+msgstr "変更中"
+
+msgid "Rebooting"
+msgstr "再起動中"
+
+msgid "Starting"
+msgstr "起動中"
+
+msgid "Stopping"
+msgstr "停止処理中"
+
+msgid "Deleting"
+msgstr "削除中"
+
+msgid "Multi-AZ"
+msgstr "Multi-AZ"
+
+msgid "Single-AZ"
+msgstr "Single-AZ"
+
+msgid "Daily"
+msgstr "毎日"
+
+msgid "Manual"
+msgstr "手動"
+
+msgid "Local network"
+msgstr "ローカルネットワーク"
+
+msgid "Jan"
+msgstr "1月"
+
+msgid "Feb"
+msgstr "2月"
+
+msgid "Mar"
+msgstr "3月"
+
+msgid "Apr"
+msgstr "4月"
+
+msgid "May"
+msgstr "5月"
+
+msgid "Jun"
+msgstr "6月"
+
+msgid "Jul"
+msgstr "7月"
+
+msgid "Aug"
+msgstr "8月"
+
+msgid "Sep"
+msgstr "9月"
+
+msgid "Oct"
+msgstr "10月"
+
+msgid "Nov"
+msgstr "11月"
+
+msgid "Dec"
+msgstr "12月"
+
+msgid "Snapshot"
+msgstr "スナップショット"
+
+msgid "Instance"
+msgstr "インスタンス"
+
+msgid "Type"
+msgstr "種類"
+
+msgid "Size"
+msgstr "サイズ"
+
+msgid "Created"
+msgstr "作成日時"
+
+msgid "1–63 characters: letters, numbers, dots, hyphens or underscores."
+msgstr "1～63 文字: 英字、数字、ピリオド、ハイフン、アンダースコア。"
+
+msgid ""
+"Up to 20 characters: lowercase letters, numbers, _ or -, starting with a "
+"letter or _."
+msgstr ""
+
+msgid "You can't delete the user you're logged in as."
+msgstr "ログイン中のユーザーは削除できません。"
+
+msgid "pgAdmin"
+msgstr "pgAdmin"
+
+msgid "Time"
+msgstr "時刻"
+
+msgid "Who"
+msgstr ""
+
+msgid "What"
+msgstr "対象"
+
+msgid "Result"
+msgstr "結果"
+
+msgid "IP address"
+msgstr "IP アドレス"
+
+msgid "Place"
+msgstr "場所"
+
+msgid "1–64 characters."
+msgstr "1～64 文字。"
+
+msgid "You already have a token with this name."
+msgstr "この名前のトークンはすでに存在します。"
+
+msgid "That isn't your current password."
+msgstr "現在のパスワードではありません。"
+
+msgid "Your authenticator app is set up."
+msgstr ""
+
+msgid "Text-message codes are set up."
+msgstr ""
+
+msgid "My account"
+msgstr "マイアカウント"
+
+#, python-format
+msgid "Logged in as %(me)s."
+msgstr "%(me)s としてログイン中です。"
+
+#, fuzzy, python-format
+msgid "You sign in as %(email)s."
+msgstr "%(me)s としてログイン中です。"
+
+msgid "Your teams"
+msgstr ""
+
+msgid "You see and manage what these teams own. Your own team has just you in it."
+msgstr ""
+
+msgid "Two-factor authentication"
+msgstr ""
+
+msgid ""
+"A password sign-in asks for a code too: from an authenticator app, a text"
+" message, or one of your recovery codes."
+msgstr ""
+
+msgid "Authenticator app"
+msgstr ""
+
+msgid "On"
+msgstr "オン"
+
+msgid "Not set up"
+msgstr ""
+
+#, fuzzy
+msgid "Replace"
+msgstr "場所"
+
+#, fuzzy
+msgid "Set up"
+msgstr "設定"
+
+msgid "Remove"
+msgstr "削除"
+
+msgid "Text message"
+msgstr ""
+
+#, python-format
+msgid "number ending %(digits)s"
+msgstr ""
+
+#, fuzzy
+msgid "Change number"
+msgstr "{name} を変更しました"
+
+msgid "Recovery codes"
+msgstr ""
+
+msgid "Each works once, for a lost phone."
+msgstr ""
+
+msgid "Make new codes"
+msgstr ""
+
+msgid ""
+"Administrators use an authenticator app. Set one up to keep your "
+"administrator rights."
+msgstr ""
+
+msgid "Change your password"
+msgstr "パスワードを変更"
+
+msgid "Your password is changed."
+msgstr "パスワードを変更しました。"
+
+msgid "Current password"
+msgstr "現在のパスワード"
+
+msgid "New password"
+msgstr "新しいパスワード"
+
+msgid "Repeat it"
+msgstr "もう一度入力"
+
+msgid "Change password"
+msgstr "パスワードを変更"
+
+msgid "Personal tokens"
+msgstr "個人用トークン"
+
+msgid ""
+"For the openrds CLI and scripts: set one as <code "
+"class=\"mono\">OPENRDS_TOKEN</code>. A token acts as you, with your role,"
+" until it expires or you revoke it."
+msgstr ""
+"openrds CLI やスクリプト用です。1 つを <code class=\"mono\">OPENRDS_TOKEN</code> "
+"に設定してください。トークンは、有効期限が切れるか失効させるまで、あなたのロールであなたとして動作します。"
+
+msgid "Browse the API, and try it with a token:"
+msgstr "API を参照し、トークンで試せます:"
+
+msgid "API docs"
+msgstr "API ドキュメント"
+
+#, python-format
+msgid "Token “%(name)s” created. Copy it now."
+msgstr "トークン「%(name)s」を作成しました。今すぐコピーしてください。"
+
+msgid "This is the only time it is shown; it isn't stored and can't be recovered."
+msgstr "表示されるのはこの 1 回だけです。保存されず、復元もできません。"
+
+msgid "Token"
+msgstr "トークン"
+
+msgid "Copy"
+msgstr "コピー"
+
+#, python-format
+msgid "Revoke token “%(name)s”?"
+msgstr "トークン「%(name)s」を失効させますか?"
+
+msgid "Scripts using it stop working at once. This can't be undone."
+msgstr "このトークンを使用しているスクリプトは直ちに動作しなくなります。この操作は元に戻せません。"
+
+msgid "Revoke token"
+msgstr "トークンを失効"
+
+msgid "Cancel"
+msgstr "キャンセル"
+
+msgid "Expires"
+msgstr "有効期限"
+
+msgid "Last used"
+msgstr "最終使用"
+
+msgid "Actions"
+msgstr "操作"
+
+msgid "Expired"
+msgstr "期限切れ"
+
+msgid "Never"
+msgstr "なし"
+
+msgid "Revoke…"
+msgstr "失効…"
+
+msgid "No tokens yet."
+msgstr "トークンはまだありません。"
+
+msgid "New token name"
+msgstr "新しいトークン名"
+
+msgid "laptop"
+msgstr "ノートPC"
+
+msgid "Expires after"
+msgstr "有効期間"
+
+#, python-format
+msgid "%(count)s day"
+msgid_plural "%(count)s days"
+msgstr[0] "%(count)s 日"
+
+msgid "Create token"
+msgstr "トークンを作成"
+
+msgid "Your recent logins"
+msgstr "最近のログイン"
+
+#, python-format
+msgid "Couldn't load your logins: %(api_error)s"
+msgstr "ログイン履歴を読み込めませんでした: %(api_error)s"
+
+msgid "If a sign-in here wasn't you, change your password and tell an admin."
+msgstr ""
+
+#, fuzzy
+msgid "Action log"
+msgstr "アクション"
+
+msgid ""
+"Every sign-in and every change made through the console, the API or the "
+"CLI: who, whether it worked and why not. Kept for 90 days."
+msgstr ""
+
+msgid "Kind"
+msgstr "種類"
+
+#, fuzzy
+msgid "Everything"
+msgstr "削除中"
+
+msgid "User"
+msgstr "ユーザー"
+
+msgid "Any user"
+msgstr "すべてのユーザー"
+
+msgid "Refused only"
+msgstr "拒否のみ"
+
+msgid "Filter"
+msgstr "絞り込み"
+
+#, python-format
+msgid "%(count)s entry"
+msgid_plural "%(count)s entries"
+msgstr[0] "%(count)s 件"
+
+#, fuzzy, python-format
+msgid "Couldn't load the action log: %(api_error)s"
+msgstr "マシンを読み込めませんでした: %(api_error)s"
+
+#, fuzzy
+msgid "Done"
+msgstr "なし"
+
+msgid "Refused"
+msgstr "拒否"
+
+#, fuzzy
+msgid "Nothing yet."
+msgstr "変更はありません。"
+
+msgid "Pages"
+msgstr "ページ"
+
+msgid "Newer"
+msgstr "新しい"
+
+#, python-format
+msgid "Page %(page)s of %(pages)s"
+msgstr "%(page)s / %(pages)s ページ"
+
+msgid "Older"
+msgstr "古い"
+
+msgid ""
+"Places come from <a href=\"https://db-ip.com\" target=\"_blank\" "
+"rel=\"noopener\">IP geolocation by DB-IP</a> (CC BY 4.0), looked up on "
+"the openrds-api server."
+msgstr ""
+"場所は <a href=\"https://db-ip.com\" target=\"_blank\" rel=\"noopener\">DB-"
+"IP の IP ジオロケーション</a> (CC BY 4.0) によるもので、openrds-api サーバー上で検索されます。"
+
+msgid "Activity"
+msgstr "アクティビティ"
+
+msgid ""
+"What was done, by whom, and whether it worked. The newest 500 entries are"
+" kept."
+msgstr "実行された操作、実行者、成否を記録します。最新の 500 件が保持されます。"
+
+msgid "Resource type"
+msgstr "リソースの種類"
+
+msgid "All resources"
+msgstr "すべてのリソース"
+
+msgid "Any result"
+msgstr "すべての結果"
+
+msgid "Succeeded"
+msgstr "成功"
+
+#, python-format
+msgid "Couldn't load activity: %(api_error)s"
+msgstr "アクティビティを読み込めませんでした: %(api_error)s"
+
+#, python-format
+msgid "%(product)s home"
+msgstr "%(product)s ホーム"
+
+msgid "Breadcrumb"
+msgstr "パンくずリスト"
+
+msgid "Services"
+msgstr "サービス"
+
+msgid "Approve CLI sign-in"
+msgstr ""
+
+#, fuzzy
+msgid "CLI signed in"
+msgstr "ログイン済み"
+
+msgid "Go back to your terminal. You can revoke its token any time on My account."
+msgstr ""
+
+msgid "Go to the console"
+msgstr ""
+
+msgid "Sign-in cancelled"
+msgstr ""
+
+msgid "The CLI won't get a token."
+msgstr ""
+
+#, python-format
+msgid "Sign in to the %(product)s CLI?"
+msgstr ""
+
+#, python-format
+msgid ""
+"Signed in as %(current_user)s. Check that this code matches the one in "
+"your terminal."
+msgstr ""
+
+#, fuzzy
+msgid "Device"
+msgstr "サービス"
+
+#, fuzzy
+msgid "Requested"
+msgstr "拒否"
+
+msgid "Token lifetime"
+msgstr ""
+
+#, fuzzy
+msgid "Approve"
+msgstr "削除"
+
+msgid "Only approve if you just ran <code class=\"mono\">openrds login</code>."
+msgstr ""
+
+msgid "Enter the code your terminal shows."
+msgstr ""
+
+#, fuzzy
+msgid "Code"
+msgstr "古い"
+
+#, fuzzy
+msgid "Continue"
+msgstr "接続"
+
+#, python-format
+msgid "Back to %(name)s"
+msgstr "%(name)s に戻る"
+
+#, python-format
+msgid "%(title)s for %(name)s"
+msgstr "%(name)s の%(title)s"
+
+msgid "Control Plane"
+msgstr "コントロールプレーン"
+
+msgid "Background Workers"
+msgstr "バックグラウンドワーカー"
+
+msgid ""
+"Workers carry out changes to databases, machines and buckets. One of them"
+" also runs the scheduled work: daily backups, status checks and metrics. "
+"Open a worker to see what it is running and what is waiting to run."
+msgstr ""
+"ワーカーは、データベース、マシン、バケットへの変更を実行します。そのうち 1 "
+"つは、日次バックアップ、ステータスチェック、メトリクスといったスケジュール作業も実行します。ワーカーを開くと、実行中の作業と実行待ちの作業を確認できます。"
+
+msgid ""
+"Workers carry out changes to databases, machines and buckets. One of them"
+" also runs the scheduled work: status checks and metrics. Open a worker "
+"to see what it is running and what is waiting to run."
+msgstr ""
+
+msgid ""
+"Each workstation that backs up to the LAN pool sends a copy of all its "
+"machines and databases every hour. The pool host keeps:"
+msgstr ""
+"LAN プールにバックアップするワークステーションは、すべてのマシンとデータベースのコピーを 1 "
+"時間ごとに送信します。プールホストは次を保持します:"
+
+msgid "Hourly copies"
+msgstr "1 時間ごとのコピー"
+
+#, python-format
+msgid "The newest in each of the last %(n)s hours"
+msgstr "直近 %(n)s 時間の各時間における最新のもの"
+
+msgid "Daily copies"
+msgstr "日次コピー"
+
+#, python-format
+msgid "The newest in each of the last %(n)s days"
+msgstr "直近 %(n)s 日間の各日における最新のもの"
+
+msgid "Monthly copies"
+msgstr "月次コピー"
+
+#, python-format
+msgid "The newest in each of the last %(n)s months"
+msgstr "直近 %(n)s か月の各月における最新のもの"
+
+msgid "None"
+msgstr "なし"
+
+msgid "Removed machines"
+msgstr "削除されたマシン"
+
+#, python-format
+msgid ""
+"Their copies are deleted %(n)s days after their last backup, while the "
+"workstation keeps backing up"
+msgstr "最後のバックアップから %(n)s 日後にコピーが削除されます (ワークステーションがバックアップを続けている間)"
+
+msgid ""
+"The newest copy of each is always kept. What was deleted is under "
+"Activity, Workstation backups."
+msgstr "それぞれの最新のコピーは常に保持されます。削除されたものは、アクティビティの「ワークステーションのバックアップ」で確認できます。"
+
+#, python-format
+msgid "%(count)s instance, in every location."
+msgid_plural "%(count)s instances, in every location."
+msgstr[0] "全ロケーションで %(count)s 個のインスタンス。"
+
+msgid "Instances"
+msgstr "インスタンス"
+
+#, python-format
+msgid "Couldn't load instances: %(api_error)s"
+msgstr "インスタンスを読み込めませんでした: %(api_error)s"
+
+#, python-format
+msgid "Replica of <a class=\"mono fs-13\" href=\"%(url)s\">%(name)s</a>"
+msgstr "<a class=\"mono fs-13\" href=\"%(url)s\">%(name)s</a> のレプリカ"
+
+msgid "No instances yet."
+msgstr "インスタンスはまだありません。"
+
+msgid "Create one"
+msgstr "作成する"
+
+msgid "OpenRDS: Managed Relational DBMS Services"
+msgstr ""
+
+#, python-format
+msgid "%(name)s created"
+msgstr "%(name)s を作成しました"
+
+#, python-format
+msgid ""
+"openrds-api is creating it in <b class=\"mono\">%(location)s</b>. The "
+"first one takes a few minutes."
+msgstr "openrds-api が <b class=\"mono\">%(location)s</b> で作成しています。最初の 1 つは数分かかります。"
+
+msgid "Save the master password now"
+msgstr "今すぐマスターパスワードを保存してください"
+
+msgid ""
+"It was generated for you. This is the only time it's shown, and it isn't "
+"stored in the console."
+msgstr "自動生成されたものです。表示されるのはこの 1 回だけで、コンソールには保存されません。"
+
+msgid "Sign in with your password"
+msgstr "パスワードでサインイン"
+
+msgid "The master user's password is the one you entered."
+msgstr "マスターユーザーのパスワードは、入力したものです。"
+
+msgid "Master user"
+msgstr "マスターユーザー"
+
+msgid "Copy password"
+msgstr "パスワードをコピー"
+
+#, python-format
+msgid "Go to %(name)s"
+msgstr "%(name)s に移動"
+
+msgid "Couldn't load this machine from openrds-api."
+msgstr "openrds-api からこのマシンを読み込めませんでした。"
+
+msgid "Couldn't load this instance from openrds-api."
+msgstr "openrds-api からこのインスタンスを読み込めませんでした。"
+
+#, python-format
+msgid "Back to %(list_label)s"
+msgstr "%(list_label)s に戻る"
+
+msgid ""
+"Logs can hold SQL text and the names of roles and databases. A password "
+"after PASSWORD is shown as '***'."
+msgstr "ログには SQL テキストやロール名、データベース名が含まれることがあります。PASSWORD の後のパスワードは '***' と表示されます。"
+
+#, python-format
+msgid "The log %(file)s of %(name)s"
+msgstr "%(name)s のログ %(file)s"
+
+msgid "Follow adds lines as they are written, and keeps the last 5,000 of them."
+msgstr "「追跡」は、書き込まれた行を順に追加し、直近の 5,000 行を保持します。"
+
+#, fuzzy
+msgid "Sign in"
+msgstr "サインインするユーザー"
+
+msgid "Your databases, managed."
+msgstr ""
+
+#, python-format
+msgid "Log in to your %(product)s account."
+msgstr ""
+
+#, python-format
+msgid "Create your secure %(product)s account."
+msgstr ""
+
+#, fuzzy
+msgid "OR"
+msgstr "作業"
+
+msgid "Work email"
+msgstr ""
+
+msgid "Username"
+msgstr "ユーザー名"
+
+msgid "you@company.com"
+msgstr ""
+
+msgid "Continue with email"
+msgstr ""
+
+#, fuzzy
+msgid "Welcome back"
+msgstr "バックアップを削除"
+
+#, fuzzy, python-format
+msgid "Enter your %(product)s password."
+msgstr "パスワードを変更"
+
+msgid "Password"
+msgstr "パスワード"
+
+#, fuzzy
+msgid "Forgot password?"
+msgstr "パスワードが違います"
+
+#, fuzzy
+msgid "Signed up with Google?"
+msgstr "Google でログイン"
+
+#, fuzzy
+msgid "Create your account"
+msgstr "マシンを作成"
+
+#, python-format
+msgid "Choose a password just for %(product)s."
+msgstr ""
+
+#, fuzzy
+msgid "Create account"
+msgstr "作成する"
+
+msgid ""
+"We'll email you a link to confirm this address. Then sign in, and set up "
+"your second step: an authenticator app or text messages."
+msgstr ""
+
+msgid "Check your email"
+msgstr ""
+
+#, python-format
+msgid ""
+"If %(email)s can have an account here, we sent it a link to confirm the "
+"address. Open it to finish creating your account."
+msgstr ""
+
+#, fuzzy
+msgid "Back to sign in"
+msgstr "コントロールプレーンに戻る"
+
+#, fuzzy
+msgid "Reset your password"
+msgstr "パスワードを変更"
+
+msgid "We'll email you a link to choose a new one."
+msgstr ""
+
+msgid "Email"
+msgstr "メールアドレス"
+
+msgid "Enter your email"
+msgstr ""
+
+msgid "Email me a link"
+msgstr ""
+
+#, python-format
+msgid "If %(email)s has an account here, we sent it a link to reset the password."
+msgstr ""
+
+#, fuzzy
+msgid "Choose a new password"
+msgstr "パスワードを変更"
+
+msgid "Your second sign-in step stays as it is."
+msgstr ""
+
+msgid "Backups"
+msgstr "バックアップ"
+
+#, python-format
+msgid "kept for %(count)s day"
+msgid_plural "kept for %(count)s days"
+msgstr[0] "%(count)s 日間保持"
+
+msgid "Hour"
+msgstr "時"
+
+msgid "Default"
+msgstr "デフォルト"
+
+msgid "· used by"
+msgstr "· 使用元:"
+
+msgid "no instances"
+msgstr "インスタンスなし"
+
+#, python-format
+msgid ""
+"Default groups can't be changed. <a href=\"%(url)s\">Create your own</a> "
+"to tune these settings."
+msgstr "デフォルトのグループは変更できません。これらの設定を調整するには、<a href=\"%(url)s\">独自のグループを作成</a>してください。"
+
+#, python-format
+msgid "Delete %(name)s?"
+msgstr "%(name)s を削除しますか?"
+
+#, python-format
+msgid "It's in use by %(count)s instance: switch them to another group first."
+msgid_plural "It's in use by %(count)s instances: switch them to another group first."
+msgstr[0] "%(count)s 個のインスタンスが使用中です。先に別のグループへ切り替えてください。"
+
+msgid "Its settings are lost."
+msgstr "設定は失われます。"
+
+msgid "Delete parameter group"
+msgstr "パラメータグループを削除"
+
+msgid "Reset every parameter to its default?"
+msgstr "すべてのパラメータをデフォルトに戻しますか？"
+
+msgid ""
+"Dynamic settings change on the instances using this group right away; "
+"static ones after their next reboot, or right away on databases with "
+"automatic reboot on."
+msgstr "動的な設定は、このグループを使用するインスタンスにすぐに反映されます。静的な設定は次回の再起動後に、自動再起動が有効なデータベースではすぐに反映されます。"
+
+msgid "Reset all"
+msgstr "すべてリセット"
+
+msgid "Save"
+msgstr "保存"
+
+msgid "Parameters"
+msgstr "パラメータ"
+
+msgid "Reboot"
+msgstr "再起動"
+
+msgid ""
+"static: applies after the instance reboots, or right away with automatic "
+"reboot on · others apply right away"
+msgstr "静的: インスタンスの再起動後、または自動再起動が有効なら即時に適用 · それ以外は即時に適用"
+
+msgid "Parameter"
+msgstr "パラメータ"
+
+msgid "Value"
+msgstr "値"
+
+msgid "Allowed"
+msgstr "許容値"
+
+msgid "Changed"
+msgstr "変更済み"
+
+msgid "Reset"
+msgstr "リセット"
+
+msgid "Reset all…"
+msgstr "すべてリセット…"
+
+msgid "Delete…"
+msgstr "削除…"
+
+msgid "Save changes"
+msgstr "変更を保存"
+
+msgid ""
+"PostgreSQL settings you can attach to instances. The default group can't "
+"be changed: create your own to tune settings."
+msgstr ""
+"インスタンスに関連付けられる PostgreSQL "
+"の設定です。デフォルトのグループは変更できません。設定を調整するには独自のグループを作成してください。"
+
+msgid "Family"
+msgstr "ファミリー"
+
+msgid "Description"
+msgstr "説明"
+
+msgid "Used by"
+msgstr "使用元"
+
+#, python-format
+msgid "%(count)s instance"
+msgid_plural "%(count)s instances"
+msgstr[0] "%(count)s 個のインスタンス"
+
+msgid "New parameter group"
+msgstr "新しいパラメータグループ"
+
+msgid "(optional)"
+msgstr "(任意)"
+
+msgid "Create parameter group"
+msgstr "パラメータグループを作成"
+
+msgid "It starts with the default values; change them on its page."
+msgstr "最初はデフォルト値で作成されます。値はグループのページで変更できます。"
+
+#, fuzzy
+msgid "Your recovery codes"
+msgstr "最近のログイン"
+
+#, fuzzy
+msgid "Save your recovery codes"
+msgstr "秘密鍵を保存してください"
+
+msgid ""
+"If you lose your phone, each of these signs you in once. This is the only"
+" time they're shown."
+msgstr ""
+
+msgid "Download"
+msgstr "ダウンロード"
+
+#, fuzzy
+msgid "I've saved them: continue"
+msgstr "保存しました。続行"
+
+#, python-format
+msgid "Automated snapshot of <span class=\"mono\">%(source)s</span>"
+msgstr "<span class=\"mono\">%(source)s</span> の自動スナップショット"
+
+#, python-format
+msgid "Manual snapshot of <span class=\"mono\">%(source)s</span>"
+msgstr "<span class=\"mono\">%(source)s</span> の手動スナップショット"
+
+#, python-format
+msgid "Delete snapshot %(id)s?"
+msgstr "スナップショット %(id)s を削除しますか?"
+
+msgid ""
+"It can't be restored afterwards. Instances already restored from it "
+"aren't affected."
+msgstr "削除後は復元できません。すでにこのスナップショットから復元されたインスタンスには影響しません。"
+
+msgid "Details"
+msgstr "詳細"
+
+msgid "Source instance"
+msgstr "ソースインスタンス"
+
+msgid "Automated"
+msgstr "自動"
+
+msgid "Instance class"
+msgstr "インスタンスクラス"
+
+msgid "Resource"
+msgstr "リソース"
+
+msgid "Delete"
+msgstr "削除"
+
+msgid "It never finished, so this only removes it from the list."
+msgstr "完了しなかったため、この操作では一覧から削除されるだけです。"
+
+msgid "Restore to a new instance"
+msgstr "新しいインスタンスに復元"
+
+msgid ""
+"Same location, class and master user as the snapshot. The master password"
+" is the one the source had when the snapshot was taken."
+msgstr "スナップショットと同じロケーション、クラス、マスターユーザーです。マスターパスワードは、スナップショット取得時にソースが持っていたものです。"
+
+msgid "New instance name"
+msgstr "新しいインスタンスの名前"
+
+msgid ""
+"Clients outside the private database network can connect, at the host's "
+"address. In most installs that's your LAN; it's the internet only if the "
+"host's address is public."
+msgstr ""
+
+msgid "LAN access"
+msgstr ""
+
+msgid "Restore"
+msgstr "復元"
+
+msgid ""
+"Every snapshot openrds-api keeps, including final snapshots of deleted "
+"instances. Open one to restore it to a new instance."
+msgstr ""
+"openrds-api が保持するすべてのスナップショットです "
+"(削除されたインスタンスの最終スナップショットを含む)。開くと新しいインスタンスに復元できます。"
+
+#, python-format
+msgid "Couldn't load snapshots: %(error)s"
+msgstr "スナップショットを読み込めませんでした: %(error)s"
+
+msgid "Teams"
+msgstr ""
+
+msgid ""
+"Everything belongs to a team, and people see only what their teams own. "
+"Each user also has a team of their own."
+msgstr ""
+
+msgid "New team"
+msgstr ""
+
+msgid "Team name"
+msgstr ""
+
+msgid "Lowercase letters, digits, _ and -, starting with a letter or _; up to 32."
+msgstr ""
+
+msgid "Create team"
+msgstr ""
+
+msgid "Members"
+msgstr ""
+
+msgid "Personal"
+msgstr ""
+
+#, python-format
+msgid "Take %(user)s out of %(team)s"
+msgstr ""
+
+msgid "Nobody yet"
+msgstr ""
+
+msgid "Add member"
+msgstr ""
+
+msgid "Add"
+msgstr ""
+
+msgid "Delete team"
+msgstr ""
+
+msgid "Enter the 6-digit code from your authenticator app."
+msgstr ""
+
+#, python-format
+msgid ""
+"We texted a 6-digit code to the number ending %(digits)s. It expires in 5"
+" minutes."
+msgstr ""
+
+#, python-format
+msgid "We'll text a 6-digit code to the number ending %(digits)s."
+msgstr ""
+
+msgid "Enter one of your recovery codes. Each works once."
+msgstr ""
+
+msgid "Text me a code"
+msgstr ""
+
+msgid "Recovery code"
+msgstr ""
+
+#, fuzzy
+msgid "Authentication code"
+msgstr "ロケーションのプロバイダー"
+
+msgid "Trust this browser for 30 days"
+msgstr ""
+
+#, fuzzy
+msgid "Verify"
+msgstr "バージョン"
+
+msgid "Didn't get it?"
+msgstr ""
+
+#, fuzzy
+msgid "Text it again"
+msgstr "再読み込み"
+
+msgid "Use your authenticator app"
+msgstr ""
+
+#, python-format
+msgid "Text a code to the number ending %(digits)s instead"
+msgstr ""
+
+msgid "Lost your device?"
+msgstr ""
+
+msgid "Use a recovery code"
+msgstr ""
+
+msgid "Set up two-factor authentication"
+msgstr ""
+
+msgid ""
+"Administrators use an authenticator app. Add one to keep your "
+"administrator rights."
+msgstr ""
+
+msgid "Administrators use an authenticator app."
+msgstr ""
+
+msgid "Required for password sign-in. Choose how you get your codes."
+msgstr ""
+
+msgid "Second step"
+msgstr ""
+
+msgid "Codes from an app"
+msgstr ""
+
+msgid "SMS to your phone"
+msgstr ""
+
+msgid "Scan this with your phone's authenticator app."
+msgstr ""
+
+msgid ""
+"New to this? Get <a "
+"href=\"https://support.google.com/accounts/answer/1066447\" "
+"target=\"_blank\" rel=\"noopener\">Google Authenticator</a> or <a "
+"href=\"https://www.microsoft.com/security/mobile-authenticator-app\" "
+"target=\"_blank\" rel=\"noopener\">Microsoft Authenticator</a>. Both are "
+"free. On an iPhone or Mac, the built-in Passwords app works too."
+msgstr ""
+
+msgid "Can't scan? Enter this key:"
+msgstr ""
+
+#, python-format
+msgid ""
+"<b>Using 1Password?</b> Click 1Password in your browser toolbar, pick "
+"your %(product)s login, then ⋯ › Scan 2FA QR code. It fills the code "
+"below, and at every sign-in after this."
+msgstr ""
+
+msgid "Enter the 6-digit code it shows"
+msgstr ""
+
+msgid "Turn on two-factor authentication"
+msgstr ""
+
+msgid "Mobile number, with + and the country code"
+msgstr ""
+
+msgid "Send code"
+msgstr ""
+
+#, python-format
+msgid "Enter the 6-digit code we texted to the number ending %(digits)s"
+msgstr ""
+
+msgid "Enter the 6-digit code we texted you"
+msgstr ""
+
+msgid ""
+"Next you'll get recovery codes: each works once, for when you lose your "
+"phone."
+msgstr ""
+
+#, fuzzy
+msgid ""
+"People who can sign in to this console. Administrators manage users and "
+"see the whole action log."
+msgstr "このコンソールにログインできるユーザーです。管理者はユーザーを管理し、ログイン履歴を確認できます。"
+
+#, python-format
+msgid "Couldn't load users: %(api_error)s"
+msgstr "ユーザーを読み込めませんでした: %(api_error)s"
+
+#, python-format
+msgid "Delete user %(confirm)s?"
+msgstr "ユーザー %(confirm)s を削除しますか?"
+
+msgid "They can no longer log in. This can't be undone."
+msgstr "このユーザーはログインできなくなります。この操作は元に戻せません。"
+
+msgid "Delete user"
+msgstr "ユーザーを削除"
+
+msgid "Role"
+msgstr "ロール"
+
+msgid "Last login"
+msgstr "最終ログイン"
+
+msgid "You"
+msgstr "あなた"
+
+msgid "Administrator"
+msgstr "管理者"
+
+msgid "Disabled"
+msgstr "無効"
+
+msgid "Locked"
+msgstr "ロック中"
+
+msgid "Active"
+msgstr "有効"
+
+msgid "App and text"
+msgstr ""
+
+msgid "Unlock"
+msgstr "ロック解除"
+
+msgid "For a lost phone: they set up a second step again at their next sign-in."
+msgstr ""
+
+msgid "Reset second step"
+msgstr ""
+
+msgid "Edit"
+msgstr "編集"
+
+msgid "Can log in"
+msgstr "ログイン可"
+
+#, python-format
+msgid "New password for %(name)s"
+msgstr "%(name)s の新しいパスワード"
+
+msgid "New password (optional)"
+msgstr "新しいパスワード (任意)"
+
+msgid "No users yet."
+msgstr "ユーザーはまだいません。"
+
+msgid "Add a user"
+msgstr "ユーザーを追加"
+
+msgid ""
+"The address they sign in with: with a password they create, or as their "
+"Google account."
+msgstr ""
+
+msgid ""
+"Optional: leave it empty and they create their own on the sign-in page, "
+"confirming their email."
+msgstr ""
+
+msgid "Repeat the password"
+msgstr "パスワードをもう一度入力"
+
+msgid "Add user"
+msgstr "ユーザーを追加"
+
+msgid "New database"
+msgstr "新しいデータベース"
+
+msgid "Create a database"
+msgstr "データベースを作成"
+
+msgid "Couldn't load the options from openrds-api."
+msgstr "openrds-api からオプションを読み込めませんでした。"
+
+msgid ""
+"openrds-api has no locations configured, so there's nowhere to create an "
+"instance."
+msgstr "openrds-api にロケーションが設定されていないため、インスタンスを作成できる場所がありません。"
+
+msgid "Fix this to create the instance:"
+msgid_plural "Fix these to create the instance:"
+msgstr[0] "インスタンスを作成するには、次の点を修正してください:"
+
+msgid ""
+"Created in the location you pick. You can change its class and storage, "
+"and stop or delete it."
+msgstr ""
+
+msgid "Creating…"
+msgstr "作成中…"
+
+msgid "Asking openrds-api to create your instance."
+msgstr "openrds-api にインスタンスの作成を依頼しています。"
+
+msgid "1. Engine"
+msgstr ""
+
+msgid "Can't break it, can't break-in"
+msgstr ""
+
+msgid "The world's most popular open source database"
+msgstr ""
+
+msgid "Enterprise data, built for speed and scale"
+msgstr ""
+
+msgid "The world's most advanced open source relational database"
+msgstr ""
+
+msgid "Version"
+msgstr "バージョン"
+
+msgid ""
+"Oracle 26ai: its own <span class=\"mono\">SYSTEM</span> user, the <span "
+"class=\"mono\">FREEPDB1</span> database on port 1521, snapshots and "
+"metrics. No read replicas or parameter groups."
+msgstr ""
+
+#, python-format
+msgid ""
+"SQL Server 2025: its own <span class=\"mono\">sa</span> login on port "
+"%(port)s, snapshots and metrics. No read replicas or parameter groups."
+msgstr ""
+
+msgid "2. Instance class"
+msgstr ""
+
+msgid "CPU and memory."
+msgstr ""
+
+#, python-format
+msgid ""
+"Oracle runs on db.medium: the database uses at most %(cpus)s CPUs and "
+"%(gb)s GB of memory, and the rest is room for the system."
+msgstr ""
+"Oracle は db.medium で動作します。データベースが使用するのは最大 %(cpus)s CPU とメモリ %(gb)s GB "
+"で、残りはシステム用です。"
+
+#, python-format
+msgid ""
+"SQL Server runs on db.medium: Express uses at most %(mb)s MB of memory "
+"for its buffer pool, and the rest is room for the system."
+msgstr ""
+
+msgid "3. Storage"
+msgstr "3. ストレージ"
+
+msgid "Storage can grow later but not shrink."
+msgstr "ストレージは後から拡張できますが、縮小はできません。"
+
+#, python-format
+msgid ""
+"Oracle needs at least 25 GiB for its software and files; the Free edition"
+" holds up to %(gb)s GB of user data."
+msgstr ""
+"Oracle のソフトウェアとファイルに最低 25 GiB が必要です。Free エディションに保存できるユーザーデータは最大 %(gb)s GB"
+" です。"
+
+#, python-format
+msgid "Express holds up to %(gb)s GB in each database."
+msgstr ""
+
+msgid "Backup retention"
+msgstr "バックアップの保持期間"
+
+msgid "4. Name and access"
+msgstr "4. 名前とアクセス"
+
+msgid "Instance name"
+msgstr "インスタンス名"
+
+msgid "Admin user"
+msgstr "管理ユーザー"
+
+msgid "Oracle’s own administrator account; fixed."
+msgstr "Oracle 自身の管理者アカウントです。変更できません。"
+
+msgid "Admin password"
+msgstr "管理者パスワード"
+
+msgid "Generated if empty"
+msgstr ""
+
+msgid ""
+"For SYS, SYSTEM and PDBADMIN: upper- and lowercase letters and a digit. "
+"Leave empty and one is generated and shown once."
+msgstr "SYS、SYSTEM、PDBADMIN 用: 大文字・小文字と数字を含めてください。空欄の場合は自動生成され、一度だけ表示されます。"
+
+msgid "Pluggable database"
+msgstr "プラガブルデータベース"
+
+#, python-format
+msgid "The Free edition’s database; clients connect to it on port %(port)s."
+msgstr "Free エディションのデータベースです。クライアントはポート %(port)s で接続します。"
+
+msgid "SQL Server’s own administrator login; fixed."
+msgstr ""
+
+#, fuzzy
+msgid "The instance’s MariaDB root: it’s your server."
+msgstr "インスタンスの MySQL root です。あなた自身のサーバーです。"
+
+msgid "A user with every privilege, and GRANT OPTION."
+msgstr "すべての権限と GRANT OPTION を持つユーザーです。"
+
+msgid "The instance’s PostgreSQL superuser: it’s your server."
+msgstr "インスタンスの PostgreSQL スーパーユーザーです。あなた自身のサーバーです。"
+
+msgid "A regular user with CREATEDB and CREATEROLE."
+msgstr "CREATEDB と CREATEROLE を持つ一般ユーザーです。"
+
+msgid "Master password"
+msgstr "マスターパスワード"
+
+msgid ""
+"For sa: at least 8 characters and three of uppercase, lowercase, digits "
+"and symbols; no / \" @ or spaces. Leave empty and one is generated and "
+"shown once."
+msgstr ""
+
+msgid ""
+"Leave empty and one is generated and shown once. 8–128 characters; no / "
+"\" @ or spaces."
+msgstr "空欄の場合は自動生成され、一度だけ表示されます。8～128 文字。/ \" @ とスペースは使えません。"
+
+msgid "Database name"
+msgstr "データベース名"
+
+msgid "Created for you."
+msgstr ""
+
+msgid "Created for you. Leave empty to use the postgres database."
+msgstr "自動的に作成されます。空欄にすると postgres データベースを使用します。"
+
+#, python-format
+msgid ""
+"I accept the <a href=\"%(url)s\" target=\"_blank\" "
+"rel=\"noopener\">Oracle Free Use Terms</a>"
+msgstr ""
+"<a href=\"%(url)s\" target=\"_blank\" rel=\"noopener\">Oracle Free Use "
+"Terms</a> に同意します"
+
+msgid "— needed for Oracle 26ai Free"
+msgstr "— Oracle 26ai Free に必要"
+
+#, python-format
+msgid ""
+"I accept <a href=\"%(url)s\" target=\"_blank\" "
+"rel=\"noopener\">Microsoft’s license terms for SQL Server 2025 "
+"Express</a>"
+msgstr ""
+
+msgid "— you bring the license"
+msgstr ""
+
+msgid ""
+"Clients outside the private database network can connect, at the host's "
+"address. In most installs that's your LAN; it's the internet only if the "
+"host's address is public. Always on for now."
+msgstr ""
+
+msgid "The instance can't be deleted until you turn this off"
+msgstr ""
+
+msgid "Deletion protection"
+msgstr "削除保護"
+
+msgid "Into Object Storage, every day at the hour you pick"
+msgstr ""
+
+msgid "Daily backup"
+msgstr "日次バックアップ"
+
+msgid "Hour (UTC)"
+msgstr ""
+
+#, python-format
+msgid "Backing up %(name)s. This page updates by itself."
+msgstr "%(name)s をバックアップしています。このページは自動的に更新されます。"
+
+msgid "This backup failed."
+msgstr "このバックアップは失敗しました。"
+
+msgid "Backup"
+msgstr "バックアップ"
+
+#, python-format
+msgid "Database %(db)s and its roles (pg_dump)"
+msgstr "データベース %(db)s とそのロール (pg_dump)"
+
+msgid "Class when backed up"
+msgstr "バックアップ時のクラス"
+
+msgid "Backup size"
+msgstr "バックアップのサイズ"
+
+msgid "Made"
+msgstr "作成日時"
+
+msgid "By the daily backup"
+msgstr "日次バックアップによる"
+
+msgid "With Back up now"
+msgstr "「今すぐバックアップ」で作成"
+
+msgid "Restore into a new database"
+msgstr "新しいデータベースに復元"
+
+msgid "Master password for the new database"
+msgstr "新しいデータベースのマスターパスワード"
+
+#, python-format
+msgid ""
+"For %(user)s. The backup brings back the data and the roles you made, not"
+" the old passwords of openrds's own users."
+msgstr ""
+"%(user)s 用です。バックアップでは、データと作成したロールが復元されますが、openrds "
+"自身のユーザーの以前のパスワードは復元されません。"
+
+msgid "Storage (GiB)"
+msgstr "ストレージ (GiB)"
+
+#, python-format
+msgid "At least %(gib)s GiB."
+msgstr "%(gib)s GiB 以上。"
+
+#, python-format
+msgid "Delete backup %(id)s?"
+msgstr "バックアップ %(id)s を削除しますか?"
+
+msgid "It's removed from Object Storage. This can't be undone."
+msgstr "オブジェクトストレージから削除されます。この操作は元に戻せません。"
+
+msgid "Delete backup…"
+msgstr "バックアップを削除…"
+
+msgid ""
+"Kept in Object Storage until the database is deleted: backups made with "
+"Back up now until you delete them, daily backups for a few days (the "
+"newest is always kept). Open one to restore it into a new database."
+msgstr ""
+"データベースが削除されるまでオブジェクトストレージに保管されます。「今すぐバックアップ」で作成したバックアップは削除するまで、日次バックアップは数日間保持されます"
+" (最新のものは常に保持)。開いて新しいデータベースに復元できます。"
+
+msgid ""
+"Kept in Object Storage until you delete them. Open one to restore it into"
+" a new database."
+msgstr ""
+
+#, python-format
+msgid "Couldn't load backups: %(api_error)s"
+msgstr "バックアップを読み込めませんでした: %(api_error)s"
+
+msgid ""
+"No backups yet. Use Back up now on a PostgreSQL database's page, or turn "
+"on its daily backup."
+msgstr "バックアップはまだありません。PostgreSQL データベースのページで「今すぐバックアップ」を使用するか、日次バックアップを有効にしてください。"
+
+msgid "No backups yet. Use Back up now on a PostgreSQL database's page."
+msgstr ""
+
+#, python-format
+msgid "%(count)s machine, in every location. Linux machines you reach over SSH."
+msgid_plural "%(count)s machines, in every location. Linux machines you reach over SSH."
+msgstr[0] "全ロケーションで %(count)s 台のマシン。SSH で接続する Linux マシンです。"
+
+#, python-format
+msgid "Couldn't load machines: %(api_error)s"
+msgstr "マシンを読み込めませんでした: %(api_error)s"
+
+msgid "No machines yet."
+msgstr "マシンはまだありません。"
+
+msgid "Restored from snapshot"
+msgstr "スナップショットから復元"
+
+#, python-format
+msgid "Stop %(name)s?"
+msgstr "%(name)s を停止しますか?"
+
+msgid ""
+"It shuts down and SSH sessions drop. Its disk is kept; start it again "
+"from this page."
+msgstr "シャットダウンされ、SSH セッションは切断されます。ディスクは保持され、このページから再び起動できます。"
+
+msgid ""
+"The machine and its disk are deleted. Its snapshots are kept: you can "
+"restore one to a new machine."
+msgstr "マシンとそのディスクが削除されます。スナップショットは保持されるため、新しいマシンに復元できます。"
+
+msgid "Take a final snapshot first"
+msgstr "先に最終スナップショットを作成"
+
+msgid "Loading…"
+msgstr "読み込み中…"
+
+msgid "Configuration"
+msgstr "構成"
+
+msgid "Private address"
+msgstr "プライベートアドレス"
+
+msgid "Off"
+msgstr "オフ"
+
+msgid "All snapshots"
+msgstr "すべてのスナップショット"
+
+msgid "Snapshot name"
+msgstr "スナップショット名"
+
+msgid "Recent events"
+msgstr "最近のイベント"
+
+msgid "No events yet."
+msgstr "イベントはまだありません。"
+
+msgid "Connect"
+msgstr "接続"
+
+msgid "Open browser console"
+msgstr "ブラウザーコンソールを開く"
+
+msgid "Copy the SSH command"
+msgstr "SSH コマンドをコピー"
+
+#, python-format
+msgid ""
+"Log in with key pair <a class=\"mono\" href=\"%(url)s\">%(key)s</a>; "
+"<span class=\"mono\">sudo</span> needs no password."
+msgstr ""
+"キーペア <a class=\"mono\" href=\"%(url)s\">%(key)s</a> でログインします。<span "
+"class=\"mono\">sudo</span> にパスワードは不要です。"
+
+msgid ""
+"No SSH key was given at creation: use the browser console, where you can "
+"add one to <span class=\"mono\">~/.ssh/authorized_keys</span>."
+msgstr ""
+"作成時に SSH キーが指定されませんでした。ブラウザーコンソールを使用し、<span "
+"class=\"mono\">~/.ssh/authorized_keys</span> にキーを追加してください。"
+
+msgid "“Remote host identification has changed”?"
+msgstr "「Remote host identification has changed」と表示された場合は?"
+
+msgid ""
+"A new machine can get the address and port an earlier one had, with new "
+"host keys. Forget the old one:"
+msgstr "新しいマシンが以前のマシンと同じアドレスとポートを使い、ホストキーだけが新しくなることがあります。古いものを削除してください:"
+
+msgid "Copy the ssh-keygen command"
+msgstr "ssh-keygen コマンドをコピー"
+
+msgid "Stopped: start it to connect."
+msgstr "停止中: 接続するには起動してください。"
+
+#, python-format
+msgid "SSH comes back on <span class=\"mono\">%(address)s:%(port)s</span>."
+msgstr "SSH は <span class=\"mono\">%(address)s:%(port)s</span> で再び利用可能になります。"
+
+msgid "The SSH command appears once the machine is available."
+msgstr "SSH コマンドは、マシンが利用可能になると表示されます。"
+
+msgid "This machine has no SSH endpoint right now."
+msgstr "このマシンには現在 SSH エンドポイントがありません。"
+
+msgid "Changes are available again once it settles."
+msgstr "状態が落ち着くと、再び変更できるようになります。"
+
+msgid "Start"
+msgstr "起動"
+
+msgid "Stop"
+msgstr "停止"
+
+msgid "Turn off deletion protection first"
+msgstr "先に削除保護をオフにしてください"
+
+msgid "Wait until it settles"
+msgstr "状態が落ち着くまでお待ちください"
+
+msgid "Deletion protection is on: turn it off to delete."
+msgstr "削除保護がオンです。削除するにはオフにしてください。"
+
+msgid " (current)"
+msgstr " (現在)"
+
+msgid "Resize"
+msgstr "サイズ変更"
+
+msgid "Applies while it runs; no restart."
+msgstr "実行中に適用され、再起動は不要です。"
+
+msgid "Grow"
+msgstr "拡張"
+
+#, python-format
+msgid "Now %(gib)s GiB. Storage can grow but not shrink."
+msgstr "現在 %(gib)s GiB。ストレージは拡張できますが、縮小はできません。"
+
+msgid "New machine"
+msgstr "新しいマシン"
+
+msgid "Create a machine"
+msgstr "マシンを作成"
+
+msgid "openrds-api has no location that offers Machines."
+msgstr "openrds-api には、マシンを提供するロケーションがありません。"
+
+msgid "Fix this to create the machine:"
+msgid_plural "Fix these to create the machine:"
+msgstr[0] "マシンを作成するには、次を修正してください:"
+
+msgid ""
+"A Linux box that you reach over SSH, with sudo. You can resize it, "
+"snapshot it, and stop or delete it from its page."
+msgstr "SSH で接続する sudo 付きの Linux マシンです。サイズ変更、スナップショットの作成、停止や削除は、そのマシンのページから行えます。"
+
+msgid "Asking openrds-api to create your container."
+msgstr "openrds-api にコンテナーの作成を依頼しています。"
+
+msgid "1. Operating system"
+msgstr ""
+
+msgid "You log in as the image's own user, with passwordless sudo."
+msgstr "イメージ自体のユーザーとしてログインし、パスワードなしで sudo を使用できます。"
+
+#, python-format
+msgid "%(image)s · user %(user)s"
+msgstr "%(image)s · ユーザー %(user)s"
+
+msgid "2. Size"
+msgstr "2. サイズ"
+
+msgid "CPU and memory. You can change it later, even while it runs."
+msgstr "CPU とメモリです。後から、実行中でも変更できます。"
+
+msgid "3. NVMe storage"
+msgstr ""
+
+msgid "It can grow later but not shrink."
+msgstr ""
+
+msgid "Monthly total"
+msgstr "月額合計"
+
+msgid "Machine name"
+msgstr "マシン名"
+
+msgid "SSH key pair"
+msgstr "SSH キーペア"
+
+msgid "Its public key goes into the login user’s authorized_keys."
+msgstr "その公開鍵は、ログインユーザーの authorized_keys に追加されます。"
+
+msgid "No key"
+msgstr "キーなし"
+
+#, python-format
+msgid ""
+"You have no key pairs yet: <a href=\"%(url)s\">add one</a> first, or the "
+"machine can't be reached over SSH."
+msgstr ""
+"キーペアがまだありません。先に<a href=\"%(url)s\">キーペアを追加</a>してください。追加しないと、マシンに SSH "
+"で接続できません。"
+
+msgid "The machine can't be deleted until you turn this off"
+msgstr ""
+
+#, python-format
+msgid "Snapshot of <span class=\"mono\">%(source)s</span>"
+msgstr "<span class=\"mono\">%(source)s</span> のスナップショット"
+
+msgid ""
+"It can't be restored afterwards. Machines already restored from it aren't"
+" affected."
+msgstr "削除後は復元できません。すでにこのスナップショットから復元されたマシンには影響しません。"
+
+msgid "Source machine"
+msgstr "元のマシン"
+
+#, python-format
+msgid "%(image)s (user %(user)s)"
+msgstr "%(image)s (ユーザー %(user)s)"
+
+msgid "Restore to a new machine"
+msgstr "新しいマシンに復元"
+
+msgid ""
+"Its files as they were, in a new machine with its own address, port and "
+"host keys."
+msgstr "スナップショット時点のファイルを、独自のアドレス、ポート、ホストキーを持つ新しいマシンに復元します。"
+
+msgid "New machine name"
+msgstr "新しいマシン名"
+
+#, python-format
+msgid "Same as the snapshot (%(cls)s)"
+msgstr "スナップショットと同じ (%(cls)s)"
+
+#, python-format
+msgid "Same as the snapshot (%(key)s)"
+msgstr "スナップショットと同じ (%(key)s)"
+
+msgid "Same as the snapshot"
+msgstr "スナップショットと同じ"
+
+msgid "No snapshots yet."
+msgstr "スナップショットはまだありません。"
+
+msgid "Snapshots outlive their machine. Open one to restore it to a new machine."
+msgstr "スナップショットは元のマシンが削除されても残ります。開いて新しいマシンに復元できます。"
+
+msgid "Machine"
+msgstr "マシン"
+
+msgid "© 2026 OpenRDS IO"
+msgstr ""
+
+msgid "Terms"
+msgstr ""
+
+msgid "Privacy"
+msgstr ""
+
+msgid ""
+"Nothing yet. Changes you make, like creating a machine, show up in this "
+"list."
+msgstr "まだ何もありません。マシンの作成など、行った変更がこの一覧に表示されます。"
+
+msgid "openrds-api API"
+msgstr "openrds-api API"
+
+msgid "ok"
+msgstr "正常"
+
+msgid "unhealthy"
+msgstr "異常"
+
+msgid "All backups"
+msgstr "すべてのバックアップ"
+
+msgid "No backups yet."
+msgstr "バックアップはまだありません。"
+
+msgid "Back up now"
+msgstr "今すぐバックアップ"
+
+msgid "Daily backup at"
+msgstr "日次バックアップ時刻"
+
+msgid "Backups made with Back up now are kept until you delete them."
+msgstr ""
+
+#, python-format
+msgid ""
+"Backups made with Back up now are kept until you delete them. Daily "
+"backups are kept for %(count)s day; the newest is always kept."
+msgid_plural ""
+"Backups made with Back up now are kept until you delete them. Daily "
+"backups are kept for %(count)s days; the newest is always kept."
+msgstr[0] ""
+"「今すぐバックアップ」で作成したバックアップは、削除するまで保持されます。日次バックアップは %(count)s "
+"日間保持され、最新のものは常に保持されます。"
+
+#, python-format
+msgid ""
+"Daily backup is on, at <span data-utc-hour=\"%(utc)s\">%(hour)s:00 "
+"UTC</span>."
+msgstr "日次バックアップは有効です (毎日 <span data-utc-hour=\"%(utc)s\">%(hour)s:00 UTC</span>)。"
+
+msgid "Daily backup is off."
+msgstr "日次バックアップは無効です。"
+
+msgid "Change"
+msgstr "変更"
+
+msgid "admin"
+msgstr ""
+
+msgid "Account menu"
+msgstr "アカウントメニュー"
+
+#, python-format
+msgid "Logged in as %(current_user)s"
+msgstr "%(current_user)s としてログイン中"
+
+msgid "Log out"
+msgstr "ログアウト"
+
+msgid "Log in"
+msgstr "ログイン"
+
+msgid "All my teams"
+msgstr ""
+
+msgid "Show"
+msgstr ""
+
+msgid "Tools"
+msgstr "ツール"
+
+msgid "Console Activity"
+msgstr "コンソールのアクティビティ"
+
+msgid "Control Plane Status"
+msgstr "コントロールプレーンの状態"
+
+#, python-format
+msgid ""
+"Read replica of <a class=\"mono\" href=\"%(url)s\">%(name)s</a>: read-"
+"only, kept up to date from it. Promote it to make it a standalone "
+"instance."
+msgstr ""
+"<a class=\"mono\" href=\"%(url)s\">%(name)s</a> のリードレプリカ: "
+"読み取り専用で、元のインスタンスから常に最新の状態に保たれます。昇格させると、スタンドアロンのインスタンスになります。"
+
+#, python-format
+msgid ""
+"%(engine)s shuts down and open connections drop. Data and settings are "
+"kept; start it again from this page."
+msgstr "%(engine)s がシャットダウンされ、開いている接続は切断されます。データと設定は保持され、このページから再び起動できます。"
+
+msgid "Stop instance"
+msgstr "インスタンスを停止"
+
+#, python-format
+msgid "Promote %(name)s?"
+msgstr "%(name)s を昇格しますか?"
+
+#, python-format
+msgid ""
+"It stops following %(source)s and becomes a standalone instance that "
+"accepts writes. This can't be undone: to replicate again, create a new "
+"read replica."
+msgstr ""
+"%(source)s "
+"への追従を停止し、書き込みを受け付けるスタンドアロンのインスタンスになります。この操作は元に戻せません。再びレプリケーションするには、新しいリードレプリカを作成してください。"
+
+msgid "Promote"
+msgstr "昇格"
+
+msgid ""
+"The instance and its data are deleted, with its daily and failed backups."
+" Backups you made yourself are kept. Keep a final snapshot to restore it "
+"later."
+msgstr "インスタンスとそのデータ、および日次バックアップと失敗したバックアップが削除されます。手動で作成したバックアップは保持されます。後で復元できるよう、最終スナップショットを保持してください。"
+
+msgid ""
+"The instance and its data are deleted, with its failed backups. Backups "
+"you made yourself are kept. Keep a final snapshot to restore it later."
+msgstr ""
+
+msgid "Delete instance"
+msgstr "インスタンスを削除"
+
+msgid "Parameter group"
+msgstr "パラメータグループ"
+
+msgid "Yes"
+msgstr "はい"
+
+msgid "No"
+msgstr "いいえ"
+
+msgid "Logical replication"
+msgstr "論理レプリケーション"
+
+msgid "waiting for a reboot"
+msgstr "再起動待ち"
+
+msgid "Read replicas"
+msgstr "リードレプリカ"
+
+msgid "Replica"
+msgstr "レプリカ"
+
+msgid ""
+"No read replicas. A replica is a read-only copy kept up to date from this"
+" instance."
+msgstr "リードレプリカはありません。レプリカは、このインスタンスから最新の状態に保たれる読み取り専用のコピーです。"
+
+msgid "Replica name"
+msgstr "レプリカ名"
+
+#, python-format
+msgid "Same as %(name)s (%(cls)s)"
+msgstr "%(name)s と同じ (%(cls)s)"
+
+#, python-format
+msgid "%(location)s doesn't support read replicas."
+msgstr "%(location)s はリードレプリカをサポートしていません。"
+
+msgid "Promote…"
+msgstr "昇格…"
+
+msgid "Parameter changes are waiting for a reboot."
+msgstr "パラメータの変更は再起動を待っています。"
+
+msgid "Logical replication is waiting for a reboot."
+msgstr "論理レプリケーションは再起動を待っています。"
+
+msgid "Automatic reboot is on: it reboots by itself shortly."
+msgstr "自動再起動が有効です。まもなく自動的に再起動します。"
+
+msgid "Reboot now"
+msgstr "今すぐ再起動"
+
+msgid "Switch"
+msgstr "切り替え"
+
+#, python-format
+msgid "View %(name)s"
+msgstr "%(name)s を表示"
+
+msgid "Oracle runs on db.medium."
+msgstr "Oracle は db.medium で動作します。"
+
+msgid "SQL Server runs on db.medium."
+msgstr ""
+
+#, python-format
+msgid "%(c)s (current)"
+msgstr "%(c)s (現在)"
+
+msgid "Logical replication on"
+msgstr "論理レプリケーション: オン"
+
+msgid "Logical replication off"
+msgstr "論理レプリケーション: オフ"
+
+msgid "Automatic reboot on"
+msgstr "自動再起動: オン"
+
+msgid "Automatic reboot off"
+msgstr "自動再起動: オフ"
+
+msgid ""
+"Reboots the database when a parameter group or logical replication change"
+" needs it."
+msgstr "パラメータグループまたは論理レプリケーションの変更で必要になったときに、データベースを再起動します。"
+
+msgid "Reboots the database when a parameter group change needs it."
+msgstr ""
+
+msgid "Connection"
+msgstr "接続"
+
+msgid "Open SQL console"
+msgstr "SQL コンソールを開く"
+
+msgid "Copy the EZConnect string"
+msgstr "EZConnect 文字列をコピー"
+
+msgid "Copy the sqlplus command"
+msgstr "sqlplus コマンドをコピー"
+
+msgid "JDBC URL"
+msgstr "JDBC URL"
+
+msgid "Copy the JDBC URL"
+msgstr "JDBC URL をコピー"
+
+msgid "Passwords aren't in these: use the master password you set at creation."
+msgstr "パスワードは含まれていません。作成時に設定したマスターパスワードを使用してください。"
+
+msgid "Host"
+msgstr "ホスト"
+
+msgid "Port"
+msgstr "ポート"
+
+msgid "Service"
+msgstr "サービス"
+
+msgid "App user"
+msgstr "アプリユーザー"
+
+msgid "Copy the sqlcmd command"
+msgstr ""
+
+msgid "Copy the ADO.NET connection string"
+msgstr ""
+
+msgid "Copy endpoint"
+msgstr "エンドポイントをコピー"
+
+#, fuzzy
+msgid "Copy the mariadb command"
+msgstr "mysql コマンドをコピー"
+
+msgid "Connection URI"
+msgstr "接続 URI"
+
+msgid "Copy connection URI"
+msgstr "接続 URI をコピー"
+
+msgid "Open PSQL console"
+msgstr ""
+
+msgid "No password in it: use the master password you set at creation."
+msgstr "パスワードは含まれていません。作成時に設定したマスターパスワードを使用してください。"
+
+msgid "SSL"
+msgstr "SSL"
+
+msgid "The endpoint appears once the instance is available."
+msgstr "エンドポイントは、インスタンスが利用可能になると表示されます。"
+
+msgid "This instance has no endpoint right now."
+msgstr "このインスタンスには現在エンドポイントがありません。"
+
+msgid "Retention"
+msgstr "保持期間"
+
+msgid "Latest restorable time"
+msgstr "復元可能な最新時刻"
+
+msgid "File"
+msgstr "ファイル"
+
+msgid "Last written"
+msgstr "最終書き込み"
+
+msgid "being written"
+msgstr "書き込み中"
+
+msgid "compressed"
+msgstr "圧縮済み"
+
+msgid "No log files yet."
+msgstr "ログファイルはまだありません。"
+
+msgid "The file was rotated since this page loaded."
+msgstr "このページの読み込み後に、ファイルがローテーションされました。"
+
+msgid "Read it again"
+msgstr "再読み込み"
+
+msgid "Try again"
+msgstr "再試行"
+
+msgid "The file is empty."
+msgstr "ファイルは空です。"
+
+msgid "Start of the file."
+msgstr "ファイルの先頭です。"
+
+msgid "Method"
+msgstr "方法"
+
+msgid "Logged in"
+msgstr "ログイン済み"
+
+msgid "No logins yet."
+msgstr "ログインはまだありません。"
+
+msgid "Logs"
+msgstr "ログ"
+
+#, python-format
+msgid "Refreshes every %(refresh)s seconds"
+msgstr "%(refresh)s 秒ごとに更新"
+
+msgid "seconds until the charts refresh"
+msgstr "グラフが更新されるまでの秒数"
+
+msgid "Period"
+msgstr "期間"
+
+#, python-format
+msgid "Couldn't load metrics: %(error)s"
+msgstr "メトリクスを読み込めませんでした: %(error)s"
+
+msgid ""
+"No samples yet. openrds-api samples every 5 seconds while it's available;"
+" the first points appear within 10 seconds."
+msgstr "サンプルはまだありません。openrds-api は利用可能な間、5 秒ごとにサンプルを取得します。最初のポイントは 10 秒以内に表示されます。"
+
+msgid "now"
+msgstr "現在"
+
+msgid "View data"
+msgstr "データを表示"
+
+msgid "Metric"
+msgstr "メトリクス"
+
+#, python-format
+msgid "Latest five points per metric; averaged every %(step)s s."
+msgstr "メトリクスごとの直近 5 ポイント。%(step)s 秒ごとの平均値です。"
+
+msgid "View all"
+msgstr "すべて表示"
+
+msgid "authenticator app"
+msgstr ""
+
+msgid "text message"
+msgstr ""
+
+msgid "recovery code"
+msgstr ""
+
+msgid "trusted browser"
+msgstr ""
+
+#, python-format
+msgid ""
+"By continuing you agree to the %(product)s <a href=\"%(url)s\">terms of "
+"use</a>."
+msgstr ""
+
+#, python-format
+msgid "By continuing you agree to the %(product)s terms of use."
+msgstr ""
+
+#, python-format
+msgid "Every %(n)s min"
+msgstr "%(n)s 分ごと"
+
+#, python-format
+msgid "Every %(n)s s"
+msgstr "%(n)s 秒ごと"
+
+msgid "This worker isn't running any more."
+msgstr "このワーカーはすでに実行されていません。"
+
+msgid "Back to Control Plane"
+msgstr "コントロールプレーンに戻る"
+
+#, python-format
+msgid "Couldn't load the worker: %(error)s"
+msgstr "ワーカーを読み込めませんでした: %(error)s"
+
+msgid "Summary"
+msgstr "概要"
+
+msgid "Started"
+msgstr "開始時刻"
+
+msgid "Last seen"
+msgstr "最終確認"
+
+msgid "Threads"
+msgstr "スレッド"
+
+msgid "Running"
+msgstr "実行中"
+
+msgid "Scheduled work"
+msgstr "スケジュールされた作業"
+
+msgid "Not seen recently"
+msgstr "最近確認されていません"
+
+msgid "Running now"
+msgstr "実行中"
+
+msgid "Action"
+msgstr "アクション"
+
+msgid "Attempt"
+msgstr "試行"
+
+msgid "Nothing running on this worker right now."
+msgstr "このワーカーでは現在何も実行されていません。"
+
+msgid "Waiting to run"
+msgstr "実行待ち"
+
+msgid ""
+"Every worker shares these jobs; whichever is free picks up the next one. "
+"Jobs for the same resource run one at a time, in order."
+msgstr "すべてのワーカーがこれらのジョブを共有し、空いているワーカーが次のジョブを取得します。同じリソースに対するジョブは、順番に 1 つずつ実行されます。"
+
+msgid "Attempts"
+msgstr "試行回数"
+
+msgid "Runs"
+msgstr "実行回数"
+
+msgid "Waiting to be picked up again"
+msgstr "再取得を待機中"
+
+#, python-format
+msgid "Running on %(worker)s"
+msgstr "%(worker)s で実行中"
+
+msgid "Waiting to try again"
+msgstr "再試行を待機中"
+
+msgid "Scheduled"
+msgstr "スケジュール済み"
+
+msgid "Waiting"
+msgstr "待機中"
+
+msgid "No jobs waiting."
+msgstr "待機中のジョブはありません。"
+
+msgid ""
+"This worker runs the scheduled work for every worker. If it stops, "
+"another takes it over within a minute."
+msgstr "このワーカーが、すべてのワーカー分のスケジュール作業を実行します。停止した場合は、1 分以内に別のワーカーが引き継ぎます。"
+
+msgid "Work"
+msgstr "作業"
+
+msgid "How often"
+msgstr "頻度"
+
+msgid "Last run"
+msgstr "前回の実行"
+
+msgid "Next run"
+msgstr "次回の実行"
+
+msgid "Not run yet"
+msgstr "未実行"
+
+msgid "OK"
+msgstr "OK"
+
+msgid "Within a minute"
+msgstr "1 分以内"
+
+msgid "Next daily backups"
+msgstr "次回の日次バックアップ"
+
+msgid "Daily at"
+msgstr "毎日"
+
+msgid "Next backup"
+msgstr "次回のバックアップ"
+
+msgid "When the database is available again"
+msgstr "データベースが再び利用可能になったとき"
+
+msgid "At the next run"
+msgstr "次回の実行時"
+
+#, python-format
+msgid "(try %(n)s of 3)"
+msgstr "(試行 %(n)s/3)"
+
+msgid "No database has daily backups on."
+msgstr "日次バックアップが有効なデータベースはありません。"
+
+#, python-format
+msgid "Couldn't load the workers: %(error)s"
+msgstr "ワーカーを読み込めませんでした: %(error)s"
+
+msgid ""
+"No worker is running the scheduled work right now. Another takes it over "
+"within a minute."
+msgstr "現在、スケジュール作業を実行しているワーカーはありません。1 分以内に別のワーカーが引き継ぎます。"
+
+msgid "Worker"
+msgstr "ワーカー"
+
+msgid "No worker is running, so changes wait until one starts."
+msgstr "実行中のワーカーがないため、ワーカーが起動するまで変更は待機します。"
+
+msgid "Save your private key"
+msgstr "秘密鍵を保存してください"
+
+#, python-format
+msgid "Key pair “%(name)s” created"
+msgstr "キーペア「%(name)s」を作成しました"
+
+msgid "Fingerprint"
+msgstr "フィンガープリント"
+
+msgid "Save the private key now."
+msgstr "今すぐ秘密鍵を保存してください。"
+
+msgid ""
+"This is the only time it is shown. It is not stored here and can't be "
+"recovered; if you lose it, create a new key pair."
+msgstr "表示されるのはこの 1 回だけです。ここには保存されず、復元もできません。紛失した場合は、新しいキーペアを作成してください。"
+
+msgid "Private key"
+msgstr "秘密鍵"
+
+#, python-format
+msgid "Download %(name)s.pem"
+msgstr "%(name)s.pem をダウンロード"
+
+#, python-format
+msgid ""
+"Then run <code class=\"mono\">chmod 400 ~/.ssh/%(name)s.pem</code> so SSH"
+" will accept it."
+msgstr ""
+"次に <code class=\"mono\">chmod 400 ~/.ssh/%(name)s.pem</code> を実行して、SSH "
+"が受け付けるようにしてください。"
+
+msgid "I've saved it, continue"
+msgstr "保存しました。続行"
+
+msgid "Public key"
+msgstr "公開鍵"
+
+msgid "Copy public key"
+msgstr "公開鍵をコピー"
+
+msgid "Fingerprint (SHA-256)"
+msgstr "フィンガープリント (SHA-256)"
+
+msgid "Updated"
+msgstr "更新日時"
+
+#, python-format
+msgid "Delete “%(name)s”?"
+msgstr "「%(name)s」を削除しますか?"
+
+msgid ""
+"The public key is removed. Machines that already have it keep it, and any"
+" private key you saved is unaffected."
+msgstr "公開鍵は削除されます。すでにこの鍵を持つマシンはそのまま保持し、保存済みの秘密鍵にも影響しません。"
+
+msgid "Delete key pair"
+msgstr "キーペアを削除"
+
+msgid "Delete key pair…"
+msgstr "キーペアを削除…"
+
+msgid "Public keys for your machines. Private keys are never stored."
+msgstr "マシン用の公開鍵です。秘密鍵は保存されません。"
+
+msgid "SSH key pairs"
+msgstr "SSH キーペア"
+
+msgid "Create key pair"
+msgstr "キーペアを作成"
+
+msgid "No key pairs yet."
+msgstr "キーペアはまだありません。"
+
+msgid "New key pair"
+msgstr "新しいキーペア"
+
+msgid "Create a key pair"
+msgstr "キーペアを作成"
+
+msgid ""
+"Generate a new key here, or import the public half of one you already "
+"have."
+msgstr "ここで新しい鍵を生成するか、すでにお持ちの鍵の公開鍵部分をインポートします。"
+
+msgid "How do you want to add it?"
+msgstr "どのように追加しますか?"
+
+msgid "Generate a new ED25519 key"
+msgstr "新しい ED25519 鍵を生成"
+
+msgid "Import a public key"
+msgstr "公開鍵をインポート"
+
+msgid ""
+"The private key is shown once, right after creation. Save it then; it "
+"can't be recovered."
+msgstr "秘密鍵は、作成直後に 1 回だけ表示されます。そのときに保存してください。後から復元はできません。"
+
+msgid ""
+"Paste the contents of your .pub file. Supported: ED25519, RSA (2048+ "
+"bits), ECDSA."
+msgstr "お持ちの .pub ファイルの内容を貼り付けてください。対応: ED25519、RSA (2048 ビット以上)、ECDSA。"
+

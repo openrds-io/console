@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block title %}{{ s.id }}{% endblock %}
+{% block crumbs %}<a href="{{ url_for('containers.index') }}">{{ _('Compute') }}</a><span aria-hidden="true">/</span><a href="{{ url_for('containers.snapshots') }}">{{ _('Snapshots') }}</a><span aria-hidden="true">/</span><span class="here mono">{{ s.id }}</span>{% endblock %}
+{% block content %}
+<div class="stack gap-20" {% if s.transitional %}hx-get="{{ url_for('containers.snapshot_detail', sid=s.id) }}" hx-select="main > div" hx-target="this" hx-trigger="every 5s" hx-swap="outerHTML"{% endif %}>
+  <div class="stack gap-8">
+    <div class="row"><h1 class="mono detail-title">{{ s.id }}</h1><span class="badge {{ s.badge }}">{{ s.status_label }}</span></div>
+    <span class="muted fs-13">{% trans source=s.source %}Snapshot of <span class="mono">{{ source }}</span>{% endtrans %} · {{ s.image }} · {{ s.container_class }} · {{ s.allocated_storage }} GiB · {{ s.location }}</span>
+    {% if s.status_reason %}<p class="alert m-0 mt-4" role="alert">{{ s.status_reason }}</p>{% endif %}
+    {% if error %}<p class="alert m-0 mt-4" role="alert">{{ error }}</p>{% endif %}
+  </div>
+
+  {% if confirm %}
+  <div class="confirm danger" role="alertdialog" aria-labelledby="del-title">
+    <h2 id="del-title">{% trans id=s.id %}Delete snapshot {{ id }}?{% endtrans %}</h2>
+    <p>{{ _("It can't be restored afterwards. Machines already restored from it aren't affected.") }}</p>
+    <form method="post" action="{{ url_for('containers.snapshot_delete', sid=s.id) }}" class="row gap-8">
+      <button type="submit" class="btn btn-danger-solid">{{ _('Delete snapshot') }}</button>
+      <a class="btn" href="{{ url_for('containers.snapshot_detail', sid=s.id) }}">{{ _('Cancel') }}</a>
+    </form>
+  </div>
+  {% endif %}
+
+  <div class="row items-start gap-20">
+    <section class="card flex-999-1-560 minw-0" aria-labelledby="h-snap">
+      <h2 id="h-snap">{{ _('Details') }}</h2>
+      <dl class="kv kv-grid">
+        <div><dt>{{ _('Source machine') }}</dt><dd class="mono">{{ s.source }}</dd></div>
+        <div><dt>{{ _('Image') }}</dt><dd class="mono">{% trans image=s.image, user=s.login_user %}{{ image }} (user {{ user }}){% endtrans %}</dd></div>
+        <div><dt>{{ _('Size') }}</dt><dd class="mono">{{ s.container_class }}</dd></div>
+        <div><dt>{{ _('SSH key pair') }}</dt><dd class="mono">{{ s.ssh_key_name or ('a key' if s.ssh_public_key else 'none') }}</dd></div>
+        <div><dt>{{ _('Created') }}</dt><dd>{{ s.created|when if s.created else '—' }}</dd></div>
+        <div><dt>{{ _('Resource') }}</dt><dd class="mono">{{ s.provider_resource_id or '—' }}</dd></div>
+      </dl>
+      <div class="mt-12">{% if s.transitional %}<span class="btn btn-danger disabled" aria-disabled="true">{{ _('Delete…') }}</span>
+        {% elif s.status == 'failed' %}
+        <form method="post" action="{{ url_for('containers.snapshot_delete', sid=s.id) }}"><button type="submit" class="btn btn-danger">{{ _('Delete') }}</button>
+          <span class="small muted ml-8">{{ _('It never finished, so this only removes it from the list.') }}</span></form>
+        {% else %}<a class="btn btn-danger" href="{{ url_for('containers.snapshot_detail', sid=s.id, confirm='delete') }}">{{ _('Delete…') }}</a>{% endif %}</div>
+    </section>
+    <form class="card stack flex-1-1-320 minw-0 gap-12" method="post" action="{{ url_for('containers.snapshot_restore', sid=s.id) }}" aria-labelledby="h-restore">
+      <h2 id="h-restore" class="m-0">{{ _('Restore to a new machine') }}</h2>
+      <p class="small muted m-0">{{ _('Its files as they were, in a new machine with its own address, port and host keys.') }}</p>
+      <div class="field"><label for="r-name">{{ _('New machine name') }}</label>
+        <input id="r-name" class="input mono" name="name" value="{{ form.name or restore_default }}" required autocomplete="off"></div>
+      <div class="field"><label for="r-class">{{ _('Size') }}</label>
+        <select id="r-class" name="container_class" class="input mono"><option value="">{% trans cls=s.container_class %}Same as the snapshot ({{ cls }}){% endtrans %}</option>
+          {% for k in classes %}<option value="{{ k.container_class }}" {{ 'selected' if form.container_class == k.container_class }}>{{ k.container_class }} · {{ k.vcpu }} vCPU · {{ '%g'|format(k.memory_gib) }} GiB</option>{% endfor %}</select></div>
+      <div class="field"><label for="r-key">{{ _('SSH key pair') }}</label>
+        <select id="r-key" name="key" class="input mono"><option value="">{% if s.ssh_key_name %}{% trans key=s.ssh_key_name %}Same as the snapshot ({{ key }}){% endtrans %}{% else %}{{ _('Same as the snapshot') }}{% endif %}</option>
+          {% for k in keys %}<option value="{{ k.name }}" {{ 'selected' if form.key == k.name }}>{{ k.name }}</option>{% endfor %}</select></div>
+      <button type="submit" class="btn btn-primary" {{ 'disabled' if s.status != 'available' }}>{{ _('Restore') }}</button>
+    </form>
+  </div>
+</div>
+{% endblock %}

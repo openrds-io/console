@@ -1,0 +1,13 @@
+{# Login attempts (openrds-api's sign-in history), newest first. Needs: rows; show_user. #}
+{% from "macros.html" import empty_row, status %}
+<div class="tbl-wrap"><table>
+  <thead><tr><th scope="col">{{ _('Time') }}</th>{% if show_user %}<th scope="col">{{ _('User') }}</th>{% endif %}<th scope="col">{{ _('Method') }}</th><th scope="col">{{ _('Result') }}</th><th scope="col">{{ _('IP address') }}</th><th scope="col">{{ _('Place') }}</th></tr></thead>
+  <tbody>{% for a in rows %}<tr>
+    <td class="muted nowrap">{{ a.at|when if a.at else '—' }}</td>
+    {% if show_user %}<td class="mono fs-13">{{ a.user_name }}</td>{% endif %}
+    <td>{% include "partials/sign_in_method.html" %}</td>
+    <td>{% if a.ok %}{{ status('var(--ok)', _('Logged in')) }}{% else %}{{ status('#B91C1C', _('Refused')) }} <span class="small muted">{{ a.reason }}</span>{% endif %}</td>
+    <td class="mono fs-13">{{ a.ip or '—' }}</td>
+    <td>{{ a.place or '—' }}</td>
+  </tr>{% else %}{% call empty_row(6 if show_user else 5) %}{{ _('No logins yet.') }}{% endcall %}{% endfor %}</tbody>
+</table></div>

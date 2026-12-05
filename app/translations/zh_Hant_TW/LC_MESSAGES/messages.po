@@ -1,0 +1,5721 @@
+# Chinese (Traditional, Taiwan) translations for OpenRDS console.
+# Copyright (C) 2026 ORGANIZATION
+# This file is distributed under the same license as the OpenRDS console
+# project.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: OpenRDS console 0.1\n"
+"Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
+"POT-Creation-Date: 2026-12-05 00:45-0500\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: zh_Hant_TW\n"
+"Language-Team: zh_Hant_TW <LL@li.org>\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+#, fuzzy
+msgid "Sign-ins"
+msgstr "登入身分"
+
+msgid "Databases"
+msgstr "資料庫"
+
+msgid "Snapshots"
+msgstr "快照"
+
+msgid "Parameter groups"
+msgstr "參數群組"
+
+msgid "Machines"
+msgstr "機器"
+
+msgid "Machine snapshots"
+msgstr "機器快照"
+
+msgid "Buckets"
+msgstr "儲存貯體"
+
+msgid "pgAdmins"
+msgstr "pgAdmin"
+
+msgid "Users"
+msgstr "使用者"
+
+msgid "Workstation backups"
+msgstr "工作站備份"
+
+msgid "daily backup"
+msgstr "每日備份"
+
+msgid "backup prune"
+msgstr "清理備份"
+
+msgid "Lowercase letters, digits and hyphens; starts with a letter."
+msgstr "小寫字母、數字和連字號；以字母開頭。"
+
+msgid ""
+"Use 1–63 characters: start with a letter, then lowercase letters, digits "
+"or hyphens. No trailing hyphen, no two hyphens in a row."
+msgstr "使用 1–63 個字元：以字母開頭，其後為小寫字母、數字或連字號。不可以連字號結尾，也不可連續出現兩個連字號。"
+
+msgid "SQL Server"
+msgstr ""
+
+#. RDS-1073
+msgid "Coming soon"
+msgstr ""
+
+#, python-format
+msgid "Compute (%(n)s × %(cls)s)"
+msgstr "運算 (%(n)s × %(cls)s)"
+
+#, python-format
+msgid "Storage (%(n)s × %(gib)s GiB)"
+msgstr "儲存空間 (%(n)s × %(gib)s GiB)"
+
+#, python-format
+msgid "Backups (%(days)s day)"
+msgid_plural "Backups (%(days)s days)"
+msgstr[0] "備份（%(days)s 天）"
+
+msgid "Included"
+msgstr "已包含"
+
+msgid ""
+"Too many failed attempts. Try again later, or ask an administrator to "
+"unlock your account."
+msgstr "失敗嘗試次數過多。請稍後再試，或請管理員解除鎖定您的帳號。"
+
+#, fuzzy
+msgid "Wrong email or password."
+msgstr "使用者名稱或密碼錯誤。"
+
+#, fuzzy
+msgid "That code isn't right. Try again."
+msgstr "等待重試"
+
+msgid "That took too long. Sign in again."
+msgstr ""
+
+msgid "8–128 characters."
+msgstr "8–128 個字元。"
+
+#, fuzzy
+msgid "Continue with Google"
+msgstr "使用 Google 登入"
+
+#, fuzzy
+msgid ""
+"This Google account can't sign in here. Ask an administrator to add its "
+"email."
+msgstr "此 Google 帳號無法在此登入。請讓管理員新增其電子郵件。"
+
+#, fuzzy
+msgid "Signing in didn't complete. Try again."
+msgstr "登入未完成。請重試。"
+
+msgid "Enter your email."
+msgstr ""
+
+msgid "Enter your username."
+msgstr ""
+
+msgid "The two passwords don't match."
+msgstr "兩次輸入的密碼不一致。"
+
+#, fuzzy
+msgid "Your password is set. Sign in with it."
+msgstr "未設定密碼:此使用者透過 Google 登入"
+
+msgid "This link has expired or was already used. Create your password again."
+msgstr ""
+
+#, fuzzy
+msgid "Your email is confirmed. Sign in with your new password."
+msgstr "使用您的密碼登入"
+
+msgid "This link has expired or was already used. Ask for a new one."
+msgstr ""
+
+#, fuzzy
+msgid "Your password is changed. Sign in with it."
+msgstr "密碼已變更。"
+
+msgid "Database backups"
+msgstr "資料庫備份"
+
+msgid "Managed Databases"
+msgstr "託管資料庫"
+
+msgid "Managed PostgreSQL, MariaDB, Oracle and SQL Server"
+msgstr ""
+
+msgid "Create database"
+msgstr "建立資料庫"
+
+msgid "Compute"
+msgstr "運算"
+
+msgid "General-purpose Linux machines"
+msgstr "通用 Linux 機器"
+
+msgid "Create machine"
+msgstr "建立機器"
+
+msgid "Secrets"
+msgstr "密鑰"
+
+msgid "SSH keys"
+msgstr "SSH 金鑰"
+
+msgid "SSH key pairs for your machines"
+msgstr "您機器使用的 SSH 金鑰組"
+
+msgid "Create SSH key"
+msgstr "建立 SSH 金鑰"
+
+msgid "CPU"
+msgstr "CPU"
+
+msgid "Memory"
+msgstr "記憶體"
+
+msgid "Connections"
+msgstr "連線數"
+
+msgid "Transactions"
+msgstr "交易"
+
+msgid "Storage"
+msgstr "儲存空間"
+
+msgid "Cache hit ratio"
+msgstr "快取命中率"
+
+msgid "Network in"
+msgstr "網路流入"
+
+msgid "Network out"
+msgstr "網路流出"
+
+msgid "Replica lag"
+msgstr "複本延遲"
+
+#, python-format
+msgid "of %(max)s max"
+msgstr "最大 %(max)s"
+
+msgid "Name"
+msgstr "名稱"
+
+msgid "Image"
+msgstr "映像"
+
+msgid "Class"
+msgstr "規格"
+
+msgid "Location"
+msgstr "位置"
+
+msgid "SSH"
+msgstr "SSH"
+
+msgid "Status"
+msgstr "狀態"
+
+#, python-format
+msgid "Compute (%(cls)s)"
+msgstr "運算 (%(cls)s)"
+
+#, python-format
+msgid "Storage (%(gib)s GiB)"
+msgstr "儲存空間 (%(gib)s GiB)"
+
+#, python-format
+msgid "A machine named “%(name)s” already exists."
+msgstr "名為「%(name)s」的機器已存在。"
+
+msgid "openrds-api has no location that offers machines."
+msgstr "openrds-api 沒有提供機器的位置。"
+
+#, python-format
+msgid ""
+"Logged in as <span class=\"mono\">%(user)s</span>, with sudo. <span "
+"class=\"mono\">exit</span> ends the session."
+msgstr ""
+"已以 <span class=\"mono\">%(user)s</span> 身分登入，具備 sudo。<span "
+"class=\"mono\">exit</span> 結束工作階段。"
+
+msgid "Console"
+msgstr "主控台"
+
+#, python-format
+msgid "%(name)s is %(status)s: the console needs it available."
+msgstr "%(name)s 目前為 %(status)s：主控台要求它處於可用狀態。"
+
+msgid "Create read replica"
+msgstr "建立唯讀複本"
+
+msgid "Restore database from snapshot"
+msgstr "從快照還原資料庫"
+
+msgid "Restore database to a point in time"
+msgstr "將資料庫還原到某個時間點"
+
+msgid "Restore database from backup"
+msgstr "從備份還原資料庫"
+
+msgid "Modify database"
+msgstr "修改資料庫"
+
+msgid "Apply parameter group"
+msgstr "套用參數群組"
+
+msgid "Reboot database"
+msgstr "重新啟動資料庫"
+
+msgid "Automatic reboot"
+msgstr "自動重新啟動"
+
+msgid "Stop database"
+msgstr "停止資料庫"
+
+msgid "Start database"
+msgstr "啟動資料庫"
+
+msgid "Promote read replica"
+msgstr "提升唯讀複本"
+
+msgid "Delete database"
+msgstr "刪除資料庫"
+
+msgid "Take snapshot"
+msgstr "建立快照"
+
+msgid "Delete snapshot"
+msgstr "刪除快照"
+
+msgid "Back up database"
+msgstr "備份資料庫"
+
+msgid "Delete backup"
+msgstr "刪除備份"
+
+msgid "Start machine"
+msgstr "啟動機器"
+
+msgid "Stop machine"
+msgstr "停止機器"
+
+msgid "Reboot machine"
+msgstr "重新啟動機器"
+
+msgid "Modify machine"
+msgstr "修改機器"
+
+msgid "Restore machine from snapshot"
+msgstr "從快照還原機器"
+
+msgid "Delete machine"
+msgstr "刪除機器"
+
+msgid "Take machine snapshot"
+msgstr "建立機器快照"
+
+msgid "Delete machine snapshot"
+msgstr "刪除機器快照"
+
+msgid "Create pgAdmin"
+msgstr "建立 pgAdmin"
+
+msgid "Start pgAdmin"
+msgstr "啟動 pgAdmin"
+
+msgid "Stop pgAdmin"
+msgstr "停止 pgAdmin"
+
+msgid "Reboot pgAdmin"
+msgstr "重新啟動 pgAdmin"
+
+msgid "Modify pgAdmin"
+msgstr "修改 pgAdmin"
+
+msgid "Delete pgAdmin"
+msgstr "刪除 pgAdmin"
+
+msgid "Move pgAdmin data to its own volume"
+msgstr "將 pgAdmin 的資料移到專用磁碟區"
+
+msgid "Create bucket"
+msgstr "建立儲存貯體"
+
+msgid "Delete bucket"
+msgstr "刪除儲存貯體"
+
+msgid "Daily backups and status checks"
+msgstr "每日備份與狀態檢查"
+
+msgid ""
+"Starts the daily backups that are due, deletes expired ones and checks "
+"each resource's status."
+msgstr "啟動到期的每日備份，刪除已過期的備份，並檢查每個資源的狀態。"
+
+msgid "Metrics"
+msgstr "指標"
+
+msgid "Samples the charts on each resource's Monitoring tab."
+msgstr "為每個資源「監控」索引標籤上的圖表取樣。"
+
+msgid "Status checks"
+msgstr ""
+
+msgid "Checks each resource's status."
+msgstr ""
+
+msgid "Team"
+msgstr ""
+
+msgid "Engine"
+msgstr "引擎"
+
+msgid "Topology"
+msgstr "拓撲"
+
+msgid "Endpoint"
+msgstr "端點"
+
+#, python-format
+msgid "An instance named “%(name)s” already exists."
+msgstr "名為「%(name)s」的執行個體已存在。"
+
+msgid "Logs can be read while the database is running."
+msgstr "資料庫執行期間可以讀取記錄。"
+
+msgid ""
+"SQL*Plus as <span class=\"mono\">SYS</span> in <span "
+"class=\"mono\">FREEPDB1</span>. <span class=\"mono\">exit</span> ends the"
+" session."
+msgstr ""
+"以 <span class=\"mono\">SYS</span> 身分在 <span "
+"class=\"mono\">FREEPDB1</span> 中執行 SQL*Plus。<span "
+"class=\"mono\">exit</span> 結束工作階段。"
+
+msgid ""
+"sqlcmd as an administrator login. <span class=\"mono\">exit</span> ends "
+"the session."
+msgstr ""
+
+#, fuzzy, python-format
+msgid ""
+"mariadb as <span class=\"mono\">%(user)s</span>. <span "
+"class=\"mono\">exit</span> ends the session."
+msgstr ""
+"以 <span class=\"mono\">%(user)s</span> 身分執行 mysql。<span "
+"class=\"mono\">exit</span> 結束工作階段。"
+
+#, python-format
+msgid ""
+"psql on <span class=\"mono\">%(db)s</span> as <span "
+"class=\"mono\">%(user)s</span>. <span class=\"mono\">\\q</span> ends the "
+"session."
+msgstr ""
+"以 <span class=\"mono\">%(user)s</span> 身分在 <span "
+"class=\"mono\">%(db)s</span> 上執行 psql。<span class=\"mono\">\\q</span> "
+"結束工作階段。"
+
+msgid "SQL console"
+msgstr "SQL 主控台"
+
+msgid "Database"
+msgstr "資料庫"
+
+#, python-format
+msgid "%(name)s is %(status)s: the SQL console needs it available."
+msgstr "%(name)s 目前狀態為 %(status)s：SQL 主控台要求其處於可用狀態。"
+
+#, python-format
+msgid "%(n)s instance"
+msgid_plural "%(n)s instances"
+msgstr[0] "%(n)s 個執行個體"
+
+#, python-format
+msgid "%(n)s machine"
+msgid_plural "%(n)s machines"
+msgstr[0] "%(n)s 台機器"
+
+#, python-format
+msgid "%(n)s key"
+msgid_plural "%(n)s keys"
+msgstr[0] "%(n)s 個金鑰"
+
+msgid "openrds-api unreachable"
+msgstr "無法連線至 openrds-api"
+
+#, python-format
+msgid "%(n)s available"
+msgstr "%(n)s 個可用"
+
+msgid "Copied"
+msgstr "已複製"
+
+msgid "Just now"
+msgstr "剛剛"
+
+msgid "Yesterday"
+msgstr "昨天"
+
+#, python-format
+msgid "%(n)s min ago"
+msgstr "%(n)s 分鐘前"
+
+#, python-format
+msgid "%(n)s hr ago"
+msgstr "%(n)s 小時前"
+
+msgid "Now"
+msgstr "現在"
+
+msgid "In under a minute"
+msgstr "不到一分鐘後"
+
+#, python-format
+msgid "In %(n)s min"
+msgstr "%(n)s 分鐘後"
+
+#, python-format
+msgid "Tomorrow, %(time)s"
+msgstr "明天 %(time)s"
+
+#, python-format
+msgid "%(time)s your time"
+msgstr "您的時間 %(time)s"
+
+#, python-format
+msgid "%(value)s at %(time)s"
+msgstr "%(time)s：%(value)s"
+
+msgid "Connecting…"
+msgstr "連線中…"
+
+msgid "Connected"
+msgstr "已連線"
+
+msgid "Session ended"
+msgstr "工作階段已結束"
+
+msgid "Couldn't connect"
+msgstr "無法連線"
+
+msgid "Disconnected"
+msgstr "已中斷連線"
+
+msgid "[session ended]"
+msgstr "[工作階段已結束]"
+
+msgid "[disconnected]"
+msgstr "[已中斷連線]"
+
+msgid "Following"
+msgstr "追蹤中"
+
+msgid "Stop following"
+msgstr "停止追蹤"
+
+msgid "Follow"
+msgstr "追蹤"
+
+msgid "Reconnect"
+msgstr "重新連線"
+
+msgid "The log ended."
+msgstr "記錄已結束。"
+
+msgid "The connection ended."
+msgstr "連線已結束。"
+
+#. RDS-1002
+msgid "request body must be a JSON object"
+msgstr "請求內文必須是 JSON 物件"
+
+#. RDS-1003
+msgid "invalid token"
+msgstr "權杖無效"
+
+#. RDS-1004
+msgid "missing bearer token"
+msgstr "缺少 bearer 權杖"
+
+#. RDS-1005
+msgid "only the console's token may check logins"
+msgstr "只有主控台權杖可以檢查登入"
+
+#. RDS-1006
+msgid "no such route"
+msgstr "沒有此路由"
+
+#. RDS-1007
+msgid "method not allowed"
+msgstr "不允許該方法"
+
+#. RDS-1008
+#, python-brace-format
+msgid "unknown action {action!r}"
+msgstr "未知動作 {action!r}"
+
+#. RDS-1009
+msgid "limit and offset must be integers"
+msgstr "limit 和 offset 必須是整數"
+
+#. RDS-1010
+#, python-brace-format
+msgid "period must be one of {periods}"
+msgstr "period 必須是下列其中之一:{periods}"
+
+#. RDS-1011
+#, python-brace-format
+msgid "unknown resource type {type!r}"
+msgstr "未知資源類型 {type!r}"
+
+#. RDS-1012
+msgid "at most 50 tags per resource"
+msgstr "每個資源最多 50 個標籤"
+
+#. RDS-1013
+msgid "at most 50 tags"
+msgstr "最多 50 個標籤"
+
+#. RDS-1014
+#, python-brace-format
+msgid "invalid tag key {key!r}"
+msgstr "標籤鍵 {key!r} 無效"
+
+#. RDS-1015
+#, python-brace-format
+msgid "tag {key!r} value too long"
+msgstr "標籤 {key!r} 的值過長"
+
+#. RDS-1016
+msgid "no modifications requested"
+msgstr "未要求任何變更"
+
+#. RDS-1017
+#, python-brace-format
+msgid "allocated storage must be {min}-{max} GiB"
+msgstr "配置的儲存空間必須為 {min}–{max} GiB"
+
+#. RDS-1018
+msgid "allocated storage can only be increased"
+msgstr "配置的儲存空間只能增加"
+
+#. RDS-1019
+#, python-brace-format
+msgid "allocated storage must be at least {min} GiB"
+msgstr "配置的儲存空間至少為 {min} GiB"
+
+#. RDS-1020
+#, python-brace-format
+msgid "operation {id!r} not found"
+msgstr "找不到作業 {id!r}"
+
+#. RDS-1021
+msgid "the console is a websocket: connect with Upgrade: websocket"
+msgstr "主控台是 websocket:請使用 Upgrade: websocket 連線"
+
+#. RDS-1022
+msgid "cols and rows must be integers"
+msgstr "cols 和 rows 必須是整數"
+
+#. RDS-1023
+#, python-brace-format
+msgid "this token expired on {date}; make a new one on My account"
+msgstr "此權杖已於 {date} 到期;請在「我的帳戶」中建立新權杖"
+
+#. RDS-1024
+msgid "this token's user is disabled"
+msgstr "此權杖的使用者已被停用"
+
+#. RDS-1025
+#, python-brace-format
+msgid "unknown activity kind {kind!r}; known: {known}"
+msgstr "未知活動類型 {kind!r};已知類型:{known}"
+
+#. RDS-1026
+msgid "since and until must be timestamps like 2026-11-30T17:00:00Z"
+msgstr ""
+
+#. RDS-1027
+#, python-brace-format
+msgid "unknown sort column {sort!r}; known: {known}"
+msgstr ""
+
+#. RDS-1030
+#, python-brace-format
+msgid "location {location!r} is not configured"
+msgstr "位置 {location!r} 尚未設定"
+
+#. RDS-1031
+#, python-brace-format
+msgid "location {location!r} only supports port {port}"
+msgstr "位置 {location!r} 僅支援連接埠 {port}"
+
+#. RDS-1032
+#, python-brace-format
+msgid "location {location!r}: unknown provider {kind!r}; known: {known}"
+msgstr "位置 {location!r}:未知供應商 {kind!r};已知供應商:{known}"
+
+#. RDS-1033
+#, python-brace-format
+msgid "config references unset environment variable {name}"
+msgstr "設定參照了未設定的環境變數 {name}"
+
+#. RDS-1034
+#, python-brace-format
+msgid "invalid location name {name!r}"
+msgstr "位置名稱 {name!r} 無效"
+
+#. RDS-1035
+#, python-brace-format
+msgid "location {name!r} needs a 'provider' key"
+msgstr "位置 {name!r} 需要 'provider' 鍵"
+
+#. RDS-1051
+#, python-brace-format
+msgid "Multi-AZ is not supported at location {location!r}"
+msgstr "位置 {location!r} 不支援 Multi-AZ"
+
+#. RDS-1052
+#, python-brace-format
+msgid "Read replicas are not supported at location {location!r}"
+msgstr "位置 {location!r} 不支援唯讀複本"
+
+#. RDS-1053
+#, python-brace-format
+msgid "Point-in-time restore is not supported at location {location!r}"
+msgstr "位置 {location!r} 不支援時間點還原"
+
+#. RDS-1054
+#, python-brace-format
+msgid "Snapshots are not supported at location {location!r}"
+msgstr "位置 {location!r} 不支援快照"
+
+#. RDS-1055
+#, python-brace-format
+msgid "Stopping and starting are not supported at location {location!r}"
+msgstr "位置 {location!r} 不支援停止和啟動"
+
+#. RDS-1056
+#, python-brace-format
+msgid "Public accessibility is not supported at location {location!r}"
+msgstr "位置 {location!r} 不支援公開存取"
+
+#. RDS-1057
+#, python-brace-format
+msgid "Machines are not supported at location {location!r}"
+msgstr "位置 {location!r} 不支援機器"
+
+#. RDS-1058
+#, python-brace-format
+msgid "Consoles are not supported at location {location!r}"
+msgstr "位置 {location!r} 不支援主控台"
+
+#. RDS-1059
+#, python-brace-format
+msgid "Oracle 26ai Free is not supported at location {location!r}"
+msgstr "位置 {location!r} 不支援 Oracle 26ai Free"
+
+#. RDS-1060
+#, python-brace-format
+msgid "Object Storage is not supported at location {location!r}"
+msgstr "位置 {location!r} 不支援物件儲存"
+
+#. RDS-1062
+#, python-brace-format
+msgid "worker {name!r} not found"
+msgstr "找不到工作程序 {name!r}"
+
+#. RDS-1064
+#, python-brace-format
+msgid "Database logs are not supported at location {location!r}"
+msgstr "位置 {location!r} 不支援資料庫日誌"
+
+#. RDS-1070
+#, fuzzy, python-brace-format
+msgid "MariaDB is not supported at location {location!r}"
+msgstr "位置 {location!r} 不支援 Multi-AZ"
+
+#. RDS-1072
+msgid "Not supported on ARM platform"
+msgstr ""
+
+#. RDS-1074
+msgid "Needs OCI container support on the host"
+msgstr ""
+
+#. RDS-1075
+#, python-brace-format
+msgid "SQL Server 2025 Express is not supported at location {location!r}"
+msgstr ""
+
+#. RDS-1076
+#, python-brace-format
+msgid "the host at location {location!r} can't be reached"
+msgstr ""
+
+#. RDS-1063
+#, python-brace-format
+msgid "state must be one of {states}"
+msgstr "state 必須是下列其中之一:{states}"
+
+#. RDS-1069
+msgid ""
+"workstation name must be 1-23 lowercase letters, numbers or hyphens, "
+"starting with a letter or number"
+msgstr "工作站名稱必須為 1–23 個小寫字母、數字或連字號，並以字母或數字開頭"
+
+#. RDS-1066
+#, python-brace-format
+msgid "LAN pool workstation {name!r} not found"
+msgstr "找不到 LAN 集區工作站 {name!r}"
+
+#. RDS-1067
+#, python-brace-format
+msgid "LAN pool workstation {name!r} already exists"
+msgstr "LAN 集區工作站 {name!r} 已存在"
+
+#. RDS-1068
+msgid "only administrators can manage the LAN pool's backup retention"
+msgstr "只有管理員可以管理 LAN 集區的備份保留"
+
+#. RDS-2001
+#, python-brace-format
+msgid "DB instance {id!r} already exists"
+msgstr "DB 執行個體 {id!r} 已存在"
+
+#. RDS-2002
+#, python-brace-format
+msgid "DB instance {id!r} not found"
+msgstr "找不到 DB 執行個體 {id!r}"
+
+#. RDS-2003
+#, python-brace-format
+msgid "DB instance {id!r} is {status!r}; operation requires one of {expect}"
+msgstr "DB 執行個體 {id!r} 處於 {status!r} 狀態;此作業要求處於下列狀態之一:{expect}"
+
+#. RDS-2004
+msgid ""
+"DB instance identifier must be 1-63 chars of lowercase letters, digits or"
+" hyphens, start with a letter, and not end with a hyphen or contain two "
+"consecutive hyphens"
+msgstr "DB 執行個體識別碼必須為 1–63 個小寫字母、數字或連字號,以字母開頭,不得以連字號結尾,也不得包含連續兩個連字號"
+
+#. RDS-2005
+msgid ""
+"target DB instance identifier must be 1-63 chars of lowercase letters, "
+"digits or hyphens, start with a letter, and not end with a hyphen or "
+"contain two consecutive hyphens"
+msgstr "目標 DB 執行個體識別碼必須為 1–63 個小寫字母、數字或連字號,以字母開頭,不得以連字號結尾,也不得包含連續兩個連字號"
+
+#. RDS-2006
+msgid ""
+"DB snapshot identifier must be 1-63 chars of lowercase letters, digits or"
+" hyphens, start with a letter, and not end with a hyphen or contain two "
+"consecutive hyphens"
+msgstr "DB 快照識別碼必須為 1–63 個小寫字母、數字或連字號,以字母開頭,不得以連字號結尾,也不得包含連續兩個連字號"
+
+#. RDS-2007
+msgid ""
+"snapshot identifier must be 1-63 chars of lowercase letters, digits or "
+"hyphens, start with a letter, and not end with a hyphen or contain two "
+"consecutive hyphens"
+msgstr "快照識別碼必須為 1–63 個小寫字母、數字或連字號,以字母開頭,不得以連字號結尾,也不得包含連續兩個連字號"
+
+#. RDS-2008
+msgid ""
+"parameter group name must be 1-63 chars of lowercase letters, digits or "
+"hyphens, start with a letter, and not end with a hyphen or contain two "
+"consecutive hyphens"
+msgstr "參數群組名稱必須為 1–63 個小寫字母、數字或連字號,以字母開頭,不得以連字號結尾,也不得包含連續兩個連字號"
+
+#. RDS-2010
+msgid "master user password must be 8-128 characters"
+msgstr "主要使用者密碼必須為 8–128 個字元"
+
+#. RDS-2011
+msgid ""
+"master user password must be printable ASCII and may not contain '/', "
+"'\"', '@' or space"
+msgstr "主要使用者密碼必須是可列印的 ASCII 字元,且不得包含 '/'、'\"'、'@' 或空格"
+
+#. RDS-2012
+#, python-brace-format
+msgid "engine must be one of {engines}"
+msgstr "engine 必須是下列其中之一:{engines}"
+
+#. RDS-2013
+#, python-brace-format
+msgid "Oracle 26ai Free is version {version}"
+msgstr "Oracle 26ai Free 的版本是 {version}"
+
+#. RDS-2014
+#, python-brace-format
+msgid "invalid or reserved master username {name!r}"
+msgstr "主要使用者名稱無效或為保留名稱 {name!r}"
+
+#. RDS-2017
+#, python-brace-format
+msgid "invalid or reserved database name {name!r}"
+msgstr "資料庫名稱無效或為保留名稱 {name!r}"
+
+#. RDS-2018
+msgid "port must be 1150-65535"
+msgstr "port 必須為 1150–65535"
+
+#. RDS-2019
+msgid "specify exactly one of restore_time or use_latest_restorable_time"
+msgstr "請恰好指定 restore_time 或 use_latest_restorable_time 其中之一"
+
+#. RDS-2020
+#, python-brace-format
+msgid "Unsupported engine version {version!r}; supported majors: {majors}"
+msgstr "不支援的引擎版本 {version!r};支援的主要版本:{majors}"
+
+#. RDS-2021
+#, python-brace-format
+msgid "Unknown DB instance class {name!r}; valid: {valid}"
+msgstr "未知的 DB 執行個體類別 {name!r};有效值:{valid}"
+
+#. RDS-2030
+#, python-brace-format
+msgid "DB snapshot {id!r} already exists"
+msgstr "DB 快照 {id!r} 已存在"
+
+#. RDS-2031
+#, python-brace-format
+msgid "DB snapshot {id!r} not found"
+msgstr "找不到 DB 快照 {id!r}"
+
+#. RDS-2032
+#, python-brace-format
+msgid "DB snapshot {id!r} is {status!r}; operation requires one of {expect}"
+msgstr "DB 快照 {id!r} 處於 {status!r} 狀態;此作業要求處於下列狀態之一:{expect}"
+
+#. RDS-2033
+#. RDS-3013
+#, python-brace-format
+msgid "snapshot {id!r} is {status!r}"
+msgstr "快照 {id!r} 處於 {status!r} 狀態"
+
+#. RDS-2034
+msgid "snapshot identifiers starting with 'rds' are reserved"
+msgstr "以 'rds' 開頭的快照識別碼為保留識別碼"
+
+#. RDS-2035
+msgid "automated snapshots are managed by the retention period"
+msgstr "自動快照由保留期間管理"
+
+#. RDS-2036
+#, python-brace-format
+msgid "DB instance is {status!r}; must be available"
+msgstr "DB 執行個體處於 {status!r} 狀態;必須處於可用狀態"
+
+#. RDS-2040
+#, python-brace-format
+msgid "DB parameter group {name!r} already exists"
+msgstr "DB 參數群組 {name!r} 已存在"
+
+#. RDS-2041
+#, python-brace-format
+msgid "DB parameter group {name!r} not found"
+msgstr "找不到 DB 參數群組 {name!r}"
+
+#. RDS-2042
+#, python-brace-format
+msgid "parameter group {name!r} is family {family}, engine version needs {needs}"
+msgstr "參數群組 {name!r} 屬於 {family} 系列,而此引擎版本需要 {needs}"
+
+#. RDS-2043
+msgid "parameter group names starting with 'default' are reserved"
+msgstr "以 'default' 開頭的參數群組名稱為保留名稱"
+
+#. RDS-2044
+msgid "default parameter groups cannot be modified"
+msgstr "預設參數群組無法修改"
+
+#. RDS-2045
+#, python-brace-format
+msgid "{name} is a static parameter; use apply_method=pending-reboot"
+msgstr "{name} 是靜態參數;請使用 apply_method=pending-reboot"
+
+#. RDS-2046
+#, python-brace-format
+msgid "unknown parameters: {names}"
+msgstr "未知參數:{names}"
+
+#. RDS-2047
+#, python-brace-format
+msgid "parameter group {name!r} is in use by: {users}"
+msgstr "參數群組 {name!r} 正被下列對象使用:{users}"
+
+#. RDS-2048
+#, python-brace-format
+msgid "family must be one of {families}"
+msgstr "family 必須是下列其中之一:{families}"
+
+#. RDS-2049
+msgid "apply_method must be 'immediate' or 'pending-reboot'"
+msgstr "apply_method 必須是 'immediate' 或 'pending-reboot'"
+
+#. RDS-2050
+msgid "specify reset_all_parameters or parameter_names (not both)"
+msgstr "請指定 reset_all_parameters 或 parameter_names(不能同時指定)"
+
+#. RDS-2051
+#, python-brace-format
+msgid "Parameter {name!r} is not modifiable"
+msgstr "參數 {name!r} 無法修改"
+
+#. RDS-2052
+#, python-brace-format
+msgid "{name}: expected on/off, got {value!r}"
+msgstr "{name}:應為 on/off,實際為 {value!r}"
+
+#. RDS-2053
+#, python-brace-format
+msgid "{name}: expected one of {allowed}, got {value!r}"
+msgstr "{name}:應為 {allowed} 其中之一,實際為 {value!r}"
+
+#. RDS-2054
+#, python-brace-format
+msgid "{name}: expected {type}, got {value!r}"
+msgstr "{name}:應為 {type},實際為 {value!r}"
+
+#. RDS-2055
+#, python-brace-format
+msgid "{name}: {value} outside allowed range {allowed}"
+msgstr "{name}:{value} 超出允許範圍 {allowed}"
+
+#. RDS-2056
+#, python-brace-format
+msgid "{name}: invalid characters in value"
+msgstr "{name}:值中包含無效字元"
+
+#. RDS-2060
+#, python-brace-format
+msgid ""
+"location {location!r} has no automated backups; set "
+"backup_retention_period=0"
+msgstr "位置 {location!r} 沒有自動備份;請設定 backup_retention_period=0"
+
+#. RDS-2061
+msgid "cannot change master password or backups on a read replica"
+msgstr "無法在唯讀複本上變更主密碼或備份"
+
+#. RDS-2062
+msgid "this location has no automated backups"
+msgstr "此位置沒有自動備份"
+
+#. RDS-2063
+#, python-brace-format
+msgid "{engine} runs on {classes}"
+msgstr "{engine} 執行於:{classes}"
+
+#. RDS-2064
+#, python-brace-format
+msgid "{engine} databases have no parameter groups"
+msgstr "{engine} 資料庫沒有參數群組"
+
+#. RDS-2065
+msgid "DB instance has deletion protection enabled"
+msgstr "DB 執行個體已啟用刪除保護"
+
+#. RDS-2066
+#, python-brace-format
+msgid "DB instance has read replicas: {replicas}; promote or delete them first"
+msgstr "DB 執行個體有唯讀複本:{replicas};請先提升或刪除它們"
+
+#. RDS-2067
+msgid "final_db_snapshot_identifier is required unless skip_final_snapshot"
+msgstr "除非指定 skip_final_snapshot,否則必須提供 final_db_snapshot_identifier"
+
+#. RDS-2068
+msgid "read replicas cannot be stopped"
+msgstr "唯讀複本無法停止"
+
+#. RDS-2069
+msgid "instances with read replicas cannot be stopped"
+msgstr "有唯讀複本的執行個體無法停止"
+
+#. RDS-2070
+#, python-brace-format
+msgid "Read replicas are not available for {engine}"
+msgstr "{engine} 不支援唯讀複本"
+
+#. RDS-2071
+msgid "cascading replicas are not supported; replicate from the primary"
+msgstr "不支援串接複本;請從主要執行個體複寫"
+
+#. RDS-2072
+#, python-brace-format
+msgid "source DB instance is {status!r}"
+msgstr "來源 DB 執行個體處於 {status!r} 狀態"
+
+#. RDS-2073
+#, python-brace-format
+msgid "{id!r} is not a read replica"
+msgstr "{id!r} 不是唯讀複本"
+
+#. RDS-2074
+#, python-brace-format
+msgid "Point-in-time restore is not available for {engine}"
+msgstr "{engine} 不支援時間點還原"
+
+#. RDS-2075
+msgid "source has automated backups disabled"
+msgstr "來源已關閉自動備份"
+
+#. RDS-2076
+#, python-brace-format
+msgid "DB instance {id!r} is {status!r}; a SQL console needs it available"
+msgstr "DB 執行個體 {id!r} 處於 {status!r} 狀態;SQL 主控台要求其處於可用狀態"
+
+#. RDS-2077
+#, python-brace-format
+msgid ""
+"Multi-AZ is not available at location {location!r}; use a read replica on"
+" another cluster member for redundancy"
+msgstr "位置 {location!r} 不提供 Multi-AZ;請使用另一個叢集成員上的唯讀複本以達成備援"
+
+#. RDS-2078
+#, python-brace-format
+msgid "location {location!r} has no public_address configured for public access"
+msgstr "位置 {location!r} 未設定用於公開存取的 public_address"
+
+#. RDS-2080
+#, python-brace-format
+msgid "accept Oracle's Free Use Terms to create an Oracle database ({url})"
+msgstr "請接受 Oracle 免費使用條款以建立 Oracle 資料庫({url})"
+
+#. RDS-2081
+#, python-brace-format
+msgid "Oracle 26ai Free needs at least {min} GiB"
+msgstr "Oracle 26ai Free 至少需要 {min} GiB"
+
+#. RDS-2082
+#, python-brace-format
+msgid "Oracle's master user is {user}"
+msgstr "Oracle 的主要使用者是 {user}"
+
+#. RDS-2083
+#, python-brace-format
+msgid "Oracle 26ai Free's database is {name}"
+msgstr "Oracle 26ai Free 的資料庫是 {name}"
+
+#. RDS-2084
+#, fuzzy, python-brace-format
+msgid "{engine} listens on port {port}"
+msgstr "Oracle 接聽程式位於連接埠 {port}"
+
+#. RDS-2085
+#, python-brace-format
+msgid "Multi-AZ is not available for {engine}"
+msgstr "{engine} 不支援 Multi-AZ"
+
+#. RDS-2087
+msgid "for Oracle, use upper- and lowercase letters and at least one digit"
+msgstr "對於 Oracle,請使用大小寫混合並至少包含一個數字"
+
+#. RDS-2088
+#, python-brace-format
+msgid "logical replication is not available for {engine}"
+msgstr "{engine} 不支援邏輯複寫"
+
+#. RDS-2089
+msgid "a read replica has no logical replication setting of its own"
+msgstr "唯讀複本沒有自己的邏輯複寫設定"
+
+#. RDS-2090
+#, python-brace-format
+msgid ""
+"instance {id!r} is {status!r}; logical replication can be changed only "
+"while it's available"
+msgstr "執行個體 {id!r} 處於 {status!r} 狀態;只有在可用狀態下才能變更邏輯複寫"
+
+#. RDS-2092
+msgid "automatic reboot is for PostgreSQL databases only"
+msgstr "自動重新啟動僅適用於 PostgreSQL 資料庫"
+
+#. RDS-2093
+msgid "logs are for PostgreSQL databases only"
+msgstr "日誌僅適用於 PostgreSQL 資料庫"
+
+#. RDS-2094
+#, python-brace-format
+msgid "DB instance {id!r} is stopped; start it to read its logs"
+msgstr "DB 執行個體 {id!r} 已停止;請啟動它以讀取其日誌"
+
+#. RDS-2103
+#, python-brace-format
+msgid ""
+"accept Microsoft's license terms for SQL Server 2025 Express to create a "
+"SQL Server database ({url})"
+msgstr ""
+
+#. RDS-2105
+#, python-brace-format
+msgid "SQL Server 2025 Express needs at least {min} GiB"
+msgstr ""
+
+#. RDS-2106
+#, python-brace-format
+msgid "SQL Server's master user is {user}"
+msgstr ""
+
+#. RDS-2107
+msgid ""
+"for SQL Server, use at least 8 characters and three of: uppercase, "
+"lowercase, digits, symbols"
+msgstr ""
+
+#. RDS-2108
+#, python-brace-format
+msgid "{name!r} is a SQL Server system database"
+msgstr ""
+
+#. RDS-2102
+#, python-brace-format
+msgid "{engine} is version {versions}"
+msgstr "{engine} 的版本為 {versions}"
+
+#. RDS-2095
+#, python-brace-format
+msgid "DB instance {id!r} is {status!r}; its logs can't be read right now"
+msgstr "DB 執行個體 {id!r} 處於 {status!r} 狀態;目前無法讀取其日誌"
+
+#. RDS-2096
+#, python-brace-format
+msgid "DB instance {id!r} has no log file {name!r}"
+msgstr "DB 執行個體 {id!r} 沒有日誌檔 {name!r}"
+
+#. RDS-2097
+msgid ""
+"before and max_bytes must be whole numbers: before 0 or more, max_bytes 1"
+" or more"
+msgstr "before 和 max_bytes 必須是整數:before 為 0 或更大,max_bytes 為 1 或更大"
+
+#. RDS-2098
+msgid "lines must be a whole number, 0 or more"
+msgstr "lines 必須是整數,且為 0 或更大"
+
+#. RDS-2091
+#, python-brace-format
+msgid ""
+"instance {id!r} still has logical replication slots ({slots}); drop them "
+"before turning logical replication off"
+msgstr "執行個體 {id!r} 仍有邏輯複寫槽({slots});關閉邏輯複寫前請先刪除它們"
+
+#. RDS-3001
+#, python-brace-format
+msgid "machine {id!r} already exists"
+msgstr "機器 {id!r} 已存在"
+
+#. RDS-3002
+#, python-brace-format
+msgid "machine {id!r} not found"
+msgstr "找不到機器 {id!r}"
+
+#. RDS-3003
+#, python-brace-format
+msgid "machine {id!r} is {status!r}; operation requires one of {expect}"
+msgstr "機器 {id!r} 處於 {status!r} 狀態;此作業要求處於下列狀態之一:{expect}"
+
+#. RDS-3004
+msgid ""
+"machine identifier must be 1-63 chars of lowercase letters, digits or "
+"hyphens, start with a letter, and not end with a hyphen or contain two "
+"consecutive hyphens"
+msgstr "機器識別碼必須為 1–63 個小寫字母、數字或連字號,以字母開頭,不得以連字號結尾,也不得包含連續兩個連字號"
+
+#. RDS-3005
+msgid ""
+"machine snapshot identifier must be 1-63 chars of lowercase letters, "
+"digits or hyphens, start with a letter, and not end with a hyphen or "
+"contain two consecutive hyphens"
+msgstr "機器快照識別碼必須為 1–63 個小寫字母、數字或連字號,以字母開頭,不得以連字號結尾,也不得包含連續兩個連字號"
+
+#. RDS-3010
+#, python-brace-format
+msgid "machine snapshot {id!r} already exists"
+msgstr "機器快照 {id!r} 已存在"
+
+#. RDS-3011
+#, python-brace-format
+msgid "machine snapshot {id!r} not found"
+msgstr "找不到機器快照 {id!r}"
+
+#. RDS-3012
+#, python-brace-format
+msgid "machine snapshot {id!r} is {status!r}; operation requires one of {expect}"
+msgstr "機器快照 {id!r} 處於 {status!r} 狀態;此作業要求處於下列狀態之一:{expect}"
+
+#. RDS-3020
+#, python-brace-format
+msgid "Unsupported OS image {alias!r}; only {os} is supported"
+msgstr "不支援的作業系統映像 {alias!r};僅支援 {os}"
+
+#. RDS-3021
+#, python-brace-format
+msgid "Unknown container class {name!r}; valid: {valid}"
+msgstr "未知的容器類別 {name!r};有效值:{valid}"
+
+#. RDS-3022
+#, python-brace-format
+msgid "Unknown image {name!r}; valid: {valid}"
+msgstr "未知的映像 {name!r};有效值:{valid}"
+
+#. RDS-3023
+#, python-brace-format
+msgid "unknown image {name!r}; valid: {valid}"
+msgstr "未知的映像 {name!r};有效值:{valid}"
+
+#. RDS-3024
+#, python-brace-format
+msgid "unknown container class {name!r}; valid: {valid}"
+msgstr "未知的容器類別 {name!r};有效值:{valid}"
+
+#. RDS-3030
+msgid "machine has deletion protection enabled"
+msgstr "機器已啟用刪除保護"
+
+#. RDS-3031
+#, python-brace-format
+msgid "machine is {status!r}; must be available or stopped"
+msgstr "機器處於 {status!r} 狀態;必須處於可用或已停止狀態"
+
+#. RDS-3032
+#, python-brace-format
+msgid "machine {id!r} is {status!r}; a console needs it available"
+msgstr "機器 {id!r} 處於 {status!r} 狀態;主控台要求其處於可用狀態"
+
+#. RDS-4001
+#, python-brace-format
+msgid "a bucket named {name!r} already exists"
+msgstr "已存在名為 {name!r} 的儲存貯體"
+
+#. RDS-4002
+#, python-brace-format
+msgid "bucket {name!r} not found"
+msgstr "找不到儲存貯體 {name!r}"
+
+#. RDS-4003
+msgid ""
+"bucket name must be 3-63 characters of lowercase letters, numbers, dots "
+"or hyphens, and start and end with a letter or number"
+msgstr "儲存貯體名稱必須為 3–63 個小寫字母、數字、句點或連字號,且以字母或數字開頭和結尾"
+
+#. RDS-4004
+#, python-brace-format
+msgid "bucket names starting with {prefix!r} are reserved"
+msgstr "以 {prefix!r} 開頭的儲存貯體名稱為保留名稱"
+
+#. RDS-4005
+#, python-brace-format
+msgid "bucket {name!r} is {status}"
+msgstr "儲存貯體 {name!r} 處於 {status} 狀態"
+
+#. RDS-4006
+#, python-brace-format
+msgid "bucket {name!r} is openrds's own and can't be deleted"
+msgstr "儲存貯體 {name!r} 屬於 openrds 本身,無法刪除"
+
+#. RDS-4007
+#, python-brace-format
+msgid "bucket {name!r} still holds {count} object; delete them first"
+msgstr "儲存貯體 {name!r} 仍有 {count} 個物件;請先刪除它"
+
+#. RDS-4008
+#, python-brace-format
+msgid "bucket {name!r} still holds {count} objects; delete them first"
+msgstr "儲存貯體 {name!r} 仍有 {count} 個物件;請先刪除它們"
+
+#. RDS-4009
+#, python-brace-format
+msgid "bucket {name!r} is openrds's own; it takes no access keys"
+msgstr "儲存貯體 {name!r} 屬於 openrds 本身;不接受存取金鑰"
+
+#. RDS-4011
+#, python-brace-format
+msgid "bucket {name!r} is openrds's own and is read-only"
+msgstr "儲存貯體 {name!r} 屬於 openrds 本身,且為唯讀"
+
+#. RDS-4010
+msgid "Object Storage isn't set up: name its location in object_storage.location"
+msgstr "尚未設定物件儲存:請在 object_storage.location 中指定其位置"
+
+#. RDS-4012
+msgid ""
+"this location's S3 server is off, so buckets have no S3 address: set "
+"core.storage_buckets_address (sudo openrds-setup does)"
+msgstr ""
+
+#. RDS-4020
+#, python-brace-format
+msgid "bucket {bucket!r} already has a key named {name!r}"
+msgstr "儲存貯體 {bucket!r} 已有名為 {name!r} 的金鑰"
+
+#. RDS-4021
+#, python-brace-format
+msgid "bucket {bucket!r} has no key named {name!r}"
+msgstr "儲存貯體 {bucket!r} 沒有名為 {name!r} 的金鑰"
+
+#. RDS-4022
+msgid ""
+"key name must be 1-63 characters of lowercase letters, numbers or "
+"hyphens, starting with a letter or number"
+msgstr "金鑰名稱必須為 1–63 個小寫字母、數字或連字號,且以字母或數字開頭"
+
+#. RDS-4023
+msgid "'admin' is reserved"
+msgstr "'admin' 為保留名稱"
+
+#. RDS-4024
+#, python-brace-format
+msgid "role must be one of {roles}"
+msgstr "role 必須是下列其中之一:{roles}"
+
+#. RDS-4030
+msgid "object key must be 1-1024 characters and not start with '/'"
+msgstr "物件索引鍵必須為 1–1024 個字元,且不得以 '/' 開頭"
+
+#. RDS-4031
+#, python-brace-format
+msgid "{what}: not found"
+msgstr "{what}:找不到"
+
+#. RDS-5001
+#, python-brace-format
+msgid "SSH key {name!r} already exists"
+msgstr "SSH 金鑰 {name!r} 已存在"
+
+#. RDS-5002
+#, python-brace-format
+msgid "SSH key {name!r} not found"
+msgstr "找不到 SSH 金鑰 {name!r}"
+
+#. RDS-5003
+msgid ""
+"SSH key name must be 1-63 characters: letters, numbers, dots, hyphens or "
+"underscores"
+msgstr "SSH 金鑰名稱必須為 1–63 個字元:字母、數字、句點、連字號或底線"
+
+#. RDS-5004
+msgid "public_key is required"
+msgstr "需要 public_key"
+
+#. RDS-5005
+msgid "that looks like a private key; send the public key (the .pub file)"
+msgstr "看起來是私密金鑰;請傳送公開金鑰(.pub 檔案)"
+
+#. RDS-5006
+msgid ""
+"not a valid OpenSSH public key; expected a line like 'ssh-ed25519 AAAA..."
+" comment'"
+msgstr "不是有效的 OpenSSH 公開金鑰;應為類似 'ssh-ed25519 AAAA... 註解' 的一行"
+
+#. RDS-5007
+#, python-brace-format
+msgid "RSA keys must be at least {bits} bits"
+msgstr "RSA 金鑰至少需要 {bits} 位元"
+
+#. RDS-5008
+msgid ""
+"the key data is corrupt or truncated; copy the whole line from the .pub "
+"file"
+msgstr "金鑰資料已損毀或被截斷;請從 .pub 檔案複製整行"
+
+#. RDS-5009
+msgid ""
+"SSH public key must be one OpenSSH line: '<type> <base64> [comment]' "
+"(ed25519, rsa, ecdsa or a security-key type)"
+msgstr "SSH 公開金鑰必須是一行 OpenSSH 格式:'<類型> <base64> [註解]'(ed25519、rsa、ecdsa 或安全金鑰類型)"
+
+#. RDS-5010
+msgid "give public_key, or generate: true (not both)"
+msgstr "請提供 public_key 或 generate: true(不能同時提供)"
+
+#. RDS-5020
+#, python-brace-format
+msgid "user {name!r} already exists"
+msgstr "使用者 {name!r} 已存在"
+
+#. RDS-5021
+#, python-brace-format
+msgid "user {name!r} not found"
+msgstr "找不到使用者 {name!r}"
+
+#. RDS-5022
+msgid ""
+"not a valid user name: lowercase letters, digits, '_' and '-', starting "
+"with a letter or '_', up to 20"
+msgstr ""
+
+#. RDS-5023
+msgid "password must be 8-128 characters"
+msgstr "密碼必須為 8–128 個字元"
+
+#. RDS-5024
+msgid "wrong user name or password"
+msgstr "使用者名稱或密碼錯誤"
+
+#. RDS-5025
+#, python-brace-format
+msgid "email {email!r} already belongs to another user"
+msgstr "電子郵件 {email!r} 已屬於另一位使用者"
+
+#. RDS-5026
+msgid "give a password, an email for Google sign-in, or both"
+msgstr "請提供密碼、用於 Google 登入的電子郵件,或兩者都提供"
+
+#. RDS-5027
+#, python-brace-format
+msgid ""
+"{name!r} is the last administrator: make another user an administrator "
+"first"
+msgstr "{name!r} 是最後一位管理員:請先將另一位使用者設為管理員"
+
+#. RDS-5028
+msgid "only administrators can manage users and teams"
+msgstr ""
+
+#. RDS-5029
+msgid "the current password is wrong"
+msgstr "目前的密碼錯誤"
+
+#. RDS-5030
+msgid "email must look like name@example.com"
+msgstr "電子郵件必須類似 name@example.com"
+
+#. RDS-5031
+msgid "nothing to change: give a password, role, email or enabled"
+msgstr "沒有可變更的內容:請提供密碼、角色、電子郵件或 enabled"
+
+#. RDS-5040
+msgid "unknown user"
+msgstr "未知使用者"
+
+#. RDS-5041
+msgid "account disabled"
+msgstr "帳戶已停用"
+
+#. RDS-5042
+msgid "account locked after too many failed attempts"
+msgstr "帳戶因失敗嘗試次數過多而被鎖定"
+
+#. RDS-5043
+msgid "no password set: this user signs in with Google"
+msgstr "未設定密碼:此使用者透過 Google 登入"
+
+#. RDS-5044
+msgid "wrong password"
+msgstr "密碼錯誤"
+
+#. RDS-5045
+msgid "too many failed attempts; try again later or ask an administrator"
+msgstr "失敗嘗試次數過多;請稍後再試或聯絡管理員"
+
+#. RDS-5046
+msgid "Google's token couldn't be verified"
+msgstr "無法驗證 Google 權杖"
+
+#. RDS-5047
+msgid ""
+"this Google account can't log in here; ask an administrator to add its "
+"email"
+msgstr "此 Google 帳戶無法在此登入;請讓管理員新增其電子郵件"
+
+#. RDS-5048
+msgid "the Google account's email isn't verified"
+msgstr "Google 帳戶的電子郵件未經驗證"
+
+#. RDS-5049
+msgid "no user has this Google account's email"
+msgstr "沒有使用者使用此 Google 帳戶的電子郵件"
+
+#. RDS-5050
+msgid "Google sign-in isn't set up: set auth.google_client_id"
+msgstr "尚未設定 Google 登入:請設定 auth.google_client_id"
+
+#. RDS-5051
+msgid ""
+"GitHub sign-in isn't set up: set auth.github_client_id and "
+"auth.github_client_secret"
+msgstr "尚未設定 GitHub 登入:請設定 auth.github_client_id 和 auth.github_client_secret"
+
+#. RDS-5052
+msgid "GitHub didn't confirm the token"
+msgstr "GitHub 未確認該權杖"
+
+#. RDS-5053
+msgid ""
+"this GitHub account can't log in here; ask an administrator to add its "
+"email"
+msgstr "此 GitHub 帳戶無法在此登入;請讓管理員新增其電子郵件"
+
+#. RDS-5054
+msgid "no user has any of this GitHub account's verified emails"
+msgstr "沒有使用者使用此 GitHub 帳戶的任何已驗證電子郵件"
+
+#. RDS-5055
+msgid "the GitHub account has no verified email"
+msgstr "GitHub 帳戶沒有已驗證的電子郵件"
+
+#. RDS-5056
+msgid "password logins are for administrators"
+msgstr "密碼登入僅限管理員"
+
+#. RDS-5057
+msgid ""
+"only administrators have passwords; ordinary users log in with Google or "
+"GitHub"
+msgstr "只有管理員有密碼;一般使用者透過 Google 或 GitHub 登入"
+
+#. RDS-5058
+msgid ""
+"a personal token belongs to a user: make it on My account, or with "
+"another personal token"
+msgstr "個人權杖屬於某位使用者:請在「我的帳戶」中建立,或使用另一個個人權杖建立"
+
+#. RDS-5059
+#, python-brace-format
+msgid "you already have a token named {name!r}"
+msgstr "您已有名為 {name!r} 的權杖"
+
+#. RDS-5060
+#, python-brace-format
+msgid "no token {id!r}"
+msgstr "沒有權杖 {id!r}"
+
+#. RDS-5061
+msgid "this sign-in step has expired; sign in again"
+msgstr ""
+
+#. RDS-5062
+#, fuzzy
+msgid "that code isn't right; try again"
+msgstr "等待重試"
+
+#. RDS-5063
+msgid "this link has expired or was already used; ask for a new one"
+msgstr ""
+
+#. RDS-5064
+msgid "set up an authenticator app or text messages first"
+msgstr ""
+
+#. RDS-5065
+msgid ""
+"administrators use an authenticator app; text-message codes aren't "
+"available to them"
+msgstr ""
+
+#. RDS-5066
+#, python-brace-format
+msgid ""
+"{phone!r} isn't a mobile number we can text: start it with + and the "
+"country code"
+msgstr ""
+
+#. RDS-5067
+#, python-brace-format
+msgid "wait {seconds} seconds before asking for another code"
+msgstr ""
+
+#. RDS-5068
+#, fuzzy
+msgid "too many text messages this hour; try again later or use another way"
+msgstr "失敗嘗試次數過多;請稍後再試或聯絡管理員"
+
+#. RDS-5069
+msgid ""
+"two-step sign-in needs secret_key set in the configuration, so its "
+"secrets survive a restart"
+msgstr ""
+
+#. RDS-5070
+msgid "that password has appeared in a data breach; choose another one"
+msgstr ""
+
+#. RDS-5071
+#, fuzzy
+msgid "this Google account is linked to another user"
+msgstr "Google 帳戶的電子郵件未經驗證"
+
+#. RDS-5072
+msgid "this needs a signed-in user or a sign-in step in progress"
+msgstr ""
+
+#. RDS-5073
+#, python-brace-format
+msgid "{name} has no {method} to remove"
+msgstr ""
+
+#. RDS-5074
+msgid "two-step sign-in is required: set up another way before removing this one"
+msgstr ""
+
+#. RDS-5075
+msgid "no mobile number is set up for text-message codes"
+msgstr ""
+
+#. RDS-5076
+#, python-brace-format
+msgid "the email couldn't be sent: {detail}"
+msgstr ""
+
+#. RDS-5077
+#, python-brace-format
+msgid "the text message couldn't be sent: {detail}"
+msgstr ""
+
+#. RDS-5078
+msgid "no setup is in progress; start again"
+msgstr ""
+
+#. RDS-5079
+msgid "wrong authenticator code"
+msgstr ""
+
+#. RDS-5080
+msgid "wrong text-message code"
+msgstr ""
+
+#. RDS-5081
+msgid "wrong recovery code"
+msgstr ""
+
+#. RDS-5082
+msgid "too many wrong codes for this sign-in"
+msgstr ""
+
+#. RDS-5084
+msgid "waiting for you to approve this sign-in in the browser"
+msgstr ""
+
+#. RDS-5085
+msgid "this sign-in was cancelled in the browser"
+msgstr ""
+
+#. RDS-5086
+#, python-brace-format
+msgid "no CLI sign-in is waiting for the code {code}; it may have expired"
+msgstr ""
+
+#. RDS-5301
+#, python-brace-format
+msgid "no team named {name}"
+msgstr ""
+
+#. RDS-5302
+#, python-brace-format
+msgid "the name {name} is already a team's or a user's"
+msgstr ""
+
+#. RDS-5303
+#, python-brace-format
+msgid "the team {name} still owns resources; delete or keep them first"
+msgstr ""
+
+#. RDS-5304
+#, python-brace-format
+msgid "{name} is a personal team: its only member is its user"
+msgstr ""
+
+#. RDS-5305
+msgid "the team default cannot be deleted"
+msgstr ""
+
+#. RDS-5306
+#, python-brace-format
+msgid "{user} is not a member of {name}"
+msgstr ""
+
+#. RDS-5307
+#, python-brace-format
+msgid "{user} can't be deleted while their team owns resources"
+msgstr ""
+
+#. RDS-5309
+msgid ""
+"not a valid team name: lowercase letters, digits, '_' and '-', starting "
+"with a letter or '_', up to 32"
+msgstr ""
+
+#. RDS-5310
+msgid "say which team it goes in: team"
+msgstr ""
+
+#. RDS-5311
+#, python-brace-format
+msgid "the user {old} was renamed {new}: user names now follow Linux's rules"
+msgstr ""
+
+#. RDS-5312
+#, python-brace-format
+msgid "the name {name} belonged to a deleted user and can't be used again"
+msgstr ""
+
+#. RDS-6001
+#, python-brace-format
+msgid "a backup of {source!r} was started this second; try again"
+msgstr "{source!r} 的備份已在這一秒啟動;請重試"
+
+#. RDS-6002
+#, python-brace-format
+msgid "backup {id!r} not found"
+msgstr "找不到備份 {id!r}"
+
+#. RDS-6003
+msgid "backups need Object Storage, and openrds's own bucket isn't there yet"
+msgstr "備份需要物件儲存,而 openrds 自己的儲存貯體尚不存在"
+
+#. RDS-6005
+msgid "backups to Object Storage are for PostgreSQL databases"
+msgstr "備份到物件儲存僅適用於 PostgreSQL 資料庫"
+
+#. RDS-6006
+#, python-brace-format
+msgid "DB instance {id!r} is {status!r}"
+msgstr "DB 執行個體 {id!r} 處於 {status!r} 狀態"
+
+#. RDS-6007
+#, python-brace-format
+msgid "backup {id!r} is of a machine, not a database"
+msgstr "備份 {id!r} 是機器的備份,不是資料庫的備份"
+
+#. RDS-6008
+#, python-brace-format
+msgid "backup {id!r} is {status}"
+msgstr "備份 {id!r} 處於 {status} 狀態"
+
+#. RDS-6009
+msgid "daily_backup_hour_utc is required to turn daily backups on"
+msgstr "啟用每日備份需要 daily_backup_hour_utc"
+
+#. RDS-6010
+msgid "daily backups to Object Storage are for PostgreSQL databases"
+msgstr "每日備份到物件儲存僅適用於 PostgreSQL 資料庫"
+
+#. RDS-6012
+#, python-brace-format
+msgid "source_type must be one of {types}"
+msgstr "source_type 必須是下列其中之一:{types}"
+
+#. RDS-6106
+msgid ""
+"master username must be 1-63 letters, digits or underscores, starting "
+"with a letter"
+msgstr "主要使用者名稱必須為 1–63 個字母、數字或底線,且以字母開頭"
+
+#. RDS-6111
+msgid ""
+"topic name must be 1-249 letters, digits, dots, underscores or hyphens, "
+"and not . or .."
+msgstr "主題名稱必須為 1–249 個字母、數字、句點、底線或連字號,且不能是 . 或 .."
+
+#. RDS-6112
+#, python-brace-format
+msgid "topic names starting with {prefix!r} are reserved"
+msgstr "以 {prefix!r} 開頭的主題名稱為保留名稱"
+
+#. RDS-6115
+#, python-brace-format
+msgid "partitions must be between 1 and {max}"
+msgstr "partitions 必須介於 1 和 {max} 之間"
+
+#. RDS-7001
+#, python-brace-format
+msgid "Modification requested: {fields}"
+msgstr "已要求修改:{fields}"
+
+#. RDS-7002
+#, python-brace-format
+msgid "Restore from snapshot {id} requested"
+msgstr "已要求從快照 {id} 還原"
+
+#. RDS-7003
+#, python-brace-format
+msgid "Restore from backup {id} requested"
+msgstr "已要求從備份 {id} 還原"
+
+#. RDS-7004
+#, python-brace-format
+msgid "Daily backup on, at {hour}:00 UTC"
+msgstr "每日備份已開啟,UTC {hour}:00"
+
+#. RDS-7005
+msgid "Daily backup off"
+msgstr "每日備份已關閉"
+
+#. RDS-7006
+msgid "Backing resource disappeared"
+msgstr "底層資源已消失"
+
+#. RDS-7007
+#, python-brace-format
+msgid "Status drift detected: {old} -> {new}"
+msgstr "偵測到狀態偏差:{old} -> {new}"
+
+#. RDS-7008
+#, python-brace-format
+msgid "{operation} failed: {reason}"
+msgstr "{operation} 失敗:{reason}"
+
+#. RDS-7010
+#, python-brace-format
+msgid "Daily backups kept for {days} days"
+msgstr "每日備份保留 {days} 天"
+
+#. RDS-7011
+msgid "DB instance creation requested"
+msgstr "已要求建立 DB 執行個體"
+
+#. RDS-7012
+msgid "DB instance created"
+msgstr "DB 執行個體已建立"
+
+#. RDS-7013
+#, python-brace-format
+msgid "Read replica of {source} requested"
+msgstr "已要求 {source} 的唯讀複本"
+
+#. RDS-7014
+#, python-brace-format
+msgid "Read replica of {source} created"
+msgstr "已建立 {source} 的唯讀複本"
+
+#. RDS-7015
+msgid "DB instance restored from snapshot"
+msgstr "DB 執行個體已從快照還原"
+
+#. RDS-7016
+#, python-brace-format
+msgid "Point-in-time restore of {source} requested"
+msgstr "已要求將 {source} 還原到某一時間點"
+
+#. RDS-7017
+msgid "DB instance restored to point in time"
+msgstr "DB 執行個體已還原到某一時間點"
+
+#. RDS-7018
+#, python-brace-format
+msgid "DB instance modified: {fields}"
+msgstr "DB 執行個體已修改:{fields}"
+
+#. RDS-7019
+msgid "DB instance deletion requested"
+msgstr "已要求刪除 DB 執行個體"
+
+#. RDS-7020
+msgid "DB instance deleted"
+msgstr "DB 執行個體已刪除"
+
+#. RDS-7021
+msgid "DB instance reboot requested"
+msgstr "已要求重新啟動 DB 執行個體"
+
+#. RDS-7022
+msgid "DB instance rebooted"
+msgstr "DB 執行個體已重新啟動"
+
+#. RDS-7023
+msgid "DB instance stop requested"
+msgstr "已要求停止 DB 執行個體"
+
+#. RDS-7024
+msgid "DB instance stopped"
+msgstr "DB 執行個體已停止"
+
+#. RDS-7025
+msgid "DB instance start requested"
+msgstr "已要求啟動 DB 執行個體"
+
+#. RDS-7026
+msgid "DB instance started"
+msgstr "DB 執行個體已啟動"
+
+#. RDS-7027
+msgid "Read replica promotion requested"
+msgstr "已要求提升唯讀複本"
+
+#. RDS-7028
+msgid "Read replica promoted to standalone"
+msgstr "唯讀複本已提升為獨立執行個體"
+
+#. RDS-7029
+#, python-brace-format
+msgid "DB instance restored from backup {id}"
+msgstr "DB 執行個體已從備份 {id} 還原"
+
+#. RDS-7030
+msgid "SQL console opened"
+msgstr "SQL 主控台已開啟"
+
+#. RDS-7031
+msgid "SQL console closed"
+msgstr "SQL 主控台已關閉"
+
+#. RDS-7032
+#, python-brace-format
+msgid "Parameter group {name} applied ({status})"
+msgstr "參數群組 {name} 已套用({status})"
+
+#. RDS-7033
+#, python-brace-format
+msgid "Logical replication turned on ({status})"
+msgstr "邏輯複寫已開啟({status})"
+
+#. RDS-7034
+#, python-brace-format
+msgid "Logical replication turned off ({status})"
+msgstr "邏輯複寫已關閉({status})"
+
+#. RDS-7035
+#, python-brace-format
+msgid "Rebooting automatically to apply parameter group {name}"
+msgstr "正在自動重新啟動以套用參數群組 {name}"
+
+#. RDS-7036
+msgid "Rebooting automatically to apply logical replication"
+msgstr "正在自動重新啟動以套用邏輯複寫"
+
+#. RDS-7037
+#, python-brace-format
+msgid ""
+"Automatic reboot waits for read replica {replica} to apply its parameter "
+"group"
+msgstr "自動重新啟動正在等待唯讀複本 {replica} 套用其參數群組"
+
+#. RDS-7038
+#, python-brace-format
+msgid "Automatic reboot turned {state}"
+msgstr "自動重新啟動:{state}"
+
+#. RDS-7101
+#, python-brace-format
+msgid "Snapshot of {source} requested"
+msgstr "已要求 {source} 的快照"
+
+#. RDS-7102
+msgid "Snapshot created"
+msgstr "快照已建立"
+
+#. RDS-7103
+msgid "Snapshot deletion requested"
+msgstr "已要求刪除快照"
+
+#. RDS-7104
+msgid "Snapshot deleted"
+msgstr "快照已刪除"
+
+#. RDS-7105
+#, python-brace-format
+msgid "Snapshot operation failed: {reason}"
+msgstr "快照作業失敗:{reason}"
+
+#. RDS-7106
+msgid ""
+"Snapshot removed with its instance (snapshots at this location do not "
+"outlive it)"
+msgstr "快照已隨其執行個體一併移除(此位置的快照不會在執行個體之後保留)"
+
+#. RDS-7107
+msgid ""
+"Snapshot removed with its machine (snapshots at this location do not "
+"outlive it)"
+msgstr "快照已隨其機器一併移除(此位置的快照不會在機器之後保留)"
+
+#. RDS-7201
+msgid "Machine creation requested"
+msgstr "已要求建立機器"
+
+#. RDS-7202
+msgid "Machine created"
+msgstr "機器已建立"
+
+#. RDS-7203
+msgid "Machine start requested"
+msgstr "已要求啟動機器"
+
+#. RDS-7204
+msgid "Machine started"
+msgstr "機器已啟動"
+
+#. RDS-7205
+msgid "Machine stop requested"
+msgstr "已要求停止機器"
+
+#. RDS-7206
+msgid "Machine stopped"
+msgstr "機器已停止"
+
+#. RDS-7207
+msgid "Machine reboot requested"
+msgstr "已要求重新啟動機器"
+
+#. RDS-7208
+msgid "Machine rebooted"
+msgstr "機器已重新啟動"
+
+#. RDS-7209
+msgid "Machine deletion requested"
+msgstr "已要求刪除機器"
+
+#. RDS-7210
+msgid "Machine deleted"
+msgstr "機器已刪除"
+
+#. RDS-7211
+#, python-brace-format
+msgid "Machine modified: {fields}"
+msgstr "機器已修改:{fields}"
+
+#. RDS-7212
+msgid "Machine restored from snapshot"
+msgstr "機器已從快照還原"
+
+#. RDS-7213
+#, python-brace-format
+msgid "Machine restored from backup {id}"
+msgstr "機器已從備份 {id} 還原"
+
+#. RDS-7214
+msgid "Deletion protection on"
+msgstr "刪除保護已開啟"
+
+#. RDS-7215
+msgid "Deletion protection off"
+msgstr "刪除保護已關閉"
+
+#. RDS-7216
+#, python-brace-format
+msgid "Console session opened as {user}"
+msgstr "主控台工作階段已以 {user} 身分開啟"
+
+#. RDS-7217
+msgid "Console session closed"
+msgstr "主控台工作階段已關閉"
+
+#. RDS-7301
+msgid "Parameter group created"
+msgstr "參數群組已建立"
+
+#. RDS-7302
+#, python-brace-format
+msgid "Updated parameters: {names}"
+msgstr "已更新參數:{names}"
+
+#. RDS-7303
+msgid "Parameters reset"
+msgstr "參數已重設"
+
+#. RDS-7304
+msgid "Parameter group deleted"
+msgstr "參數群組已刪除"
+
+#. RDS-7401
+msgid "Bucket creation requested"
+msgstr "已要求建立儲存貯體"
+
+#. RDS-7402
+msgid "Bucket created"
+msgstr "儲存貯體已建立"
+
+#. RDS-7403
+msgid "Bucket deletion requested"
+msgstr "已要求刪除儲存貯體"
+
+#. RDS-7404
+msgid "Bucket deleted"
+msgstr "儲存貯體已刪除"
+
+#. RDS-7405
+msgid "openrds's own bucket found and adopted"
+msgstr "已找到並接管 openrds 自己的儲存貯體"
+
+#. RDS-7406
+#, python-brace-format
+msgid "Access key {name} created ({role})"
+msgstr "存取金鑰 {name} 已建立({role})"
+
+#. RDS-7407
+#, python-brace-format
+msgid "Access key {name} deleted"
+msgstr "存取金鑰 {name} 已刪除"
+
+#. RDS-7601
+#, python-brace-format
+msgid "Backup of machine {source} requested"
+msgstr "已要求機器 {source} 的備份"
+
+#. RDS-7602
+#, python-brace-format
+msgid "Backup of database {source} requested"
+msgstr "已要求資料庫 {source} 的備份"
+
+#. RDS-7603
+#, python-brace-format
+msgid "Backup of machine {source} created"
+msgstr "機器 {source} 的備份已建立"
+
+#. RDS-7604
+#, python-brace-format
+msgid "Backup of database {source} created"
+msgstr "資料庫 {source} 的備份已建立"
+
+#. RDS-7605
+#, python-brace-format
+msgid "Daily backup of {source} started"
+msgstr "{source} 的每日備份已開始"
+
+#. RDS-7606
+msgid "Backup deletion requested"
+msgstr "已要求刪除備份"
+
+#. RDS-7607
+msgid "Backup deleted"
+msgstr "備份已刪除"
+
+#. RDS-7608
+#, python-brace-format
+msgid "Daily backup older than {days} days; deletion requested"
+msgstr "每日備份已超過 {days} 天;已要求刪除"
+
+#. RDS-7609
+#, python-brace-format
+msgid "Database {source} deleted; backup deletion requested"
+msgstr "資料庫 {source} 已刪除;已要求刪除備份"
+
+#. RDS-7512
+msgid "Master password changed"
+msgstr "主密碼已變更"
+
+#. RDS-7513
+#, python-brace-format
+msgid "Topic {name} created, partitions: {partitions}"
+msgstr "主題 {name} 已建立,分割區數:{partitions}"
+
+#. RDS-7514
+#, python-brace-format
+msgid "Topic {name} deleted"
+msgstr "主題 {name} 已刪除"
+
+#. RDS-7813
+#, fuzzy
+msgid "Connections refresh requested"
+msgstr "已要求重新整理資料庫"
+
+#. RDS-7701
+msgid "pgAdmin creation requested"
+msgstr "已要求建立 pgAdmin"
+
+#. RDS-7702
+msgid "pgAdmin created"
+msgstr "pgAdmin 已建立"
+
+#. RDS-7703
+msgid "pgAdmin start requested"
+msgstr "已要求啟動 pgAdmin"
+
+#. RDS-7704
+msgid "pgAdmin started"
+msgstr "pgAdmin 已啟動"
+
+#. RDS-7705
+msgid "pgAdmin stop requested"
+msgstr "已要求停止 pgAdmin"
+
+#. RDS-7706
+msgid "pgAdmin stopped"
+msgstr "pgAdmin 已停止"
+
+#. RDS-7707
+msgid "pgAdmin reboot requested"
+msgstr "已要求重新啟動 pgAdmin"
+
+#. RDS-7708
+msgid "pgAdmin rebooted"
+msgstr "pgAdmin 已重新啟動"
+
+#. RDS-7709
+msgid "pgAdmin deletion requested"
+msgstr "已要求刪除 pgAdmin"
+
+#. RDS-7710
+msgid "pgAdmin deleted"
+msgstr "pgAdmin 已刪除"
+
+#. RDS-7711
+msgid "Password change requested"
+msgstr "已要求變更密碼"
+
+#. RDS-7712
+msgid "Password changed"
+msgstr "密碼已變更"
+
+#. RDS-7713
+#, python-brace-format
+msgid "pgAdmin upgrade from {old} to {new} requested"
+msgstr "已要求將 pgAdmin 從 {old} 升級到 {new}"
+
+#. RDS-7714
+#, python-brace-format
+msgid "pgAdmin upgraded to {version}"
+msgstr "pgAdmin 已升級到 {version}"
+
+#. RDS-7715
+msgid "Moving pgAdmin's data to a volume of its own"
+msgstr "正在將 pgAdmin 的資料移到專用磁碟區"
+
+#. RDS-7716
+msgid "pgAdmin's data moved to a volume of its own"
+msgstr "pgAdmin 的資料已移到專用磁碟區"
+
+#. RDS-7717
+msgid "Databases refresh requested"
+msgstr "已要求重新整理資料庫"
+
+#. RDS-7718
+#, python-brace-format
+msgid "Added to pgAdmin: {names}"
+msgstr "已新增到 pgAdmin：{names}"
+
+#. RDS-7719
+msgid "pgAdmin already lists every database in its location"
+msgstr "pgAdmin 已列出其位置中的所有資料庫"
+
+#. RDS-7720
+#, python-brace-format
+msgid "Change requested: {fields}"
+msgstr "已要求變更：{fields}"
+
+#. RDS-7721
+#, python-brace-format
+msgid "Changed: {fields}"
+msgstr "已變更：{fields}"
+
+#. RDS-7722
+#, python-brace-format
+msgid "Snapshot {name} requested"
+msgstr "已要求快照 {name}"
+
+#. RDS-7723
+#, python-brace-format
+msgid "Snapshot {name} taken"
+msgstr "已建立快照 {name}"
+
+#. RDS-7724
+#, python-brace-format
+msgid "Restore from snapshot {name} requested"
+msgstr "已要求從快照 {name} 還原"
+
+#. RDS-7725
+#, python-brace-format
+msgid "Restored from snapshot {name}"
+msgstr "已從快照 {name} 還原"
+
+#. RDS-7726
+#, python-brace-format
+msgid "Snapshot {name} deleted"
+msgstr "已刪除快照 {name}"
+
+#. RDS-7727
+#, python-brace-format
+msgid "User {email} added ({role})"
+msgstr "已新增使用者 {email}({role})"
+
+#. RDS-7728
+#, python-brace-format
+msgid "User {email} changed: {fields}"
+msgstr "已變更使用者 {email}：{fields}"
+
+#. RDS-7729
+#, python-brace-format
+msgid "User {email} deleted"
+msgstr "已刪除使用者 {email}"
+
+#. RDS-7730
+msgid "Certificate renewal requested"
+msgstr "已要求更新憑證"
+
+#. RDS-7731
+#, python-brace-format
+msgid "Certificate renewed ({kind})"
+msgstr "憑證已更新({kind})"
+
+#. RDS-7732
+msgid "Sign-in settings update requested"
+msgstr "已要求更新登入設定"
+
+#. RDS-7733
+#, python-brace-format
+msgid "Sign-in settings applied: {providers}"
+msgstr "已套用登入設定：{providers}"
+
+#. RDS-8001
+#, python-brace-format
+msgid "Resized {name} to {cls}"
+msgstr "已將 {name} 的規格調整為 {cls}"
+
+#. RDS-8002
+#, python-brace-format
+msgid "Couldn't resize {name} to {cls}"
+msgstr "無法將 {name} 的規格調整為 {cls}"
+
+#. RDS-8003
+#, python-brace-format
+msgid "Grew {name}'s storage to {gib} GiB"
+msgstr "已將 {name} 的儲存空間擴充到 {gib} GiB"
+
+#. RDS-8004
+#, python-brace-format
+msgid "Couldn't grow {name}'s storage to {gib} GiB"
+msgstr "無法將 {name} 的儲存空間擴充到 {gib} GiB"
+
+#. RDS-8005
+#, python-brace-format
+msgid "Switched {name} to parameter group {group}"
+msgstr "已將 {name} 切換到參數群組 {group}"
+
+#. RDS-8006
+#, python-brace-format
+msgid "Couldn't switch {name} to parameter group {group}"
+msgstr "無法將 {name} 切換到參數群組 {group}"
+
+#. RDS-8007
+#, python-brace-format
+msgid "Turned deletion protection on for {name}"
+msgstr "已為 {name} 開啟刪除保護"
+
+#. RDS-8008
+#, python-brace-format
+msgid "Turned deletion protection off for {name}"
+msgstr "已為 {name} 關閉刪除保護"
+
+#. RDS-8009
+#, python-brace-format
+msgid "Couldn't turn deletion protection on for {name}"
+msgstr "無法為 {name} 開啟刪除保護"
+
+#. RDS-8010
+#, python-brace-format
+msgid "Couldn't turn deletion protection off for {name}"
+msgstr "無法為 {name} 關閉刪除保護"
+
+#. RDS-8011
+#, python-brace-format
+msgid "Daily backup on, at {hour}:00 UTC for {name}"
+msgstr "已為 {name} 開啟每日備份,UTC {hour}:00"
+
+#. RDS-8012
+#, python-brace-format
+msgid "Daily backup on for {name}"
+msgstr "已為 {name} 開啟每日備份"
+
+#. RDS-8013
+#, python-brace-format
+msgid "Daily backup off for {name}"
+msgstr "已為 {name} 關閉每日備份"
+
+#. RDS-8014
+#, python-brace-format
+msgid "Couldn't change the daily backup for {name}"
+msgstr "無法變更 {name} 的每日備份"
+
+#. RDS-8015
+#, python-brace-format
+msgid "Changed the master password of {name}"
+msgstr "已變更 {name} 的主密碼"
+
+#. RDS-8016
+#, python-brace-format
+msgid "Couldn't change the master password of {name}"
+msgstr "無法變更 {name} 的主密碼"
+
+#. RDS-8017
+#, python-brace-format
+msgid "Set {name}'s backup retention to {days} days"
+msgstr "已將 {name} 的備份保留期間設為 {days} 天"
+
+#. RDS-8018
+#. RDS-8902
+#, python-brace-format
+msgid "Couldn't change {name}'s backup retention"
+msgstr "無法變更 {name} 的備份保留期間"
+
+#. RDS-8019
+#, python-brace-format
+msgid "Changed {name}"
+msgstr "已修改 {name}"
+
+#. RDS-8020
+#. RDS-8810
+#, python-brace-format
+msgid "Couldn't change {name}"
+msgstr "無法修改 {name}"
+
+#. RDS-8021
+#, python-brace-format
+msgid "Deleted {name}"
+msgstr "已刪除 {name}"
+
+#. RDS-8022
+#, python-brace-format
+msgid "Couldn't delete {name}"
+msgstr "無法刪除 {name}"
+
+#. RDS-8023
+#, python-brace-format
+msgid "Set {name}'s daily backups to be kept for {days} days"
+msgstr "已將 {name} 的每日備份設為保留 {days} 天"
+
+#. RDS-8024
+#, python-brace-format
+msgid "Couldn't change how long {name}'s daily backups are kept"
+msgstr "無法變更 {name} 的每日備份保留時間"
+
+#. RDS-8031
+#, python-brace-format
+msgid "Stopped {name}"
+msgstr "已停止 {name}"
+
+#. RDS-8032
+#, python-brace-format
+msgid "Started {name}"
+msgstr "已啟動 {name}"
+
+#. RDS-8033
+#, python-brace-format
+msgid "Rebooted {name}"
+msgstr "已重新啟動 {name}"
+
+#. RDS-8034
+#, python-brace-format
+msgid "Couldn't stop {name}"
+msgstr "無法停止 {name}"
+
+#. RDS-8035
+#, python-brace-format
+msgid "Couldn't start {name}"
+msgstr "無法啟動 {name}"
+
+#. RDS-8036
+#, python-brace-format
+msgid "Couldn't reboot {name}"
+msgstr "無法重新啟動 {name}"
+
+#. RDS-8041
+#, python-brace-format
+msgid "Took snapshot {id} of {source}"
+msgstr "已建立 {source} 的快照 {id}"
+
+#. RDS-8042
+#, python-brace-format
+msgid "Couldn't snapshot {source}"
+msgstr "無法建立 {source} 的快照"
+
+#. RDS-8043
+#, python-brace-format
+msgid "Deleted snapshot {id}"
+msgstr "已刪除快照 {id}"
+
+#. RDS-8044
+#, python-brace-format
+msgid "Couldn't delete snapshot {id}"
+msgstr "無法刪除快照 {id}"
+
+#. RDS-8045
+#, python-brace-format
+msgid "Couldn't restore {id} to {new}"
+msgstr "無法將 {id} 還原到 {new}"
+
+#. RDS-8101
+#, python-brace-format
+msgid "Created instance {id} ({engine}, {cls}, {location})"
+msgstr "已建立執行個體 {id}({engine}、{cls}、{location})"
+
+#. RDS-8102
+#, python-brace-format
+msgid "Couldn't create instance {id}"
+msgstr "無法建立執行個體 {id}"
+
+#. RDS-8104
+#, python-brace-format
+msgid "Deleted {name} (final snapshot {snapshot})"
+msgstr "已刪除 {name}(最終快照 {snapshot})"
+
+#. RDS-8106
+#, python-brace-format
+msgid "Created read replica {new} of {id}"
+msgstr "已建立 {id} 的唯讀複本 {new}"
+
+#. RDS-8107
+#, python-brace-format
+msgid "Couldn't create read replica {new} of {id}"
+msgstr "無法建立 {id} 的唯讀複本 {new}"
+
+#. RDS-8108
+#, python-brace-format
+msgid "Restored {id} to {time} as a new instance {new}"
+msgstr "已將 {id} 還原到 {time},作為新執行個體 {new}"
+
+#. RDS-8109
+#, python-brace-format
+msgid "Restored {id} to the latest restorable time as a new instance {new}"
+msgstr "已將 {id} 還原到最近可還原時間點,作為新執行個體 {new}"
+
+#. RDS-8110
+#, python-brace-format
+msgid "Couldn't restore {id} to a point in time"
+msgstr "無法將 {id} 還原到某一時間點"
+
+#. RDS-8111
+#, python-brace-format
+msgid "Promoted {id} to a standalone instance"
+msgstr "已將 {id} 提升為獨立執行個體"
+
+#. RDS-8112
+#, python-brace-format
+msgid "Couldn't promote {id}"
+msgstr "無法提升 {id}"
+
+#. RDS-8113
+#, python-brace-format
+msgid "Opened a SQL console on {id}"
+msgstr "已在 {id} 上開啟 SQL 主控台"
+
+#. RDS-8114
+#, python-brace-format
+msgid "Couldn't open a SQL console on {id}"
+msgstr "無法在 {id} 上開啟 SQL 主控台"
+
+#. RDS-8115
+#, python-brace-format
+msgid "Turned logical replication on for {name}"
+msgstr "已為 {name} 開啟邏輯複寫"
+
+#. RDS-8116
+#, python-brace-format
+msgid "Turned logical replication off for {name}"
+msgstr "已為 {name} 關閉邏輯複寫"
+
+#. RDS-8117
+#, python-brace-format
+msgid "Couldn't turn logical replication on for {name}"
+msgstr "無法為 {name} 開啟邏輯複寫"
+
+#. RDS-8118
+#, python-brace-format
+msgid "Couldn't turn logical replication off for {name}"
+msgstr "無法為 {name} 關閉邏輯複寫"
+
+#. RDS-8119
+#, python-brace-format
+msgid "Turned automatic reboot on for {name}"
+msgstr "已為 {name} 開啟自動重新啟動"
+
+#. RDS-8120
+#, python-brace-format
+msgid "Turned automatic reboot off for {name}"
+msgstr "已為 {name} 關閉自動重新啟動"
+
+#. RDS-8121
+#, python-brace-format
+msgid "Couldn't turn automatic reboot on for {name}"
+msgstr "無法為 {name} 開啟自動重新啟動"
+
+#. RDS-8122
+#, python-brace-format
+msgid "Couldn't turn automatic reboot off for {name}"
+msgstr "無法為 {name} 關閉自動重新啟動"
+
+#. RDS-8123
+#, python-brace-format
+msgid "Followed the log of {id}"
+msgstr "已追蹤 {id} 的日誌"
+
+#. RDS-8124
+#, python-brace-format
+msgid "Couldn't follow the log of {id}"
+msgstr "無法追蹤 {id} 的日誌"
+
+#. RDS-8125
+#, python-brace-format
+msgid "Restored {id} to a new instance {new}"
+msgstr "已將 {id} 還原為新執行個體 {new}"
+
+#. RDS-8131
+#, python-brace-format
+msgid "Created parameter group {name}"
+msgstr "已建立參數群組 {name}"
+
+#. RDS-8132
+#, python-brace-format
+msgid "Couldn't create parameter group {name}"
+msgstr "無法建立參數群組 {name}"
+
+#. RDS-8133
+#, python-brace-format
+msgid "Changed {changes} in {name}"
+msgstr "已變更 {name} 中的 {changes}"
+
+#. RDS-8134
+#, python-brace-format
+msgid "Couldn't change parameters in {name}"
+msgstr "無法變更 {name} 中的參數"
+
+#. RDS-8135
+#, python-brace-format
+msgid "Reset all parameters in {name} to the default"
+msgstr "已將 {name} 中的所有參數重設為預設值"
+
+#. RDS-8136
+#, python-brace-format
+msgid "Couldn't reset all parameters in {name}"
+msgstr "無法重設 {name} 中的所有參數"
+
+#. RDS-8137
+#, python-brace-format
+msgid "Reset {names} in {name} to the default"
+msgstr "已將 {name} 中的 {names} 重設為預設值"
+
+#. RDS-8138
+#, python-brace-format
+msgid "Couldn't reset {names} in {name}"
+msgstr "無法重設 {name} 中的 {names}"
+
+#. RDS-8139
+#, python-brace-format
+msgid "Deleted parameter group {name}"
+msgstr "已刪除參數群組 {name}"
+
+#. RDS-8140
+#, python-brace-format
+msgid "Couldn't delete parameter group {name}"
+msgstr "無法刪除參數群組 {name}"
+
+#. RDS-8201
+#, python-brace-format
+msgid "Created machine {id} ({image}, {cls}, {location})"
+msgstr "已建立機器 {id}({image}、{cls}、{location})"
+
+#. RDS-8202
+#, python-brace-format
+msgid "Couldn't create machine {id}"
+msgstr "無法建立機器 {id}"
+
+#. RDS-8203
+#, python-brace-format
+msgid "Restored {id} to a new machine {new}"
+msgstr "已將 {id} 還原為新機器 {new}"
+
+#. RDS-8204
+#, python-brace-format
+msgid "Opened a console on {id}"
+msgstr "已在 {id} 上開啟主控台"
+
+#. RDS-8205
+#, python-brace-format
+msgid "Couldn't open a console on {id}"
+msgstr "無法在 {id} 上開啟主控台"
+
+#. RDS-8401
+#, python-brace-format
+msgid "Created bucket {name}"
+msgstr "已建立儲存貯體 {name}"
+
+#. RDS-8402
+#, python-brace-format
+msgid "Couldn't create bucket {name}"
+msgstr "無法建立儲存貯體 {name}"
+
+#. RDS-8403
+#, python-brace-format
+msgid "Deleted bucket {name}"
+msgstr "已刪除儲存貯體 {name}"
+
+#. RDS-8404
+#, python-brace-format
+msgid "Couldn't delete bucket {name}"
+msgstr "無法刪除儲存貯體 {name}"
+
+#. RDS-8405
+#, python-brace-format
+msgid "Created access key {key} on bucket {bucket} (read and write)"
+msgstr "已在儲存貯體 {bucket} 上建立存取金鑰 {key}(讀寫)"
+
+#. RDS-8406
+#, python-brace-format
+msgid "Created access key {key} on bucket {bucket} (read only)"
+msgstr "已在儲存貯體 {bucket} 上建立存取金鑰 {key}(唯讀)"
+
+#. RDS-8407
+#, python-brace-format
+msgid "Couldn't create access key {key} on bucket {bucket}"
+msgstr "無法在儲存貯體 {bucket} 上建立存取金鑰 {key}"
+
+#. RDS-8408
+#, python-brace-format
+msgid "Deleted access key {key} on bucket {bucket}"
+msgstr "已刪除儲存貯體 {bucket} 上的存取金鑰 {key}"
+
+#. RDS-8409
+#, python-brace-format
+msgid "Couldn't delete access key {key} on bucket {bucket}"
+msgstr "無法刪除儲存貯體 {bucket} 上的存取金鑰 {key}"
+
+#. RDS-8410
+#, python-brace-format
+msgid "Uploaded {key} to bucket {bucket}"
+msgstr "已將 {key} 上傳到儲存貯體 {bucket}"
+
+#. RDS-8411
+#, python-brace-format
+msgid "Couldn't upload {key} to bucket {bucket}"
+msgstr "無法將 {key} 上傳到儲存貯體 {bucket}"
+
+#. RDS-8412
+#, python-brace-format
+msgid "Deleted {key} from bucket {bucket}"
+msgstr "已從儲存貯體 {bucket} 中刪除 {key}"
+
+#. RDS-8413
+#, python-brace-format
+msgid "Couldn't delete {key} from bucket {bucket}"
+msgstr "無法從儲存貯體 {bucket} 中刪除 {key}"
+
+#. RDS-8501
+#, python-brace-format
+msgid "Added user {name}"
+msgstr "已新增使用者 {name}"
+
+#. RDS-8502
+#, python-brace-format
+msgid "Couldn't add user {name}"
+msgstr "無法新增使用者 {name}"
+
+#. RDS-8503
+#. RDS-8803
+#, python-brace-format
+msgid "Changed the password of {name}"
+msgstr "已變更 {name} 的密碼"
+
+#. RDS-8504
+#. RDS-8804
+#, python-brace-format
+msgid "Couldn't change the password of {name}"
+msgstr "無法變更 {name} 的密碼"
+
+#. RDS-8505
+#, python-brace-format
+msgid "Deleted user {name}"
+msgstr "已刪除使用者 {name}"
+
+#. RDS-8506
+#, python-brace-format
+msgid "Couldn't delete user {name}"
+msgstr "無法刪除使用者 {name}"
+
+#. RDS-8507
+#, python-brace-format
+msgid "Made {name} an administrator"
+msgstr "已將 {name} 設為管理員"
+
+#. RDS-8508
+#, python-brace-format
+msgid "Made {name} an ordinary user"
+msgstr "已將 {name} 設為一般使用者"
+
+#. RDS-8509
+#, python-brace-format
+msgid "Couldn't change {name}'s role"
+msgstr "無法變更 {name} 的角色"
+
+#. RDS-8510
+#, python-brace-format
+msgid "Enabled {name}"
+msgstr "已啟用 {name}"
+
+#. RDS-8511
+#, python-brace-format
+msgid "Disabled {name}"
+msgstr "已停用 {name}"
+
+#. RDS-8512
+#, python-brace-format
+msgid "Couldn't enable or disable {name}"
+msgstr "無法啟用或停用 {name}"
+
+#. RDS-8513
+#, python-brace-format
+msgid "Set {name}'s email to {email}"
+msgstr "已將 {name} 的電子郵件設為 {email}"
+
+#. RDS-8514
+#, python-brace-format
+msgid "Removed {name}'s email"
+msgstr "已移除 {name} 的電子郵件"
+
+#. RDS-8515
+#, python-brace-format
+msgid "Couldn't change {name}'s email"
+msgstr "無法變更 {name} 的電子郵件"
+
+#. RDS-8516
+#, python-brace-format
+msgid "Unlocked {name}"
+msgstr "已解除鎖定 {name}"
+
+#. RDS-8517
+#, python-brace-format
+msgid "Couldn't unlock {name}"
+msgstr "無法解除鎖定 {name}"
+
+#. RDS-8518
+#, python-brace-format
+msgid "Created {name} on first login with {provider}"
+msgstr "已在首次透過 {provider} 登入時建立 {name}"
+
+#. RDS-8519
+#, python-brace-format
+msgid "Created the personal token {token}"
+msgstr "已建立個人權杖 {token}"
+
+#. RDS-8520
+#, python-brace-format
+msgid "Couldn't create the personal token {token}"
+msgstr "無法建立個人權杖 {token}"
+
+#. RDS-8521
+#, python-brace-format
+msgid "Revoked the personal token {token}"
+msgstr "已撤銷個人權杖 {token}"
+
+#. RDS-8522
+#, python-brace-format
+msgid "Couldn't revoke the personal token {token}"
+msgstr "無法撤銷個人權杖 {token}"
+
+#. RDS-8301
+#, fuzzy
+msgid "Signed in with a password"
+msgstr "使用您的密碼登入"
+
+#. RDS-8302
+#, fuzzy
+msgid "Couldn't sign in with a password"
+msgstr "使用您的密碼登入"
+
+#. RDS-8303
+#, fuzzy
+msgid "Signed in with Google"
+msgstr "使用 Google 登入"
+
+#. RDS-8304
+#, fuzzy
+msgid "Couldn't sign in with Google"
+msgstr "使用 Google 登入"
+
+#. RDS-8305
+#, fuzzy
+msgid "Signed in with GitHub"
+msgstr "使用 GitHub 登入"
+
+#. RDS-8306
+#, fuzzy
+msgid "Couldn't sign in with GitHub"
+msgstr "使用 GitHub 登入"
+
+#. RDS-8307
+msgid "Turned on two-step sign-in with an authenticator app"
+msgstr ""
+
+#. RDS-8308
+#, python-brace-format
+msgid ""
+"Turned on two-step sign-in with text messages to the number ending "
+"{digits}"
+msgstr ""
+
+#. RDS-8309
+#, fuzzy, python-brace-format
+msgid "Removed the authenticator app from {name}"
+msgstr "已更新 {name} 的憑證"
+
+#. RDS-8310
+#, python-brace-format
+msgid "Removed text-message codes from {name}"
+msgstr ""
+
+#. RDS-8311
+msgid "Made new recovery codes"
+msgstr ""
+
+#. RDS-8312
+#, fuzzy
+msgid "Couldn't confirm the second step"
+msgstr "GitHub 未確認該權杖"
+
+#. RDS-8313
+#, python-brace-format
+msgid "Texted a sign-in code to the number ending {digits}"
+msgstr ""
+
+#. RDS-8314
+#, python-brace-format
+msgid "Set a password and confirmed the email {email}"
+msgstr ""
+
+#. RDS-8315
+#, fuzzy
+msgid "Reset the password"
+msgstr "再輸入一次密碼"
+
+#. RDS-8316
+#, python-brace-format
+msgid "Sent a password reset link to {email}"
+msgstr ""
+
+#. RDS-8317
+#, python-brace-format
+msgid "Approved a CLI sign-in on {device}"
+msgstr ""
+
+#. RDS-8318
+#, python-brace-format
+msgid "Cancelled a CLI sign-in on {device}"
+msgstr ""
+
+#. RDS-8319
+msgid "Set a password (the email wasn't confirmed: auth.verify_email is off)"
+msgstr ""
+
+#. RDS-8601
+#, python-brace-format
+msgid "Started backup {id}"
+msgstr "已啟動備份 {id}"
+
+#. RDS-8602
+#, python-brace-format
+msgid "Couldn't back up {source}"
+msgstr "無法備份 {source}"
+
+#. RDS-8603
+#, python-brace-format
+msgid "Deleted backup {id}"
+msgstr "已刪除備份 {id}"
+
+#. RDS-8604
+#, python-brace-format
+msgid "Couldn't delete backup {id}"
+msgstr "無法刪除備份 {id}"
+
+#. RDS-8605
+#, python-brace-format
+msgid "Restored backup {id} into a new database {new}"
+msgstr "已將備份 {id} 還原為新資料庫 {new}"
+
+#. RDS-8606
+#, python-brace-format
+msgid "Restored backup {id} into a new machine {new}"
+msgstr "已將備份 {id} 還原為新機器 {new}"
+
+#. RDS-8607
+#, python-brace-format
+msgid "Couldn't restore backup {id} into {new}"
+msgstr "無法將備份 {id} 還原到 {new}"
+
+#. RDS-8608
+#, python-brace-format
+msgid "Deleted backup {id}, older than {days} days"
+msgstr "已刪除備份 {id},已超過 {days} 天"
+
+#. RDS-8703
+#, python-brace-format
+msgid "Turned public access on for {name}"
+msgstr "已為 {name} 開啟公開存取"
+
+#. RDS-8704
+#, python-brace-format
+msgid "Turned public access off for {name}"
+msgstr "已為 {name} 關閉公開存取"
+
+#. RDS-8705
+#, python-brace-format
+msgid "Couldn't change public access for {name}"
+msgstr "無法變更 {name} 的公開存取"
+
+#. RDS-8706
+#, python-brace-format
+msgid "Created topic {topic} on {name}"
+msgstr "已在 {name} 上建立主題 {topic}"
+
+#. RDS-8707
+#, python-brace-format
+msgid "Couldn't create topic {topic} on {name}"
+msgstr "無法在 {name} 上建立主題 {topic}"
+
+#. RDS-8708
+#, python-brace-format
+msgid "Deleted topic {topic} on {name}"
+msgstr "已在 {name} 上刪除主題 {topic}"
+
+#. RDS-8709
+#, python-brace-format
+msgid "Couldn't delete topic {topic} on {name}"
+msgstr "無法在 {name} 上刪除主題 {topic}"
+
+#. RDS-9103
+#, fuzzy, python-brace-format
+msgid "Refreshed the connections of {name}"
+msgstr "已重新整理 {name} 的資料庫"
+
+#. RDS-9104
+#, fuzzy, python-brace-format
+msgid "Couldn't refresh the connections of {name}"
+msgstr "無法重新整理 {name} 的資料庫"
+
+#. RDS-9201
+#, python-brace-format
+msgid "Created team {name}"
+msgstr ""
+
+#. RDS-9202
+#, python-brace-format
+msgid "Couldn't create team {name}"
+msgstr ""
+
+#. RDS-9203
+#, python-brace-format
+msgid "Deleted team {name}"
+msgstr ""
+
+#. RDS-9204
+#, python-brace-format
+msgid "Couldn't delete team {name}"
+msgstr ""
+
+#. RDS-9205
+#, python-brace-format
+msgid "Added {user} to team {name}"
+msgstr ""
+
+#. RDS-9206
+#, python-brace-format
+msgid "Removed {user} from team {name}"
+msgstr ""
+
+#. RDS-9207
+#, python-brace-format
+msgid "Couldn't add {user} to team {name}"
+msgstr ""
+
+#. RDS-9208
+#, python-brace-format
+msgid "Couldn't remove {user} from team {name}"
+msgstr ""
+
+#. RDS-8801
+#, python-brace-format
+msgid "Created pgAdmin {id} ({location})"
+msgstr "已建立 pgAdmin {id}({location})"
+
+#. RDS-8802
+#, python-brace-format
+msgid "Couldn't create pgAdmin {id}"
+msgstr "無法建立 pgAdmin {id}"
+
+#. RDS-8805
+#, python-brace-format
+msgid "Upgraded {name} to pgAdmin {version}"
+msgstr "已將 {name} 升級到 pgAdmin {version}"
+
+#. RDS-8806
+#, python-brace-format
+msgid "Couldn't upgrade {name} to pgAdmin {version}"
+msgstr "無法將 {name} 升級到 pgAdmin {version}"
+
+#. RDS-8807
+#, python-brace-format
+msgid "Refreshed the databases of {name}"
+msgstr "已重新整理 {name} 的資料庫"
+
+#. RDS-8808
+#, python-brace-format
+msgid "Couldn't refresh the databases of {name}"
+msgstr "無法重新整理 {name} 的資料庫"
+
+#. RDS-8809
+#, python-brace-format
+msgid "Changed {name}: {fields}"
+msgstr "已變更 {name}：{fields}"
+
+#. RDS-8811
+#, python-brace-format
+msgid "Took snapshot {snapshot} of {name}"
+msgstr "已建立 {name} 的快照 {snapshot}"
+
+#. RDS-8812
+#, python-brace-format
+msgid "Couldn't take a snapshot of {name}"
+msgstr "無法為 {name} 建立快照"
+
+#. RDS-8813
+#, python-brace-format
+msgid "Restored {name} from snapshot {snapshot}"
+msgstr "已從快照 {snapshot} 還原 {name}"
+
+#. RDS-8814
+#, python-brace-format
+msgid "Couldn't restore {name} from snapshot {snapshot}"
+msgstr "無法從快照 {snapshot} 還原 {name}"
+
+#. RDS-8815
+#, python-brace-format
+msgid "Deleted snapshot {snapshot} of {name}"
+msgstr "已刪除 {name} 的快照 {snapshot}"
+
+#. RDS-8816
+#, python-brace-format
+msgid "Couldn't delete snapshot {snapshot} of {name}"
+msgstr "無法刪除 {name} 的快照 {snapshot}"
+
+#. RDS-8817
+#, python-brace-format
+msgid "Added user {email} to {name}"
+msgstr "已將使用者 {email} 新增到 {name}"
+
+#. RDS-8818
+#, python-brace-format
+msgid "Couldn't add user {email} to {name}"
+msgstr "無法將使用者 {email} 新增到 {name}"
+
+#. RDS-8819
+#, python-brace-format
+msgid "Changed user {email} of {name}"
+msgstr "已變更 {name} 的使用者 {email}"
+
+#. RDS-8820
+#, python-brace-format
+msgid "Couldn't change user {email} of {name}"
+msgstr "無法變更 {name} 的使用者 {email}"
+
+#. RDS-8821
+#, python-brace-format
+msgid "Deleted user {email} of {name}"
+msgstr "已刪除 {name} 的使用者 {email}"
+
+#. RDS-8822
+#, python-brace-format
+msgid "Couldn't delete user {email} of {name}"
+msgstr "無法刪除 {name} 的使用者 {email}"
+
+#. RDS-8823
+#, python-brace-format
+msgid "Renewed the certificate of {name}"
+msgstr "已更新 {name} 的憑證"
+
+#. RDS-8824
+#, python-brace-format
+msgid "Couldn't renew the certificate of {name}"
+msgstr "無法更新 {name} 的憑證"
+
+#. RDS-8825
+#, python-brace-format
+msgid "Applied the sign-in settings of {name}"
+msgstr "已套用 {name} 的登入設定"
+
+#. RDS-8826
+#, python-brace-format
+msgid "Couldn't apply the sign-in settings of {name}"
+msgstr "無法套用 {name} 的登入設定"
+
+#. RDS-8901
+#, python-brace-format
+msgid ""
+"Set {name}'s backups to keep {hourly} hourly, {daily} daily and {monthly}"
+" monthly snapshots"
+msgstr "已將 {name} 的備份設為保留 {hourly} 個每小時、{daily} 個每日和 {monthly} 個每月快照"
+
+#. RDS-8903
+#, python-brace-format
+msgid "Set {name}'s backup retention back to the defaults"
+msgstr "已將 {name} 的備份保留恢復為預設值"
+
+#. RDS-8904
+#, python-brace-format
+msgid "Couldn't reset {name}'s backup retention"
+msgstr "無法重設 {name} 的備份保留"
+
+#. RDS-8905
+#, python-brace-format
+msgid "Deleted backup snapshot {snapshot}"
+msgstr "已刪除備份快照 {snapshot}"
+
+#. RDS-8906
+#, python-brace-format
+msgid "Deleted {dataset}, a backup copy without a push for {days} days"
+msgstr "已刪除 {dataset}，這是一個 {days} 天沒有 push 的備份複本"
+
+#. RDS-8907
+#, python-brace-format
+msgid "Couldn't prune {name}'s backups"
+msgstr "無法清理 {name} 的備份"
+
+#. RDS-9003
+msgid "backing resource no longer exists"
+msgstr "底層資源已不存在"
+
+#. RDS-9004
+#, python-brace-format
+msgid ""
+"the database is at version {db}, newer than this openrds-api knows "
+"({head}); upgrade openrds-api"
+msgstr "資料庫版本為 {db},比此 openrds-api 所知版本({head})更新;請升級 openrds-api"
+
+#. RDS-9005
+#, python-brace-format
+msgid ""
+"the database to copy into already has records ({table}); copy only into "
+"an empty one"
+msgstr "要複製到的資料庫已有記錄({table});請僅複製到空資料庫"
+
+#. RDS-9006
+msgid "no caller is set for this operation"
+msgstr ""
+
+#. RDS-9007
+msgid "a new resource wasn't given a team"
+msgstr ""
+
+msgid "Nothing changed."
+msgstr "沒有任何變更。"
+
+msgid "The openrds-api client isn't installed. Run: pip install -e ../api"
+msgstr "未安裝 openrds-api 用戶端。請執行：pip install -e ../api"
+
+#, python-format
+msgid "Can't reach the openrds-api API at %(url)s. Is openrds server running?"
+msgstr "無法連線到 %(url)s 上的 openrds-api API。openrds server 是否正在執行？"
+
+msgid "The openrds-api API refused the console's token. Check OPENRDS_TOKEN."
+msgstr "openrds-api API 拒絕了主控台的權杖。請檢查 OPENRDS_TOKEN。"
+
+#, python-format
+msgid "The openrds-api API call failed: %(error)s"
+msgstr "openrds-api API 呼叫失敗：%(error)s"
+
+msgid "The API has no locations configured."
+msgstr "API 未設定任何位置。"
+
+msgid "Available"
+msgstr "可用"
+
+msgid "Stopped"
+msgstr "已停止"
+
+msgid "Failed"
+msgstr "失敗"
+
+msgid "Inaccessible"
+msgstr "無法存取"
+
+msgid "Incompatible parameters"
+msgstr "參數不相容"
+
+msgid "Creating"
+msgstr "正在建立"
+
+msgid "Backing up"
+msgstr "正在備份"
+
+msgid "Modifying"
+msgstr "正在修改"
+
+msgid "Rebooting"
+msgstr "正在重新啟動"
+
+msgid "Starting"
+msgstr "正在啟動"
+
+msgid "Stopping"
+msgstr "正在停止"
+
+msgid "Deleting"
+msgstr "正在刪除"
+
+msgid "Multi-AZ"
+msgstr "Multi-AZ"
+
+msgid "Single-AZ"
+msgstr "Single-AZ"
+
+msgid "Daily"
+msgstr "每日"
+
+msgid "Manual"
+msgstr "手動"
+
+msgid "Local network"
+msgstr "本機網路"
+
+msgid "Jan"
+msgstr "1月"
+
+msgid "Feb"
+msgstr "2月"
+
+msgid "Mar"
+msgstr "3月"
+
+msgid "Apr"
+msgstr "4月"
+
+msgid "May"
+msgstr "5月"
+
+msgid "Jun"
+msgstr "6月"
+
+msgid "Jul"
+msgstr "7月"
+
+msgid "Aug"
+msgstr "8月"
+
+msgid "Sep"
+msgstr "9月"
+
+msgid "Oct"
+msgstr "10月"
+
+msgid "Nov"
+msgstr "11月"
+
+msgid "Dec"
+msgstr "12月"
+
+msgid "Snapshot"
+msgstr "快照"
+
+msgid "Instance"
+msgstr "執行個體"
+
+msgid "Type"
+msgstr "類型"
+
+msgid "Size"
+msgstr "大小"
+
+msgid "Created"
+msgstr "建立時間"
+
+msgid "1–63 characters: letters, numbers, dots, hyphens or underscores."
+msgstr "1–63 個字元：字母、數字、句點、連字號或底線。"
+
+msgid ""
+"Up to 20 characters: lowercase letters, numbers, _ or -, starting with a "
+"letter or _."
+msgstr ""
+
+msgid "You can't delete the user you're logged in as."
+msgstr "您不能刪除目前登入的使用者。"
+
+msgid "pgAdmin"
+msgstr "pgAdmin"
+
+msgid "Time"
+msgstr "時間"
+
+msgid "Who"
+msgstr ""
+
+msgid "What"
+msgstr "內容"
+
+msgid "Result"
+msgstr "結果"
+
+msgid "IP address"
+msgstr "IP 位址"
+
+msgid "Place"
+msgstr "地點"
+
+msgid "1–64 characters."
+msgstr "1–64 個字元。"
+
+msgid "You already have a token with this name."
+msgstr "您已有同名權杖。"
+
+msgid "That isn't your current password."
+msgstr "這不是您目前的密碼。"
+
+msgid "Your authenticator app is set up."
+msgstr ""
+
+msgid "Text-message codes are set up."
+msgstr ""
+
+msgid "My account"
+msgstr "我的帳戶"
+
+#, python-format
+msgid "Logged in as %(me)s."
+msgstr "已以 %(me)s 身分登入。"
+
+#, fuzzy, python-format
+msgid "You sign in as %(email)s."
+msgstr "已以 %(me)s 身分登入。"
+
+msgid "Your teams"
+msgstr ""
+
+msgid "You see and manage what these teams own. Your own team has just you in it."
+msgstr ""
+
+msgid "Two-factor authentication"
+msgstr ""
+
+msgid ""
+"A password sign-in asks for a code too: from an authenticator app, a text"
+" message, or one of your recovery codes."
+msgstr ""
+
+msgid "Authenticator app"
+msgstr ""
+
+msgid "On"
+msgstr "已開啟"
+
+msgid "Not set up"
+msgstr ""
+
+#, fuzzy
+msgid "Replace"
+msgstr "地點"
+
+#, fuzzy
+msgid "Set up"
+msgstr "設定"
+
+msgid "Remove"
+msgstr "移除"
+
+msgid "Text message"
+msgstr ""
+
+#, python-format
+msgid "number ending %(digits)s"
+msgstr ""
+
+#, fuzzy
+msgid "Change number"
+msgstr "已修改 {name}"
+
+msgid "Recovery codes"
+msgstr ""
+
+msgid "Each works once, for a lost phone."
+msgstr ""
+
+msgid "Make new codes"
+msgstr ""
+
+msgid ""
+"Administrators use an authenticator app. Set one up to keep your "
+"administrator rights."
+msgstr ""
+
+msgid "Change your password"
+msgstr "變更密碼"
+
+msgid "Your password is changed."
+msgstr "密碼已變更。"
+
+msgid "Current password"
+msgstr "目前密碼"
+
+msgid "New password"
+msgstr "新密碼"
+
+msgid "Repeat it"
+msgstr "再輸入一次"
+
+msgid "Change password"
+msgstr "變更密碼"
+
+msgid "Personal tokens"
+msgstr "個人權杖"
+
+msgid ""
+"For the openrds CLI and scripts: set one as <code "
+"class=\"mono\">OPENRDS_TOKEN</code>. A token acts as you, with your role,"
+" until it expires or you revoke it."
+msgstr ""
+"用於 openrds CLI 與指令碼：將其中一個設為 <code "
+"class=\"mono\">OPENRDS_TOKEN</code>。權杖以您的身分與角色運作，直到過期或被您撤銷。"
+
+msgid "Browse the API, and try it with a token:"
+msgstr "瀏覽 API，並用權杖試用："
+
+msgid "API docs"
+msgstr "API 文件"
+
+#, python-format
+msgid "Token “%(name)s” created. Copy it now."
+msgstr "已建立權杖「%(name)s」。請立即複製。"
+
+msgid "This is the only time it is shown; it isn't stored and can't be recovered."
+msgstr "它僅顯示這一次；不會被儲存，也無法復原。"
+
+msgid "Token"
+msgstr "權杖"
+
+msgid "Copy"
+msgstr "複製"
+
+#, python-format
+msgid "Revoke token “%(name)s”?"
+msgstr "撤銷權杖「%(name)s」？"
+
+msgid "Scripts using it stop working at once. This can't be undone."
+msgstr "使用它的指令碼將立即停止運作。此操作無法復原。"
+
+msgid "Revoke token"
+msgstr "撤銷權杖"
+
+msgid "Cancel"
+msgstr "取消"
+
+msgid "Expires"
+msgstr "到期時間"
+
+msgid "Last used"
+msgstr "最後使用"
+
+msgid "Actions"
+msgstr "動作"
+
+msgid "Expired"
+msgstr "已過期"
+
+msgid "Never"
+msgstr "永不"
+
+msgid "Revoke…"
+msgstr "撤銷…"
+
+msgid "No tokens yet."
+msgstr "尚無權杖。"
+
+msgid "New token name"
+msgstr "新權杖名稱"
+
+msgid "laptop"
+msgstr "筆電"
+
+msgid "Expires after"
+msgstr "有效期"
+
+#, python-format
+msgid "%(count)s day"
+msgid_plural "%(count)s days"
+msgstr[0] "%(count)s 天"
+
+msgid "Create token"
+msgstr "建立權杖"
+
+msgid "Your recent logins"
+msgstr "您最近的登入"
+
+#, python-format
+msgid "Couldn't load your logins: %(api_error)s"
+msgstr "無法載入您的登入記錄：%(api_error)s"
+
+msgid "If a sign-in here wasn't you, change your password and tell an admin."
+msgstr ""
+
+#, fuzzy
+msgid "Action log"
+msgstr "動作"
+
+msgid ""
+"Every sign-in and every change made through the console, the API or the "
+"CLI: who, whether it worked and why not. Kept for 90 days."
+msgstr ""
+
+msgid "Kind"
+msgstr "類型"
+
+#, fuzzy
+msgid "Everything"
+msgstr "正在刪除"
+
+msgid "User"
+msgstr "使用者"
+
+msgid "Any user"
+msgstr "任何使用者"
+
+msgid "Refused only"
+msgstr "僅被拒絕的"
+
+msgid "Filter"
+msgstr "篩選"
+
+#, python-format
+msgid "%(count)s entry"
+msgid_plural "%(count)s entries"
+msgstr[0] "%(count)s 筆記錄"
+
+#, fuzzy, python-format
+msgid "Couldn't load the action log: %(api_error)s"
+msgstr "無法載入機器：%(api_error)s"
+
+#, fuzzy
+msgid "Done"
+msgstr "無"
+
+msgid "Refused"
+msgstr "已拒絕"
+
+#, fuzzy
+msgid "Nothing yet."
+msgstr "沒有任何變更。"
+
+msgid "Pages"
+msgstr "分頁"
+
+msgid "Newer"
+msgstr "較新"
+
+#, python-format
+msgid "Page %(page)s of %(pages)s"
+msgstr "第 %(page)s 頁，共 %(pages)s 頁"
+
+msgid "Older"
+msgstr "較舊"
+
+msgid ""
+"Places come from <a href=\"https://db-ip.com\" target=\"_blank\" "
+"rel=\"noopener\">IP geolocation by DB-IP</a> (CC BY 4.0), looked up on "
+"the openrds-api server."
+msgstr ""
+"地點來自 <a href=\"https://db-ip.com\" target=\"_blank\" rel=\"noopener\">DB-"
+"IP 的 IP 地理定位</a>（CC BY 4.0），並在 openrds-api 伺服器上查詢。"
+
+msgid "Activity"
+msgstr "活動"
+
+msgid ""
+"What was done, by whom, and whether it worked. The newest 500 entries are"
+" kept."
+msgstr "執行了什麼操作、由誰執行以及是否成功。保留最新的 500 筆記錄。"
+
+msgid "Resource type"
+msgstr "資源類型"
+
+msgid "All resources"
+msgstr "所有資源"
+
+msgid "Any result"
+msgstr "任何結果"
+
+msgid "Succeeded"
+msgstr "成功"
+
+#, python-format
+msgid "Couldn't load activity: %(api_error)s"
+msgstr "無法載入活動：%(api_error)s"
+
+#, python-format
+msgid "%(product)s home"
+msgstr "%(product)s 首頁"
+
+msgid "Breadcrumb"
+msgstr "導覽路徑"
+
+msgid "Services"
+msgstr "服務"
+
+msgid "Approve CLI sign-in"
+msgstr ""
+
+#, fuzzy
+msgid "CLI signed in"
+msgstr "已登入"
+
+msgid "Go back to your terminal. You can revoke its token any time on My account."
+msgstr ""
+
+msgid "Go to the console"
+msgstr ""
+
+msgid "Sign-in cancelled"
+msgstr ""
+
+msgid "The CLI won't get a token."
+msgstr ""
+
+#, python-format
+msgid "Sign in to the %(product)s CLI?"
+msgstr ""
+
+#, python-format
+msgid ""
+"Signed in as %(current_user)s. Check that this code matches the one in "
+"your terminal."
+msgstr ""
+
+#, fuzzy
+msgid "Device"
+msgstr "服務"
+
+#, fuzzy
+msgid "Requested"
+msgstr "已拒絕"
+
+msgid "Token lifetime"
+msgstr ""
+
+#, fuzzy
+msgid "Approve"
+msgstr "移除"
+
+msgid "Only approve if you just ran <code class=\"mono\">openrds login</code>."
+msgstr ""
+
+msgid "Enter the code your terminal shows."
+msgstr ""
+
+#, fuzzy
+msgid "Code"
+msgstr "較舊"
+
+#, fuzzy
+msgid "Continue"
+msgstr "連線"
+
+#, python-format
+msgid "Back to %(name)s"
+msgstr "返回 %(name)s"
+
+#, python-format
+msgid "%(title)s for %(name)s"
+msgstr "%(name)s 的%(title)s"
+
+msgid "Control Plane"
+msgstr "控制平面"
+
+msgid "Background Workers"
+msgstr "背景工作程序"
+
+msgid ""
+"Workers carry out changes to databases, machines and buckets. One of them"
+" also runs the scheduled work: daily backups, status checks and metrics. "
+"Open a worker to see what it is running and what is waiting to run."
+msgstr "工作程序負責執行對資料庫、機器與儲存貯體的變更。其中一個還會執行排程工作：每日備份、狀態檢查與指標。開啟某個工作程序，可查看它正在執行什麼、有什麼在等待執行。"
+
+msgid ""
+"Workers carry out changes to databases, machines and buckets. One of them"
+" also runs the scheduled work: status checks and metrics. Open a worker "
+"to see what it is running and what is waiting to run."
+msgstr ""
+
+msgid ""
+"Each workstation that backs up to the LAN pool sends a copy of all its "
+"machines and databases every hour. The pool host keeps:"
+msgstr "每台備份到區域網路集區的工作站每小時都會傳送其所有機器與資料庫的副本。集區主機保留："
+
+msgid "Hourly copies"
+msgstr "每小時副本"
+
+#, python-format
+msgid "The newest in each of the last %(n)s hours"
+msgstr "最近 %(n)s 小時中每小時的最新一份"
+
+msgid "Daily copies"
+msgstr "每日副本"
+
+#, python-format
+msgid "The newest in each of the last %(n)s days"
+msgstr "最近 %(n)s 天中每天的最新一份"
+
+msgid "Monthly copies"
+msgstr "每月副本"
+
+#, python-format
+msgid "The newest in each of the last %(n)s months"
+msgstr "最近 %(n)s 個月中每月的最新一份"
+
+msgid "None"
+msgstr "無"
+
+msgid "Removed machines"
+msgstr "已移除的機器"
+
+#, python-format
+msgid ""
+"Their copies are deleted %(n)s days after their last backup, while the "
+"workstation keeps backing up"
+msgstr "其副本會在最後一次備份 %(n)s 天後刪除（工作站持續備份期間）"
+
+msgid ""
+"The newest copy of each is always kept. What was deleted is under "
+"Activity, Workstation backups."
+msgstr "每台機器的最新副本一律保留。已刪除的內容可在「活動」→「工作站備份」中查看。"
+
+#, python-format
+msgid "%(count)s instance, in every location."
+msgid_plural "%(count)s instances, in every location."
+msgstr[0] "所有位置共 %(count)s 個執行個體。"
+
+msgid "Instances"
+msgstr "執行個體"
+
+#, python-format
+msgid "Couldn't load instances: %(api_error)s"
+msgstr "無法載入執行個體：%(api_error)s"
+
+#, python-format
+msgid "Replica of <a class=\"mono fs-13\" href=\"%(url)s\">%(name)s</a>"
+msgstr "<a class=\"mono fs-13\" href=\"%(url)s\">%(name)s</a> 的複本"
+
+msgid "No instances yet."
+msgstr "尚無執行個體。"
+
+msgid "Create one"
+msgstr "前往建立"
+
+msgid "OpenRDS: Managed Relational DBMS Services"
+msgstr ""
+
+#, python-format
+msgid "%(name)s created"
+msgstr "已建立 %(name)s"
+
+#, python-format
+msgid ""
+"openrds-api is creating it in <b class=\"mono\">%(location)s</b>. The "
+"first one takes a few minutes."
+msgstr "openrds-api 正在 <b class=\"mono\">%(location)s</b> 中建立它。第一個需要幾分鐘。"
+
+msgid "Save the master password now"
+msgstr "請立即儲存主密碼"
+
+msgid ""
+"It was generated for you. This is the only time it's shown, and it isn't "
+"stored in the console."
+msgstr "它是為您產生的。僅顯示這一次，且不會儲存在主控台中。"
+
+msgid "Sign in with your password"
+msgstr "使用您的密碼登入"
+
+msgid "The master user's password is the one you entered."
+msgstr "主使用者的密碼就是您輸入的密碼。"
+
+msgid "Master user"
+msgstr "主使用者"
+
+msgid "Copy password"
+msgstr "複製密碼"
+
+#, python-format
+msgid "Go to %(name)s"
+msgstr "前往 %(name)s"
+
+msgid "Couldn't load this machine from openrds-api."
+msgstr "無法從 openrds-api 載入此機器。"
+
+msgid "Couldn't load this instance from openrds-api."
+msgstr "無法從 openrds-api 載入此執行個體。"
+
+#, python-format
+msgid "Back to %(list_label)s"
+msgstr "返回%(list_label)s"
+
+msgid ""
+"Logs can hold SQL text and the names of roles and databases. A password "
+"after PASSWORD is shown as '***'."
+msgstr "記錄可能包含 SQL 文字以及角色與資料庫的名稱。PASSWORD 之後的密碼會顯示為 '***'。"
+
+#, python-format
+msgid "The log %(file)s of %(name)s"
+msgstr "%(name)s 的記錄 %(file)s"
+
+msgid "Follow adds lines as they are written, and keeps the last 5,000 of them."
+msgstr "「跟隨」會在寫入時附加行，並保留最後 5000 行。"
+
+#, fuzzy
+msgid "Sign in"
+msgstr "登入身分"
+
+msgid "Your databases, managed."
+msgstr ""
+
+#, python-format
+msgid "Log in to your %(product)s account."
+msgstr ""
+
+#, python-format
+msgid "Create your secure %(product)s account."
+msgstr ""
+
+#, fuzzy
+msgid "OR"
+msgstr "工作"
+
+msgid "Work email"
+msgstr ""
+
+msgid "Username"
+msgstr "使用者名稱"
+
+msgid "you@company.com"
+msgstr ""
+
+msgid "Continue with email"
+msgstr ""
+
+#, fuzzy
+msgid "Welcome back"
+msgstr "刪除備份"
+
+#, fuzzy, python-format
+msgid "Enter your %(product)s password."
+msgstr "變更密碼"
+
+msgid "Password"
+msgstr "密碼"
+
+#, fuzzy
+msgid "Forgot password?"
+msgstr "密碼錯誤"
+
+#, fuzzy
+msgid "Signed up with Google?"
+msgstr "使用 Google 登入"
+
+#, fuzzy
+msgid "Create your account"
+msgstr "建立機器"
+
+#, python-format
+msgid "Choose a password just for %(product)s."
+msgstr ""
+
+#, fuzzy
+msgid "Create account"
+msgstr "前往建立"
+
+msgid ""
+"We'll email you a link to confirm this address. Then sign in, and set up "
+"your second step: an authenticator app or text messages."
+msgstr ""
+
+msgid "Check your email"
+msgstr ""
+
+#, python-format
+msgid ""
+"If %(email)s can have an account here, we sent it a link to confirm the "
+"address. Open it to finish creating your account."
+msgstr ""
+
+#, fuzzy
+msgid "Back to sign in"
+msgstr "返回控制平面"
+
+#, fuzzy
+msgid "Reset your password"
+msgstr "變更密碼"
+
+msgid "We'll email you a link to choose a new one."
+msgstr ""
+
+msgid "Email"
+msgstr "電子郵件"
+
+msgid "Enter your email"
+msgstr ""
+
+msgid "Email me a link"
+msgstr ""
+
+#, python-format
+msgid "If %(email)s has an account here, we sent it a link to reset the password."
+msgstr ""
+
+#, fuzzy
+msgid "Choose a new password"
+msgstr "變更密碼"
+
+msgid "Your second sign-in step stays as it is."
+msgstr ""
+
+msgid "Backups"
+msgstr "備份"
+
+#, python-format
+msgid "kept for %(count)s day"
+msgid_plural "kept for %(count)s days"
+msgstr[0] "保留 %(count)s 天"
+
+msgid "Hour"
+msgstr "小時"
+
+msgid "Default"
+msgstr "預設"
+
+msgid "· used by"
+msgstr "· 使用者："
+
+msgid "no instances"
+msgstr "沒有執行個體"
+
+#, python-format
+msgid ""
+"Default groups can't be changed. <a href=\"%(url)s\">Create your own</a> "
+"to tune these settings."
+msgstr "預設群組無法修改。請<a href=\"%(url)s\">建立您自己的群組</a>來調整這些設定。"
+
+#, python-format
+msgid "Delete %(name)s?"
+msgstr "刪除 %(name)s？"
+
+#, python-format
+msgid "It's in use by %(count)s instance: switch them to another group first."
+msgid_plural "It's in use by %(count)s instances: switch them to another group first."
+msgstr[0] "有 %(count)s 個執行個體正在使用：請先將它們切換到其他群組。"
+
+msgid "Its settings are lost."
+msgstr "其設定將會遺失。"
+
+msgid "Delete parameter group"
+msgstr "刪除參數群組"
+
+msgid "Reset every parameter to its default?"
+msgstr "將所有參數重設為預設值？"
+
+msgid ""
+"Dynamic settings change on the instances using this group right away; "
+"static ones after their next reboot, or right away on databases with "
+"automatic reboot on."
+msgstr "動態設定會立即作用於使用此群組的執行個體；靜態設定在這些執行個體下次重新啟動後生效，已開啟自動重新啟動的資料庫則立即生效。"
+
+msgid "Reset all"
+msgstr "全部重設"
+
+msgid "Save"
+msgstr "儲存"
+
+msgid "Parameters"
+msgstr "參數"
+
+msgid "Reboot"
+msgstr "重新啟動"
+
+msgid ""
+"static: applies after the instance reboots, or right away with automatic "
+"reboot on · others apply right away"
+msgstr "靜態：執行個體重新啟動後生效，開啟自動重新啟動時立即生效 · 其他立即生效"
+
+msgid "Parameter"
+msgstr "參數"
+
+msgid "Value"
+msgstr "值"
+
+msgid "Allowed"
+msgstr "允許值"
+
+msgid "Changed"
+msgstr "已變更"
+
+msgid "Reset"
+msgstr "重設"
+
+msgid "Reset all…"
+msgstr "全部重設…"
+
+msgid "Delete…"
+msgstr "刪除…"
+
+msgid "Save changes"
+msgstr "儲存變更"
+
+msgid ""
+"PostgreSQL settings you can attach to instances. The default group can't "
+"be changed: create your own to tune settings."
+msgstr "可附加到執行個體的 PostgreSQL 設定。預設群組無法修改：請建立您自己的群組來調整設定。"
+
+msgid "Family"
+msgstr "系列"
+
+msgid "Description"
+msgstr "說明"
+
+msgid "Used by"
+msgstr "使用者"
+
+#, python-format
+msgid "%(count)s instance"
+msgid_plural "%(count)s instances"
+msgstr[0] "%(count)s 個執行個體"
+
+msgid "New parameter group"
+msgstr "新增參數群組"
+
+msgid "(optional)"
+msgstr "（選填）"
+
+msgid "Create parameter group"
+msgstr "建立參數群組"
+
+msgid "It starts with the default values; change them on its page."
+msgstr "它以預設值開始；可在其頁面上變更。"
+
+#, fuzzy
+msgid "Your recovery codes"
+msgstr "您最近的登入"
+
+#, fuzzy
+msgid "Save your recovery codes"
+msgstr "請儲存您的私密金鑰"
+
+msgid ""
+"If you lose your phone, each of these signs you in once. This is the only"
+" time they're shown."
+msgstr ""
+
+msgid "Download"
+msgstr "下載"
+
+#, fuzzy
+msgid "I've saved them: continue"
+msgstr "我已儲存，繼續"
+
+#, python-format
+msgid "Automated snapshot of <span class=\"mono\">%(source)s</span>"
+msgstr "<span class=\"mono\">%(source)s</span> 的自動快照"
+
+#, python-format
+msgid "Manual snapshot of <span class=\"mono\">%(source)s</span>"
+msgstr "<span class=\"mono\">%(source)s</span> 的手動快照"
+
+#, python-format
+msgid "Delete snapshot %(id)s?"
+msgstr "刪除快照 %(id)s？"
+
+msgid ""
+"It can't be restored afterwards. Instances already restored from it "
+"aren't affected."
+msgstr "之後將無法從它還原。已從它還原的執行個體不受影響。"
+
+msgid "Details"
+msgstr "詳細資料"
+
+msgid "Source instance"
+msgstr "來源執行個體"
+
+msgid "Automated"
+msgstr "自動"
+
+msgid "Instance class"
+msgstr "執行個體規格"
+
+msgid "Resource"
+msgstr "資源"
+
+msgid "Delete"
+msgstr "刪除"
+
+msgid "It never finished, so this only removes it from the list."
+msgstr "它從未完成，因此這只會將其從清單中移除。"
+
+msgid "Restore to a new instance"
+msgstr "還原到新的執行個體"
+
+msgid ""
+"Same location, class and master user as the snapshot. The master password"
+" is the one the source had when the snapshot was taken."
+msgstr "與快照相同的位置、規格與主要使用者。主密碼是建立快照時來源所使用的密碼。"
+
+msgid "New instance name"
+msgstr "新執行個體名稱"
+
+msgid ""
+"Clients outside the private database network can connect, at the host's "
+"address. In most installs that's your LAN; it's the internet only if the "
+"host's address is public."
+msgstr ""
+
+msgid "LAN access"
+msgstr ""
+
+msgid "Restore"
+msgstr "還原"
+
+msgid ""
+"Every snapshot openrds-api keeps, including final snapshots of deleted "
+"instances. Open one to restore it to a new instance."
+msgstr "openrds-api 保留的所有快照，包括已刪除執行個體的最終快照。開啟快照即可將其還原到新的執行個體。"
+
+#, python-format
+msgid "Couldn't load snapshots: %(error)s"
+msgstr "無法載入快照：%(error)s"
+
+msgid "Teams"
+msgstr ""
+
+msgid ""
+"Everything belongs to a team, and people see only what their teams own. "
+"Each user also has a team of their own."
+msgstr ""
+
+msgid "New team"
+msgstr ""
+
+msgid "Team name"
+msgstr ""
+
+msgid "Lowercase letters, digits, _ and -, starting with a letter or _; up to 32."
+msgstr ""
+
+msgid "Create team"
+msgstr ""
+
+msgid "Members"
+msgstr ""
+
+msgid "Personal"
+msgstr ""
+
+#, python-format
+msgid "Take %(user)s out of %(team)s"
+msgstr ""
+
+msgid "Nobody yet"
+msgstr ""
+
+msgid "Add member"
+msgstr ""
+
+msgid "Add"
+msgstr ""
+
+msgid "Delete team"
+msgstr ""
+
+msgid "Enter the 6-digit code from your authenticator app."
+msgstr ""
+
+#, python-format
+msgid ""
+"We texted a 6-digit code to the number ending %(digits)s. It expires in 5"
+" minutes."
+msgstr ""
+
+#, python-format
+msgid "We'll text a 6-digit code to the number ending %(digits)s."
+msgstr ""
+
+msgid "Enter one of your recovery codes. Each works once."
+msgstr ""
+
+msgid "Text me a code"
+msgstr ""
+
+msgid "Recovery code"
+msgstr ""
+
+#, fuzzy
+msgid "Authentication code"
+msgstr "位置的提供者"
+
+msgid "Trust this browser for 30 days"
+msgstr ""
+
+#, fuzzy
+msgid "Verify"
+msgstr "版本"
+
+msgid "Didn't get it?"
+msgstr ""
+
+#, fuzzy
+msgid "Text it again"
+msgstr "重新讀取"
+
+msgid "Use your authenticator app"
+msgstr ""
+
+#, python-format
+msgid "Text a code to the number ending %(digits)s instead"
+msgstr ""
+
+msgid "Lost your device?"
+msgstr ""
+
+msgid "Use a recovery code"
+msgstr ""
+
+msgid "Set up two-factor authentication"
+msgstr ""
+
+msgid ""
+"Administrators use an authenticator app. Add one to keep your "
+"administrator rights."
+msgstr ""
+
+msgid "Administrators use an authenticator app."
+msgstr ""
+
+msgid "Required for password sign-in. Choose how you get your codes."
+msgstr ""
+
+msgid "Second step"
+msgstr ""
+
+msgid "Codes from an app"
+msgstr ""
+
+msgid "SMS to your phone"
+msgstr ""
+
+msgid "Scan this with your phone's authenticator app."
+msgstr ""
+
+msgid ""
+"New to this? Get <a "
+"href=\"https://support.google.com/accounts/answer/1066447\" "
+"target=\"_blank\" rel=\"noopener\">Google Authenticator</a> or <a "
+"href=\"https://www.microsoft.com/security/mobile-authenticator-app\" "
+"target=\"_blank\" rel=\"noopener\">Microsoft Authenticator</a>. Both are "
+"free. On an iPhone or Mac, the built-in Passwords app works too."
+msgstr ""
+
+msgid "Can't scan? Enter this key:"
+msgstr ""
+
+#, python-format
+msgid ""
+"<b>Using 1Password?</b> Click 1Password in your browser toolbar, pick "
+"your %(product)s login, then ⋯ › Scan 2FA QR code. It fills the code "
+"below, and at every sign-in after this."
+msgstr ""
+
+msgid "Enter the 6-digit code it shows"
+msgstr ""
+
+msgid "Turn on two-factor authentication"
+msgstr ""
+
+msgid "Mobile number, with + and the country code"
+msgstr ""
+
+msgid "Send code"
+msgstr ""
+
+#, python-format
+msgid "Enter the 6-digit code we texted to the number ending %(digits)s"
+msgstr ""
+
+msgid "Enter the 6-digit code we texted you"
+msgstr ""
+
+msgid ""
+"Next you'll get recovery codes: each works once, for when you lose your "
+"phone."
+msgstr ""
+
+#, fuzzy
+msgid ""
+"People who can sign in to this console. Administrators manage users and "
+"see the whole action log."
+msgstr "可以登入此主控台的人員。管理員負責管理使用者並檢視登入記錄。"
+
+#, python-format
+msgid "Couldn't load users: %(api_error)s"
+msgstr "無法載入使用者：%(api_error)s"
+
+#, python-format
+msgid "Delete user %(confirm)s?"
+msgstr "刪除使用者 %(confirm)s？"
+
+msgid "They can no longer log in. This can't be undone."
+msgstr "他們將無法再登入。此操作無法復原。"
+
+msgid "Delete user"
+msgstr "刪除使用者"
+
+msgid "Role"
+msgstr "角色"
+
+msgid "Last login"
+msgstr "上次登入"
+
+msgid "You"
+msgstr "您"
+
+msgid "Administrator"
+msgstr "管理員"
+
+msgid "Disabled"
+msgstr "已停用"
+
+msgid "Locked"
+msgstr "已鎖定"
+
+msgid "Active"
+msgstr "正常"
+
+msgid "App and text"
+msgstr ""
+
+msgid "Unlock"
+msgstr "解除鎖定"
+
+msgid "For a lost phone: they set up a second step again at their next sign-in."
+msgstr ""
+
+msgid "Reset second step"
+msgstr ""
+
+msgid "Edit"
+msgstr "編輯"
+
+msgid "Can log in"
+msgstr "可登入"
+
+#, python-format
+msgid "New password for %(name)s"
+msgstr "%(name)s 的新密碼"
+
+msgid "New password (optional)"
+msgstr "新密碼（選填）"
+
+msgid "No users yet."
+msgstr "尚無使用者。"
+
+msgid "Add a user"
+msgstr "新增使用者"
+
+msgid ""
+"The address they sign in with: with a password they create, or as their "
+"Google account."
+msgstr ""
+
+msgid ""
+"Optional: leave it empty and they create their own on the sign-in page, "
+"confirming their email."
+msgstr ""
+
+msgid "Repeat the password"
+msgstr "再輸入一次密碼"
+
+msgid "Add user"
+msgstr "新增使用者"
+
+msgid "New database"
+msgstr "新增資料庫"
+
+msgid "Create a database"
+msgstr "建立資料庫"
+
+msgid "Couldn't load the options from openrds-api."
+msgstr "無法從 openrds-api 載入選項。"
+
+msgid ""
+"openrds-api has no locations configured, so there's nowhere to create an "
+"instance."
+msgstr "openrds-api 未設定任何位置，因此無處建立執行個體。"
+
+msgid "Fix this to create the instance:"
+msgid_plural "Fix these to create the instance:"
+msgstr[0] "請修正以下問題以建立執行個體："
+
+msgid ""
+"Created in the location you pick. You can change its class and storage, "
+"and stop or delete it."
+msgstr ""
+
+msgid "Creating…"
+msgstr "正在建立…"
+
+msgid "Asking openrds-api to create your instance."
+msgstr "正在要求 openrds-api 建立您的執行個體。"
+
+msgid "1. Engine"
+msgstr ""
+
+msgid "Can't break it, can't break-in"
+msgstr ""
+
+msgid "The world's most popular open source database"
+msgstr ""
+
+msgid "Enterprise data, built for speed and scale"
+msgstr ""
+
+msgid "The world's most advanced open source relational database"
+msgstr ""
+
+msgid "Version"
+msgstr "版本"
+
+msgid ""
+"Oracle 26ai: its own <span class=\"mono\">SYSTEM</span> user, the <span "
+"class=\"mono\">FREEPDB1</span> database on port 1521, snapshots and "
+"metrics. No read replicas or parameter groups."
+msgstr ""
+
+#, python-format
+msgid ""
+"SQL Server 2025: its own <span class=\"mono\">sa</span> login on port "
+"%(port)s, snapshots and metrics. No read replicas or parameter groups."
+msgstr ""
+
+msgid "2. Instance class"
+msgstr ""
+
+msgid "CPU and memory."
+msgstr ""
+
+#, python-format
+msgid ""
+"Oracle runs on db.medium: the database uses at most %(cpus)s CPUs and "
+"%(gb)s GB of memory, and the rest is room for the system."
+msgstr "Oracle 執行於 db.medium：資料庫最多使用 %(cpus)s 個 CPU 與 %(gb)s GB 記憶體，其餘留給系統。"
+
+#, python-format
+msgid ""
+"SQL Server runs on db.medium: Express uses at most %(mb)s MB of memory "
+"for its buffer pool, and the rest is room for the system."
+msgstr ""
+
+msgid "3. Storage"
+msgstr "3. 儲存空間"
+
+msgid "Storage can grow later but not shrink."
+msgstr "儲存空間之後可以擴充，但不能縮減。"
+
+#, python-format
+msgid ""
+"Oracle needs at least 25 GiB for its software and files; the Free edition"
+" holds up to %(gb)s GB of user data."
+msgstr "Oracle 的軟體與檔案至少需要 25 GiB；Free 版最多可存放 %(gb)s GB 使用者資料。"
+
+#, python-format
+msgid "Express holds up to %(gb)s GB in each database."
+msgstr ""
+
+msgid "Backup retention"
+msgstr "備份保留期"
+
+msgid "4. Name and access"
+msgstr "4. 名稱與存取"
+
+msgid "Instance name"
+msgstr "執行個體名稱"
+
+msgid "Admin user"
+msgstr "管理員使用者"
+
+msgid "Oracle’s own administrator account; fixed."
+msgstr "Oracle 內建的管理員帳戶，無法變更。"
+
+msgid "Admin password"
+msgstr "管理員密碼"
+
+msgid "Generated if empty"
+msgstr ""
+
+msgid ""
+"For SYS, SYSTEM and PDBADMIN: upper- and lowercase letters and a digit. "
+"Leave empty and one is generated and shown once."
+msgstr "用於 SYS、SYSTEM 與 PDBADMIN：須包含大小寫字母與一個數字。留空則自動產生，並僅顯示一次。"
+
+msgid "Pluggable database"
+msgstr "可插拔資料庫"
+
+#, python-format
+msgid "The Free edition’s database; clients connect to it on port %(port)s."
+msgstr "Free 版的資料庫；用戶端透過連接埠 %(port)s 連線。"
+
+msgid "SQL Server’s own administrator login; fixed."
+msgstr ""
+
+#, fuzzy
+msgid "The instance’s MariaDB root: it’s your server."
+msgstr "執行個體的 MySQL root 使用者：這是您自己的伺服器。"
+
+msgid "A user with every privilege, and GRANT OPTION."
+msgstr "擁有全部權限與 GRANT OPTION 的使用者。"
+
+msgid "The instance’s PostgreSQL superuser: it’s your server."
+msgstr "執行個體的 PostgreSQL 超級使用者：這是您自己的伺服器。"
+
+msgid "A regular user with CREATEDB and CREATEROLE."
+msgstr "擁有 CREATEDB 與 CREATEROLE 的一般使用者。"
+
+msgid "Master password"
+msgstr "主密碼"
+
+msgid ""
+"For sa: at least 8 characters and three of uppercase, lowercase, digits "
+"and symbols; no / \" @ or spaces. Leave empty and one is generated and "
+"shown once."
+msgstr ""
+
+msgid ""
+"Leave empty and one is generated and shown once. 8–128 characters; no / "
+"\" @ or spaces."
+msgstr "留空則自動產生，並僅顯示一次。8–128 個字元；不可包含 / \" @ 或空格。"
+
+msgid "Database name"
+msgstr "資料庫名稱"
+
+msgid "Created for you."
+msgstr ""
+
+msgid "Created for you. Leave empty to use the postgres database."
+msgstr "系統自動建立。留空則使用 postgres 資料庫。"
+
+#, python-format
+msgid ""
+"I accept the <a href=\"%(url)s\" target=\"_blank\" "
+"rel=\"noopener\">Oracle Free Use Terms</a>"
+msgstr ""
+"我接受 <a href=\"%(url)s\" target=\"_blank\" rel=\"noopener\">Oracle Free "
+"Use Terms</a>"
+
+msgid "— needed for Oracle 26ai Free"
+msgstr "— Oracle 26ai Free 需要"
+
+#, python-format
+msgid ""
+"I accept <a href=\"%(url)s\" target=\"_blank\" "
+"rel=\"noopener\">Microsoft’s license terms for SQL Server 2025 "
+"Express</a>"
+msgstr ""
+
+msgid "— you bring the license"
+msgstr ""
+
+msgid ""
+"Clients outside the private database network can connect, at the host's "
+"address. In most installs that's your LAN; it's the internet only if the "
+"host's address is public. Always on for now."
+msgstr ""
+
+msgid "The instance can't be deleted until you turn this off"
+msgstr ""
+
+msgid "Deletion protection"
+msgstr "刪除保護"
+
+msgid "Into Object Storage, every day at the hour you pick"
+msgstr ""
+
+msgid "Daily backup"
+msgstr "每日備份"
+
+msgid "Hour (UTC)"
+msgstr ""
+
+#, python-format
+msgid "Backing up %(name)s. This page updates by itself."
+msgstr "正在備份 %(name)s。此頁面會自動更新。"
+
+msgid "This backup failed."
+msgstr "此備份失敗。"
+
+msgid "Backup"
+msgstr "備份"
+
+#, python-format
+msgid "Database %(db)s and its roles (pg_dump)"
+msgstr "資料庫 %(db)s 及其角色 (pg_dump)"
+
+msgid "Class when backed up"
+msgstr "備份時的規格"
+
+msgid "Backup size"
+msgstr "備份大小"
+
+msgid "Made"
+msgstr "建立時間"
+
+msgid "By the daily backup"
+msgstr "由每日備份建立"
+
+msgid "With Back up now"
+msgstr "透過「立即備份」"
+
+msgid "Restore into a new database"
+msgstr "還原到新資料庫"
+
+msgid "Master password for the new database"
+msgstr "新資料庫的主密碼"
+
+#, python-format
+msgid ""
+"For %(user)s. The backup brings back the data and the roles you made, not"
+" the old passwords of openrds's own users."
+msgstr "用於 %(user)s。備份會還原資料與您建立的角色，不會還原 openrds 自身使用者的舊密碼。"
+
+msgid "Storage (GiB)"
+msgstr "儲存空間 (GiB)"
+
+#, python-format
+msgid "At least %(gib)s GiB."
+msgstr "至少 %(gib)s GiB。"
+
+#, python-format
+msgid "Delete backup %(id)s?"
+msgstr "刪除備份 %(id)s？"
+
+msgid "It's removed from Object Storage. This can't be undone."
+msgstr "它將從物件儲存中移除。此操作無法復原。"
+
+msgid "Delete backup…"
+msgstr "刪除備份…"
+
+msgid ""
+"Kept in Object Storage until the database is deleted: backups made with "
+"Back up now until you delete them, daily backups for a few days (the "
+"newest is always kept). Open one to restore it into a new database."
+msgstr "在資料庫被刪除前一直存放在物件儲存中：透過「立即備份」建立的備份會保留到您刪除為止，每日備份保留幾天（最新的一份一律保留）。開啟其中一個，即可將其還原到新資料庫。"
+
+msgid ""
+"Kept in Object Storage until you delete them. Open one to restore it into"
+" a new database."
+msgstr ""
+
+#, python-format
+msgid "Couldn't load backups: %(api_error)s"
+msgstr "無法載入備份：%(api_error)s"
+
+msgid ""
+"No backups yet. Use Back up now on a PostgreSQL database's page, or turn "
+"on its daily backup."
+msgstr "尚無備份。請在 PostgreSQL 資料庫頁面使用「立即備份」，或開啟其每日備份。"
+
+msgid "No backups yet. Use Back up now on a PostgreSQL database's page."
+msgstr ""
+
+#, python-format
+msgid "%(count)s machine, in every location. Linux machines you reach over SSH."
+msgid_plural "%(count)s machines, in every location. Linux machines you reach over SSH."
+msgstr[0] "所有位置共 %(count)s 台機器。可透過 SSH 存取的 Linux 機器。"
+
+#, python-format
+msgid "Couldn't load machines: %(api_error)s"
+msgstr "無法載入機器：%(api_error)s"
+
+msgid "No machines yet."
+msgstr "尚無機器。"
+
+msgid "Restored from snapshot"
+msgstr "已從快照還原"
+
+#, python-format
+msgid "Stop %(name)s?"
+msgstr "停止 %(name)s？"
+
+msgid ""
+"It shuts down and SSH sessions drop. Its disk is kept; start it again "
+"from this page."
+msgstr "它將關閉，SSH 工作階段會中斷。磁碟會保留；可在此頁面再次啟動。"
+
+msgid ""
+"The machine and its disk are deleted. Its snapshots are kept: you can "
+"restore one to a new machine."
+msgstr "機器及其磁碟將被刪除。其快照會保留：可將其中一個還原到新機器。"
+
+msgid "Take a final snapshot first"
+msgstr "先建立最終快照"
+
+msgid "Loading…"
+msgstr "正在載入…"
+
+msgid "Configuration"
+msgstr "設定"
+
+msgid "Private address"
+msgstr "私有位址"
+
+msgid "Off"
+msgstr "已關閉"
+
+msgid "All snapshots"
+msgstr "所有快照"
+
+msgid "Snapshot name"
+msgstr "快照名稱"
+
+msgid "Recent events"
+msgstr "最近事件"
+
+msgid "No events yet."
+msgstr "尚無事件。"
+
+msgid "Connect"
+msgstr "連線"
+
+msgid "Open browser console"
+msgstr "開啟瀏覽器主控台"
+
+msgid "Copy the SSH command"
+msgstr "複製 SSH 指令"
+
+#, python-format
+msgid ""
+"Log in with key pair <a class=\"mono\" href=\"%(url)s\">%(key)s</a>; "
+"<span class=\"mono\">sudo</span> needs no password."
+msgstr ""
+"使用金鑰組 <a class=\"mono\" href=\"%(url)s\">%(key)s</a> 登入；<span "
+"class=\"mono\">sudo</span> 不需要密碼。"
+
+msgid ""
+"No SSH key was given at creation: use the browser console, where you can "
+"add one to <span class=\"mono\">~/.ssh/authorized_keys</span>."
+msgstr ""
+"建立時未提供 SSH 金鑰：請使用瀏覽器主控台，在其中將金鑰新增到 <span "
+"class=\"mono\">~/.ssh/authorized_keys</span>。"
+
+msgid "“Remote host identification has changed”?"
+msgstr "出現「Remote host identification has changed」？"
+
+msgid ""
+"A new machine can get the address and port an earlier one had, with new "
+"host keys. Forget the old one:"
+msgstr "新機器可能取得先前某台機器的位址與連接埠，但主機金鑰是新的。請忘記舊的記錄："
+
+msgid "Copy the ssh-keygen command"
+msgstr "複製 ssh-keygen 指令"
+
+msgid "Stopped: start it to connect."
+msgstr "已停止：啟動後才能連線。"
+
+#, python-format
+msgid "SSH comes back on <span class=\"mono\">%(address)s:%(port)s</span>."
+msgstr "SSH 將在 <span class=\"mono\">%(address)s:%(port)s</span> 恢復。"
+
+msgid "The SSH command appears once the machine is available."
+msgstr "機器可用後將顯示 SSH 指令。"
+
+msgid "This machine has no SSH endpoint right now."
+msgstr "此機器目前沒有 SSH 端點。"
+
+msgid "Changes are available again once it settles."
+msgstr "狀態穩定後即可再次變更。"
+
+msgid "Start"
+msgstr "啟動"
+
+msgid "Stop"
+msgstr "停止"
+
+msgid "Turn off deletion protection first"
+msgstr "請先關閉刪除保護"
+
+msgid "Wait until it settles"
+msgstr "請等待狀態穩定"
+
+msgid "Deletion protection is on: turn it off to delete."
+msgstr "刪除保護已開啟：關閉後才能刪除。"
+
+msgid " (current)"
+msgstr "（目前）"
+
+msgid "Resize"
+msgstr "調整規格"
+
+msgid "Applies while it runs; no restart."
+msgstr "執行時即可套用；無需重新啟動。"
+
+msgid "Grow"
+msgstr "擴充"
+
+#, python-format
+msgid "Now %(gib)s GiB. Storage can grow but not shrink."
+msgstr "目前 %(gib)s GiB。儲存空間可以擴充，但不能縮減。"
+
+msgid "New machine"
+msgstr "新增機器"
+
+msgid "Create a machine"
+msgstr "建立機器"
+
+msgid "openrds-api has no location that offers Machines."
+msgstr "openrds-api 沒有提供機器的位置。"
+
+msgid "Fix this to create the machine:"
+msgid_plural "Fix these to create the machine:"
+msgstr[0] "請先解決以下問題，才能建立機器："
+
+msgid ""
+"A Linux box that you reach over SSH, with sudo. You can resize it, "
+"snapshot it, and stop or delete it from its page."
+msgstr "一台透過 SSH 存取、具備 sudo 的 Linux 機器。可在其頁面調整規格、建立快照，以及停止或刪除。"
+
+msgid "Asking openrds-api to create your container."
+msgstr "正在要求 openrds-api 建立您的容器。"
+
+msgid "1. Operating system"
+msgstr ""
+
+msgid "You log in as the image's own user, with passwordless sudo."
+msgstr "您將以映像自帶的使用者登入，可免密碼使用 sudo。"
+
+#, python-format
+msgid "%(image)s · user %(user)s"
+msgstr "%(image)s · 使用者 %(user)s"
+
+msgid "2. Size"
+msgstr "2. 規格"
+
+msgid "CPU and memory. You can change it later, even while it runs."
+msgstr "CPU 與記憶體。之後可以變更，執行時也可以。"
+
+msgid "3. NVMe storage"
+msgstr ""
+
+msgid "It can grow later but not shrink."
+msgstr ""
+
+msgid "Monthly total"
+msgstr "每月總計"
+
+msgid "Machine name"
+msgstr "機器名稱"
+
+msgid "SSH key pair"
+msgstr "SSH 金鑰組"
+
+msgid "Its public key goes into the login user’s authorized_keys."
+msgstr "其公開金鑰會寫入登入使用者的 authorized_keys。"
+
+msgid "No key"
+msgstr "無金鑰"
+
+#, python-format
+msgid ""
+"You have no key pairs yet: <a href=\"%(url)s\">add one</a> first, or the "
+"machine can't be reached over SSH."
+msgstr "您還沒有金鑰組：請先<a href=\"%(url)s\">新增一組</a>，否則無法透過 SSH 存取該機器。"
+
+msgid "The machine can't be deleted until you turn this off"
+msgstr ""
+
+#, python-format
+msgid "Snapshot of <span class=\"mono\">%(source)s</span>"
+msgstr "<span class=\"mono\">%(source)s</span> 的快照"
+
+msgid ""
+"It can't be restored afterwards. Machines already restored from it aren't"
+" affected."
+msgstr "刪除後無法還原。已從它還原的機器不受影響。"
+
+msgid "Source machine"
+msgstr "來源機器"
+
+#, python-format
+msgid "%(image)s (user %(user)s)"
+msgstr "%(image)s（使用者 %(user)s）"
+
+msgid "Restore to a new machine"
+msgstr "還原到新機器"
+
+msgid ""
+"Its files as they were, in a new machine with its own address, port and "
+"host keys."
+msgstr "其檔案保持原樣，還原到擁有獨立位址、連接埠與主機金鑰的新機器中。"
+
+msgid "New machine name"
+msgstr "新機器名稱"
+
+#, python-format
+msgid "Same as the snapshot (%(cls)s)"
+msgstr "與快照相同 (%(cls)s)"
+
+#, python-format
+msgid "Same as the snapshot (%(key)s)"
+msgstr "與快照相同 (%(key)s)"
+
+msgid "Same as the snapshot"
+msgstr "與快照相同"
+
+msgid "No snapshots yet."
+msgstr "尚無快照。"
+
+msgid "Snapshots outlive their machine. Open one to restore it to a new machine."
+msgstr "快照比其機器存活得更久。開啟一個，即可將其還原到新機器。"
+
+msgid "Machine"
+msgstr "機器"
+
+msgid "© 2026 OpenRDS IO"
+msgstr ""
+
+msgid "Terms"
+msgstr ""
+
+msgid "Privacy"
+msgstr ""
+
+msgid ""
+"Nothing yet. Changes you make, like creating a machine, show up in this "
+"list."
+msgstr "尚無內容。您所做的變更（例如建立機器）會顯示在此清單中。"
+
+msgid "openrds-api API"
+msgstr "openrds-api API"
+
+msgid "ok"
+msgstr "正常"
+
+msgid "unhealthy"
+msgstr "異常"
+
+msgid "All backups"
+msgstr "所有備份"
+
+msgid "No backups yet."
+msgstr "尚無備份。"
+
+msgid "Back up now"
+msgstr "立即備份"
+
+msgid "Daily backup at"
+msgstr "每日備份時間"
+
+msgid "Backups made with Back up now are kept until you delete them."
+msgstr ""
+
+#, python-format
+msgid ""
+"Backups made with Back up now are kept until you delete them. Daily "
+"backups are kept for %(count)s day; the newest is always kept."
+msgid_plural ""
+"Backups made with Back up now are kept until you delete them. Daily "
+"backups are kept for %(count)s days; the newest is always kept."
+msgstr[0] "透過「立即備份」建立的備份會保留到您刪除為止。每日備份保留 %(count)s 天；最新的一份一律保留。"
+
+#, python-format
+msgid ""
+"Daily backup is on, at <span data-utc-hour=\"%(utc)s\">%(hour)s:00 "
+"UTC</span>."
+msgstr "每日備份已開啟，時間為 <span data-utc-hour=\"%(utc)s\">%(hour)s:00 UTC</span>。"
+
+msgid "Daily backup is off."
+msgstr "每日備份已關閉。"
+
+msgid "Change"
+msgstr "變更"
+
+msgid "admin"
+msgstr ""
+
+msgid "Account menu"
+msgstr "帳戶選單"
+
+#, python-format
+msgid "Logged in as %(current_user)s"
+msgstr "已登入為 %(current_user)s"
+
+msgid "Log out"
+msgstr "登出"
+
+msgid "Log in"
+msgstr "登入"
+
+msgid "All my teams"
+msgstr ""
+
+msgid "Show"
+msgstr ""
+
+msgid "Tools"
+msgstr "工具"
+
+msgid "Console Activity"
+msgstr "主控台活動"
+
+msgid "Control Plane Status"
+msgstr "控制平面狀態"
+
+#, python-format
+msgid ""
+"Read replica of <a class=\"mono\" href=\"%(url)s\">%(name)s</a>: read-"
+"only, kept up to date from it. Promote it to make it a standalone "
+"instance."
+msgstr ""
+"<a class=\"mono\" href=\"%(url)s\">%(name)s</a> "
+"的唯讀複本：唯讀，並從其保持同步更新。提升後它將成為獨立執行個體。"
+
+#, python-format
+msgid ""
+"%(engine)s shuts down and open connections drop. Data and settings are "
+"kept; start it again from this page."
+msgstr "%(engine)s 將關閉，已開啟的連線會中斷。資料與設定會保留；可在此頁面再次啟動。"
+
+msgid "Stop instance"
+msgstr "停止執行個體"
+
+#, python-format
+msgid "Promote %(name)s?"
+msgstr "提升 %(name)s？"
+
+#, python-format
+msgid ""
+"It stops following %(source)s and becomes a standalone instance that "
+"accepts writes. This can't be undone: to replicate again, create a new "
+"read replica."
+msgstr "它將停止跟隨 %(source)s，成為接受寫入的獨立執行個體。此操作無法復原：如需再次複寫，請建立新的唯讀複本。"
+
+msgid "Promote"
+msgstr "提升"
+
+msgid ""
+"The instance and its data are deleted, with its daily and failed backups."
+" Backups you made yourself are kept. Keep a final snapshot to restore it "
+"later."
+msgstr "執行個體及其資料會被刪除，每日備份與失敗的備份也會一併刪除。您手動建立的備份會保留。請保留最終快照，以便日後還原。"
+
+msgid ""
+"The instance and its data are deleted, with its failed backups. Backups "
+"you made yourself are kept. Keep a final snapshot to restore it later."
+msgstr ""
+
+msgid "Delete instance"
+msgstr "刪除執行個體"
+
+msgid "Parameter group"
+msgstr "參數群組"
+
+msgid "Yes"
+msgstr "是"
+
+msgid "No"
+msgstr "否"
+
+msgid "Logical replication"
+msgstr "邏輯複寫"
+
+msgid "waiting for a reboot"
+msgstr "等待重新啟動"
+
+msgid "Read replicas"
+msgstr "唯讀複本"
+
+msgid "Replica"
+msgstr "複本"
+
+msgid ""
+"No read replicas. A replica is a read-only copy kept up to date from this"
+" instance."
+msgstr "沒有唯讀複本。複本是從此執行個體保持同步更新的唯讀拷貝。"
+
+msgid "Replica name"
+msgstr "複本名稱"
+
+#, python-format
+msgid "Same as %(name)s (%(cls)s)"
+msgstr "與 %(name)s 相同 (%(cls)s)"
+
+#, python-format
+msgid "%(location)s doesn't support read replicas."
+msgstr "%(location)s 不支援唯讀複本。"
+
+msgid "Promote…"
+msgstr "提升…"
+
+msgid "Parameter changes are waiting for a reboot."
+msgstr "參數變更正在等待重新啟動。"
+
+msgid "Logical replication is waiting for a reboot."
+msgstr "邏輯複寫正在等待重新啟動。"
+
+msgid "Automatic reboot is on: it reboots by itself shortly."
+msgstr "自動重新啟動已開啟：稍後會自行重新啟動。"
+
+msgid "Reboot now"
+msgstr "立即重新啟動"
+
+msgid "Switch"
+msgstr "切換"
+
+#, python-format
+msgid "View %(name)s"
+msgstr "檢視 %(name)s"
+
+msgid "Oracle runs on db.medium."
+msgstr "Oracle 執行於 db.medium。"
+
+msgid "SQL Server runs on db.medium."
+msgstr ""
+
+#, python-format
+msgid "%(c)s (current)"
+msgstr "%(c)s（目前）"
+
+msgid "Logical replication on"
+msgstr "邏輯複寫已開啟"
+
+msgid "Logical replication off"
+msgstr "邏輯複寫已關閉"
+
+msgid "Automatic reboot on"
+msgstr "自動重新啟動已開啟"
+
+msgid "Automatic reboot off"
+msgstr "自動重新啟動已關閉"
+
+msgid ""
+"Reboots the database when a parameter group or logical replication change"
+" needs it."
+msgstr "當參數群組或邏輯複寫的變更需要時，重新啟動資料庫。"
+
+msgid "Reboots the database when a parameter group change needs it."
+msgstr ""
+
+msgid "Connection"
+msgstr "連線"
+
+msgid "Open SQL console"
+msgstr "開啟 SQL 主控台"
+
+msgid "Copy the EZConnect string"
+msgstr "複製 EZConnect 字串"
+
+msgid "Copy the sqlplus command"
+msgstr "複製 sqlplus 指令"
+
+msgid "JDBC URL"
+msgstr "JDBC URL"
+
+msgid "Copy the JDBC URL"
+msgstr "複製 JDBC URL"
+
+msgid "Passwords aren't in these: use the master password you set at creation."
+msgstr "其中不含密碼：請使用建立時設定的主密碼。"
+
+msgid "Host"
+msgstr "主機"
+
+msgid "Port"
+msgstr "連接埠"
+
+msgid "Service"
+msgstr "服務"
+
+msgid "App user"
+msgstr "應用程式使用者"
+
+msgid "Copy the sqlcmd command"
+msgstr ""
+
+msgid "Copy the ADO.NET connection string"
+msgstr ""
+
+msgid "Copy endpoint"
+msgstr "複製端點"
+
+#, fuzzy
+msgid "Copy the mariadb command"
+msgstr "複製 mysql 指令"
+
+msgid "Connection URI"
+msgstr "連線 URI"
+
+msgid "Copy connection URI"
+msgstr "複製連線 URI"
+
+msgid "Open PSQL console"
+msgstr ""
+
+msgid "No password in it: use the master password you set at creation."
+msgstr "其中不含密碼：請使用建立時設定的主密碼。"
+
+msgid "SSL"
+msgstr "SSL"
+
+msgid "The endpoint appears once the instance is available."
+msgstr "執行個體可用後將顯示端點。"
+
+msgid "This instance has no endpoint right now."
+msgstr "此執行個體目前沒有端點。"
+
+msgid "Retention"
+msgstr "保留期"
+
+msgid "Latest restorable time"
+msgstr "最近可還原時間"
+
+msgid "File"
+msgstr "檔案"
+
+msgid "Last written"
+msgstr "最後寫入"
+
+msgid "being written"
+msgstr "正在寫入"
+
+msgid "compressed"
+msgstr "已壓縮"
+
+msgid "No log files yet."
+msgstr "尚無記錄檔。"
+
+msgid "The file was rotated since this page loaded."
+msgstr "自此頁面載入以來，檔案已被輪替。"
+
+msgid "Read it again"
+msgstr "重新讀取"
+
+msgid "Try again"
+msgstr "重試"
+
+msgid "The file is empty."
+msgstr "檔案為空。"
+
+msgid "Start of the file."
+msgstr "檔案開頭。"
+
+msgid "Method"
+msgstr "方式"
+
+msgid "Logged in"
+msgstr "已登入"
+
+msgid "No logins yet."
+msgstr "尚無登入記錄。"
+
+msgid "Logs"
+msgstr "記錄"
+
+#, python-format
+msgid "Refreshes every %(refresh)s seconds"
+msgstr "每 %(refresh)s 秒重新整理一次"
+
+msgid "seconds until the charts refresh"
+msgstr "距離圖表重新整理的秒數"
+
+msgid "Period"
+msgstr "期間"
+
+#, python-format
+msgid "Couldn't load metrics: %(error)s"
+msgstr "無法載入指標：%(error)s"
+
+msgid ""
+"No samples yet. openrds-api samples every 5 seconds while it's available;"
+" the first points appear within 10 seconds."
+msgstr "尚無樣本。openrds-api 在可用期間每 5 秒取樣一次；前幾個資料點會在 10 秒內出現。"
+
+msgid "now"
+msgstr "現在"
+
+msgid "View data"
+msgstr "檢視資料"
+
+msgid "Metric"
+msgstr "指標"
+
+#, python-format
+msgid "Latest five points per metric; averaged every %(step)s s."
+msgstr "每項指標的最近五個資料點；每 %(step)s 秒取平均。"
+
+msgid "View all"
+msgstr "檢視全部"
+
+msgid "authenticator app"
+msgstr ""
+
+msgid "text message"
+msgstr ""
+
+msgid "recovery code"
+msgstr ""
+
+msgid "trusted browser"
+msgstr ""
+
+#, python-format
+msgid ""
+"By continuing you agree to the %(product)s <a href=\"%(url)s\">terms of "
+"use</a>."
+msgstr ""
+
+#, python-format
+msgid "By continuing you agree to the %(product)s terms of use."
+msgstr ""
+
+#, python-format
+msgid "Every %(n)s min"
+msgstr "每 %(n)s 分鐘"
+
+#, python-format
+msgid "Every %(n)s s"
+msgstr "每 %(n)s 秒"
+
+msgid "This worker isn't running any more."
+msgstr "此工作程序已不再執行。"
+
+msgid "Back to Control Plane"
+msgstr "返回控制平面"
+
+#, python-format
+msgid "Couldn't load the worker: %(error)s"
+msgstr "無法載入工作程序：%(error)s"
+
+msgid "Summary"
+msgstr "摘要"
+
+msgid "Started"
+msgstr "啟動時間"
+
+msgid "Last seen"
+msgstr "最後活動"
+
+msgid "Threads"
+msgstr "執行緒"
+
+msgid "Running"
+msgstr "執行中"
+
+msgid "Scheduled work"
+msgstr "排程工作"
+
+msgid "Not seen recently"
+msgstr "最近未見活動"
+
+msgid "Running now"
+msgstr "正在執行"
+
+msgid "Action"
+msgstr "動作"
+
+msgid "Attempt"
+msgstr "嘗試"
+
+msgid "Nothing running on this worker right now."
+msgstr "此工作程序目前沒有執行任何工作。"
+
+msgid "Waiting to run"
+msgstr "等待執行"
+
+msgid ""
+"Every worker shares these jobs; whichever is free picks up the next one. "
+"Jobs for the same resource run one at a time, in order."
+msgstr "所有工作程序共用這些作業；閒置的那個會接手下一個。針對同一資源的作業會依序逐一執行。"
+
+msgid "Attempts"
+msgstr "嘗試次數"
+
+msgid "Runs"
+msgstr "執行次數"
+
+msgid "Waiting to be picked up again"
+msgstr "等待被重新領取"
+
+#, python-format
+msgid "Running on %(worker)s"
+msgstr "正在 %(worker)s 上執行"
+
+msgid "Waiting to try again"
+msgstr "等待重試"
+
+msgid "Scheduled"
+msgstr "已排程"
+
+msgid "Waiting"
+msgstr "等待中"
+
+msgid "No jobs waiting."
+msgstr "沒有等待中的作業。"
+
+msgid ""
+"This worker runs the scheduled work for every worker. If it stops, "
+"another takes it over within a minute."
+msgstr "此工作程序為所有工作程序執行排程工作。若它停止，另一個會在一分鐘內接手。"
+
+msgid "Work"
+msgstr "工作"
+
+msgid "How often"
+msgstr "頻率"
+
+msgid "Last run"
+msgstr "上次執行"
+
+msgid "Next run"
+msgstr "下次執行"
+
+msgid "Not run yet"
+msgstr "尚未執行"
+
+msgid "OK"
+msgstr "OK"
+
+msgid "Within a minute"
+msgstr "一分鐘內"
+
+msgid "Next daily backups"
+msgstr "下次每日備份"
+
+msgid "Daily at"
+msgstr "每天"
+
+msgid "Next backup"
+msgstr "下次備份"
+
+msgid "When the database is available again"
+msgstr "資料庫再次可用時"
+
+msgid "At the next run"
+msgstr "下次執行時"
+
+#, python-format
+msgid "(try %(n)s of 3)"
+msgstr "（第 %(n)s 次嘗試，共 3 次）"
+
+msgid "No database has daily backups on."
+msgstr "沒有任何資料庫開啟每日備份。"
+
+#, python-format
+msgid "Couldn't load the workers: %(error)s"
+msgstr "無法載入工作程序：%(error)s"
+
+msgid ""
+"No worker is running the scheduled work right now. Another takes it over "
+"within a minute."
+msgstr "目前沒有工作程序在執行排程工作。另一個會在一分鐘內接手。"
+
+msgid "Worker"
+msgstr "工作程序"
+
+msgid "No worker is running, so changes wait until one starts."
+msgstr "沒有工作程序在執行，因此變更會等待，直到有工作程序啟動。"
+
+msgid "Save your private key"
+msgstr "請儲存您的私密金鑰"
+
+#, python-format
+msgid "Key pair “%(name)s” created"
+msgstr "已建立金鑰組「%(name)s」"
+
+msgid "Fingerprint"
+msgstr "指紋"
+
+msgid "Save the private key now."
+msgstr "請立即儲存私密金鑰。"
+
+msgid ""
+"This is the only time it is shown. It is not stored here and can't be "
+"recovered; if you lose it, create a new key pair."
+msgstr "它僅顯示這一次。它不會儲存在這裡，也無法復原；如果遺失，請建立新的金鑰組。"
+
+msgid "Private key"
+msgstr "私密金鑰"
+
+#, python-format
+msgid "Download %(name)s.pem"
+msgstr "下載 %(name)s.pem"
+
+#, python-format
+msgid ""
+"Then run <code class=\"mono\">chmod 400 ~/.ssh/%(name)s.pem</code> so SSH"
+" will accept it."
+msgstr "然後執行 <code class=\"mono\">chmod 400 ~/.ssh/%(name)s.pem</code>，SSH 才會接受它。"
+
+msgid "I've saved it, continue"
+msgstr "我已儲存，繼續"
+
+msgid "Public key"
+msgstr "公開金鑰"
+
+msgid "Copy public key"
+msgstr "複製公開金鑰"
+
+msgid "Fingerprint (SHA-256)"
+msgstr "指紋 (SHA-256)"
+
+msgid "Updated"
+msgstr "更新時間"
+
+#, python-format
+msgid "Delete “%(name)s”?"
+msgstr "刪除「%(name)s」？"
+
+msgid ""
+"The public key is removed. Machines that already have it keep it, and any"
+" private key you saved is unaffected."
+msgstr "公開金鑰將被移除。已擁有該公開金鑰的機器會繼續保留，您儲存的私密金鑰不受影響。"
+
+msgid "Delete key pair"
+msgstr "刪除金鑰組"
+
+msgid "Delete key pair…"
+msgstr "刪除金鑰組…"
+
+msgid "Public keys for your machines. Private keys are never stored."
+msgstr "用於您的機器的公開金鑰。私密金鑰永遠不會被儲存。"
+
+msgid "SSH key pairs"
+msgstr "SSH 金鑰組"
+
+msgid "Create key pair"
+msgstr "建立金鑰組"
+
+msgid "No key pairs yet."
+msgstr "尚無金鑰組。"
+
+msgid "New key pair"
+msgstr "新增金鑰組"
+
+msgid "Create a key pair"
+msgstr "建立金鑰組"
+
+msgid ""
+"Generate a new key here, or import the public half of one you already "
+"have."
+msgstr "在此產生新金鑰，或匯入您已有金鑰的公開部分。"
+
+msgid "How do you want to add it?"
+msgstr "您想如何新增？"
+
+msgid "Generate a new ED25519 key"
+msgstr "產生新的 ED25519 金鑰"
+
+msgid "Import a public key"
+msgstr "匯入公開金鑰"
+
+msgid ""
+"The private key is shown once, right after creation. Save it then; it "
+"can't be recovered."
+msgstr "私密金鑰僅在建立後立即顯示一次。請在那時儲存；它無法復原。"
+
+msgid ""
+"Paste the contents of your .pub file. Supported: ED25519, RSA (2048+ "
+"bits), ECDSA."
+msgstr "貼上您的 .pub 檔案內容。支援：ED25519、RSA（2048 位元以上）、ECDSA。"
+

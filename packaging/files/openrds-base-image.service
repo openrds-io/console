@@ -1,0 +1,13 @@
+[Unit]
+Description=OpenRDS: move to the newest base image, if there is a newer one
+Documentation=https://github.com/openrds-io/base-images
+After=network-online.target incus.service
+Wants=network-online.target
+Requires=incus.service
+
+[Service]
+Type=oneshot
+# BASE_IMAGE_URL, if openrds-setup was given one
+EnvironmentFile=-/etc/openrds/base-image.env
+Environment=HOME=/root
+ExecStart=/usr/sbin/openrds-setup --base-image

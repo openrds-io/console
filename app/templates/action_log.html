@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% from "macros.html" import empty_row, status %}
+{% block title %}{{ _('Action log') }}{% endblock %}
+{% block crumbs %}<span class="here">{{ _('Action log') }}</span>{% endblock %}
+{% block content %}
+<h1 class="page-title">{{ _('Action log') }}</h1>
+<p class="page-sub">{{ _('Every sign-in and every change made through the console, the API or the CLI: who, whether it worked and why not. Kept for 90 days.') }}</p>
+<form method="get" action="{{ url_for('users.action_log') }}" class="row gap-8 mb-12 items-center flex-wrap">
+  <label for="f-kind" class="sr-only">{{ _('Kind') }}</label>
+  <select id="f-kind" class="input w-auto" name="kind"><option value="">{{ _('Everything') }}</option>{% for k, label in kinds %}<option value="{{ k }}" {{ 'selected' if kind == k }}>{{ label }}</option>{% endfor %}</select>
+  <label for="f-user" class="sr-only">{{ _('User') }}</label>
+  <input id="f-user" class="input mono w-auto" name="user" value="{{ user }}" placeholder="{{ _('Any user') }}">
+  <label class="check m-0"><input type="checkbox" name="failed" value="1" {{ 'checked' if failed }}><span>{{ _('Refused only') }}</span></label>
+  {% if sort != 'time' or not desc %}<input type="hidden" name="sort" value="{{ sort }}"><input type="hidden" name="dir" value="{{ 'desc' if desc else 'asc' }}">{% endif %}
+  <button type="submit" class="btn">{{ _('Filter') }}</button>
+  <span class="small muted">{% trans count=total %}{{ count }} entry{% pluralize %}{{ count }} entries{% endtrans %}</span>
+</form>
+{% if api_error %}<p class="alert" role="alert">{% trans %}Couldn't load the action log: {{ api_error }}{% endtrans %}</p>{% endif %}
+<section class="card" aria-label="{{ _('Action log') }}"><div class="tbl-wrap"><table>
+  {# each header sorts by its column (in openrds-api, over the whole log); a second click turns it round #}
+  <thead><tr>{% for key, label in columns %}{% set on = key == sort %}<th scope="col"{% if on %} aria-sort="{{ 'descending' if desc else 'ascending' }}"{% endif %}><a class="sort{% if on %} on{% endif %}" href="{{ url_for('users.action_log', kind=kind or None, user=user or None, failed=1 if failed else None, sort=key, dir=('asc' if desc else 'desc') if on else ('desc' if key == 'time' else 'asc')) }}">{{ label }}<span class="arrow" aria-hidden="true">{% if on %}{{ '▼' if desc else '▲' }}{% else %}▲{% endif %}</span></a></th>{% endfor %}</tr></thead>
+  <tbody>{% for a in rows %}<tr>
+    <td class="muted nowrap">{{ a.at|full if a.at else '—' }}</td>
+    {# who, and how when it wasn't in the console: "denis (cli)". The shared token named cli stays "cli". #}
+    <td class="mono fs-13">{{ a.actor }}{% if a.via and a.via != 'console' and a.via != a.actor %} ({{ a.via }}){% endif %}</td>
+    <td>{{ a.text }}{% if a.kind == 'auth' and a.action == 'login' %} <span class="small muted">({% include "partials/sign_in_method.html" %})</span>{% endif %}</td>
+    <td>{% if a.ok %}{{ status('var(--ok)', _('Done')) }}{% else %}{{ status('#B91C1C', _('Refused')) }} <span class="small muted">{{ a.detail }}</span>{% endif %}</td>
+    <td class="mono fs-13">{{ a.ip or '—' }}</td>
+    <td>{{ a.place or '—' }}</td>
+  </tr>{% else %}{% call empty_row(6) %}{{ _('Nothing yet.') }}{% endcall %}{% endfor %}</tbody>
+</table></div></section>
+{% if pages > 1 %}<nav class="row gap-8 mt-12 justify-center" aria-label="{{ _('Pages') }}">
+  {% if page > 1 %}<a class="btn" href="{{ url_for('users.action_log', kind=kind or None, user=user or None, failed=1 if failed else None, sort=sort if sort != 'time' or not desc else None, dir=('desc' if desc else 'asc') if sort != 'time' or not desc else None, page=page - 1) }}">{{ _('Newer') }}</a>{% endif %}
+  <span class="small muted">{% trans %}Page {{ page }} of {{ pages }}{% endtrans %}</span>
+  {% if page < pages %}<a class="btn" href="{{ url_for('users.action_log', kind=kind or None, user=user or None, failed=1 if failed else None, sort=sort if sort != 'time' or not desc else None, dir=('desc' if desc else 'asc') if sort != 'time' or not desc else None, page=page + 1) }}">{{ _('Older') }}</a>{% endif %}
+</nav>{% endif %}
+<p class="help mt-12">{% trans %}Places come from <a href="https://db-ip.com" target="_blank" rel="noopener">IP geolocation by DB-IP</a> (CC BY 4.0), looked up on the openrds-api server.{% endtrans %}</p>
+{% endblock %}

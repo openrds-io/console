@@ -1,0 +1,48 @@
+{% macro radio(name, value, checked, cls="pill-opt", soon=false) %}
+<label class="opt {{ cls }}"><input type="radio" name="{{ name }}" value="{{ value }}" {{ 'checked' if checked }} {{ 'data-soon' if soon }}><span class="body">{{ caller() }}</span></label>
+{% endmacro %}
+
+{# A service's tab bar, on each of its list pages. `current` is the tab's key. #}
+{% macro service_tabs(service, current) %}
+{% if service == 'database' %}{% set tabs, name = [('instances', _('Instances'), 'console.databases'), ('snapshots', _('Snapshots'), 'console.snapshots_page'),
+                            ('parameter-groups', _('Parameter groups'), 'console.pg_list'), ('backups', _('Backups'), 'backups.database_backups'),
+                            ('activity', _('Activity'), 'console.database_activity')], _('Database') %}
+{% elif service == 'compute' %}{% set tabs, name = [('machines', _('Machines'), 'containers.index'), ('snapshots', _('Snapshots'), 'containers.snapshots'),
+                           ('activity', _('Activity'), 'console.compute_activity')], _('Compute') %}
+{% elif service == 'secrets' %}{% set tabs, name = [('ssh-keys', _('SSH keys'), 'sshkeys.index')], _('Secrets') %}
+{% endif %}
+<nav class="tabs mb-24" aria-label="{{ name }}">
+  {% for key, label, endpoint in tabs %}<a href="{{ url_for(endpoint) }}" {{ 'aria-current=page' if key == current }}>{{ label }}</a>{% endfor %}
+</nav>
+{% endmacro %}
+
+{# An hour picker whose values are UTC hours, labelled in the browser's own time zone by app.js ("03:00 your time"). #}
+{# How long daily backups are kept, as a phrase after the Daily backup option. #}
+{% macro daily_kept(days) %}{% trans count=days %}kept for {{ count }} day{% pluralize %}kept for {{ count }} days{% endtrans %}{% endmacro %}
+
+{% macro hour_select(name, utc_hour, id) %}
+<label for="{{ id }}" class="sr-only">{{ _('Hour') }}</label>
+<select id="{{ id }}" class="input mono w-auto" name="{{ name }}" data-utc-hours>{% for h in range(24) %}<option value="{{ h }}" {{ 'selected' if utc_hour is not none and h == utc_hour or utc_hour is none and h == 3 }}>{{ '%02d'|format(h) }}:00 UTC</option>{% endfor %}</select>
+{% endmacro %}
+
+{# A list page's header: the title, a line under it, and the page's buttons (the caller) on the right. #}
+{% macro page_header(title, sub) %}
+<div class="row justify-between mb-24">
+  <div><h1 class="page-title">{{ title }}</h1><p class="muted fs-15">{{ sub }}</p></div>
+  {{ caller() }}
+</div>
+{% endmacro %}
+
+{# The row an empty table shows; the caller is its text. #}
+{% macro empty_row(cols) %}<tr><td colspan="{{ cols }}" class="muted text-center p-24">{{ caller() }}</td></tr>{% endmacro %}
+
+{# A status: its coloured dot, then its label. #}
+{% macro status(color, label) %}<span class="status"><span class="dot" style="background:{{ color }}" aria-hidden="true"></span>{{ label }}</span>{% endmacro %}
+
+{# The htmx attributes that refresh `select` from `url` every `seconds` while something is changing (none when 0). #}
+{% macro polling(url, select, seconds) %}{% if seconds %}hx-get="{{ url }}" hx-select="{{ select }}" hx-trigger="every {{ seconds }}s" hx-swap="outerHTML"{% endif %}{% endmacro %}
+
+{# A table's header row whose headers sort it: `columns` [(key, label)], the current `sort` and `desc`, and the
+   page's `endpoint` (with `args` kept). A second click on a column turns it round; a new one starts ascending,
+   except those in `newest_first` (times), which start descending. #}
+{% macro sort_head(columns, sort, desc, endpoint, args={}, newest_first=()) %}<tr>{% for key, label in columns %}{% set on = key == sort %}<th scope="col"{% if on %} aria-sort="{{ 'descending' if desc else 'ascending' }}"{% endif %}><a class="sort{% if on %} on{% endif %}" href="{{ url_for(endpoint, sort=key, dir=('asc' if desc else 'desc') if on else ('desc' if key in newest_first else 'asc'), **args) }}">{{ label }}<span class="arrow" aria-hidden="true">{% if on %}{{ '▼' if desc else '▲' }}{% else %}▲{% endif %}</span></a></th>{% endfor %}</tr>{% endmacro %}

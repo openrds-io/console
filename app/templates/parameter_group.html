@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% block title %}{{ g.db_parameter_group_name }}{% endblock %}
+{% block crumbs %}<a href="{{ url_for('console.databases') }}">{{ _('Database') }}</a><span aria-hidden="true">/</span><a href="{{ url_for('console.pg_list') }}">{{ _('Parameter groups') }}</a><span aria-hidden="true">/</span><span class="here mono">{{ g.db_parameter_group_name }}</span>{% endblock %}
+{% block content %}
+<div class="stack gap-20">
+  <div class="stack gap-8">
+    <div class="row"><h1 class="mono detail-title">{{ g.db_parameter_group_name }}</h1>{% if g.is_default %}<span class="tag">{{ _('Default') }}</span>{% endif %}</div>
+    <span class="muted fs-13">{{ g.db_parameter_group_family }}{% if g.description %} · {{ g.description }}{% endif %} {{ _('· used by') }}
+      {% for u in users %}<a class="mono" href="{{ url_for('console.detail', name=u.name) }}">{{ u.name }}</a>{{ ', ' if not loop.last }}{% else %}{{ _('no instances') }}{% endfor %}</span>
+    {% if error %}<p class="alert m-0 mt-4" role="alert">{{ error }}</p>{% endif %}
+    {% if notice %}<p class="small muted m-0 mt-4">{{ notice }}</p>{% endif %}
+    {% if not editable %}<p class="small m-0">{% trans url=url_for('console.pg_list') %}Default groups can't be changed. <a href="{{ url }}">Create your own</a> to tune these settings.{% endtrans %}</p>{% endif %}
+  </div>
+
+  {% if confirm == 'delete' %}
+  <div class="confirm danger" role="alertdialog" aria-labelledby="d-title">
+    <h2 id="d-title">{% trans name=g.db_parameter_group_name %}Delete {{ name }}?{% endtrans %}</h2>
+    <p>{% if users %}{% trans count=users|length %}It's in use by {{ count }} instance: switch them to another group first.{% pluralize %}It's in use by {{ count }} instances: switch them to another group first.{% endtrans %}{% else %}{{ _('Its settings are lost.') }}{% endif %}</p>
+    <form method="post" action="{{ url_for('console.pg_delete', name=g.db_parameter_group_name) }}" class="row gap-8">
+      <button type="submit" class="btn btn-danger-solid" {{ 'disabled' if users }}>{{ _('Delete parameter group') }}</button>
+      <a class="btn" href="{{ url_for('console.pg_detail', name=g.db_parameter_group_name) }}">{{ _('Cancel') }}</a></form>
+  </div>
+  {% elif confirm == 'reset' %}
+  <div class="confirm" role="alertdialog" aria-labelledby="r-title">
+    <h2 id="r-title">{{ _('Reset every parameter to its default?') }}</h2>
+    <p>{{ _('Dynamic settings change on the instances using this group right away; static ones after their next reboot, or right away on databases with automatic reboot on.') }}</p>
+    <form method="post" action="{{ url_for('console.pg_reset', name=g.db_parameter_group_name) }}" class="row gap-8">
+      <button type="submit" class="btn btn-warn">{{ _('Reset all') }}</button>
+      <a class="btn" href="{{ url_for('console.pg_detail', name=g.db_parameter_group_name) }}">{{ _('Cancel') }}</a></form>
+  </div>
+  {% endif %}
+
+  <form method="post" action="{{ url_for('console.pg_save', name=g.db_parameter_group_name) }}" class="card">
+    {# Enter in a field submits the form's first submit button: make that Save, not a row's Reset. #}
+    {% if editable %}<button type="submit" tabindex="-1" aria-hidden="true" class="sr-only">{{ _('Save') }}</button>{% endif %}
+    <div class="row justify-between items-baseline mb-12">
+      <h2 class="m-0">{{ _('Parameters') }}</h2>
+      <span class="small muted"><span class="tag">{{ _('Reboot') }}</span> {{ _('static: applies after the instance reboots, or right away with automatic reboot on · others apply right away') }}</span></div>
+    <div class="tbl-wrap"><table>
+      <thead><tr><th scope="col">{{ _('Parameter') }}</th><th scope="col">{{ _('Value') }}</th><th scope="col">{{ _('Allowed') }}</th><th scope="col"><span class="sr-only">{{ _('Changed') }}</span></th></tr></thead>
+      <tbody>{% for p in params %}{% set fid = 'p-' ~ loop.index %}<tr>
+        <td><label for="{{ fid }}" class="mono fs-13 fw-500">{{ p.parameter_name }}</label>{% if p.apply_type == 'static' %} <span class="tag">{{ _('Reboot') }}</span>{% endif %}
+          <div class="small muted">{{ p.description }}</div></td>
+        <td class="minw-180">{% set val = p.parameter_value if p.parameter_value is not none else '' %}
+          {% if p.data_type == 'boolean' %}<select id="{{ fid }}" name="p:{{ p.parameter_name }}" class="input mono" {{ 'disabled' if not editable or not p.is_modifiable }}>{% for o in ['on', 'off'] %}<option {{ 'selected' if val|string|lower in ([o, '1', 'true'] if o == 'on' else [o, '0', 'false']) }}>{{ o }}</option>{% endfor %}</select>
+          {% elif p.data_type == 'enum' %}<select id="{{ fid }}" name="p:{{ p.parameter_name }}" class="input mono" {{ 'disabled' if not editable or not p.is_modifiable }}>{% for o in (p.allowed_values or '').split(',') %}<option {{ 'selected' if o == val }}>{{ o }}</option>{% endfor %}</select>
+          {% else %}<input id="{{ fid }}" class="input mono" name="p:{{ p.parameter_name }}" value="{{ val }}" {{ 'disabled' if not editable or not p.is_modifiable }}>{% endif %}
+          {% if p.unit %}<span class="small muted">{{ p.unit }}</span>{% endif %}</td>
+        <td class="small muted mono">{{ p.allowed_values or '' }}</td>
+        <td>{% if p.source == 'user' %}<span class="tag good">{{ _('Changed') }}</span>{% if editable %}<button type="submit" class="btn ml-8 minh-32 p-0-10" formaction="{{ url_for('console.pg_reset', name=g.db_parameter_group_name) }}" name="parameter" value="{{ p.parameter_name }}">{{ _('Reset') }}</button>{% endif %}{% endif %}</td>
+      </tr>{% endfor %}</tbody></table></div>
+    {% if editable %}<div class="row justify-between mt-12">
+      <div class="row gap-8"><a class="btn" href="{{ url_for('console.pg_detail', name=g.db_parameter_group_name, confirm='reset') }}">{{ _('Reset all…') }}</a>
+        <a class="btn btn-danger" href="{{ url_for('console.pg_detail', name=g.db_parameter_group_name, confirm='delete') }}">{{ _('Delete…') }}</a></div>
+      <button type="submit" class="btn btn-primary">{{ _('Save changes') }}</button></div>{% endif %}
+  </form>
+</div>
+{% endblock %}

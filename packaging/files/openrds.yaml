@@ -1,0 +1,39 @@
+# OpenRDS settings for this server: openrds-api reads them (and the console reaches it with
+# the "console" token). Written by openrds-setup from /usr/share/openrds/openrds.yaml.
+# Every setting and its default: /opt/openrds/venv/lib/python3*/site-packages/openrds/config.py
+# After a change: systemctl restart openrds-api
+database: /var/lib/openrds/openrds.db
+secret_key: __SECRET_KEY__
+
+api:
+  tokens:
+    - name: console     # the web console's (OPENRDS_TOKEN in /etc/openrds/ui.env)
+      sha256: __CONSOLE_TOKEN_SHA256__
+      trusted_actor: true
+    - name: cli         # root's on this server (/etc/openrds/cli.env): makes the first admin
+      sha256: __CLI_TOKEN_SHA256__
+
+auth:
+  console_url: https://__ADDRESS__/     # where email links point
+  # Early testing by trusted users: a password alone signs in, and a password chosen on the sign-in page
+  # works at once, without an emailed link. Turn both back on (true) before anyone else gets an account.
+  require_2fa: false
+  verify_email: false
+
+# email and sms: sender "log" writes confirmation links and codes to the log
+# (journalctl -u openrds-api) instead of sending them. Set up smtp / twilio here to send.
+
+locations:
+  localhost:
+    provider: incus
+    description: This server
+    endpoint: unix:///var/lib/incus/unix.socket
+    project: databases
+    storage_pool: default
+    network: incusbr0
+    image:
+      alias: debian/13
+    pgdg: true
+    backup_schedule: "@daily"
+    public_address: __ADDRESS__
+    public_port_range: 15432-15999

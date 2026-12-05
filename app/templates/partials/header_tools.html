@@ -1,0 +1,11 @@
+{# Tools menu, shown in every page header. `dark` styles it for the dark home header. #}
+<details class="tools">
+  <summary class="navlink">{{ _('Tools') }}</summary>
+  <ul class="tools-menu">
+    <li><a href="{{ url_for('console.activity_page') }}" {{ 'aria-current=page' if request.endpoint == 'console.activity_page' }}>{{ _('Console Activity') }}</a></li>
+    {% if is_admin %}<li><a href="{{ url_for('users.index') }}" {{ 'aria-current=page' if request.endpoint == 'users.index' }}>{{ _('Users') }}</a></li>
+    <li><a href="{{ url_for('users.teams') }}" {{ 'aria-current=page' if request.endpoint == 'users.teams' }}>{{ _('Teams') }}</a></li>
+    <li><a href="{{ url_for('users.action_log') }}" {{ 'aria-current=page' if request.endpoint == 'users.action_log' }}>{{ _('Action log') }}</a></li>
+    <li><a href="{{ url_for('console.control_plane') }}" {{ 'aria-current=page' if request.endpoint == 'console.control_plane' }}>{{ _('Control Plane Status') }}</a></li>{% endif %}
+  </ul>
+</details>

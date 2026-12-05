@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+{% from "macros.html" import empty_row, status %}
+{% block title %}{{ _('Users') }}{% endblock %}
+{% block crumbs %}<span class="here">{{ _('Users') }}</span>{% endblock %}
+{% block content %}
+<div class="mb-24"><h1 class="page-title">{{ _('Users') }}</h1>
+  <p class="muted fs-15">{{ _('People who can sign in to this console. Administrators manage users and see the whole action log.') }}</p></div>
+{% if api_error %}<p class="alert" role="alert">{% trans %}Couldn't load users: {{ api_error }}{% endtrans %}</p>{% endif %}
+{% if errors.page %}<p class="alert" role="alert">{{ errors.page }}</p>{% endif %}
+{% if confirm %}
+<div class="confirm danger mb-12" role="alertdialog" aria-labelledby="d-title">
+  <h2 id="d-title">{% trans %}Delete user {{ confirm }}?{% endtrans %}</h2>
+  <p>{{ _("They can no longer log in. This can't be undone.") }}</p>
+  <form method="post" action="{{ url_for('users.delete', name=confirm) }}" class="row gap-8">
+    <button type="submit" class="btn btn-danger-solid">{{ _('Delete user') }}</button>
+    <a class="btn" href="{{ url_for('users.index') }}">{{ _('Cancel') }}</a>
+  </form>
+</div>{% endif %}
+<section class="card"><div class="tbl-wrap"><table>
+  <thead><tr><th scope="col">{{ _('Name') }}</th><th scope="col">{{ _('Role') }}</th><th scope="col">{{ _('Email') }}</th><th scope="col">{{ _('Status') }}</th><th scope="col">{{ _('Second step') }}</th><th scope="col">{{ _('Last login') }}</th><th scope="col"><span class="sr-only">{{ _('Actions') }}</span></th></tr></thead>
+  <tbody>{% for u in rows %}<tr>
+    <td class="mono fs-13">{{ u.user_name }}{% if u.user_name == me %} <span class="tag">{{ _('You') }}</span>{% endif %}</td>
+    <td>{{ _('Administrator') if u.role == 'admin' else _('User') }}</td>
+    <td class="mono fs-13">{{ u.email or '—' }}</td>
+    <td>{% if not u.enabled %}{{ status('#6B7280', _('Disabled')) }}{% elif u.locked %}{{ status('#B91C1C', _('Locked')) }}{% else %}{{ status('var(--ok)', _('Active')) }}{% endif %}</td>
+    <td>{% set ts = u.two_step or {} %}{% if ts.totp and ts.sms %}{{ _('App and text') }}{% elif ts.totp %}{{ _('Authenticator app') }}{% elif ts.sms %}{{ _('Text message') }}{% else %}<span class="muted">{{ _('Not set up') }}</span>{% endif %}</td>
+    <td class="muted">{{ u.last|when if u.last else _('Never') }}</td>
+    <td class="text-right nowrap">
+      {% if edit != u.user_name %}
+      {% if u.locked %}<form method="post" action="{{ url_for('users.unlock', name=u.user_name) }}" class="inline"><button type="submit" class="btn">{{ _('Unlock') }}</button></form>{% endif %}
+      {% if (u.two_step or {}).totp or (u.two_step or {}).sms %}<form method="post" action="{{ url_for('users.reset_two_step', name=u.user_name) }}" class="inline"><button type="submit" class="btn" title="{{ _('For a lost phone: they set up a second step again at their next sign-in.') }}">{{ _('Reset second step') }}</button></form>{% endif %}
+      <a class="btn" href="{{ url_for('users.index', edit=u.user_name) }}">{{ _('Edit') }}</a>
+      {% if u.user_name != me %}<a class="btn btn-danger" href="{{ url_for('users.index', confirm_delete=u.user_name) }}">{{ _('Delete…') }}</a>{% endif %}
+      {% endif %}
+    </td>
+  </tr>{% if edit == u.user_name %}<tr><td colspan="7">
+      <form method="post" action="{{ url_for('users.change', name=u.user_name) }}" class="row gap-8 flex-wrap items-center">
+        <label for="e-role" class="sr-only">{{ _('Role') }}</label>
+        <select id="e-role" class="input w-auto" name="role"><option value="user">{{ _('User') }}</option><option value="admin" {{ 'selected' if u.role == 'admin' }}>{{ _('Administrator') }}</option></select>
+        {% if feature('email-logins') %}<label for="e-email" class="sr-only">{{ _('Email') }}</label>
+        <input id="e-email" class="input mono w-auto" type="email" name="email" value="{{ u.email or '' }}" placeholder="{{ _('Email') }}">
+        {% else %}<input type="hidden" name="email" value="{{ u.email or '' }}">{% endif %}
+        {% if u.user_name != me %}<label class="check m-0"><input type="checkbox" name="enabled" value="1" {{ 'checked' if u.enabled }}><span>{{ _('Can log in') }}</span></label>{% endif %}
+        <label for="np" class="sr-only">{% trans name=u.user_name %}New password for {{ name }}{% endtrans %}</label>
+        <input id="np" class="input w-auto" type="password" name="new_password" placeholder="{{ _('New password (optional)') }}" autocomplete="new-password" minlength="8">
+        <label for="np2" class="sr-only">{{ _('Repeat it') }}</label>
+        <input id="np2" class="input w-auto" type="password" name="new_password2" placeholder="{{ _('Repeat it') }}" autocomplete="new-password" minlength="8">
+        <button type="submit" class="btn btn-primary">{{ _('Save') }}</button>
+        <a class="btn" href="{{ url_for('users.index') }}">{{ _('Cancel') }}</a>
+      </form>
+      {% if errors.edit %}<span class="help bad">{{ errors.edit }}</span>{% endif %}
+    </td>{% endif %}
+  </tr>{% else %}{% call empty_row(7) %}{{ _('No users yet.') }}{% endcall %}{% endfor %}</tbody>
+</table></div></section>
+
+<form method="post" action="{{ url_for('users.create') }}" class="card stack gap-12 mt-24 maxw-760" aria-labelledby="h-add">
+  <h2 id="h-add" class="m-0">{{ _('Add a user') }}</h2>
+  <div class="field maxw-420">
+    <label for="u-name">{{ _('Name') }}</label>
+    <input id="u-name" class="input mono" name="name" value="{{ form.name or '' }}" autocomplete="off" required aria-invalid="{{ 'true' if errors.name else 'false' }}">
+    <span class="help{{ ' bad' if errors.name }}">{{ errors.name or name_help }}</span>
+  </div>
+  <div class="field maxw-420">
+    <label for="u-role">{{ _('Role') }}</label>
+    <select id="u-role" class="input" name="role"><option value="user">{{ _('User') }}</option><option value="admin" {{ 'selected' if form.role == 'admin' }}>{{ _('Administrator') }}</option></select>
+  </div>
+  {% if feature('email-logins') %}<div class="field maxw-420">
+    <label for="u-email">{{ _('Email') }}</label>
+    <input id="u-email" class="input mono" type="email" name="email" value="{{ form.email or '' }}" autocomplete="off" aria-invalid="{{ 'true' if errors.email else 'false' }}">
+    <span class="help{{ ' bad' if errors.email }}">{{ errors.email or _('The address they sign in with: with a password they create, or as their Google account.') }}</span>
+  </div>{% endif %}
+  <div class="field maxw-420">
+    <label for="u-pw">{{ _('Password') }}</label>
+    <input id="u-pw" class="input" type="password" name="password" autocomplete="new-password" minlength="8" {{ 'required' if not feature('email-logins') }} aria-invalid="{{ 'true' if errors.password else 'false' }}">
+    <span class="help{{ ' bad' if errors.password }}">{{ errors.password or (_('Optional: leave it empty and they create their own on the sign-in page, confirming their email.') if feature('email-logins') else _('8–128 characters.')) }}</span>
+  </div>
+  <div class="field maxw-420">
+    <label for="u-pw2">{{ _('Repeat the password') }}</label>
+    <input id="u-pw2" class="input" type="password" name="password2" autocomplete="new-password" minlength="8">
+  </div>
+  <div><button type="submit" class="btn btn-primary">{{ _('Add user') }}</button></div>
+</form>
+{% endblock %}

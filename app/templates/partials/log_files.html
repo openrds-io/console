@@ -1,0 +1,16 @@
+{% from "macros.html" import empty_row %}
+{# The Logs card's body: the database's PostgreSQL log files, the one being written first. Needs: name, files,
+   error (text or None). #}
+{% if error %}<p class="small muted m-0 mt-12">{{ error }}</p>
+{% else %}
+<div class="tbl-wrap mt-12"><table>
+  <thead><tr><th scope="col">{{ _('File') }}</th><th scope="col">{{ _('Size') }}</th><th scope="col">{{ _('Last written') }}</th></tr></thead>
+  <tbody>{% for f in files %}<tr>
+    <td><a class="mono fs-13" href="{{ url_for('console.log_page', name=name, file=f.name) }}">{{ f.name }}</a>{% if f.current %} <span class="small muted">{{ _('being written') }}</span>
+      <a class="small ml-8" href="{{ url_for('console.log_page', name=name, file=f.name, follow=1) }}">{{ _('Follow') }}</a>{% endif %}</td>
+    <td>{{ f.size|filesizeformat(true) }}{% if f.compressed %} <span class="small muted">{{ _('compressed') }}</span>{% endif %}</td>
+    <td class="muted">{{ f.last_written|when if f.last_written else '—' }}</td>
+  </tr>{% else %}{% call empty_row(3) %}{{ _('No log files yet.') }}{% endcall %}{% endfor %}</tbody>
+</table></div>
+<p class="help mt-12">{{ _("Logs can hold SQL text and the names of roles and databases. A password after PASSWORD is shown as '***'.") }}</p>
+{% endif %}

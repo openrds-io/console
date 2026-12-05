@@ -1,0 +1,21 @@
+#!/bin/sh
+set -e
+if [ "$1" = configure ]; then
+  if ! getent passwd openrds >/dev/null; then
+    adduser --system --group --home /var/lib/openrds --no-create-home \
+      --comment "OpenRDS" openrds >/dev/null
+  fi
+  install -d -m 0750 -o openrds -g openrds /var/lib/openrds
+  install -d -m 0700 -o openrds -g openrds /var/lib/openrds-ui
+  systemctl daemon-reload >/dev/null 2>&1 || true
+  if [ -z "$2" ]; then
+    echo "OpenRDS is installed. Run: sudo openrds-setup"
+  else
+    # An upgrade: carry on with the new code.
+    systemctl try-restart openrds-api.service openrds-ui.service >/dev/null 2>&1 || true
+    # Databases start from the base image that openrds-setup imports (servers set up before it existed have none).
+    if command -v incus >/dev/null 2>&1 && ! HOME=/root incus image info openrds/debian13-base >/dev/null 2>&1; then
+      echo "OpenRDS needs its base image for new databases: run sudo openrds-setup (it keeps your settings)"
+    fi
+  fi
+fi

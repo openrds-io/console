@@ -1,0 +1,11 @@
+{# The team switcher (teams design, Console): one of the user's teams, or all of them; kept in the session
+   (POST /team, routes.choose_team). Only for a user in more than one team. #}
+{% if my_teams|length > 1 %}<form method="post" action="{{ url_for('console.choose_team') }}" class="team-switch">
+  <input type="hidden" name="next" value="{{ request.full_path.rstrip('?') if request.method == 'GET' else url_for('console.home') }}">{# a page a POST drew: its address may answer only POST #}
+  <label for="h-team" class="sr-only">{{ _('Team') }}</label>
+  <select id="h-team" name="team" class="input w-auto">
+    <option value="" {{ 'selected' if not chosen_team }}>{{ _('All my teams') }}</option>
+    {% for t in my_teams %}<option value="{{ t }}" {{ 'selected' if chosen_team == t }}>{{ t }}</option>{% endfor %}
+  </select>
+  <button type="submit" class="btn">{{ _('Show') }}</button>{# not on change: moving through the options must not leave the page #}
+</form>{% endif %}

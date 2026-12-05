@@ -1,0 +1,93 @@
+{% extends "front/base.html" %}
+{% block title %}{{ _('Sign in') }}{% endblock %}
+{% block content %}
+{# The sign-in page, one step at a time (app/auth.py): start (Continue with Google, or an email), password, create
+   (a user an administrator added chooses a password), sent, forgot, forgot_sent, reset. #}
+<div class="signin">
+<div class="card signin-card stack gap-16">
+{% if step == 'start' %}
+  {# This step is www-html/login.html, the website's design for it: keep the two alike. #}
+  <div class="start">
+  <h1>{{ _('Your databases, managed.') }}</h1>
+  <p class="sub">{% if mode == 'login' or not feature('email-logins') %}{% trans %}Log in to your {{ product }} account.{% endtrans %}{% else %}{% trans %}Create your secure {{ product }} account.{% endtrans %}{% endif %}</p>
+  {% if error %}<p class="alert" role="alert">{{ error }}</p>{% endif %}
+  {% if google_sign_in %}<a class="btn btn-block btn-google" href="{{ url_for('auth.login_with', provider='google', next=next or None) }}">{% include "partials/google_g.html" %}<span>{{ _('Continue with Google') }}</span></a>
+  <div class="or" aria-hidden="true">{{ _('OR') }}</div>{% endif %}
+  <form method="post" action="{{ url_for('auth.login') }}">
+    <input type="hidden" name="next" value="{{ next }}">
+    <input type="hidden" name="mode" value="{{ mode }}">
+    {# email-logins off: a username and the password an administrator set; no email, no Google #}
+    <label for="l-email">{{ _('Work email') if feature('email-logins') else _('Username') }}</label>
+    <input id="l-email" class="input" type="text" name="email" value="{{ email }}" {% if feature('email-logins') %}placeholder="{{ _('you@company.com') }}"{% endif %} autocomplete="username" required autofocus>
+    <button type="submit" class="btn btn-ink btn-block">{{ _('Continue with email') if feature('email-logins') else _('Continue') }}</button>
+  </form>
+  <p class="small muted terms">{% include "partials/terms_line.html" %}</p>
+  </div>
+{% elif step == 'password' %}
+  <div class="stack gap-4 text-center"><h1 class="signin-title">{{ _('Welcome back') }}</h1>
+  <p class="muted m-0">{% trans %}Enter your {{ product }} password.{% endtrans %}</p></div>
+  {% if notice %}<p class="notice m-0" role="status">{{ notice }}</p>{% endif %}
+  {% if error %}<p class="alert m-0" role="alert">{{ error }}</p>{% endif %}
+  {% include "partials/email_chip.html" %}
+  <form method="post" action="{{ url_for('auth.login_password') }}" class="stack gap-12">
+    <input type="hidden" name="next" value="{{ next }}">
+    <input type="text" name="email" value="{{ email }}" autocomplete="username" class="sr-only" tabindex="-1" aria-hidden="true">
+    <div class="field">
+      <div class="row justify-between"><label for="l-pw">{{ _('Password') }}</label>{% if feature('email-logins') %}<a class="small" href="{{ url_for('auth.forgot_password', email=email if '@' in email else None) }}">{{ _('Forgot password?') }}</a>{% endif %}</div>
+      <input id="l-pw" class="input input-lg" type="password" name="password" autocomplete="current-password" required autofocus>
+    </div>
+    <button type="submit" class="btn btn-ink btn-lg btn-block">{{ _('Sign in') }}</button>
+  </form>
+  {% if google_sign_in %}<p class="small muted text-center m-0">{{ _('Signed up with Google?') }} <a href="{{ url_for('auth.login_with', provider='google', next=next or None) }}">{{ _('Continue with Google') }}</a></p>{% endif %}
+{% elif step == 'create' %}
+  <div class="stack gap-4 text-center"><h1 class="signin-title">{{ _('Create your account') }}</h1>
+  <p class="muted m-0">{% trans %}Choose a password just for {{ product }}.{% endtrans %}</p></div>
+  {% if error %}<p class="alert m-0" role="alert">{{ error }}</p>{% endif %}
+  {% include "partials/email_chip.html" %}
+  <form method="post" action="{{ url_for('auth.login_create') }}" class="stack gap-12">
+    <input type="hidden" name="next" value="{{ next }}">
+    <input type="text" name="email" value="{{ email }}" autocomplete="username" class="sr-only" tabindex="-1" aria-hidden="true">
+    <div class="field"><label for="c-pw">{{ _('New password') }}</label>
+      <input id="c-pw" class="input input-lg" type="password" name="password" autocomplete="new-password" required minlength="8" maxlength="128" autofocus>
+      <span class="help">{{ pw_help }}</span></div>
+    <div class="field"><label for="c-pw2">{{ _('Repeat it') }}</label>
+      <input id="c-pw2" class="input input-lg" type="password" name="password2" autocomplete="new-password" required minlength="8" maxlength="128"></div>
+    <button type="submit" class="btn btn-ink btn-lg btn-block">{{ _('Create account') }}</button>
+  </form>
+  <p class="info m-0">{{ _("We'll email you a link to confirm this address. Then sign in, and set up your second step: an authenticator app or text messages.") }}</p>
+{% elif step == 'sent' %}
+  <div class="stack gap-8 text-center"><h1 class="signin-title">{{ _('Check your email') }}</h1>
+  <p class="muted m-0">{% trans %}If {{ email }} can have an account here, we sent it a link to confirm the address. Open it to finish creating your account.{% endtrans %}</p></div>
+  <p class="small muted text-center m-0"><a href="{{ url_for('auth.login', mode=mode or None) }}">{{ _('Back to sign in') }}</a></p>
+{% elif step == 'forgot' %}
+  <div class="stack gap-4 text-center"><h1 class="signin-title">{{ _('Reset your password') }}</h1>
+  <p class="muted m-0">{{ _("We'll email you a link to choose a new one.") }}</p></div>
+  {% if error %}<p class="alert m-0" role="alert">{{ error }}</p>{% endif %}
+  <form method="post" action="{{ url_for('auth.forgot_password') }}" class="stack gap-12">
+    <label for="f-email" class="sr-only">{{ _('Email') }}</label>
+    <input id="f-email" class="input input-lg" type="email" name="email" value="{{ email }}" placeholder="{{ _('Enter your email') }}" autocomplete="username" required autofocus>
+    <button type="submit" class="btn btn-ink btn-lg btn-block">{{ _('Email me a link') }}</button>
+  </form>
+  <p class="small muted text-center m-0"><a href="{{ url_for('auth.login', mode=mode or None) }}">{{ _('Back to sign in') }}</a></p>
+{% elif step == 'forgot_sent' %}
+  <div class="stack gap-8 text-center"><h1 class="signin-title">{{ _('Check your email') }}</h1>
+  <p class="muted m-0">{% trans %}If {{ email }} has an account here, we sent it a link to reset the password.{% endtrans %}</p></div>
+  <p class="small muted text-center m-0"><a href="{{ url_for('auth.login', mode=mode or None) }}">{{ _('Back to sign in') }}</a></p>
+{% elif step == 'reset' %}
+  <div class="stack gap-4 text-center"><h1 class="signin-title">{{ _('Choose a new password') }}</h1>
+  <p class="muted m-0">{{ _('Your second sign-in step stays as it is.') }}</p></div>
+  {% if error %}<p class="alert m-0" role="alert">{{ error }}</p>{% endif %}
+  <form method="post" action="{{ url_for('auth.reset_password') }}" class="stack gap-12">
+    <input type="hidden" name="token" value="{{ token }}">
+    <div class="field"><label for="r-pw">{{ _('New password') }}</label>
+      <input id="r-pw" class="input input-lg" type="password" name="password" autocomplete="new-password" required minlength="8" maxlength="128" autofocus>
+      <span class="help">{{ pw_help }}</span></div>
+    <div class="field"><label for="r-pw2">{{ _('Repeat it') }}</label>
+      <input id="r-pw2" class="input input-lg" type="password" name="password2" autocomplete="new-password" required minlength="8" maxlength="128"></div>
+    <button type="submit" class="btn btn-ink btn-lg btn-block">{{ _('Change password') }}</button>
+  </form>
+{% endif %}
+{% if step in ('password', 'create') %}<p class="small muted text-center m-0">{% include "partials/terms_line.html" %}</p>{% endif %}
+</div>
+</div>
+{% endblock %}

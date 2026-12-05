@@ -1,0 +1,66 @@
+{# One worker's details, loaded by htmx into its page every 10 s. #}
+{% from "macros.html" import empty_row, status %}
+{% macro every(secs) %}{% if secs >= 60 %}{% trans n=(secs // 60)|int %}Every {{ n }} min{% endtrans %}{% else %}{% trans n=secs|int %}Every {{ n }} s{% endtrans %}{% endif %}{% endmacro %}
+{% macro resource(j) %}{% if j.href %}<a href="{{ j.href }}" class="mono fs-13">{{ j.name }}</a>{% else %}<span class="mono fs-13">{{ j.name }}</span>{% endif %}{% endmacro %}
+{% if gone %}<p class="notice m-0" role="status">{{ _("This worker isn't running any more.") }} <a href="{{ url_for('console.control_plane') }}">{{ _('Back to Control Plane') }}</a></p>
+{% elif error %}<p class="alert m-0" role="alert">{% trans %}Couldn't load the worker: {{ error }}{% endtrans %}</p>
+{% else %}
+<section class="card" aria-labelledby="h-summary">
+  <h2 id="h-summary" class="m-0">{{ _('Summary') }}</h2>
+  <dl class="kv kv-grid mt-12">
+    <div><dt>{{ _('Host') }}</dt><dd class="mono fs-13">{{ w.host }}</dd></div>
+    <div><dt>{{ _('Started') }}</dt><dd>{{ w.started|when if w.started else '—' }}</dd></div>
+    <div><dt>{{ _('Last seen') }}</dt><dd>{{ w.seen|ago if w.seen else '—' }}</dd></div>
+    <div><dt>{{ _('Threads') }}</dt><dd>{{ w.threads if w.threads is not none else '—' }}</dd></div>
+    <div><dt>{{ _('Status') }}</dt><dd>{% if w.alive %}{{ status('var(--ok)', _('Running')) }}{% if w.periodic %} <span class="badge">{{ _('Scheduled work') }}</span>{% endif %}{% else %}{{ status('var(--warn)', _('Not seen recently')) }}{% endif %}</dd></div>
+  </dl>
+</section>
+<section class="card" aria-labelledby="h-running">
+  <h2 id="h-running" class="m-0">{{ _('Running now') }}</h2>
+  <div class="tbl-wrap mt-12"><table>
+    <thead><tr><th scope="col">{{ _('Action') }}</th><th scope="col">{{ _('Resource') }}</th><th scope="col">{{ _('Started') }}</th><th scope="col">{{ _('Attempt') }}</th></tr></thead>
+    <tbody>{% for j in w.running %}<tr>
+      <td>{{ j.label }}</td><td>{{ resource(j) }}</td>
+      <td class="muted">{{ j.updated|ago if j.updated else '—' }}</td><td>{{ j.attempts }}</td>
+    </tr>{% else %}{% call empty_row(4) %}{{ _('Nothing running on this worker right now.') }}{% endcall %}{% endfor %}</tbody>
+  </table></div>
+</section>
+<section class="card" aria-labelledby="h-queue">
+  <h2 id="h-queue" class="m-0">{{ _('Waiting to run') }}</h2>
+  <p class="help mt-4">{{ _('Every worker shares these jobs; whichever is free picks up the next one. Jobs for the same resource run one at a time, in order.') }}</p>
+  <div class="tbl-wrap mt-12"><table>
+    <thead><tr><th scope="col">{{ _('Action') }}</th><th scope="col">{{ _('Resource') }}</th><th scope="col">{{ _('Status') }}</th><th scope="col">{{ _('Attempts') }}</th><th scope="col">{{ _('Runs') }}</th></tr></thead>
+    <tbody>{% for j in queue %}<tr>
+      <td>{{ j.label }}</td><td>{{ resource(j) }}</td>
+      <td>{% if j.orphaned %}{{ status('var(--warn)', _('Waiting to be picked up again')) }}{% elif j.state == 'running' %}{% trans worker=j.worker %}Running on {{ worker }}{% endtrans %}{% elif j.delayed and j.attempts %}{{ _('Waiting to try again') }}{% elif j.delayed %}{{ _('Scheduled') }}{% else %}{{ _('Waiting') }}{% endif %}</td>
+      <td>{{ j.attempts }}</td>
+      <td class="muted">{% if j.state == 'running' and not j.orphaned %}—{% else %}{{ j.runs|until if j.runs else '—' }}{% endif %}</td>
+    </tr>{% else %}{% call empty_row(5) %}{{ _('No jobs waiting.') }}{% endcall %}{% endfor %}</tbody>
+  </table></div>
+</section>
+{% if w.periodic %}
+<section class="card" aria-labelledby="h-scheduled">
+  <h2 id="h-scheduled" class="m-0">{{ _('Scheduled work') }}</h2>
+  <p class="help mt-4">{{ _('This worker runs the scheduled work for every worker. If it stops, another takes it over within a minute.') }}</p>
+  <div class="tbl-wrap mt-12"><table>
+    <thead><tr><th scope="col">{{ _('Work') }}</th><th scope="col">{{ _('How often') }}</th><th scope="col">{{ _('Last run') }}</th><th scope="col">{{ _('Result') }}</th><th scope="col">{{ _('Next run') }}</th></tr></thead>
+    <tbody>{% for l in loops %}<tr>
+      <td>{{ l.label }}{% if l.help %}<div class="help">{{ l.help }}</div>{% endif %}</td>
+      <td>{{ every(l.interval) }}</td>
+      <td class="muted">{{ l.last|ago if l.last else _('Not run yet') }}</td>
+      <td>{% if l.ok is none %}—{% elif l.ok %}{{ status('var(--ok)', _('OK')) }}{% else %}{{ status('var(--warn)', _('Failed')) }}<div class="help bad">{{ l.error }}</div>{% endif %}</td>
+      <td class="muted">{{ l.next|until if l.next else _('Within a minute') }}</td>
+    </tr>{% endfor %}</tbody>
+  </table></div>
+  {% if feature('scheduled-backups') %}<h3 class="mt-24 mb-4">{{ _('Next daily backups') }}</h3>
+  <div class="tbl-wrap mt-12"><table>
+    <thead><tr><th scope="col">{{ _('Database') }}</th><th scope="col">{{ _('Daily at') }}</th><th scope="col">{{ _('Next backup') }}</th></tr></thead>
+    <tbody>{% for d in w.daily_backups %}<tr>
+      <td><a href="{{ url_for('console.detail', name=d.db_instance_identifier) }}" class="mono fs-13">{{ d.db_instance_identifier }}</a></td>
+      <td><span data-utc-hour="{{ d.hour_utc }}">{{ '%02d'|format(d.hour_utc) }}:00 UTC</span></td>
+      <td>{% if d.status != 'available' %}<span class="muted">{% trans %}When the database is available again{% endtrans %}</span>{% elif d.due_now %}{{ _('At the next run') }}{% if d.try and d.try > 1 %} <span class="muted">{% trans n=d.try %}(try {{ n }} of 3){% endtrans %}</span>{% endif %}{% else %}{{ d.next|until }}{% endif %}</td>
+    </tr>{% else %}{% call empty_row(3) %}{{ _('No database has daily backups on.') }}{% endcall %}{% endfor %}</tbody>
+  </table></div>{% endif %}
+</section>
+{% endif %}
+{% endif %}

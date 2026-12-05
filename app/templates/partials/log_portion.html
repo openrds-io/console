@@ -1,0 +1,13 @@
+{# One portion of a log file, and above it the way to the portion before (Older), the start of the file, or why
+   neither. Older swaps its own box for the portion before and that portion's own box, so portions stack upwards.
+   Needs: name, file, size (the file's size when the page loaded), portion (or None), error, rotated, before (for
+   a retry). #}
+<div class="log-older">
+  {% if rotated %}<p class="small muted m-0">{{ _('The file was rotated since this page loaded.') }} <a href="{{ url_for('console.log_page', name=name, file=file) }}">{{ _('Read it again') }}</a></p>
+  {% elif error %}<p class="alert m-0 mb-12" role="alert">{{ error }}</p>
+    <button type="button" class="btn" hx-get="{{ url_for('console.log_older', name=name, file=file, before=before, size=size) }}" hx-target="closest .log-older" hx-swap="outerHTML">{{ _('Try again') }}</button>
+  {% elif portion.size == 0 %}<p class="small muted m-0">{{ _('The file is empty.') }}</p>
+  {% elif portion.at_start %}<p class="small muted m-0">{{ _('Start of the file.') }}</p>
+  {% else %}<button type="button" class="btn" hx-get="{{ url_for('console.log_older', name=name, file=file, before=portion.start, size=size) }}" hx-target="closest .log-older" hx-swap="outerHTML">{{ _('Older') }}</button>{% endif %}
+</div>
+{% if portion %}<pre class="log">{{ portion.text }}</pre>{% endif %}

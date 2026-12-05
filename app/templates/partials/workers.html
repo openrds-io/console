@@ -1,0 +1,17 @@
+{# openrds-api's workers, loaded by htmx into Control Plane Status. #}
+{% from "macros.html" import empty_row, status %}
+{% if error %}<p class="alert m-0" role="alert">{% trans %}Couldn't load the workers: {{ error }}{% endtrans %}</p>
+{% else %}
+{% set running = workers|selectattr("alive")|list %}
+{% if running and not running|selectattr("periodic")|list %}<p class="notice m-0 mb-12" role="status">{{ _('No worker is running the scheduled work right now. Another takes it over within a minute.') }}</p>{% endif %}
+<div class="tbl-wrap"><table>
+  <thead><tr><th scope="col">{{ _('Worker') }}</th><th scope="col">{{ _('Host') }}</th><th scope="col">{{ _('Started') }}</th><th scope="col">{{ _('Last seen') }}</th><th scope="col">{{ _('Status') }}</th></tr></thead>
+  <tbody>{% for w in workers %}<tr>
+    <td><a href="{{ url_for('console.worker_page', name=w.name) }}" class="mono fs-13">{{ w.name }}</a></td>
+    <td class="mono fs-13">{{ w.host }}</td>
+    <td class="muted">{{ w.started|when if w.started else '—' }}</td>
+    <td class="muted">{{ w.seen|ago if w.seen else '—' }}</td>
+    <td>{% if w.alive %}{{ status('var(--ok)', _('Running')) }}{% if w.periodic %} <span class="badge">{{ _('Scheduled work') }}</span>{% endif %}{% else %}{{ status('var(--warn)', _('Not seen recently')) }}{% endif %}</td>
+  </tr>{% else %}{% call empty_row(5) %}{{ _('No worker is running, so changes wait until one starts.') }}{% endcall %}{% endfor %}</tbody>
+</table></div>
+{% endif %}

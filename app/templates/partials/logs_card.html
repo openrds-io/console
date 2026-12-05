@@ -1,0 +1,11 @@
+{# A PostgreSQL database's Logs card: closed by default, remembered in this browser
+   (app.js, data-remember). The file list loads only while it's open, so showing the page runs nothing in the
+   database. Needs: i. #}
+<details id="ldetails" class="card mcard" data-remember="logs-open">
+  <summary><h2 id="h-logs" class="m-0">{{ _('Logs') }}</h2></summary>
+  <div id="logs" aria-labelledby="h-logs" hx-get="{{ url_for('console.log_files', name=i.name) }}"
+       hx-trigger="load[document.getElementById('ldetails').open], toggle[document.getElementById('ldetails').open] from:#ldetails"
+       hx-swap="innerHTML">
+    <p class="small muted m-0 mt-12">{{ _('Loading…') }}</p>
+  </div>
+</details>

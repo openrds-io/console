@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}{{ _('Parameter groups') }}{% endblock %}
+{% block crumbs %}<a href="{{ url_for('console.databases') }}">{{ _('Database') }}</a><span aria-hidden="true">/</span><span class="here">{{ _('Parameter groups') }}</span>{% endblock %}
+{% block content %}
+{% from "macros.html" import service_tabs %}{{ service_tabs('database', 'parameter-groups') }}
+<div class="mb-24"><h1 class="page-title">{{ _('Parameter groups') }}</h1>
+  <p class="muted fs-15">{{ _("PostgreSQL settings you can attach to instances. The default group can't be changed: create your own to tune settings.") }}</p></div>
+{% if error %}<p class="alert m-0 mb-12" role="alert">{{ error }}</p>{% endif %}
+<div class="row items-start gap-20">
+  <section class="card flex-999-1-560 minw-0"><div class="tbl-wrap"><table>
+    <thead><tr><th scope="col">{{ _('Name') }}</th>{% if show_team %}<th scope="col">{{ _('Team') }}</th>{% endif %}<th scope="col">{{ _('Family') }}</th><th scope="col">{{ _('Description') }}</th><th scope="col">{{ _('Used by') }}</th></tr></thead>
+    <tbody>{% for g in groups %}<tr>
+      <td><a class="mono fs-13 fw-500" href="{{ url_for('console.pg_detail', name=g.db_parameter_group_name) }}">{{ g.db_parameter_group_name }}</a>{% if g.is_default %} <span class="tag">{{ _('Default') }}</span>{% endif %}</td>{% if show_team %}<td class="mono fs-13">{{ g.team or '—' }}</td>{% endif %}
+      <td class="mono fs-13">{{ g.db_parameter_group_family }}</td>
+      <td class="muted">{{ g.description or '—' }}</td>
+      <td>{% set u = usage.get(g.db_parameter_group_name, []) %}{% trans count=u|length %}{{ count }} instance{% pluralize %}{{ count }} instances{% endtrans %}</td>
+    </tr>{% endfor %}</tbody></table></div></section>
+  <form class="card stack flex-1-1-320 minw-0 gap-12" method="post" action="{{ url_for('console.pg_create') }}" aria-labelledby="h-new">
+    <h2 id="h-new" class="m-0">{{ _('New parameter group') }}</h2>
+    {% include "partials/team_field.html" %}
+    <div class="field"><label for="g-name">{{ _('Name') }}</label><input id="g-name" class="input mono" name="name" value="{{ form.name or '' }}" required autocomplete="off" placeholder="busy-oltp"></div>
+    <div class="field"><label for="g-fam">{{ _('Family') }}</label><select id="g-fam" class="input mono" name="family">{% for f in families %}<option {{ 'selected' if form.family == f }}>{{ f }}</option>{% endfor %}</select></div>
+    <div class="field"><label for="g-desc">{{ _('Description') }} <span class="muted fw-400">{{ _('(optional)') }}</span></label><input id="g-desc" class="input" name="description" value="{{ form.description or '' }}" maxlength="200"></div>
+    <button type="submit" class="btn btn-primary">{{ _('Create parameter group') }}</button>
+    <span class="small muted">{{ _('It starts with the default values; change them on its page.') }}</span>
+  </form>
+</div>
+{% endblock %}

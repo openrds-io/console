@@ -1,0 +1,10 @@
+{# openrds-api API status, loaded by htmx so a slow API never holds up the page. Not rendered when the API is off. #}
+<div class="api-health {{ h.state }}" role="status">
+  <span class="dot" style="background:{{ 'var(--ok)' if h.state == 'ok' else 'var(--warn)' if h.state == 'degraded' else '#B91C1C' }}" aria-hidden="true"></span>
+  <b>{{ _('openrds-api API') }}</b>
+  {% if h.state == 'down' %}<span>{{ h.error }}</span>
+  {% else %}<span class="muted mono fs-13">{{ endpoint }}</span>
+    {% for l in h.locations %}<span class="loc{{ '' if l.ok else ' bad' }}" title="{{ l.detail }}">{{ l.name }}: {{ _('ok') if l.ok else _('unhealthy') }}{% if not l.ok and l.detail %} · {{ l.detail }}{% endif %}</span>{% endfor %}
+    {% if h.error %}<span>{{ h.error }}</span>{% endif %}
+  {% endif %}
+</div>
