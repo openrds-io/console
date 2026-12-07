@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: OpenRDS console 0.1\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-05 00:45-0500\n"
+"POT-Creation-Date: 2026-12-07 09:07-0500\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: sw\n"
@@ -19,9 +19,17 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Babel 2.19.0\n"
 
-#, fuzzy
+msgid "unknown (openrds-api can't be reached)"
+msgstr "haijulikani (openrds-api haipatikani)"
+
+msgid "Administrator"
+msgstr "Msimamizi"
+
+msgid "User"
+msgstr "Mtumiaji"
+
 msgid "Sign-ins"
-msgstr "Ingia kama"
+msgstr "Kuingia"
 
 msgid "Databases"
 msgstr "Hifadhidata"
@@ -67,11 +75,11 @@ msgstr ""
 "vistari. Hakuna kistari mwishoni, wala vistari viwili mfululizo."
 
 msgid "SQL Server"
-msgstr ""
+msgstr "SQL Server"
 
 #. RDS-1073
 msgid "Coming soon"
-msgstr ""
+msgstr "Inakuja hivi karibuni"
 
 #, python-format
 msgid "Compute (%(n)s × %(cls)s)"
@@ -97,25 +105,21 @@ msgstr ""
 "Majaribio mengi yameshindwa. Jaribu tena baadaye, au mwombe msimamizi "
 "afungue akaunti yako."
 
-#, fuzzy
 msgid "Wrong email or password."
-msgstr "Jina la mtumiaji au nenosiri si sahihi."
+msgstr "Barua pepe au nenosiri si sahihi."
 
-#, fuzzy
 msgid "That code isn't right. Try again."
-msgstr "Inasubiri kujaribu tena"
+msgstr "Msimbo huo si sahihi. Jaribu tena."
 
 msgid "That took too long. Sign in again."
-msgstr ""
+msgstr "Imechukua muda mrefu mno. Ingia tena."
 
 msgid "8–128 characters."
 msgstr "Herufi 8–128."
 
-#, fuzzy
 msgid "Continue with Google"
-msgstr "Ingia kwa Google"
+msgstr "Endelea na Google"
 
-#, fuzzy
 msgid ""
 "This Google account can't sign in here. Ask an administrator to add its "
 "email."
@@ -123,36 +127,32 @@ msgstr ""
 "Akaunti hii ya Google haiwezi kuingia hapa. Mwombe msimamizi aongeze "
 "barua pepe yake."
 
-#, fuzzy
 msgid "Signing in didn't complete. Try again."
 msgstr "Kuingia hakukukamilika. Jaribu tena."
 
+msgid "This sign-up has expired. Start again."
+msgstr "Usajili huu umeisha muda. Anza tena."
+
+msgid "Your email is confirmed. Sign in with your new password."
+msgstr "Barua pepe yako imethibitishwa. Ingia kwa nenosiri lako jipya."
+
 msgid "Enter your email."
-msgstr ""
+msgstr "Weka barua pepe yako."
 
 msgid "Enter your username."
-msgstr ""
+msgstr "Weka jina lako la mtumiaji."
 
 msgid "The two passwords don't match."
 msgstr "Nenosiri mbili hazilingani."
 
-#, fuzzy
-msgid "Your password is set. Sign in with it."
-msgstr "hakuna nenosiri lililowekwa: mtumiaji huyu anaingia kwa Google"
-
 msgid "This link has expired or was already used. Create your password again."
-msgstr ""
-
-#, fuzzy
-msgid "Your email is confirmed. Sign in with your new password."
-msgstr "Ingia kwa nenosiri lako"
+msgstr "Kiungo hiki kimeisha muda au kilishatumika. Tengeneza nenosiri lako tena."
 
 msgid "This link has expired or was already used. Ask for a new one."
-msgstr ""
+msgstr "Kiungo hiki kimeisha muda au kilishatumika. Omba kipya."
 
-#, fuzzy
 msgid "Your password is changed. Sign in with it."
-msgstr "Nenosiri lako limebadilishwa."
+msgstr "Nenosiri lako limebadilishwa. Ingia nalo."
 
 msgid "Database backups"
 msgstr "Nakala rudufu za hifadhidata"
@@ -160,11 +160,20 @@ msgstr "Nakala rudufu za hifadhidata"
 msgid "Managed Databases"
 msgstr "Hifadhidata zinazosimamiwa"
 
-msgid "Managed PostgreSQL, MariaDB, Oracle and SQL Server"
-msgstr ""
+msgid "Postgres, MariaDB, Oracle & SQL Svr"
+msgstr "Postgres, MariaDB, Oracle na SQL Svr"
 
 msgid "Create database"
 msgstr "Unda hifadhidata"
+
+msgid "Object Storage"
+msgstr "Hifadhi ya vitu"
+
+msgid "S3 style buckets"
+msgstr "Bakiti za mtindo wa S3"
+
+msgid "Create bucket"
+msgstr "Unda bakiti"
 
 msgid "Compute"
 msgstr "Uchakataji"
@@ -233,8 +242,20 @@ msgstr "Eneo"
 msgid "SSH"
 msgstr "SSH"
 
+msgid "Created"
+msgstr "Iliundwa"
+
+msgid "Username"
+msgstr "Jina la mtumiaji"
+
+msgid "Team"
+msgstr "Timu"
+
 msgid "Status"
 msgstr "Hali"
+
+msgid "Choose a machine first."
+msgstr ""
 
 #, python-format
 msgid "Compute (%(cls)s)"
@@ -359,9 +380,6 @@ msgstr "Futa pgAdmin"
 msgid "Move pgAdmin data to its own volume"
 msgstr "Hamisha data ya pgAdmin kwenye volume yake yenyewe"
 
-msgid "Create bucket"
-msgstr "Unda bakiti"
-
 msgid "Delete bucket"
 msgstr "Futa bucket"
 
@@ -382,12 +400,12 @@ msgid "Samples the charts on each resource's Monitoring tab."
 msgstr "Hupima chati kwenye kichupo cha Ufuatiliaji cha kila rasilimali."
 
 msgid "Status checks"
-msgstr ""
+msgstr "Ukaguzi wa hali"
 
 msgid "Checks each resource's status."
-msgstr ""
+msgstr "Hukagua hali ya kila rasilimali."
 
-msgid "Team"
+msgid "Choose a database first."
 msgstr ""
 
 msgid "Engine"
@@ -419,13 +437,15 @@ msgid ""
 "sqlcmd as an administrator login. <span class=\"mono\">exit</span> ends "
 "the session."
 msgstr ""
+"sqlcmd kama mtumiaji wa usimamizi. <span class=\"mono\">exit</span> "
+"humaliza kipindi."
 
-#, fuzzy, python-format
+#, python-format
 msgid ""
 "mariadb as <span class=\"mono\">%(user)s</span>. <span "
 "class=\"mono\">exit</span> ends the session."
 msgstr ""
-"mysql kama <span class=\"mono\">%(user)s</span>. <span "
+"mariadb kama <span class=\"mono\">%(user)s</span>. <span "
 "class=\"mono\">exit</span> humaliza kipindi."
 
 #, python-format
@@ -459,6 +479,12 @@ msgid "%(n)s machine"
 msgid_plural "%(n)s machines"
 msgstr[0] "%(n)s mashine"
 msgstr[1] "%(n)s mashine"
+
+#, python-format
+msgid "%(n)s bucket"
+msgid_plural "%(n)s buckets"
+msgstr[0] "%(n)s bakiti"
+msgstr[1] "%(n)s mabakiti"
 
 #, python-format
 msgid "%(n)s key"
@@ -659,12 +685,12 @@ msgstr "aina ya shughuli isiyojulikana {kind!r}; zinazojulikana: {known}"
 
 #. RDS-1026
 msgid "since and until must be timestamps like 2026-11-30T17:00:00Z"
-msgstr ""
+msgstr "since na until lazima ziwe muhuri wa muda kama 2026-11-30T17:00:00Z"
 
 #. RDS-1027
 #, python-brace-format
 msgid "unknown sort column {sort!r}; known: {known}"
-msgstr ""
+msgstr "safu ya kupanga isiyojulikana {sort!r}; zinazojulikana: {known}"
 
 #. RDS-1030
 #, python-brace-format
@@ -759,27 +785,27 @@ msgid "Database logs are not supported at location {location!r}"
 msgstr "Kumbukumbu za hifadhidata hazi ungwi mkono katika eneo {location!r}"
 
 #. RDS-1070
-#, fuzzy, python-brace-format
+#, python-brace-format
 msgid "MariaDB is not supported at location {location!r}"
-msgstr "Multi-AZ haiungwi mkono katika eneo {location!r}"
+msgstr "MariaDB haiungwi mkono katika eneo {location!r}"
 
 #. RDS-1072
 msgid "Not supported on ARM platform"
-msgstr ""
+msgstr "Haiungwi mkono kwenye jukwaa la ARM"
 
 #. RDS-1074
 msgid "Needs OCI container support on the host"
-msgstr ""
+msgstr "Inahitaji usaidizi wa kontena za OCI kwenye seva pangishi"
 
 #. RDS-1075
 #, python-brace-format
 msgid "SQL Server 2025 Express is not supported at location {location!r}"
-msgstr ""
+msgstr "SQL Server 2025 Express haiungwi mkono katika eneo {location!r}"
 
 #. RDS-1076
 #, python-brace-format
 msgid "the host at location {location!r} can't be reached"
-msgstr ""
+msgstr "seva pangishi katika eneo {location!r} haipatikani"
 
 #. RDS-1063
 #, python-brace-format
@@ -1172,9 +1198,9 @@ msgid "Oracle 26ai Free's database is {name}"
 msgstr "Hifadhidata ya Oracle 26ai Free ni {name}"
 
 #. RDS-2084
-#, fuzzy, python-brace-format
+#, python-brace-format
 msgid "{engine} listens on port {port}"
-msgstr "Listener ya Oracle iko kwenye mlango {port}"
+msgstr "{engine} husikiliza kwenye mlango {port}"
 
 #. RDS-2085
 #, python-brace-format
@@ -1224,27 +1250,31 @@ msgid ""
 "accept Microsoft's license terms for SQL Server 2025 Express to create a "
 "SQL Server database ({url})"
 msgstr ""
+"kubali masharti ya leseni ya Microsoft ya SQL Server 2025 Express ili "
+"kuunda hifadhidata ya SQL Server ({url})"
 
 #. RDS-2105
 #, python-brace-format
 msgid "SQL Server 2025 Express needs at least {min} GiB"
-msgstr ""
+msgstr "SQL Server 2025 Express inahitaji angalau {min} GiB"
 
 #. RDS-2106
 #, python-brace-format
 msgid "SQL Server's master user is {user}"
-msgstr ""
+msgstr "Mtumiaji mkuu wa SQL Server ni {user}"
 
 #. RDS-2107
 msgid ""
 "for SQL Server, use at least 8 characters and three of: uppercase, "
 "lowercase, digits, symbols"
 msgstr ""
+"kwa SQL Server, tumia angalau herufi 8 na aina tatu kati ya: herufi "
+"kubwa, herufi ndogo, tarakimu, alama"
 
 #. RDS-2108
 #, python-brace-format
 msgid "{name!r} is a SQL Server system database"
-msgstr ""
+msgstr "{name!r} ni hifadhidata ya mfumo ya SQL Server"
 
 #. RDS-2102
 #, python-brace-format
@@ -1274,6 +1304,13 @@ msgstr ""
 #. RDS-2098
 msgid "lines must be a whole number, 0 or more"
 msgstr "lines lazima iwe nambari kamili, 0 au zaidi"
+
+#. RDS-2099
+#, python-brace-format
+msgid "Your account can have {limit} {kind}. Delete one to make another."
+msgstr ""
+"Akaunti yako inaweza kuwa na {kind} {limit}. Futa moja ili kuunda "
+"nyingine."
 
 #. RDS-2091
 #, python-brace-format
@@ -1439,6 +1476,8 @@ msgid ""
 "this location's S3 server is off, so buckets have no S3 address: set "
 "core.storage_buckets_address (sudo openrds-setup does)"
 msgstr ""
+"seva ya S3 ya eneo hili imezimwa, kwa hivyo bakiti hazina anwani ya S3: "
+"weka core.storage_buckets_address (sudo openrds-setup hufanya hivyo)"
 
 #. RDS-4020
 #, python-brace-format
@@ -1550,6 +1589,8 @@ msgid ""
 "not a valid user name: lowercase letters, digits, '_' and '-', starting "
 "with a letter or '_', up to 20"
 msgstr ""
+"jina la mtumiaji si halali: herufi ndogo, tarakimu, '_' na '-', huanza na"
+" herufi au '_', hadi 20"
 
 #. RDS-5023
 msgid "password must be 8-128 characters"
@@ -1579,7 +1620,7 @@ msgstr ""
 
 #. RDS-5028
 msgid "only administrators can manage users and teams"
-msgstr ""
+msgstr "ni wasimamizi pekee wanaoweza kusimamia watumiaji na timu"
 
 #. RDS-5029
 msgid "the current password is wrong"
@@ -1705,26 +1746,27 @@ msgstr "hakuna tokeni {id!r}"
 
 #. RDS-5061
 msgid "this sign-in step has expired; sign in again"
-msgstr ""
+msgstr "hatua hii ya kuingia imeisha muda; ingia tena"
 
 #. RDS-5062
-#, fuzzy
 msgid "that code isn't right; try again"
-msgstr "Inasubiri kujaribu tena"
+msgstr "msimbo huo si sahihi; jaribu tena"
 
 #. RDS-5063
 msgid "this link has expired or was already used; ask for a new one"
-msgstr ""
+msgstr "kiungo hiki kimeisha muda au kilishatumika; omba kipya"
 
 #. RDS-5064
 msgid "set up an authenticator app or text messages first"
-msgstr ""
+msgstr "weka kwanza programu ya uthibitishaji au ujumbe mfupi"
 
 #. RDS-5065
 msgid ""
 "administrators use an authenticator app; text-message codes aren't "
 "available to them"
 msgstr ""
+"wasimamizi hutumia programu ya uthibitishaji; misimbo ya ujumbe mfupi "
+"haipatikani kwao"
 
 #. RDS-5066
 #, python-brace-format
@@ -1732,147 +1774,182 @@ msgid ""
 "{phone!r} isn't a mobile number we can text: start it with + and the "
 "country code"
 msgstr ""
+"{phone!r} si nambari ya simu tunayoweza kutumia kutuma ujumbe: ianze na +"
+" na msimbo wa nchi"
 
 #. RDS-5067
 #, python-brace-format
 msgid "wait {seconds} seconds before asking for another code"
-msgstr ""
+msgstr "subiri sekunde {seconds} kabla ya kuomba msimbo mwingine"
 
 #. RDS-5068
-#, fuzzy
 msgid "too many text messages this hour; try again later or use another way"
 msgstr ""
-"majaribio mengi mno yaliyoshindwa; jaribu tena baadaye au muulize "
-"msimamizi"
+"ujumbe mfupi mwingi mno saa hii; jaribu tena baadaye au tumia njia "
+"nyingine"
 
 #. RDS-5069
 msgid ""
 "two-step sign-in needs secret_key set in the configuration, so its "
 "secrets survive a restart"
 msgstr ""
+"kuingia kwa hatua mbili kunahitaji secret_key iliyowekwa kwenye usanidi, "
+"ili siri zake zidumu baada ya kuwasha upya"
 
 #. RDS-5070
 msgid "that password has appeared in a data breach; choose another one"
-msgstr ""
+msgstr "nenosiri hilo limeonekana kwenye uvujaji wa data; chagua jingine"
 
 #. RDS-5071
-#, fuzzy
 msgid "this Google account is linked to another user"
-msgstr "barua pepe ya akaunti ya Google haijathibitishwa"
+msgstr "akaunti hii ya Google imeunganishwa na mtumiaji mwingine"
 
 #. RDS-5072
 msgid "this needs a signed-in user or a sign-in step in progress"
-msgstr ""
+msgstr "hii inahitaji mtumiaji aliyeingia au hatua ya kuingia inayoendelea"
 
 #. RDS-5073
 #, python-brace-format
 msgid "{name} has no {method} to remove"
-msgstr ""
+msgstr "{name} haina {method} ya kuondoa"
 
 #. RDS-5074
 msgid "two-step sign-in is required: set up another way before removing this one"
-msgstr ""
+msgstr "kuingia kwa hatua mbili ni lazima: weka njia nyingine kabla ya kuondoa hii"
 
 #. RDS-5075
 msgid "no mobile number is set up for text-message codes"
-msgstr ""
+msgstr "hakuna nambari ya simu iliyowekwa kwa misimbo ya ujumbe mfupi"
 
 #. RDS-5076
 #, python-brace-format
 msgid "the email couldn't be sent: {detail}"
-msgstr ""
+msgstr "barua pepe haikuweza kutumwa: {detail}"
 
 #. RDS-5077
 #, python-brace-format
 msgid "the text message couldn't be sent: {detail}"
-msgstr ""
+msgstr "ujumbe mfupi haukuweza kutumwa: {detail}"
 
 #. RDS-5078
 msgid "no setup is in progress; start again"
-msgstr ""
+msgstr "hakuna usanidi unaoendelea; anza tena"
 
 #. RDS-5079
 msgid "wrong authenticator code"
-msgstr ""
+msgstr "msimbo wa programu ya uthibitishaji si sahihi"
 
 #. RDS-5080
 msgid "wrong text-message code"
-msgstr ""
+msgstr "msimbo wa ujumbe mfupi si sahihi"
 
 #. RDS-5081
 msgid "wrong recovery code"
-msgstr ""
+msgstr "msimbo wa kurejesha si sahihi"
 
 #. RDS-5082
 msgid "too many wrong codes for this sign-in"
-msgstr ""
+msgstr "misimbo mingi mno isiyo sahihi kwa kuingia huku"
 
 #. RDS-5084
 msgid "waiting for you to approve this sign-in in the browser"
-msgstr ""
+msgstr "inasubiri uidhinishe kuingia huku kwenye kivinjari"
 
 #. RDS-5085
 msgid "this sign-in was cancelled in the browser"
-msgstr ""
+msgstr "kuingia huku kumeghairiwa kwenye kivinjari"
 
 #. RDS-5086
 #, python-brace-format
 msgid "no CLI sign-in is waiting for the code {code}; it may have expired"
+msgstr "hakuna kuingia kwa CLI kunakosubiri msimbo {code}; huenda kumeisha muda"
+
+#. RDS-5087
+msgid "signing up isn't open on this server"
+msgstr "kujisajili hakujafunguliwa kwenye seva hii"
+
+#. RDS-5088
+msgid "choose a username"
+msgstr "chagua jina la mtumiaji"
+
+#. RDS-5089
+msgid "too many usernames tried from your address; try again in an hour"
 msgstr ""
+"majina mengi mno ya watumiaji yamejaribiwa kutoka anwani yako; jaribu "
+"tena baada ya saa moja"
 
 #. RDS-5301
 #, python-brace-format
 msgid "no team named {name}"
-msgstr ""
+msgstr "hakuna timu iitwayo {name}"
 
 #. RDS-5302
 #, python-brace-format
 msgid "the name {name} is already a team's or a user's"
-msgstr ""
+msgstr "jina {name} tayari ni la timu au la mtumiaji"
 
 #. RDS-5303
 #, python-brace-format
 msgid "the team {name} still owns resources; delete or keep them first"
-msgstr ""
+msgstr "timu {name} bado inamiliki rasilimali; zifute au zihifadhi kwanza"
 
 #. RDS-5304
 #, python-brace-format
 msgid "{name} is a personal team: its only member is its user"
-msgstr ""
+msgstr "{name} ni timu ya kibinafsi: mwanachama wake pekee ni mtumiaji wake"
 
 #. RDS-5305
 msgid "the team default cannot be deleted"
-msgstr ""
+msgstr "timu default haiwezi kufutwa"
 
 #. RDS-5306
 #, python-brace-format
 msgid "{user} is not a member of {name}"
-msgstr ""
+msgstr "{user} si mwanachama wa {name}"
 
 #. RDS-5307
 #, python-brace-format
 msgid "{user} can't be deleted while their team owns resources"
-msgstr ""
+msgstr "{user} hawezi kufutwa wakati timu yake inamiliki rasilimali"
 
 #. RDS-5309
 msgid ""
 "not a valid team name: lowercase letters, digits, '_' and '-', starting "
 "with a letter or '_', up to 32"
 msgstr ""
+"jina la timu si halali: herufi ndogo, tarakimu, '_' na '-', huanza na "
+"herufi au '_', hadi 32"
 
 #. RDS-5310
 msgid "say which team it goes in: team"
-msgstr ""
+msgstr "sema inaenda timu gani: team"
 
 #. RDS-5311
 #, python-brace-format
 msgid "the user {old} was renamed {new}: user names now follow Linux's rules"
 msgstr ""
+"mtumiaji {old} amepewa jina jipya {new}: majina ya watumiaji sasa "
+"yanafuata sheria za Linux"
 
 #. RDS-5312
 #, python-brace-format
 msgid "the name {name} belonged to a deleted user and can't be used again"
-msgstr ""
+msgstr "jina {name} lilikuwa la mtumiaji aliyefutwa na haliwezi kutumika tena"
+
+#. RDS-5313
+#, python-brace-format
+msgid "Customer type {type} isn't one of {valid}"
+msgstr "Aina ya mteja {type} si mojawapo ya {valid}"
+
+#. RDS-5401
+#, python-brace-format
+msgid "not a month: {month}; give it as YYYY-MM"
+msgstr "si mwezi: {month}; liweke kama YYYY-MM"
+
+#. RDS-5402
+#, python-brace-format
+msgid "no price plan named {plan}; plans: {valid}"
+msgstr "hakuna mpango wa bei uitwao {plan}; mipango: {valid}"
 
 #. RDS-6001
 #, python-brace-format
@@ -2158,6 +2235,14 @@ msgstr ""
 "Picha ya muda imeondolewa pamoja na mashine yake (picha za muda katika "
 "eneo hili hazidumu baada ya mashine)"
 
+#. RDS-7108
+msgid "No final snapshot: the instance's backing resource no longer exists"
+msgstr ""
+
+#. RDS-7109
+msgid "No final snapshot: the machine has failed"
+msgstr ""
+
 #. RDS-7201
 msgid "Machine creation requested"
 msgstr "Kutengeneza mashine kumeombwa"
@@ -2334,9 +2419,8 @@ msgid "Topic {name} deleted"
 msgstr "Mada {name} imefutwa"
 
 #. RDS-7813
-#, fuzzy
 msgid "Connections refresh requested"
-msgstr "Kuonyesha upya hifadhidata kumeombwa"
+msgstr "Kuonyesha upya miunganisho kumeombwa"
 
 #. RDS-7701
 msgid "pgAdmin creation requested"
@@ -3035,39 +3119,38 @@ msgstr "Tokeni ya kibinafsi {token} imebatilishwa"
 msgid "Couldn't revoke the personal token {token}"
 msgstr "Imeshindwa kubatilisha tokeni ya kibinafsi {token}"
 
+#. RDS-8523
+#, python-brace-format
+msgid "Signed up as {name} with {provider}"
+msgstr "Amejisajili kama {name} kupitia {provider}"
+
 #. RDS-8301
-#, fuzzy
 msgid "Signed in with a password"
-msgstr "Ingia kwa nenosiri lako"
+msgstr "Ameingia kwa nenosiri"
 
 #. RDS-8302
-#, fuzzy
 msgid "Couldn't sign in with a password"
-msgstr "Ingia kwa nenosiri lako"
+msgstr "Imeshindwa kuingia kwa nenosiri"
 
 #. RDS-8303
-#, fuzzy
 msgid "Signed in with Google"
-msgstr "Ingia kwa Google"
+msgstr "Ameingia kwa Google"
 
 #. RDS-8304
-#, fuzzy
 msgid "Couldn't sign in with Google"
-msgstr "Ingia kwa Google"
+msgstr "Imeshindwa kuingia kwa Google"
 
 #. RDS-8305
-#, fuzzy
 msgid "Signed in with GitHub"
-msgstr "Ingia kwa GitHub"
+msgstr "Ameingia kwa GitHub"
 
 #. RDS-8306
-#, fuzzy
 msgid "Couldn't sign in with GitHub"
-msgstr "Ingia kwa GitHub"
+msgstr "Imeshindwa kuingia kwa GitHub"
 
 #. RDS-8307
 msgid "Turned on two-step sign-in with an authenticator app"
-msgstr ""
+msgstr "Amewasha kuingia kwa hatua mbili kwa programu ya uthibitishaji"
 
 #. RDS-8308
 #, python-brace-format
@@ -3075,59 +3158,81 @@ msgid ""
 "Turned on two-step sign-in with text messages to the number ending "
 "{digits}"
 msgstr ""
+"Amewasha kuingia kwa hatua mbili kwa ujumbe mfupi kwa nambari inayoishia "
+"{digits}"
 
 #. RDS-8309
-#, fuzzy, python-brace-format
+#, python-brace-format
 msgid "Removed the authenticator app from {name}"
-msgstr "Cheti cha {name} kimefanywa upya"
+msgstr "Ameondoa programu ya uthibitishaji kutoka {name}"
 
 #. RDS-8310
 #, python-brace-format
 msgid "Removed text-message codes from {name}"
-msgstr ""
+msgstr "Ameondoa misimbo ya ujumbe mfupi kutoka {name}"
 
 #. RDS-8311
 msgid "Made new recovery codes"
-msgstr ""
+msgstr "Ametengeneza misimbo mipya ya kurejesha"
 
 #. RDS-8312
-#, fuzzy
 msgid "Couldn't confirm the second step"
-msgstr "GitHub haikuthibitisha tokeni"
+msgstr "Imeshindwa kuthibitisha hatua ya pili"
 
 #. RDS-8313
 #, python-brace-format
 msgid "Texted a sign-in code to the number ending {digits}"
-msgstr ""
+msgstr "Ametuma msimbo wa kuingia kwa ujumbe mfupi kwa nambari inayoishia {digits}"
 
 #. RDS-8314
 #, python-brace-format
 msgid "Set a password and confirmed the email {email}"
-msgstr ""
+msgstr "Ameweka nenosiri na kuthibitisha barua pepe {email}"
 
 #. RDS-8315
-#, fuzzy
 msgid "Reset the password"
-msgstr "Rudia nenosiri"
+msgstr "Amerejesha nenosiri"
 
 #. RDS-8316
 #, python-brace-format
 msgid "Sent a password reset link to {email}"
-msgstr ""
+msgstr "Ametuma kiungo cha kurejesha nenosiri kwa {email}"
 
 #. RDS-8317
 #, python-brace-format
 msgid "Approved a CLI sign-in on {device}"
-msgstr ""
+msgstr "Ameidhinisha kuingia kwa CLI kwenye {device}"
 
 #. RDS-8318
 #, python-brace-format
 msgid "Cancelled a CLI sign-in on {device}"
-msgstr ""
+msgstr "Ameghairi kuingia kwa CLI kwenye {device}"
 
 #. RDS-8319
-msgid "Set a password (the email wasn't confirmed: auth.verify_email is off)"
+msgid "Set a password (the email wasn't confirmed: auth.verify_email was off)"
 msgstr ""
+"Ameweka nenosiri (barua pepe haikuthibitishwa: auth.verify_email ilikuwa "
+"imezimwa)"
+
+#. RDS-8320
+#, python-brace-format
+msgid "Started signing up with Google as {email}"
+msgstr "Ameanza kujisajili kwa Google kama {email}"
+
+#. RDS-8321
+#, python-brace-format
+msgid "Sent a sign-up link to {email}"
+msgstr "Ametuma kiungo cha usajili kwa {email}"
+
+#. RDS-8322
+#, python-brace-format
+msgid "Told {email} it already has an account"
+msgstr "Ameiambia {email} kwamba tayari ina akaunti"
+
+#. RDS-8324
+#, python-brace-format
+msgid "Username {name} refused for {email}"
+msgstr "Jina la mtumiaji {name} limekataliwa kwa {email}"
 
 #. RDS-8601
 #, python-brace-format
@@ -3205,54 +3310,54 @@ msgid "Couldn't delete topic {topic} on {name}"
 msgstr "Imeshindwa kufuta mada {topic} kwenye {name}"
 
 #. RDS-9103
-#, fuzzy, python-brace-format
+#, python-brace-format
 msgid "Refreshed the connections of {name}"
-msgstr "Hifadhidata za {name} zimeonyeshwa upya"
+msgstr "Miunganisho ya {name} imeonyeshwa upya"
 
 #. RDS-9104
-#, fuzzy, python-brace-format
+#, python-brace-format
 msgid "Couldn't refresh the connections of {name}"
-msgstr "Imeshindwa kuonyesha upya hifadhidata za {name}"
+msgstr "Imeshindwa kuonyesha upya miunganisho ya {name}"
 
 #. RDS-9201
 #, python-brace-format
 msgid "Created team {name}"
-msgstr ""
+msgstr "Timu {name} imeundwa"
 
 #. RDS-9202
 #, python-brace-format
 msgid "Couldn't create team {name}"
-msgstr ""
+msgstr "Imeshindwa kuunda timu {name}"
 
 #. RDS-9203
 #, python-brace-format
 msgid "Deleted team {name}"
-msgstr ""
+msgstr "Timu {name} imefutwa"
 
 #. RDS-9204
 #, python-brace-format
 msgid "Couldn't delete team {name}"
-msgstr ""
+msgstr "Imeshindwa kufuta timu {name}"
 
 #. RDS-9205
 #, python-brace-format
 msgid "Added {user} to team {name}"
-msgstr ""
+msgstr "{user} ameongezwa kwenye timu {name}"
 
 #. RDS-9206
 #, python-brace-format
 msgid "Removed {user} from team {name}"
-msgstr ""
+msgstr "{user} ameondolewa kwenye timu {name}"
 
 #. RDS-9207
 #, python-brace-format
 msgid "Couldn't add {user} to team {name}"
-msgstr ""
+msgstr "Imeshindwa kumwongeza {user} kwenye timu {name}"
 
 #. RDS-9208
 #, python-brace-format
 msgid "Couldn't remove {user} from team {name}"
-msgstr ""
+msgstr "Imeshindwa kumwondoa {user} kwenye timu {name}"
 
 #. RDS-8801
 #, python-brace-format
@@ -3427,11 +3532,11 @@ msgstr ""
 
 #. RDS-9006
 msgid "no caller is set for this operation"
-msgstr ""
+msgstr "hakuna mwombaji aliyewekwa kwa operesheni hii"
 
 #. RDS-9007
 msgid "a new resource wasn't given a team"
-msgstr ""
+msgstr "rasilimali mpya haikupewa timu"
 
 msgid "Nothing changed."
 msgstr "Hakuna kilichobadilika."
@@ -3460,6 +3565,9 @@ msgstr "Inapatikana"
 
 msgid "Stopped"
 msgstr "Imesimamishwa"
+
+msgid "Deleted"
+msgstr "Imefutwa"
 
 msgid "Failed"
 msgstr "Imeshindwa"
@@ -3554,16 +3662,103 @@ msgstr "Aina"
 msgid "Size"
 msgstr "Ukubwa"
 
-msgid "Created"
-msgstr "Iliundwa"
-
 msgid "1–63 characters: letters, numbers, dots, hyphens or underscores."
 msgstr "Herufi 1–63: herufi, tarakimu, nukta, vistari au mistari chini."
 
 msgid ""
+"3–63 characters: lowercase letters, numbers, dots or hyphens; start and "
+"end with a letter or number."
+msgstr ""
+"Herufi 3–63: herufi ndogo, tarakimu, nukta au vistari; huanza na kuishia "
+"kwa herufi au tarakimu."
+
+msgid "Bucket names starting with “openrds” are reserved."
+msgstr "Majina ya bucket yanayoanza na “openrds” yamehifadhiwa."
+
+msgid "Choose a file to upload."
+msgstr "Chagua faili ya kupakia."
+
+#, python-format
+msgid "Files up to %(mb)s MB can be uploaded here."
+msgstr "Faili hadi %(mb)s MB zinaweza kupakiwa hapa."
+
+msgid "Public IP address"
+msgstr "Anwani ya IP ya umma"
+
+msgid "Data out"
+msgstr "Data inayotoka"
+
+msgid "Snapshot storage"
+msgstr "Hifadhi ya picha za muda"
+
+msgid "Backup storage"
+msgstr "Hifadhi ya nakala rudufu"
+
+msgid "Object storage"
+msgstr "Hifadhi ya vitu"
+
+msgid "Snapshots stored incrementally"
+msgstr "Picha za muda zilizohifadhiwa kwa nyongeza"
+
+msgid "Free backup storage"
+msgstr "Hifadhi ya nakala rudufu isiyolipishwa"
+
+msgid "Free data out and volume tiers"
+msgstr "Data inayotoka na viwango vya ujazo visivyolipishwa"
+
+msgid "Machine"
+msgstr "Mashine"
+
+msgid "Bucket"
+msgstr "Bakiti"
+
+msgid "Automated snapshot"
+msgstr "Picha ya muda ya kiotomatiki"
+
+msgid "Machine snapshot"
+msgstr "Picha ya muda ya mashine"
+
+msgid "Backup"
+msgstr "Nakala rudufu"
+
+msgid "Early adopter"
+msgstr "Mtumiaji wa mapema"
+
+msgid "Reference"
+msgstr "Marejeleo"
+
+msgid "Standard"
+msgstr "Kawaida"
+
+#, python-format
+msgid "You save %(pct)d%%"
+msgstr "Unaokoa %(pct)d%%"
+
+#, python-format
+msgid "%(num)d hour"
+msgid_plural "%(num)d hours"
+msgstr[0] "saa %(num)d"
+msgstr[1] "saa %(num)d"
+
+#, python-format
+msgid "%(q)s GB"
+msgstr "%(q)s GB"
+
+#, python-format
+msgid "%(q)s GiB-months"
+msgstr "GiB-miezi %(q)s"
+
+msgid ""
 "Up to 20 characters: lowercase letters, numbers, _ or -, starting with a "
 "letter or _."
+msgstr "Hadi herufi 20: herufi ndogo, nambari, _ au -, kuanzia na herufi au _."
+
+msgid ""
+"Enter their email: they sign in with it, by Google or a password they "
+"create."
 msgstr ""
+"Weka barua pepe yake: ataingia nayo, kwa Google au kwa nenosiri "
+"atakalounda."
 
 msgid "You can't delete the user you're logged in as."
 msgstr "Huwezi kufuta mtumiaji uliyeingia naye."
@@ -3575,7 +3770,7 @@ msgid "Time"
 msgstr "Muda"
 
 msgid "Who"
-msgstr ""
+msgstr "Nani"
 
 msgid "What"
 msgstr "Nini"
@@ -3595,14 +3790,17 @@ msgstr "Herufi 1–64."
 msgid "You already have a token with this name."
 msgstr "Tayari una tokeni yenye jina hili."
 
-msgid "That isn't your current password."
-msgstr "Hilo si nenosiri lako la sasa."
-
 msgid "Your authenticator app is set up."
-msgstr ""
+msgstr "Programu yako ya uthibitishaji imewekwa."
 
 msgid "Text-message codes are set up."
-msgstr ""
+msgstr "Misimbo ya ujumbe mfupi imewekwa."
+
+msgid "Choose a customer type."
+msgstr "Chagua aina ya mteja."
+
+msgid "About OpenRDS"
+msgstr "Kuhusu OpenRDS"
 
 msgid "My account"
 msgstr "Akaunti yangu"
@@ -3611,38 +3809,40 @@ msgstr "Akaunti yangu"
 msgid "Logged in as %(me)s."
 msgstr "Umeingia kama %(me)s."
 
-#, fuzzy, python-format
+#, python-format
 msgid "You sign in as %(email)s."
-msgstr "Umeingia kama %(me)s."
+msgstr "Umeingia kama %(email)s."
 
 msgid "Your teams"
-msgstr ""
+msgstr "Timu zako"
 
 msgid "You see and manage what these teams own. Your own team has just you in it."
 msgstr ""
+"Unaona na kusimamia kinachomilikiwa na timu hizi. Timu yako binafsi ina "
+"wewe tu."
 
 msgid "Two-factor authentication"
-msgstr ""
+msgstr "Uthibitishaji wa hatua mbili"
 
 msgid ""
 "A password sign-in asks for a code too: from an authenticator app, a text"
 " message, or one of your recovery codes."
 msgstr ""
+"Kuingia kwa nenosiri pia kunaomba msimbo: kutoka programu ya "
+"uthibitishaji, ujumbe mfupi, au mojawapo ya misimbo yako ya kurejesha."
 
 msgid "Authenticator app"
-msgstr ""
+msgstr "Programu ya uthibitishaji"
 
 msgid "On"
 msgstr "Imewashwa"
 
 msgid "Not set up"
-msgstr ""
+msgstr "Haijawekwa"
 
-#, fuzzy
 msgid "Replace"
-msgstr "Mahali"
+msgstr "Badilisha"
 
-#, fuzzy
 msgid "Set up"
 msgstr "Weka"
 
@@ -3650,38 +3850,36 @@ msgid "Remove"
 msgstr "Ondoa"
 
 msgid "Text message"
-msgstr ""
+msgstr "Ujumbe mfupi"
 
 #, python-format
 msgid "number ending %(digits)s"
-msgstr ""
+msgstr "nambari inayoishia %(digits)s"
 
-#, fuzzy
 msgid "Change number"
-msgstr "{name} imebadilishwa"
+msgstr "Badilisha nambari"
 
 msgid "Recovery codes"
-msgstr ""
+msgstr "Misimbo ya kurejesha"
 
 msgid "Each works once, for a lost phone."
-msgstr ""
+msgstr "Kila mmoja hufanya kazi mara moja, kwa simu iliyopotea."
 
 msgid "Make new codes"
-msgstr ""
+msgstr "Tengeneza misimbo mipya"
 
 msgid ""
 "Administrators use an authenticator app. Set one up to keep your "
 "administrator rights."
 msgstr ""
+"Wasimamizi hutumia programu ya uthibitishaji. Weka moja ili kuhifadhi "
+"haki zako za usimamizi."
 
 msgid "Change your password"
 msgstr "Badilisha nenosiri lako"
 
 msgid "Your password is changed."
 msgstr "Nenosiri lako limebadilishwa."
-
-msgid "Current password"
-msgstr "Nenosiri la sasa"
 
 msgid "New password"
 msgstr "Nenosiri jipya"
@@ -3785,26 +3983,24 @@ msgid "Couldn't load your logins: %(api_error)s"
 msgstr "Imeshindwa kupakia kuingia kwako: %(api_error)s"
 
 msgid "If a sign-in here wasn't you, change your password and tell an admin."
-msgstr ""
+msgstr "Ikiwa kuingia hapa si wewe, badilisha nenosiri lako na umwambie msimamizi."
 
-#, fuzzy
 msgid "Action log"
-msgstr "Kitendo"
+msgstr "Kumbukumbu ya vitendo"
 
 msgid ""
 "Every sign-in and every change made through the console, the API or the "
 "CLI: who, whether it worked and why not. Kept for 90 days."
 msgstr ""
+"Kila kuingia na kila badiliko lililofanywa kupitia kidhibiti, API au CLI:"
+" nani, kama lilifanikiwa na sababu ikiwa halikufanikiwa. Huhifadhiwa kwa "
+"siku 90."
 
 msgid "Kind"
 msgstr "Aina"
 
-#, fuzzy
 msgid "Everything"
-msgstr "Inafutwa"
-
-msgid "User"
-msgstr "Mtumiaji"
+msgstr "Vyote"
 
 msgid "Any user"
 msgstr "Mtumiaji yeyote"
@@ -3821,20 +4017,18 @@ msgid_plural "%(count)s entries"
 msgstr[0] "kumbukumbu %(count)s"
 msgstr[1] "kumbukumbu %(count)s"
 
-#, fuzzy, python-format
+#, python-format
 msgid "Couldn't load the action log: %(api_error)s"
-msgstr "Imeshindwa kupakia mashine: %(api_error)s"
+msgstr "Imeshindwa kupakia kumbukumbu ya vitendo: %(api_error)s"
 
-#, fuzzy
 msgid "Done"
-msgstr "Hakuna"
+msgstr "Imekamilika"
 
 msgid "Refused"
 msgstr "Imekataliwa"
 
-#, fuzzy
 msgid "Nothing yet."
-msgstr "Hakuna kilichobadilika."
+msgstr "Bado hakuna."
 
 msgid "Pages"
 msgstr "Kurasa"
@@ -3895,62 +4089,62 @@ msgid "Services"
 msgstr "Huduma"
 
 msgid "Approve CLI sign-in"
-msgstr ""
+msgstr "Idhinisha kuingia kwa CLI"
 
-#, fuzzy
 msgid "CLI signed in"
-msgstr "Imeingia"
+msgstr "CLI imeingia"
 
 msgid "Go back to your terminal. You can revoke its token any time on My account."
 msgstr ""
+"Rudi kwenye terminal yako. Unaweza kubatilisha tokeni yake wakati wowote "
+"kwenye Akaunti yangu."
 
 msgid "Go to the console"
-msgstr ""
+msgstr "Nenda kwenye kidhibiti"
 
 msgid "Sign-in cancelled"
-msgstr ""
+msgstr "Kuingia kumeghairiwa"
 
 msgid "The CLI won't get a token."
-msgstr ""
+msgstr "CLI haitapata tokeni."
 
 #, python-format
 msgid "Sign in to the %(product)s CLI?"
-msgstr ""
+msgstr "Ingia kwenye CLI ya %(product)s?"
 
 #, python-format
 msgid ""
 "Signed in as %(current_user)s. Check that this code matches the one in "
 "your terminal."
 msgstr ""
+"Umeingia kama %(current_user)s. Hakikisha msimbo huu unalingana na ule "
+"ulio kwenye terminal yako."
 
-#, fuzzy
 msgid "Device"
-msgstr "Huduma"
+msgstr "Kifaa"
 
-#, fuzzy
 msgid "Requested"
-msgstr "Imekataliwa"
+msgstr "Iliombwa"
 
 msgid "Token lifetime"
-msgstr ""
+msgstr "Muda wa tokeni"
 
-#, fuzzy
 msgid "Approve"
-msgstr "Ondoa"
+msgstr "Idhinisha"
 
 msgid "Only approve if you just ran <code class=\"mono\">openrds login</code>."
 msgstr ""
+"Idhinisha tu ikiwa umeendesha <code class=\"mono\">openrds login</code> "
+"sasa hivi."
 
 msgid "Enter the code your terminal shows."
-msgstr ""
+msgstr "Weka msimbo unaoonyeshwa na terminal yako."
 
-#, fuzzy
 msgid "Code"
-msgstr "Za zamani zaidi"
+msgstr "Msimbo"
 
-#, fuzzy
 msgid "Continue"
-msgstr "Muunganisho"
+msgstr "Endelea"
 
 #, python-format
 msgid "Back to %(name)s"
@@ -3981,6 +4175,9 @@ msgid ""
 " also runs the scheduled work: status checks and metrics. Open a worker "
 "to see what it is running and what is waiting to run."
 msgstr ""
+"Workers hutekeleza mabadiliko ya hifadhidata, mashine na bakiti. Mmoja "
+"wao pia huendesha kazi zilizopangwa: ukaguzi wa hali na vipimo. Fungua "
+"worker ili kuona anachoendesha na kinachosubiri kuendeshwa."
 
 msgid ""
 "Each workstation that backs up to the LAN pool sends a copy of all its "
@@ -4056,7 +4253,7 @@ msgid "Create one"
 msgstr "Unda moja"
 
 msgid "OpenRDS: Managed Relational DBMS Services"
-msgstr ""
+msgstr "OpenRDS: Huduma za DBMS za Kihusiano Zinazosimamiwa"
 
 #, python-format
 msgid "%(name)s created"
@@ -4120,112 +4317,116 @@ msgstr "Kumbukumbu %(file)s ya %(name)s"
 msgid "Follow adds lines as they are written, and keeps the last 5,000 of them."
 msgstr "Fuata huongeza mistari inapoandikwa na kuhifadhi 5,000 ya mwisho."
 
-#, fuzzy
 msgid "Sign in"
-msgstr "Ingia kama"
+msgstr "Ingia"
 
 msgid "Your databases, managed."
-msgstr ""
+msgstr "Hifadhidata zako, zinasimamiwa."
 
 #, python-format
 msgid "Log in to your %(product)s account."
-msgstr ""
+msgstr "Ingia kwenye akaunti yako ya %(product)s."
 
 #, python-format
 msgid "Create your secure %(product)s account."
-msgstr ""
+msgstr "Unda akaunti yako salama ya %(product)s."
 
-#, fuzzy
 msgid "OR"
-msgstr "Kazi"
+msgstr "AU"
 
 msgid "Work email"
-msgstr ""
-
-msgid "Username"
-msgstr "Jina la mtumiaji"
+msgstr "Barua pepe ya kazi"
 
 msgid "you@company.com"
-msgstr ""
+msgstr "wewe@kampuni.com"
 
 msgid "Continue with email"
-msgstr ""
+msgstr "Endelea kwa barua pepe"
 
-#, fuzzy
 msgid "Welcome back"
-msgstr "Futa nakala rudufu"
+msgstr "Karibu tena"
 
-#, fuzzy, python-format
+#, python-format
 msgid "Enter your %(product)s password."
-msgstr "Badilisha nenosiri lako"
+msgstr "Weka nenosiri lako la %(product)s."
 
 msgid "Password"
 msgstr "Nenosiri"
 
-#, fuzzy
 msgid "Forgot password?"
-msgstr "nenosiri si sahihi"
+msgstr "Umesahau nenosiri?"
 
-#, fuzzy
 msgid "Signed up with Google?"
-msgstr "Ingia kwa Google"
+msgstr "Ulijisajili kwa Google?"
 
-#, fuzzy
 msgid "Create your account"
-msgstr "Unda mashine"
+msgstr "Unda akaunti yako"
 
 #, python-format
 msgid "Choose a password just for %(product)s."
-msgstr ""
+msgstr "Chagua nenosiri kwa ajili ya %(product)s pekee."
 
-#, fuzzy
+msgid "Lowercase letters, digits, _ and -, up to 20."
+msgstr "Herufi ndogo, tarakimu, _ na -, hadi 20."
+
 msgid "Create account"
-msgstr "Unda moja"
+msgstr "Unda akaunti"
 
 msgid ""
 "We'll email you a link to confirm this address. Then sign in, and set up "
 "your second step: an authenticator app or text messages."
 msgstr ""
+"Tutakutumia barua pepe yenye kiungo cha kuthibitisha anwani hii. Kisha "
+"ingia, na uweke hatua yako ya pili: programu ya uthibitishaji au ujumbe "
+"mfupi."
+
+msgid "Choose your username"
+msgstr "Chagua jina lako la mtumiaji"
+
+#, python-format
+msgid "You'll sign in as %(email)s. Others see your username."
+msgstr "Utaingia kama %(email)s. Wengine wataona jina lako la mtumiaji."
 
 msgid "Check your email"
-msgstr ""
+msgstr "Angalia barua pepe yako"
 
 #, python-format
 msgid ""
 "If %(email)s can have an account here, we sent it a link to confirm the "
 "address. Open it to finish creating your account."
 msgstr ""
+"Ikiwa %(email)s inaweza kuwa na akaunti hapa, tumeitumia kiungo cha "
+"kuthibitisha anwani. Kifungue ili kukamilisha kuunda akaunti yako."
 
-#, fuzzy
 msgid "Back to sign in"
-msgstr "Rudi kwenye Control Plane"
+msgstr "Rudi kwenye kuingia"
 
-#, fuzzy
 msgid "Reset your password"
-msgstr "Badilisha nenosiri lako"
+msgstr "Weka upya nenosiri lako"
 
 msgid "We'll email you a link to choose a new one."
-msgstr ""
+msgstr "Tutakutumia barua pepe yenye kiungo cha kuchagua nenosiri jipya."
 
 msgid "Email"
 msgstr "Barua pepe"
 
 msgid "Enter your email"
-msgstr ""
+msgstr "Weka barua pepe yako"
 
 msgid "Email me a link"
-msgstr ""
+msgstr "Nitumie kiungo kwa barua pepe"
 
 #, python-format
 msgid "If %(email)s has an account here, we sent it a link to reset the password."
 msgstr ""
+"Ikiwa %(email)s ina akaunti hapa, tumeitumia kiungo cha kuweka upya "
+"nenosiri."
 
-#, fuzzy
 msgid "Choose a new password"
-msgstr "Badilisha nenosiri"
+msgstr "Chagua nenosiri jipya"
 
 msgid "Your second sign-in step stays as it is."
-msgstr ""
+msgstr "Hatua yako ya pili ya kuingia inabaki kama ilivyo."
 
 msgid "Backups"
 msgstr "Nakala rudufu"
@@ -4238,6 +4439,28 @@ msgstr[1] "huhifadhiwa kwa siku %(count)s"
 
 msgid "Hour"
 msgstr "Saa"
+
+msgid "Stop"
+msgstr "Simamisha"
+
+msgid "Start"
+msgstr "Anzisha"
+
+msgid "Back up now"
+msgstr "Hifadhi nakala rudufu sasa"
+
+msgid "Terminate"
+msgstr ""
+
+msgid "Toggle termination protection"
+msgstr ""
+
+msgid "Select"
+msgstr ""
+
+#, python-format
+msgid "Select %(name)s"
+msgstr ""
 
 msgid "Default"
 msgstr "Chaguo-msingi"
@@ -4363,25 +4586,24 @@ msgstr "Tengeneza kikundi cha vigezo"
 msgid "It starts with the default values; change them on its page."
 msgstr "Huanza na thamani chaguo-msingi; zibadilishe kwenye ukurasa wake."
 
-#, fuzzy
 msgid "Your recovery codes"
-msgstr "Kuingia kwako kwa hivi karibuni"
+msgstr "Misimbo yako ya kurejesha"
 
-#, fuzzy
 msgid "Save your recovery codes"
-msgstr "Hifadhi ufunguo wako wa siri"
+msgstr "Hifadhi misimbo yako ya kurejesha"
 
 msgid ""
 "If you lose your phone, each of these signs you in once. This is the only"
 " time they're shown."
 msgstr ""
+"Ukipoteza simu yako, kila mmoja wa hawa utakuingiza mara moja. Hii ndiyo "
+"mara pekee unayoonyeshwa."
 
 msgid "Download"
 msgstr "Pakua"
 
-#, fuzzy
 msgid "I've saved them: continue"
-msgstr "Nimeihifadhi, endelea"
+msgstr "Nimeihifadhi: endelea"
 
 #, python-format
 msgid "Automated snapshot of <span class=\"mono\">%(source)s</span>"
@@ -4441,9 +4663,13 @@ msgid ""
 "address. In most installs that's your LAN; it's the internet only if the "
 "host's address is public."
 msgstr ""
+"Wateja walio nje ya mtandao wa kibinafsi wa hifadhidata wanaweza "
+"kuunganisha, kwenye anwani ya seva pangishi. Katika usakinishaji mwingi "
+"hiyo ni LAN yako; ni intaneti tu ikiwa anwani ya seva pangishi ni ya "
+"umma."
 
 msgid "LAN access"
-msgstr ""
+msgstr "Ufikiaji wa LAN"
 
 msgid "Restore"
 msgstr "Rejesha"
@@ -4460,125 +4686,139 @@ msgid "Couldn't load snapshots: %(error)s"
 msgstr "Imeshindwa kupakia picha za muda: %(error)s"
 
 msgid "Teams"
-msgstr ""
+msgstr "Timu"
 
 msgid ""
 "Everything belongs to a team, and people see only what their teams own. "
 "Each user also has a team of their own."
 msgstr ""
+"Kila kitu kinamilikiwa na timu, na watu huona tu kinachomilikiwa na timu "
+"zao. Kila mtumiaji pia ana timu yake binafsi."
 
 msgid "New team"
-msgstr ""
+msgstr "Timu mpya"
 
 msgid "Team name"
-msgstr ""
+msgstr "Jina la timu"
 
 msgid "Lowercase letters, digits, _ and -, starting with a letter or _; up to 32."
-msgstr ""
+msgstr "Herufi ndogo, tarakimu, _ na -, kuanzia na herufi au _; hadi 32."
 
 msgid "Create team"
-msgstr ""
+msgstr "Unda timu"
 
 msgid "Members"
-msgstr ""
+msgstr "Wanachama"
+
+msgid "Customer type"
+msgstr "Aina ya mteja"
 
 msgid "Personal"
-msgstr ""
+msgstr "Binafsi"
 
 #, python-format
 msgid "Take %(user)s out of %(team)s"
-msgstr ""
+msgstr "Mtoe %(user)s kwenye %(team)s"
 
 msgid "Nobody yet"
-msgstr ""
+msgstr "Bado hakuna"
 
 msgid "Add member"
-msgstr ""
+msgstr "Ongeza mwanachama"
 
 msgid "Add"
-msgstr ""
+msgstr "Ongeza"
 
 msgid "Delete team"
-msgstr ""
+msgstr "Futa timu"
+
+#, python-format
+msgid "Customer type of %(team)s"
+msgstr "Aina ya mteja ya %(team)s"
 
 msgid "Enter the 6-digit code from your authenticator app."
-msgstr ""
+msgstr "Weka msimbo wa tarakimu 6 kutoka programu yako ya uthibitishaji."
 
 #, python-format
 msgid ""
 "We texted a 6-digit code to the number ending %(digits)s. It expires in 5"
 " minutes."
 msgstr ""
+"Tumetuma msimbo wa tarakimu 6 kwa nambari inayoishia %(digits)s. Unaisha "
+"muda baada ya dakika 5."
 
 #, python-format
 msgid "We'll text a 6-digit code to the number ending %(digits)s."
-msgstr ""
+msgstr "Tutatuma msimbo wa tarakimu 6 kwa nambari inayoishia %(digits)s."
 
 msgid "Enter one of your recovery codes. Each works once."
 msgstr ""
+"Weka mojawapo ya misimbo yako ya kurejesha. Kila mmoja hufanya kazi mara "
+"moja."
 
 msgid "Text me a code"
-msgstr ""
+msgstr "Nitumie msimbo kwa ujumbe mfupi"
 
 msgid "Recovery code"
-msgstr ""
+msgstr "Msimbo wa kurejesha"
 
-#, fuzzy
 msgid "Authentication code"
-msgstr "Mtoa huduma wa eneo"
+msgstr "Msimbo wa uthibitishaji"
 
 msgid "Trust this browser for 30 days"
-msgstr ""
+msgstr "Amini kivinjari hiki kwa siku 30"
 
-#, fuzzy
 msgid "Verify"
-msgstr "Toleo"
+msgstr "Thibitisha"
 
 msgid "Didn't get it?"
-msgstr ""
+msgstr "Hukuupata?"
 
-#, fuzzy
 msgid "Text it again"
-msgstr "Isome tena"
+msgstr "Utume tena"
 
 msgid "Use your authenticator app"
-msgstr ""
+msgstr "Tumia programu yako ya uthibitishaji"
 
 #, python-format
 msgid "Text a code to the number ending %(digits)s instead"
-msgstr ""
+msgstr "Tuma msimbo kwa nambari inayoishia %(digits)s badala yake"
 
 msgid "Lost your device?"
-msgstr ""
+msgstr "Umepoteza kifaa chako?"
 
 msgid "Use a recovery code"
-msgstr ""
+msgstr "Tumia msimbo wa kurejesha"
 
 msgid "Set up two-factor authentication"
-msgstr ""
+msgstr "Weka uthibitishaji wa hatua mbili"
 
 msgid ""
 "Administrators use an authenticator app. Add one to keep your "
 "administrator rights."
 msgstr ""
+"Wasimamizi hutumia programu ya uthibitishaji. Ongeza moja ili kuhifadhi "
+"haki zako za usimamizi."
 
 msgid "Administrators use an authenticator app."
-msgstr ""
+msgstr "Wasimamizi hutumia programu ya uthibitishaji."
 
 msgid "Required for password sign-in. Choose how you get your codes."
 msgstr ""
+"Inahitajika kwa kuingia kwa nenosiri. Chagua jinsi unavyopata misimbo "
+"yako."
 
 msgid "Second step"
-msgstr ""
+msgstr "Hatua ya pili"
 
 msgid "Codes from an app"
-msgstr ""
+msgstr "Misimbo kutoka programu"
 
 msgid "SMS to your phone"
-msgstr ""
+msgstr "SMS kwenye simu yako"
 
 msgid "Scan this with your phone's authenticator app."
-msgstr ""
+msgstr "Changanua hii kwa programu ya uthibitishaji ya simu yako."
 
 msgid ""
 "New to this? Get <a "
@@ -4588,9 +4828,16 @@ msgid ""
 "target=\"_blank\" rel=\"noopener\">Microsoft Authenticator</a>. Both are "
 "free. On an iPhone or Mac, the built-in Passwords app works too."
 msgstr ""
+"Mgeni? Pata <a "
+"href=\"https://support.google.com/accounts/answer/1066447\" "
+"target=\"_blank\" rel=\"noopener\">Google Authenticator</a> au <a "
+"href=\"https://www.microsoft.com/security/mobile-authenticator-app\" "
+"target=\"_blank\" rel=\"noopener\">Microsoft Authenticator</a>. Zote ni "
+"bure. Kwenye iPhone au Mac, programu ya Passwords iliyojengewa ndani pia "
+"inafanya kazi."
 
 msgid "Can't scan? Enter this key:"
-msgstr ""
+msgstr "Huwezi kuchanganua? Weka ufunguo huu:"
 
 #, python-format
 msgid ""
@@ -4598,38 +4845,155 @@ msgid ""
 "your %(product)s login, then ⋯ › Scan 2FA QR code. It fills the code "
 "below, and at every sign-in after this."
 msgstr ""
+"<b>Unatumia 1Password?</b> Bofya 1Password kwenye upau wa zana wa "
+"kivinjari chako, chagua kuingia kwako kwa %(product)s, kisha ⋯ › Scan 2FA"
+" QR code. Hujaza msimbo ulio hapa chini, na kila unapoingia baada ya "
+"hapa."
 
 msgid "Enter the 6-digit code it shows"
-msgstr ""
+msgstr "Weka msimbo wa tarakimu 6 unaoonyeshwa"
 
 msgid "Turn on two-factor authentication"
-msgstr ""
+msgstr "Washa uthibitishaji wa hatua mbili"
 
 msgid "Mobile number, with + and the country code"
-msgstr ""
+msgstr "Nambari ya simu, yenye + na msimbo wa nchi"
 
 msgid "Send code"
-msgstr ""
+msgstr "Tuma msimbo"
 
 #, python-format
 msgid "Enter the 6-digit code we texted to the number ending %(digits)s"
-msgstr ""
+msgstr "Weka msimbo wa tarakimu 6 tuliotuma kwa nambari inayoishia %(digits)s"
 
 msgid "Enter the 6-digit code we texted you"
-msgstr ""
+msgstr "Weka msimbo wa tarakimu 6 tuliokutumia"
 
 msgid ""
 "Next you'll get recovery codes: each works once, for when you lose your "
 "phone."
 msgstr ""
+"Kisha utapata misimbo ya kurejesha: kila mmoja hufanya kazi mara moja, "
+"ukipoteza simu yako."
 
-#, fuzzy
+msgid "Usage"
+msgstr "Matumizi"
+
+#, python-format
+msgid "Usage: <span class=\"mono\">%(team)s</span>"
+msgstr "Matumizi: <span class=\"mono\">%(team)s</span>"
+
+msgid "(so far)"
+msgstr "(hadi sasa)"
+
+#, python-format
+msgid ""
+"This page shows %(team)s; the other pages show %(top)s, the team at the "
+"top."
+msgstr ""
+"Ukurasa huu unaonyesha %(team)s; kurasa nyingine zinaonyesha %(top)s, "
+"timu iliyo juu."
+
+msgid "Month"
+msgstr "Mwezi"
+
+msgid "Show"
+msgstr "Onyesha"
+
+#, python-format
+msgid "%(count)s hour this month has no usage recorded: the totals leave it out."
+msgid_plural ""
+"%(count)s hours this month have no usage recorded: the totals leave them "
+"out."
+msgstr[0] ""
+"Saa %(count)s ya mwezi huu haina matumizi yaliyorekodiwa: jumla "
+"hazijumuishi saa hiyo."
+msgstr[1] ""
+"Saa %(count)s za mwezi huu hazina matumizi yaliyorekodiwa: jumla "
+"hazijumuishi saa hizo."
+
+#, python-format
+msgid "and %(more)s more"
+msgstr "na %(more)s zaidi"
+
+msgid "No usage recorded for this month."
+msgstr "Hakuna matumizi yaliyorekodiwa kwa mwezi huu."
+
+msgid "Amount"
+msgstr "Kiasi"
+
+msgid "OpenRDS"
+msgstr "OpenRDS"
+
+msgid "Same on AWS RDS"
+msgstr "Sawa kwenye AWS RDS"
+
+msgid "Across the team"
+msgstr "Kwenye timu nzima"
+
+msgid "Not priced yet"
+msgstr "Bado haijapangiwa bei"
+
+msgid "Included: $0"
+msgstr "Imejumuishwa: $0"
+
+#, python-format
+msgid "(would be %(aws)s on AWS)"
+msgstr "(ingekuwa %(aws)s kwenye AWS)"
+
+msgid "Total so far"
+msgstr "Jumla hadi sasa"
+
+msgid "Total"
+msgstr "Jumla"
+
+msgid "Compared with AWS RDS"
+msgstr "Ikilinganishwa na AWS RDS"
+
+msgid "Lines not priced yet are left out of the totals."
+msgstr "Mistari ambayo bado haijapangiwa bei haijumuishwi kwenye jumla."
+
+#, python-format
+msgid ""
+"The comparison covers only the lines with an AWS price: %(compared)s here"
+" against %(aws)s on AWS RDS."
+msgstr ""
+"Ulinganisho unahusu mistari yenye bei ya AWS pekee: %(compared)s hapa "
+"dhidi ya %(aws)s kwenye AWS RDS."
+
+#, python-format
+msgid "%(region)s on-demand, Single-AZ, prices checked %(checked)s."
+msgstr "%(region)s on-demand, Single-AZ, bei zilizokaguliwa %(checked)s."
+
+msgid "Usage, all teams"
+msgstr "Matumizi, timu zote"
+
+msgid "Price plan"
+msgstr "Mpango wa bei"
+
+msgid "Each team's own plan"
+msgstr "Mpango wa kila timu"
+
+msgid "AWS RDS"
+msgstr "AWS RDS"
+
+msgid "Saving"
+msgstr "Akiba"
+
+msgid "Missing hours"
+msgstr "Saa zinazokosekana"
+
+msgid ""
+"The saving compares only the lines with an AWS price: machines and "
+"buckets have none yet."
+msgstr ""
+
 msgid ""
 "People who can sign in to this console. Administrators manage users and "
 "see the whole action log."
 msgstr ""
 "Watu wanaoweza kuingia kwenye kidhibiti hiki. Wasimamizi husimamia "
-"watumiaji na kuona historia ya kuingia."
+"watumiaji na huona kumbukumbu yote ya vitendo."
 
 #, python-format
 msgid "Couldn't load users: %(api_error)s"
@@ -4654,9 +5018,6 @@ msgstr "Kuingia mwisho"
 msgid "You"
 msgstr "Wewe"
 
-msgid "Administrator"
-msgstr "Msimamizi"
-
 msgid "Disabled"
 msgstr "Amezimwa"
 
@@ -4667,16 +5028,18 @@ msgid "Active"
 msgstr "Anatumika"
 
 msgid "App and text"
-msgstr ""
+msgstr "Programu na ujumbe mfupi"
 
 msgid "Unlock"
 msgstr "Fungua"
 
 msgid "For a lost phone: they set up a second step again at their next sign-in."
 msgstr ""
+"Kwa simu iliyopotea: wataweka hatua ya pili tena watakapoingia mara "
+"nyingine."
 
 msgid "Reset second step"
-msgstr ""
+msgstr "Weka upya hatua ya pili"
 
 msgid "Edit"
 msgstr "Hariri"
@@ -4701,11 +5064,8 @@ msgid ""
 "The address they sign in with: with a password they create, or as their "
 "Google account."
 msgstr ""
-
-msgid ""
-"Optional: leave it empty and they create their own on the sign-in page, "
-"confirming their email."
-msgstr ""
+"Anwani wanayoingia nayo: kwa nenosiri watakalounda, au kama akaunti yao "
+"ya Google."
 
 msgid "Repeat the password"
 msgstr "Rudia nenosiri"
@@ -4738,6 +5098,8 @@ msgid ""
 "Created in the location you pick. You can change its class and storage, "
 "and stop or delete it."
 msgstr ""
+"Huundwa katika eneo unalochagua. Unaweza kubadilisha daraja na hifadhi "
+"yake, na kuisimamisha au kuifuta."
 
 msgid "Creating…"
 msgstr "Inaundwa…"
@@ -4746,19 +5108,19 @@ msgid "Asking openrds-api to create your instance."
 msgstr "Inaiomba openrds-api kuunda mfano wako."
 
 msgid "1. Engine"
-msgstr ""
+msgstr "1. Injini"
 
 msgid "Can't break it, can't break-in"
-msgstr ""
+msgstr "Haivunjiki, haivamiwi"
 
 msgid "The world's most popular open source database"
-msgstr ""
+msgstr "Hifadhidata huria maarufu zaidi duniani"
 
 msgid "Enterprise data, built for speed and scale"
-msgstr ""
+msgstr "Data ya biashara, iliyojengwa kwa kasi na ukubwa"
 
 msgid "The world's most advanced open source relational database"
-msgstr ""
+msgstr "Hifadhidata ya kihusiano huria ya hali ya juu zaidi duniani"
 
 msgid "Version"
 msgstr "Toleo"
@@ -4768,18 +5130,24 @@ msgid ""
 "class=\"mono\">FREEPDB1</span> database on port 1521, snapshots and "
 "metrics. No read replicas or parameter groups."
 msgstr ""
+"Oracle 26ai: mtumiaji wake mwenyewe <span class=\"mono\">SYSTEM</span>, "
+"hifadhidata <span class=\"mono\">FREEPDB1</span> kwenye mlango 1521, "
+"picha za muda na vipimo. Hakuna nakala za kusoma wala vikundi vya vigezo."
 
 #, python-format
 msgid ""
 "SQL Server 2025: its own <span class=\"mono\">sa</span> login on port "
 "%(port)s, snapshots and metrics. No read replicas or parameter groups."
 msgstr ""
+"SQL Server 2025: kuingia kwake mwenyewe <span class=\"mono\">sa</span> "
+"kwenye mlango %(port)s, picha za muda na vipimo. Hakuna nakala za kusoma "
+"wala vikundi vya vigezo."
 
 msgid "2. Instance class"
-msgstr ""
+msgstr "2. Daraja la mfano"
 
 msgid "CPU and memory."
-msgstr ""
+msgstr "CPU na kumbukumbu."
 
 #, python-format
 msgid ""
@@ -4794,6 +5162,8 @@ msgid ""
 "SQL Server runs on db.medium: Express uses at most %(mb)s MB of memory "
 "for its buffer pool, and the rest is room for the system."
 msgstr ""
+"SQL Server inaendeshwa kwenye db.medium: Express hutumia hadi MB %(mb)s "
+"za kumbukumbu kwa buffer pool yake, na iliyobaki ni nafasi ya mfumo."
 
 msgid "3. Storage"
 msgstr "3. Hifadhi"
@@ -4811,7 +5181,7 @@ msgstr ""
 
 #, python-format
 msgid "Express holds up to %(gb)s GB in each database."
-msgstr ""
+msgstr "Express hubeba hadi GB %(gb)s katika kila hifadhidata."
 
 msgid "Backup retention"
 msgstr "Muda wa kuhifadhi nakala rudufu"
@@ -4832,7 +5202,7 @@ msgid "Admin password"
 msgstr "Nenosiri la msimamizi"
 
 msgid "Generated if empty"
-msgstr ""
+msgstr "Huundwa ikiwa tupu"
 
 msgid ""
 "For SYS, SYSTEM and PDBADMIN: upper- and lowercase letters and a digit. "
@@ -4849,11 +5219,10 @@ msgid "The Free edition’s database; clients connect to it on port %(port)s."
 msgstr "Hifadhidata ya toleo la Free; wateja huiunganisha kupitia mlango %(port)s."
 
 msgid "SQL Server’s own administrator login; fixed."
-msgstr ""
+msgstr "Kuingia kwa msimamizi wa SQL Server yenyewe; hakubadiliki."
 
-#, fuzzy
 msgid "The instance’s MariaDB root: it’s your server."
-msgstr "root ya MySQL ya mfano: ni seva yako."
+msgstr "root ya MariaDB ya mfano: ni seva yako."
 
 msgid "A user with every privilege, and GRANT OPTION."
 msgstr "Mtumiaji mwenye ruhusa zote, na GRANT OPTION."
@@ -4872,6 +5241,9 @@ msgid ""
 "and symbols; no / \" @ or spaces. Leave empty and one is generated and "
 "shown once."
 msgstr ""
+"Kwa sa: angalau herufi 8 na aina tatu kati ya herufi kubwa, herufi ndogo,"
+" tarakimu na alama; bila / \" @ wala nafasi. Ukiacha tupu, moja huundwa "
+"na kuonyeshwa mara moja."
 
 msgid ""
 "Leave empty and one is generated and shown once. 8–128 characters; no / "
@@ -4884,7 +5256,7 @@ msgid "Database name"
 msgstr "Jina la hifadhidata"
 
 msgid "Created for you."
-msgstr ""
+msgstr "Imeundwa kwa ajili yako."
 
 msgid "Created for you. Leave empty to use the postgres database."
 msgstr "Huundwa kwa ajili yako. Acha wazi kutumia hifadhidata ya postgres."
@@ -4906,30 +5278,36 @@ msgid ""
 "rel=\"noopener\">Microsoft’s license terms for SQL Server 2025 "
 "Express</a>"
 msgstr ""
+"Nakubali <a href=\"%(url)s\" target=\"_blank\" rel=\"noopener\">masharti "
+"ya leseni ya Microsoft ya SQL Server 2025 Express</a>"
 
 msgid "— you bring the license"
-msgstr ""
+msgstr "— unaleta leseni"
 
 msgid ""
 "Clients outside the private database network can connect, at the host's "
 "address. In most installs that's your LAN; it's the internet only if the "
 "host's address is public. Always on for now."
 msgstr ""
+"Wateja walio nje ya mtandao wa kibinafsi wa hifadhidata wanaweza "
+"kuunganisha, kwenye anwani ya seva pangishi. Katika usakinishaji mwingi "
+"hiyo ni LAN yako; ni intaneti tu ikiwa anwani ya seva pangishi ni ya "
+"umma. Kwa sasa huwa imewashwa kila wakati."
 
 msgid "The instance can't be deleted until you turn this off"
-msgstr ""
+msgstr "Mfano hauwezi kufutwa hadi uzime hii"
 
 msgid "Deletion protection"
 msgstr "Ulinzi dhidi ya kufuta"
 
 msgid "Into Object Storage, every day at the hour you pick"
-msgstr ""
+msgstr "Kwenye Hifadhi ya vitu, kila siku saa unayochagua"
 
 msgid "Daily backup"
 msgstr "Nakala rudufu ya kila siku"
 
 msgid "Hour (UTC)"
-msgstr ""
+msgstr "Saa (UTC)"
 
 #, python-format
 msgid "Backing up %(name)s. This page updates by itself."
@@ -4937,9 +5315,6 @@ msgstr "Inahifadhi nakala rudufu ya %(name)s. Ukurasa huu unajisasisha wenyewe."
 
 msgid "This backup failed."
 msgstr "Nakala rudufu hii imeshindwa."
-
-msgid "Backup"
-msgstr "Nakala rudufu"
 
 #, python-format
 msgid "Database %(db)s and its roles (pg_dump)"
@@ -5005,6 +5380,8 @@ msgid ""
 "Kept in Object Storage until you delete them. Open one to restore it into"
 " a new database."
 msgstr ""
+"Huhifadhiwa kwenye Hifadhi ya vitu hadi uzifute. Fungua moja ili "
+"kuirejesha kwenye hifadhidata mpya."
 
 #, python-format
 msgid "Couldn't load backups: %(api_error)s"
@@ -5020,6 +5397,8 @@ msgstr ""
 
 msgid "No backups yet. Use Back up now on a PostgreSQL database's page."
 msgstr ""
+"Bado hakuna nakala rudufu. Tumia Hifadhi nakala sasa kwenye ukurasa wa "
+"hifadhidata ya PostgreSQL."
 
 #, python-format
 msgid "%(count)s machine, in every location. Linux machines you reach over SSH."
@@ -5140,12 +5519,6 @@ msgstr "Mashine hii haina endpoint ya SSH kwa sasa."
 msgid "Changes are available again once it settles."
 msgstr "Mabadiliko yatapatikana tena itakapotulia."
 
-msgid "Start"
-msgstr "Anzisha"
-
-msgid "Stop"
-msgstr "Simamisha"
-
 msgid "Turn off deletion protection first"
 msgstr "Zima ulinzi dhidi ya kufuta kwanza"
 
@@ -5197,7 +5570,7 @@ msgid "Asking openrds-api to create your container."
 msgstr "Inaomba openrds-api iunde kontena yako."
 
 msgid "1. Operating system"
-msgstr ""
+msgstr "1. Mfumo wa uendeshaji"
 
 msgid "You log in as the image's own user, with passwordless sudo."
 msgstr "Unaingia kama mtumiaji wa taswira yenyewe, na sudo bila nenosiri."
@@ -5213,10 +5586,10 @@ msgid "CPU and memory. You can change it later, even while it runs."
 msgstr "CPU na kumbukumbu. Unaweza kubadilisha baadaye, hata ikiwa inaendeshwa."
 
 msgid "3. NVMe storage"
-msgstr ""
+msgstr "3. Hifadhi ya NVMe"
 
 msgid "It can grow later but not shrink."
-msgstr ""
+msgstr "Inaweza kukua baadaye lakini haiwezi kupungua."
 
 msgid "Monthly total"
 msgstr "Jumla ya kila mwezi"
@@ -5244,7 +5617,7 @@ msgstr ""
 "sivyo mashine haiwezi kufikiwa kupitia SSH."
 
 msgid "The machine can't be deleted until you turn this off"
-msgstr ""
+msgstr "Mashine haiwezi kufutwa hadi uzime hii"
 
 #, python-format
 msgid "Snapshot of <span class=\"mono\">%(source)s</span>"
@@ -5296,17 +5669,42 @@ msgstr ""
 "Picha za muda hudumu zaidi ya mashine yake. Fungua moja ili kuirejesha "
 "kwenye mashine mpya."
 
-msgid "Machine"
-msgstr "Mashine"
-
 msgid "© 2026 OpenRDS IO"
-msgstr ""
+msgstr "© 2026 OpenRDS IO"
 
 msgid "Terms"
-msgstr ""
+msgstr "Masharti"
 
 msgid "Privacy"
-msgstr ""
+msgstr "Faragha"
+
+msgid "Close"
+msgstr "Funga"
+
+msgid "Current user"
+msgstr "Mtumiaji wa sasa"
+
+msgid "Browser"
+msgstr "Kivinjari"
+
+msgid "Operating system"
+msgstr "Mfumo wa uendeshaji"
+
+msgid "Language"
+msgstr "Lugha"
+
+msgid "openrds-api endpoint"
+msgstr "Kiolesura cha openrds-api"
+
+msgid "Console server"
+msgstr "Seva ya kidhibiti"
+
+msgid "Feature flags on"
+msgstr "Feature flags zimewashwa"
+
+#, python-format
+msgid "© %(year)s OpenRDS IO. Licensed under the Business Source License 1.1."
+msgstr "© %(year)s OpenRDS IO. Imeidhinishwa chini ya Business Source License 1.1."
 
 msgid ""
 "Nothing yet. Changes you make, like creating a machine, show up in this "
@@ -5330,14 +5728,13 @@ msgstr "Nakala rudufu zote"
 msgid "No backups yet."
 msgstr "Bado hakuna nakala rudufu."
 
-msgid "Back up now"
-msgstr "Hifadhi nakala rudufu sasa"
-
 msgid "Daily backup at"
 msgstr "Nakala rudufu ya kila siku saa"
 
 msgid "Backups made with Back up now are kept until you delete them."
 msgstr ""
+"Nakala rudufu zilizotengenezwa kwa Hifadhi nakala sasa huhifadhiwa hadi "
+"uzifute."
 
 #, python-format
 msgid ""
@@ -5370,7 +5767,7 @@ msgid "Change"
 msgstr "Badilisha"
 
 msgid "admin"
-msgstr ""
+msgstr "admin"
 
 msgid "Account menu"
 msgstr "Menyu ya akaunti"
@@ -5386,10 +5783,7 @@ msgid "Log in"
 msgstr "Ingia"
 
 msgid "All my teams"
-msgstr ""
-
-msgid "Show"
-msgstr ""
+msgstr "Timu zangu zote"
 
 msgid "Tools"
 msgstr "Zana"
@@ -5438,16 +5832,15 @@ msgstr "Pandisha"
 
 msgid ""
 "The instance and its data are deleted, with its daily and failed backups."
-" Backups you made yourself are kept. Keep a final snapshot to restore it "
-"later."
+" Backups you made yourself are kept."
 msgstr ""
-"Mfano na data yake vinafutwa, pamoja na nakala rudufu za kila siku na "
-"zilizoshindikana. Nakala rudufu ulizotengeneza mwenyewe zinahifadhiwa. "
-"Hifadhi picha ya mwisho ya muda ili kuurejesha baadaye."
 
 msgid ""
 "The instance and its data are deleted, with its failed backups. Backups "
-"you made yourself are kept. Keep a final snapshot to restore it later."
+"you made yourself are kept."
+msgstr ""
+
+msgid "Keep a final snapshot to restore it later."
 msgstr ""
 
 msgid "Delete instance"
@@ -5518,7 +5911,7 @@ msgid "Oracle runs on db.medium."
 msgstr "Oracle inaendeshwa kwenye db.medium."
 
 msgid "SQL Server runs on db.medium."
-msgstr ""
+msgstr "SQL Server inaendeshwa kwenye db.medium."
 
 #, python-format
 msgid "%(c)s (current)"
@@ -5545,6 +5938,8 @@ msgstr ""
 
 msgid "Reboots the database when a parameter group change needs it."
 msgstr ""
+"Huwasha upya hifadhidata wakati badiliko la kikundi cha vigezo linahitaji"
+" hivyo."
 
 msgid "Connection"
 msgstr "Muunganisho"
@@ -5580,17 +5975,16 @@ msgid "App user"
 msgstr "Mtumiaji wa programu"
 
 msgid "Copy the sqlcmd command"
-msgstr ""
+msgstr "Nakili amri ya sqlcmd"
 
 msgid "Copy the ADO.NET connection string"
-msgstr ""
+msgstr "Nakili mfuatano wa muunganisho wa ADO.NET"
 
 msgid "Copy endpoint"
 msgstr "Nakili endpoint"
 
-#, fuzzy
 msgid "Copy the mariadb command"
-msgstr "Nakili amri ya mysql"
+msgstr "Nakili amri ya mariadb"
 
 msgid "Connection URI"
 msgstr "URI ya muunganisho"
@@ -5599,7 +5993,7 @@ msgid "Copy connection URI"
 msgstr "Nakili URI ya muunganisho"
 
 msgid "Open PSQL console"
-msgstr ""
+msgstr "Fungua koni ya PSQL"
 
 msgid "No password in it: use the master password you set at creation."
 msgstr "Haina nenosiri: tumia nenosiri kuu ulilolweka wakati wa kuunda."
@@ -5699,26 +6093,28 @@ msgid "View all"
 msgstr "Tazama zote"
 
 msgid "authenticator app"
-msgstr ""
+msgstr "programu ya uthibitishaji"
 
 msgid "text message"
-msgstr ""
+msgstr "ujumbe mfupi"
 
 msgid "recovery code"
-msgstr ""
+msgstr "msimbo wa kurejesha"
 
 msgid "trusted browser"
-msgstr ""
+msgstr "kivinjari kinachoaminika"
 
 #, python-format
 msgid ""
 "By continuing you agree to the %(product)s <a href=\"%(url)s\">terms of "
 "use</a>."
 msgstr ""
+"Ukiendelea unakubali <a href=\"%(url)s\">masharti ya matumizi</a> ya "
+"%(product)s."
 
 #, python-format
 msgid "By continuing you agree to the %(product)s terms of use."
-msgstr ""
+msgstr "Ukiendelea unakubali masharti ya matumizi ya %(product)s."
 
 #, python-format
 msgid "Every %(n)s min"
@@ -5990,4 +6386,214 @@ msgid ""
 msgstr ""
 "Bandika yaliyomo ya faili yako ya .pub. Zinazotumika: ED25519, RSA (biti "
 "2048+), ECDSA."
+
+msgid "Managed"
+msgstr "Inasimamiwa"
+
+msgid ""
+"openrds keeps database backups here. Back up, restore and delete backups "
+"from each database's Backups tab."
+msgstr ""
+"openrds huhifadhi nakala rudufu za hifadhidata hapa. Hifadhi, rejesha na "
+"futa nakala rudufu kutoka kichupo cha Nakala rudufu cha kila hifadhidata."
+
+msgid "Creating the bucket. This page updates by itself."
+msgstr "Inaunda bucket. Ukurasa huu unajisasisha wenyewe."
+
+msgid "Deleting the bucket."
+msgstr "Inafuta bucket."
+
+msgid "Something went wrong with this bucket."
+msgstr "Hitilafu imetokea kwenye bucket hii."
+
+msgid "Objects"
+msgstr "Vipengee"
+
+msgid "Folder"
+msgstr "Folda"
+
+#, python-format
+msgid "Delete “%(confirm_object)s”?"
+msgstr "Futa “%(confirm_object)s”?"
+
+msgid "The object is removed from the bucket. This can't be undone."
+msgstr "Kipengee kinaondolewa kwenye bucket. Hili haliwezi kutenduliwa."
+
+msgid "Delete object"
+msgstr "Futa kipengee"
+
+msgid "Modified"
+msgstr "Imebadilishwa"
+
+#, python-format
+msgid "Download %(fname)s"
+msgstr "Pakua %(fname)s"
+
+#, python-format
+msgid "Delete %(fname)s"
+msgstr ""
+
+msgid "This folder is empty."
+msgstr "Folda hii ni tupu."
+
+msgid "No objects yet."
+msgstr "Bado hakuna vipengee."
+
+msgid "Show more"
+msgstr "Onyesha zaidi"
+
+msgid "File to upload"
+msgstr "Faili ya kupakia"
+
+#, python-format
+msgid "Upload to %(prefix)s"
+msgstr "Pakia kwenye %(prefix)s"
+
+msgid "Upload"
+msgstr "Pakia"
+
+#, python-format
+msgid "One file at a time, up to %(mb)s MB."
+msgstr "Faili moja kwa wakati, hadi %(mb)s MB."
+
+#, python-format
+msgid ""
+"This bucket holds %(count)s%(more)s object. Delete them first; only an "
+"empty bucket can be deleted."
+msgid_plural ""
+"This bucket holds %(count)s%(more)s objects. Delete them first; only an "
+"empty bucket can be deleted."
+msgstr[0] ""
+"Bucket hii ina kipengee %(count)s%(more)s. Kifute kwanza; ni bucket tupu "
+"pekee inayoweza kufutwa."
+msgstr[1] ""
+"Bucket hii ina vipengee %(count)s%(more)s. Vifute kwanza; ni bucket tupu "
+"pekee inayoweza kufutwa."
+
+msgid "The bucket is removed. This can't be undone."
+msgstr "Bucket inaondolewa. Hili haliwezi kutenduliwa."
+
+msgid "Delete bucket…"
+msgstr "Futa bucket…"
+
+#, python-format
+msgid "%(count)s bucket."
+msgid_plural "%(count)s buckets."
+msgstr[0] "Bucket %(count)s."
+msgstr[1] "Bucket %(count)s."
+
+#, python-format
+msgid "Couldn't load buckets: %(api_error)s"
+msgstr "Imeshindwa kupakia buckets: %(api_error)s"
+
+msgid "No buckets yet."
+msgstr "Bado hakuna buckets."
+
+msgid "New bucket"
+msgstr "Bucket mpya"
+
+msgid "Create a bucket"
+msgstr "Unda bucket"
+
+msgid "S3 compatible storage for files"
+msgstr "Hifadhi inayooana na S3 kwa faili"
+
+msgid "Bucket name"
+msgstr "Jina la bucket"
+
+msgid "3–63 characters: lowercase letters, numbers, dots or hyphens."
+msgstr "Herufi 3–63: herufi ndogo, tarakimu, nukta au vistari."
+
+msgid "Oracle Database Free terms"
+msgstr "Masharti ya Oracle Database Free"
+
+msgid "Oracle Database Free: the terms you accept"
+msgstr "Oracle Database Free: masharti unayokubali"
+
+msgid ""
+"Oracle Database 26ai Free is Oracle’s free edition of its database. "
+"Oracle licenses it, under the Oracle Free Use Terms and Conditions; "
+"OpenRDS doesn’t."
+msgstr ""
+"Oracle Database 26ai Free ni toleo lisilolipishwa la Oracle la "
+"hifadhidata yake. Oracle ndiye anayetoa leseni, chini ya Oracle Free Use "
+"Terms and Conditions; OpenRDS haitoi."
+
+msgid ""
+"When you tick “I accept” on New database, you agree to those terms with "
+"Oracle. OpenRDS then gets Oracle’s own container image from Oracle’s "
+"container registry and runs it for you, unchanged. It doesn’t sell you "
+"Oracle software or a license for it."
+msgstr ""
+"Unapotia alama “Nakubali” kwenye Hifadhidata mpya, unakubali masharti "
+"hayo na Oracle. Kisha OpenRDS hupata taswira ya kontena ya Oracle yenyewe"
+" kutoka rejista ya kontena ya Oracle na kuiendesha kwa ajili yako, bila "
+"kuibadilisha. Haikuuzii programu ya Oracle wala leseni yake."
+
+msgid ""
+"Oracle limits what the Free edition may use (processors, memory and the "
+"size of your data). Oracle’s page, linked below, has the figures."
+msgstr ""
+"Oracle huweka kikomo cha kile toleo la Free linaweza kutumia "
+"(vichakataji, kumbukumbu na ukubwa wa data yako). Ukurasa wa Oracle, "
+"ulioambatishwa hapa chini, una takwimu."
+
+#, python-format
+msgid ""
+"More on Oracle Database Free, and its terms, on <a href=\"%(url)s\" "
+"target=\"_blank\" rel=\"noopener\">Oracle’s own page</a>. Oracle’s terms "
+"are what count; this page is a summary, not legal advice."
+msgstr ""
+"Zaidi kuhusu Oracle Database Free, na masharti yake, kwenye <a "
+"href=\"%(url)s\" target=\"_blank\" rel=\"noopener\">ukurasa wa Oracle "
+"wenyewe</a>. Masharti ya Oracle ndiyo yanayozingatiwa; ukurasa huu ni "
+"muhtasari, si ushauri wa kisheria."
+
+msgid "SQL Server 2025 Express terms"
+msgstr "Masharti ya SQL Server 2025 Express"
+
+msgid "SQL Server 2025 Express: the terms you accept"
+msgstr "SQL Server 2025 Express: masharti unayokubali"
+
+msgid ""
+"SQL Server 2025 Express is Microsoft’s free edition of SQL Server. "
+"Microsoft licenses it, under its license terms for SQL Server 2025 "
+"Express; OpenRDS doesn’t."
+msgstr ""
+"SQL Server 2025 Express ni toleo lisilolipishwa la Microsoft la SQL "
+"Server. Microsoft ndiye anayetoa leseni, chini ya masharti yake ya leseni"
+" ya SQL Server 2025 Express; OpenRDS haitoi."
+
+msgid ""
+"When you tick “I accept” on New database, you agree to those terms with "
+"Microsoft: the license is between you and Microsoft. OpenRDS then gets "
+"Microsoft’s own container image from Microsoft’s container registry and "
+"runs it for you, unchanged. It doesn’t sell you Microsoft software or a "
+"license for it."
+msgstr ""
+"Unapotia alama “Nakubali” kwenye Hifadhidata mpya, unakubali masharti "
+"hayo na Microsoft: leseni ni kati yako na Microsoft. Kisha OpenRDS hupata"
+" taswira ya kontena ya Microsoft yenyewe kutoka rejista ya kontena ya "
+"Microsoft na kuiendesha kwa ajili yako, bila kuibadilisha. Haikuuzii "
+"programu ya Microsoft wala leseni yake."
+
+msgid ""
+"Microsoft limits what Express may use (processors, memory and the size of"
+" each database). Wikipedia’s page, linked below, lists them."
+msgstr ""
+"Microsoft huweka kikomo cha kile Express inaweza kutumia (vichakataji, "
+"kumbukumbu na ukubwa wa kila hifadhidata). Ukurasa wa Wikipedia, "
+"ulioambatishwa hapa chini, unaziorodhesha."
+
+#, python-format
+msgid ""
+"More on SQL Server Express, its editions and its limits: <a "
+"href=\"%(url)s\" target=\"_blank\" rel=\"noopener\">SQL Server Express on"
+" Wikipedia</a>. Microsoft’s license terms are what count; this page is a "
+"summary, not legal advice."
+msgstr ""
+"Zaidi kuhusu SQL Server Express, matoleo yake na vikomo vyake: <a "
+"href=\"%(url)s\" target=\"_blank\" rel=\"noopener\">SQL Server Express "
+"kwenye Wikipedia</a>. Masharti ya leseni ya Microsoft ndiyo "
+"yanayozingatiwa; ukurasa huu ni muhtasari, si ushauri wa kisheria."
 

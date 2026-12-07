@@ -22,10 +22,12 @@
     {% block crumbs %}{% endblock %}
   </nav>
   <div class="row ml-auto">{% include "partials/header_team.html" %}
+    {% include "partials/language_menu.html" %}
     {% with dark = false %}{% include "partials/header_tools.html" %}{% endwith %}
     {% include "partials/header_account.html" %}</div>
 </div></header>
 {% endblock %}
 <main class="wrap">{% block content %}{% endblock %}</main>
+<dialog id="about-dialog" class="about-dialog" aria-labelledby="about-title"></dialog>{# Tools -> About OpenRDS fills it (about.about) #}
 </body>
 </html>

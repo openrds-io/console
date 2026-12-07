@@ -28,11 +28,12 @@ RECHECK_SECONDS = 60     # how often a session confirms its user still exists in
 bp = Blueprint("auth", __name__)
 
 # Open without a login: the home page (and its card refresh), the View all lists (shown empty), logging in, files.
-OPEN_ENDPOINTS = {"console.home", "console.services_partial", "console.databases", "containers.index",
+OPEN_ENDPOINTS = {"language.choose", "console.home", "console.services_partial", "console.databases", "containers.index",
+                  "storage.index",
                   "sshkeys.index", "auth.login", "auth.login_with",
                   "auth.login_callback", "auth.login_password", "auth.login_create", "auth.verify_email",
-                  "auth.forgot_password", "auth.reset_password", "auth.second_step", "auth.setup_totp",
-                  "auth.setup_sms", "static"}
+                  "auth.choose_name", "auth.forgot_password", "auth.reset_password", "auth.second_step", "auth.setup_totp",
+                  "auth.setup_sms", "terms.oracle", "terms.sqlserver", "static"}
 TRUSTED_COOKIE = "openrds_trusted"   # "Trust this browser": openrds-api's token for it, HttpOnly
 
 
@@ -145,8 +146,8 @@ def _user():
 
 
 def _safe_next(target):
-    """Only a path on this site (no scheme, no host, no //)."""
-    if not target or not target.startswith("/") or target.startswith("//"):
+    """Only a path on this site (no scheme, no host, no //, no backslash: browsers read /\\ as //)."""
+    if not target or not target.startswith("/") or target.startswith("//") or "\\" in target:
         return url_for("console.home")
     u = urlsplit(target)
     return target if not u.scheme and not u.netloc else url_for("console.home")
@@ -209,11 +210,15 @@ def _client(name):
 
 
 def _page(step, status=200, **kw):
-    """The sign-in page at `step`: start (Google, or an email), password, create, sent, forgot, forgot_sent, reset."""
+    """The sign-in page at `step`: start (Google, or an email), password, create, choose_name, sent, forgot,
+    forgot_sent, reset."""
     kw.setdefault("next", request.values.get("next", ""))
     kw.setdefault("email", "")
     kw.setdefault("mode", request.values.get("mode", ""))   # "login": a returning user (the website's Log in button)
     kw.setdefault("error", None)
+    kw.setdefault("sign_up", False)        # the create step asks for a username too (self sign-up)
+    kw.setdefault("user_name", "")
+    kw.setdefault("name_error", None)      # under the Username field
     return render_template("login.html", step=step, pw_help=_(PW_HELP), **kw), status
 
 
@@ -238,12 +243,47 @@ def login_callback(provider):
         log.warning("%s login didn't complete: %s", provider, e)
         return _page("start", 400, error=_("Signing in didn't complete. Try again."), next=nxt)
     try:
-        user = rds.external_login(provider, token.get(p["token"], ""), request.remote_addr)
+        got = rds.external_login(provider, token.get(p["token"], ""), request.remote_addr)
     except rds.APIError as e:
         error = _(LOCKED) if e.message_code == "RDS-5045" else _(p["message"]) if e.message_code == p["refused"] \
             else str(e)
         return _page("start", 401 if e.status == 401 else 502, error=error, next=nxt)
-    return _logged_in_as(user, nxt)
+    if "choose_name" in got:   # signing up: no account until they choose a username
+        return _choose_name(got, nxt, "google")
+    return _logged_in_as(got["user"], nxt)
+
+
+def _choose_name(got, nxt, method):
+    session["sign_up"] = {"token": got["choose_name"], "email": got["email"], "suggested": got.get("suggested") or "",
+                          "next": nxt, "method": method}
+    return redirect(url_for("auth.choose_name"), code=303)
+
+
+SIGN_UP_EXPIRED = N_("This sign-up has expired. Start again.")
+
+
+@bp.route("/login/choose-name", methods=["GET", "POST"])
+def choose_name():
+    """Signing up: the username, after Google, or when the one chosen with a confirmed email was taken meanwhile."""
+    s = session.get("sign_up")
+    if not s:
+        return redirect(url_for("auth.login"), code=303)
+    name = (request.form.get("user_name") or "").strip() if request.method == "POST" else s["suggested"]
+    if request.method == "GET":
+        return _page("choose_name", email=s["email"], user_name=name, next=s["next"])
+    try:
+        got = rds.complete_sign_up(s["token"], name, request.remote_addr)
+    except rds.APIError as e:
+        if e.message_code in ("RDS-5063", "RDS-5087"):
+            session.pop("sign_up", None)
+            return _page("start", 400, error=_(SIGN_UP_EXPIRED), next=s["next"])
+        return _page("choose_name", 422 if e.message_code in NAME_ERRORS or e.status == 400 else 502, email=s["email"],
+                     user_name=name, name_error=str(e), next=s["next"])
+    session.pop("sign_up", None)
+    if "user" in got:
+        return _logged_in_as(got["user"], s["next"])
+    return _page("password", email=got.get("email") or got["user_name"], next=s["next"],
+                 notice=_("Your email is confirmed. Sign in with your new password."))
 
 
 @bp.route("/login", methods=["GET", "POST"])
@@ -259,10 +299,12 @@ def login():
     if not email:
         return _page("start", 422, error=_("Enter your email.") if by_email else _("Enter your username."))
     try:
-        nxt = rds.email_start(email) if by_email and "@" in email else "password"
+        got = rds.email_start(email) if by_email and "@" in email else {"next": "password"}
     except rds.APIError as e:
         return _page("start", 502, error=str(e), email=email)
-    return _page("create" if nxt == "create" else "password", email=email)
+    if got["next"] == "create":
+        return _page("create", email=email, sign_up=bool(got.get("sign_up")))
+    return _page("password", email=email)
 
 
 @bp.post("/login/password")
@@ -408,18 +450,25 @@ def setup_sms():
 def login_create():
     """A user an administrator added chooses a password; we email them a link to confirm the address."""
     email = (request.form.get("email") or "").strip()
+    sign_up = "user_name" in request.form   # the create step asked for a username (self sign-up)
+    name = (request.form.get("user_name") or "").strip() or None
     pw, again = request.form.get("password") or "", request.form.get("password2") or ""
+    page = dict(email=email, sign_up=sign_up, user_name=name or "")
     if not 8 <= len(pw) <= 128:
-        return _page("create", 422, error=_(PW_HELP), email=email)
+        return _page("create", 422, error=_(PW_HELP), **page)
     if pw != again:
-        return _page("create", 422, error=_("The two passwords don't match."), email=email)
+        return _page("create", 422, error=_("The two passwords don't match."), **page)
     try:
-        got = rds.create_password(email, pw) or {}
+        rds.create_password(email, pw, name, request.remote_addr)
     except rds.APIError as e:
-        return _page("create", 422 if e.status == 400 else 502, error=str(e), email=email)
-    if got.get("created"):   # openrds-api's auth.verify_email is off: no link, the password works now
-        return _page("password", email=email, notice=_("Your password is set. Sign in with it."))
+        if e.message_code in NAME_ERRORS:   # under the Username field, which the step shows from now on
+            return _page("create", 422, name_error=str(e), **{**page, "sign_up": True})
+        return _page("create", 422 if e.status == 400 else 502, error=str(e), **page)
     return _page("sent", email=email)
+
+
+# openrds-api's refusals of a username: choose one, not valid, taken (by a user or a team)
+NAME_ERRORS = {"RDS-5088", "RDS-5022", "RDS-5020", "RDS-5302", "RDS-5312"}
 
 
 @bp.get("/verify-email")
@@ -429,6 +478,8 @@ def verify_email():
         got = rds.verify_email(request.args.get("token", ""))
     except rds.APIError:
         return _page("start", 400, error=_("This link has expired or was already used. Create your password again."))
+    if "choose_name" in got:   # the username chosen was taken meanwhile: choose another
+        return _choose_name(got, "", "email")
     return _page("password", email=got.get("email") or got["user_name"],
                  notice=_("Your email is confirmed. Sign in with your new password."))
 

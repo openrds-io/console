@@ -50,6 +50,12 @@ def date(dt):
     return _local(dt, "date", f"{_(MONTHS[dt.month - 1])} {dt.day}, {dt.year}")
 
 
+@bp.app_template_filter("day")
+def day(dt):
+    """A day as YYYY-MM-DD, in the browser's time zone: for the lists' Created column."""
+    return _local(dt, "day", dt.strftime("%Y-%m-%d"))
+
+
 MONTHS = [N_("Jan"), N_("Feb"), N_("Mar"), N_("Apr"), N_("May"), N_("Jun"), N_("Jul"), N_("Aug"), N_("Sep"),
           N_("Oct"), N_("Nov"), N_("Dec")]
 

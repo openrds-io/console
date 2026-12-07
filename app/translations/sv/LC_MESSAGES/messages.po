@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: OpenRDS console 0.1\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-05 00:45-0500\n"
+"POT-Creation-Date: 2026-12-07 09:07-0500\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: sv\n"
@@ -19,9 +19,17 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Babel 2.19.0\n"
 
-#, fuzzy
+msgid "unknown (openrds-api can't be reached)"
+msgstr "okänd (openrds-api kan inte nås)"
+
+msgid "Administrator"
+msgstr "Administratör"
+
+msgid "User"
+msgstr "Användare"
+
 msgid "Sign-ins"
-msgstr "Logga in som"
+msgstr "Inloggningar"
 
 msgid "Databases"
 msgstr "Databaser"
@@ -68,11 +76,11 @@ msgstr ""
 "följd."
 
 msgid "SQL Server"
-msgstr ""
+msgstr "SQL Server"
 
 #. RDS-1073
 msgid "Coming soon"
-msgstr ""
+msgstr "Kommer snart"
 
 #, python-format
 msgid "Compute (%(n)s × %(cls)s)"
@@ -98,25 +106,21 @@ msgstr ""
 "För många misslyckade försök. Försök igen senare, eller be en "
 "administratör låsa upp ditt konto."
 
-#, fuzzy
 msgid "Wrong email or password."
-msgstr "Fel användarnamn eller lösenord."
+msgstr "Fel e-postadress eller lösenord."
 
-#, fuzzy
 msgid "That code isn't right. Try again."
-msgstr "Väntar på nytt försök"
+msgstr "Koden stämmer inte. Försök igen."
 
 msgid "That took too long. Sign in again."
-msgstr ""
+msgstr "Det tog för lång tid. Logga in igen."
 
 msgid "8–128 characters."
 msgstr "8–128 tecken."
 
-#, fuzzy
 msgid "Continue with Google"
-msgstr "Logga in med Google"
+msgstr "Fortsätt med Google"
 
-#, fuzzy
 msgid ""
 "This Google account can't sign in here. Ask an administrator to add its "
 "email."
@@ -124,36 +128,32 @@ msgstr ""
 "Det här Google-kontot kan inte logga in här. Be en administratör lägga "
 "till dess e-postadress."
 
-#, fuzzy
 msgid "Signing in didn't complete. Try again."
 msgstr "Inloggningen slutfördes inte. Försök igen."
 
+msgid "This sign-up has expired. Start again."
+msgstr "Den här registreringen har gått ut. Börja om."
+
+msgid "Your email is confirmed. Sign in with your new password."
+msgstr "Din e-postadress är bekräftad. Logga in med ditt nya lösenord."
+
 msgid "Enter your email."
-msgstr ""
+msgstr "Ange din e-postadress."
 
 msgid "Enter your username."
-msgstr ""
+msgstr "Ange ditt användarnamn."
 
 msgid "The two passwords don't match."
 msgstr "De två lösenorden matchar inte."
 
-#, fuzzy
-msgid "Your password is set. Sign in with it."
-msgstr "inget lösenord är satt: den här användaren loggar in med Google"
-
 msgid "This link has expired or was already used. Create your password again."
-msgstr ""
-
-#, fuzzy
-msgid "Your email is confirmed. Sign in with your new password."
-msgstr "Logga in med ditt lösenord"
+msgstr "Länken har gått ut eller har redan använts. Skapa ditt lösenord igen."
 
 msgid "This link has expired or was already used. Ask for a new one."
-msgstr ""
+msgstr "Länken har gått ut eller har redan använts. Be om en ny."
 
-#, fuzzy
 msgid "Your password is changed. Sign in with it."
-msgstr "Ditt lösenord har ändrats."
+msgstr "Ditt lösenord har ändrats. Logga in med det."
 
 msgid "Database backups"
 msgstr "Databassäkerhetskopior"
@@ -161,11 +161,20 @@ msgstr "Databassäkerhetskopior"
 msgid "Managed Databases"
 msgstr "Hanterade databaser"
 
-msgid "Managed PostgreSQL, MariaDB, Oracle and SQL Server"
-msgstr ""
+msgid "Postgres, MariaDB, Oracle & SQL Svr"
+msgstr "Postgres, MariaDB, Oracle och SQL Server"
 
 msgid "Create database"
 msgstr "Skapa databas"
+
+msgid "Object Storage"
+msgstr "Objektlagring"
+
+msgid "S3 style buckets"
+msgstr "Buckets i S3-stil"
+
+msgid "Create bucket"
+msgstr "Skapa bucket"
 
 msgid "Compute"
 msgstr "Beräkning"
@@ -234,8 +243,20 @@ msgstr "Plats"
 msgid "SSH"
 msgstr "SSH"
 
+msgid "Created"
+msgstr "Skapad"
+
+msgid "Username"
+msgstr "Användarnamn"
+
+msgid "Team"
+msgstr "Team"
+
 msgid "Status"
 msgstr "Status"
+
+msgid "Choose a machine first."
+msgstr ""
 
 #, python-format
 msgid "Compute (%(cls)s)"
@@ -360,9 +381,6 @@ msgstr "Ta bort pgAdmin"
 msgid "Move pgAdmin data to its own volume"
 msgstr "Flytta pgAdmins data till en egen volym"
 
-msgid "Create bucket"
-msgstr "Skapa bucket"
-
 msgid "Delete bucket"
 msgstr "Ta bort bucket"
 
@@ -383,12 +401,12 @@ msgid "Samples the charts on each resource's Monitoring tab."
 msgstr "Samplar diagrammen på varje resurs fliken Övervakning."
 
 msgid "Status checks"
-msgstr ""
+msgstr "Statuskontroller"
 
 msgid "Checks each resource's status."
-msgstr ""
+msgstr "Kontrollerar varje resurs status."
 
-msgid "Team"
+msgid "Choose a database first."
 msgstr ""
 
 msgid "Engine"
@@ -420,13 +438,15 @@ msgid ""
 "sqlcmd as an administrator login. <span class=\"mono\">exit</span> ends "
 "the session."
 msgstr ""
+"sqlcmd som administratörsinloggning. <span class=\"mono\">exit</span> "
+"avslutar sessionen."
 
-#, fuzzy, python-format
+#, python-format
 msgid ""
 "mariadb as <span class=\"mono\">%(user)s</span>. <span "
 "class=\"mono\">exit</span> ends the session."
 msgstr ""
-"mysql som <span class=\"mono\">%(user)s</span>. <span "
+"mariadb som <span class=\"mono\">%(user)s</span>. <span "
 "class=\"mono\">exit</span> avslutar sessionen."
 
 #, python-format
@@ -460,6 +480,12 @@ msgid "%(n)s machine"
 msgid_plural "%(n)s machines"
 msgstr[0] "%(n)s maskin"
 msgstr[1] "%(n)s maskiner"
+
+#, python-format
+msgid "%(n)s bucket"
+msgid_plural "%(n)s buckets"
+msgstr[0] "%(n)s bucket"
+msgstr[1] "%(n)s buckets"
 
 #, python-format
 msgid "%(n)s key"
@@ -660,12 +686,12 @@ msgstr "okänd aktivitetstyp {kind!r}; kända: {known}"
 
 #. RDS-1026
 msgid "since and until must be timestamps like 2026-11-30T17:00:00Z"
-msgstr ""
+msgstr "since och until måste vara tidsstämplar som 2026-11-30T17:00:00Z"
 
 #. RDS-1027
 #, python-brace-format
 msgid "unknown sort column {sort!r}; known: {known}"
-msgstr ""
+msgstr "okänd sorteringskolumn {sort!r}; kända: {known}"
 
 #. RDS-1030
 #, python-brace-format
@@ -758,27 +784,27 @@ msgid "Database logs are not supported at location {location!r}"
 msgstr "Databasloggar stöds inte på plats {location!r}"
 
 #. RDS-1070
-#, fuzzy, python-brace-format
+#, python-brace-format
 msgid "MariaDB is not supported at location {location!r}"
-msgstr "Multi-AZ stöds inte på plats {location!r}"
+msgstr "MariaDB stöds inte på plats {location!r}"
 
 #. RDS-1072
 msgid "Not supported on ARM platform"
-msgstr ""
+msgstr "Stöds inte på ARM-plattform"
 
 #. RDS-1074
 msgid "Needs OCI container support on the host"
-msgstr ""
+msgstr "Kräver stöd för OCI-containrar på värden"
 
 #. RDS-1075
 #, python-brace-format
 msgid "SQL Server 2025 Express is not supported at location {location!r}"
-msgstr ""
+msgstr "SQL Server 2025 Express stöds inte på plats {location!r}"
 
 #. RDS-1076
 #, python-brace-format
 msgid "the host at location {location!r} can't be reached"
-msgstr ""
+msgstr "värden på plats {location!r} kan inte nås"
 
 #. RDS-1063
 #, python-brace-format
@@ -1161,9 +1187,9 @@ msgid "Oracle 26ai Free's database is {name}"
 msgstr "Databasen i Oracle 26ai Free är {name}"
 
 #. RDS-2084
-#, fuzzy, python-brace-format
+#, python-brace-format
 msgid "{engine} listens on port {port}"
-msgstr "Oracles listener finns på port {port}"
+msgstr "{engine} lyssnar på port {port}"
 
 #. RDS-2085
 #, python-brace-format
@@ -1211,27 +1237,31 @@ msgid ""
 "accept Microsoft's license terms for SQL Server 2025 Express to create a "
 "SQL Server database ({url})"
 msgstr ""
+"godkänn Microsofts licensvillkor för SQL Server 2025 Express för att "
+"skapa en SQL Server-databas ({url})"
 
 #. RDS-2105
 #, python-brace-format
 msgid "SQL Server 2025 Express needs at least {min} GiB"
-msgstr ""
+msgstr "SQL Server 2025 Express kräver minst {min} GiB"
 
 #. RDS-2106
 #, python-brace-format
 msgid "SQL Server's master user is {user}"
-msgstr ""
+msgstr "SQL Servers huvudanvändare är {user}"
 
 #. RDS-2107
 msgid ""
 "for SQL Server, use at least 8 characters and three of: uppercase, "
 "lowercase, digits, symbols"
 msgstr ""
+"för SQL Server, använd minst 8 tecken och tre av: versaler, gemener, "
+"siffror, symboler"
 
 #. RDS-2108
 #, python-brace-format
 msgid "{name!r} is a SQL Server system database"
-msgstr ""
+msgstr "{name!r} är en systemdatabas i SQL Server"
 
 #. RDS-2102
 #, python-brace-format
@@ -1259,6 +1289,11 @@ msgstr ""
 #. RDS-2098
 msgid "lines must be a whole number, 0 or more"
 msgstr "lines måste vara ett heltal, 0 eller mer"
+
+#. RDS-2099
+#, python-brace-format
+msgid "Your account can have {limit} {kind}. Delete one to make another."
+msgstr "Ditt konto kan ha {limit} {kind}. Ta bort en för att skapa en ny."
 
 #. RDS-2091
 #, python-brace-format
@@ -1424,6 +1459,8 @@ msgid ""
 "this location's S3 server is off, so buckets have no S3 address: set "
 "core.storage_buckets_address (sudo openrds-setup does)"
 msgstr ""
+"S3-servern på den här platsen är avstängd, så buckets saknar S3-adress: "
+"ange core.storage_buckets_address (sudo openrds-setup gör det)"
 
 #. RDS-4020
 #, python-brace-format
@@ -1533,6 +1570,8 @@ msgid ""
 "not a valid user name: lowercase letters, digits, '_' and '-', starting "
 "with a letter or '_', up to 20"
 msgstr ""
+"inte ett giltigt användarnamn: gemener, siffror, ”_” och ”-”, börjar med "
+"en bokstav eller ”_”, högst 20"
 
 #. RDS-5023
 msgid "password must be 8-128 characters"
@@ -1562,7 +1601,7 @@ msgstr ""
 
 #. RDS-5028
 msgid "only administrators can manage users and teams"
-msgstr ""
+msgstr "bara administratörer kan hantera användare och team"
 
 #. RDS-5029
 msgid "the current password is wrong"
@@ -1688,26 +1727,27 @@ msgstr "ingen token {id!r}"
 
 #. RDS-5061
 msgid "this sign-in step has expired; sign in again"
-msgstr ""
+msgstr "det här inloggningssteget har gått ut; logga in igen"
 
 #. RDS-5062
-#, fuzzy
 msgid "that code isn't right; try again"
-msgstr "Väntar på nytt försök"
+msgstr "koden stämmer inte; försök igen"
 
 #. RDS-5063
 msgid "this link has expired or was already used; ask for a new one"
-msgstr ""
+msgstr "länken har gått ut eller har redan använts; be om en ny"
 
 #. RDS-5064
 msgid "set up an authenticator app or text messages first"
-msgstr ""
+msgstr "konfigurera först en autentiseringsapp eller sms"
 
 #. RDS-5065
 msgid ""
 "administrators use an authenticator app; text-message codes aren't "
 "available to them"
 msgstr ""
+"administratörer använder en autentiseringsapp; sms-koder är inte "
+"tillgängliga för dem"
 
 #. RDS-5066
 #, python-brace-format
@@ -1715,147 +1755,184 @@ msgid ""
 "{phone!r} isn't a mobile number we can text: start it with + and the "
 "country code"
 msgstr ""
+"{phone!r} är inget mobilnummer vi kan skicka sms till: börja med + och "
+"landskod"
 
 #. RDS-5067
 #, python-brace-format
 msgid "wait {seconds} seconds before asking for another code"
-msgstr ""
+msgstr "vänta {seconds} sekunder innan du ber om en ny kod"
 
 #. RDS-5068
-#, fuzzy
 msgid "too many text messages this hour; try again later or use another way"
 msgstr ""
-"för många misslyckade försök; försök igen senare eller fråga en "
-"administratör"
+"för många sms den här timmen; försök igen senare eller använd en annan "
+"metod"
 
 #. RDS-5069
 msgid ""
 "two-step sign-in needs secret_key set in the configuration, so its "
 "secrets survive a restart"
 msgstr ""
+"tvåstegsinloggning kräver att secret_key anges i konfigurationen, så att "
+"dess hemligheter överlever en omstart"
 
 #. RDS-5070
 msgid "that password has appeared in a data breach; choose another one"
-msgstr ""
+msgstr "det lösenordet har förekommit i ett dataintrång; välj ett annat"
 
 #. RDS-5071
-#, fuzzy
 msgid "this Google account is linked to another user"
-msgstr "Google-kontots e-postadress är inte verifierad"
+msgstr "det här Google-kontot är kopplat till en annan användare"
 
 #. RDS-5072
 msgid "this needs a signed-in user or a sign-in step in progress"
-msgstr ""
+msgstr "detta kräver en inloggad användare eller ett pågående inloggningssteg"
 
 #. RDS-5073
 #, python-brace-format
 msgid "{name} has no {method} to remove"
-msgstr ""
+msgstr "{name} har ingen {method} att ta bort"
 
 #. RDS-5074
 msgid "two-step sign-in is required: set up another way before removing this one"
 msgstr ""
+"tvåstegsinloggning krävs: konfigurera en annan metod innan du tar bort "
+"den här"
 
 #. RDS-5075
 msgid "no mobile number is set up for text-message codes"
-msgstr ""
+msgstr "inget mobilnummer är angivet för sms-koder"
 
 #. RDS-5076
 #, python-brace-format
 msgid "the email couldn't be sent: {detail}"
-msgstr ""
+msgstr "e-postmeddelandet kunde inte skickas: {detail}"
 
 #. RDS-5077
 #, python-brace-format
 msgid "the text message couldn't be sent: {detail}"
-msgstr ""
+msgstr "sms:et kunde inte skickas: {detail}"
 
 #. RDS-5078
 msgid "no setup is in progress; start again"
-msgstr ""
+msgstr "ingen konfigurering pågår; börja om"
 
 #. RDS-5079
 msgid "wrong authenticator code"
-msgstr ""
+msgstr "fel kod från autentiseringsappen"
 
 #. RDS-5080
 msgid "wrong text-message code"
-msgstr ""
+msgstr "fel sms-kod"
 
 #. RDS-5081
 msgid "wrong recovery code"
-msgstr ""
+msgstr "fel återställningskod"
 
 #. RDS-5082
 msgid "too many wrong codes for this sign-in"
-msgstr ""
+msgstr "för många felaktiga koder för den här inloggningen"
 
 #. RDS-5084
 msgid "waiting for you to approve this sign-in in the browser"
-msgstr ""
+msgstr "väntar på att du godkänner inloggningen i webbläsaren"
 
 #. RDS-5085
 msgid "this sign-in was cancelled in the browser"
-msgstr ""
+msgstr "inloggningen avbröts i webbläsaren"
 
 #. RDS-5086
 #, python-brace-format
 msgid "no CLI sign-in is waiting for the code {code}; it may have expired"
+msgstr "ingen CLI-inloggning väntar på koden {code}; den kan ha gått ut"
+
+#. RDS-5087
+msgid "signing up isn't open on this server"
+msgstr "registrering är inte öppen på den här servern"
+
+#. RDS-5088
+msgid "choose a username"
+msgstr "välj ett användarnamn"
+
+#. RDS-5089
+msgid "too many usernames tried from your address; try again in an hour"
 msgstr ""
+"för många användarnamn har prövats från din adress; försök igen om en "
+"timme"
 
 #. RDS-5301
 #, python-brace-format
 msgid "no team named {name}"
-msgstr ""
+msgstr "inget team med namnet {name}"
 
 #. RDS-5302
 #, python-brace-format
 msgid "the name {name} is already a team's or a user's"
-msgstr ""
+msgstr "namnet {name} tillhör redan ett team eller en användare"
 
 #. RDS-5303
 #, python-brace-format
 msgid "the team {name} still owns resources; delete or keep them first"
-msgstr ""
+msgstr "teamet {name} äger fortfarande resurser; ta bort eller behåll dem först"
 
 #. RDS-5304
 #, python-brace-format
 msgid "{name} is a personal team: its only member is its user"
-msgstr ""
+msgstr "{name} är ett personligt team: dess enda medlem är dess användare"
 
 #. RDS-5305
 msgid "the team default cannot be deleted"
-msgstr ""
+msgstr "teamet default kan inte tas bort"
 
 #. RDS-5306
 #, python-brace-format
 msgid "{user} is not a member of {name}"
-msgstr ""
+msgstr "{user} är inte medlem i {name}"
 
 #. RDS-5307
 #, python-brace-format
 msgid "{user} can't be deleted while their team owns resources"
-msgstr ""
+msgstr "{user} kan inte tas bort så länge deras team äger resurser"
 
 #. RDS-5309
 msgid ""
 "not a valid team name: lowercase letters, digits, '_' and '-', starting "
 "with a letter or '_', up to 32"
 msgstr ""
+"inte ett giltigt teamnamn: gemener, siffror, ”_” och ”-”, börjar med en "
+"bokstav eller ”_”, högst 32"
 
 #. RDS-5310
 msgid "say which team it goes in: team"
-msgstr ""
+msgstr "ange vilket team den ska höra till: team"
 
 #. RDS-5311
 #, python-brace-format
 msgid "the user {old} was renamed {new}: user names now follow Linux's rules"
 msgstr ""
+"användaren {old} har bytt namn till {new}: användarnamn följer nu Linux "
+"regler"
 
 #. RDS-5312
 #, python-brace-format
 msgid "the name {name} belonged to a deleted user and can't be used again"
-msgstr ""
+msgstr "namnet {name} tillhörde en borttagen användare och kan inte användas igen"
+
+#. RDS-5313
+#, python-brace-format
+msgid "Customer type {type} isn't one of {valid}"
+msgstr "Kundtypen {type} är inte en av: {valid}"
+
+#. RDS-5401
+#, python-brace-format
+msgid "not a month: {month}; give it as YYYY-MM"
+msgstr "inte en månad: {month}; ange den som ÅÅÅÅ-MM"
+
+#. RDS-5402
+#, python-brace-format
+msgid "no price plan named {plan}; plans: {valid}"
+msgstr "ingen prisplan med namnet {plan}; planer: {valid}"
 
 #. RDS-6001
 #, python-brace-format
@@ -2141,6 +2218,14 @@ msgstr ""
 "Ögonblicksbilden togs bort tillsammans med sin maskin (ögonblicksbilder "
 "på den här platsen överlever inte maskinen)"
 
+#. RDS-7108
+msgid "No final snapshot: the instance's backing resource no longer exists"
+msgstr ""
+
+#. RDS-7109
+msgid "No final snapshot: the machine has failed"
+msgstr ""
+
 #. RDS-7201
 msgid "Machine creation requested"
 msgstr "Skapande av maskin begärt"
@@ -2317,9 +2402,8 @@ msgid "Topic {name} deleted"
 msgstr "Ämnet {name} borttaget"
 
 #. RDS-7813
-#, fuzzy
 msgid "Connections refresh requested"
-msgstr "Uppdatering av databaser begärd"
+msgstr "Uppdatering av anslutningar begärd"
 
 #. RDS-7701
 msgid "pgAdmin creation requested"
@@ -3014,99 +3098,118 @@ msgstr "Återkallade den personliga token {token}"
 msgid "Couldn't revoke the personal token {token}"
 msgstr "Kunde inte återkalla den personliga token {token}"
 
+#. RDS-8523
+#, python-brace-format
+msgid "Signed up as {name} with {provider}"
+msgstr "Registrerade {name} med {provider}"
+
 #. RDS-8301
-#, fuzzy
 msgid "Signed in with a password"
-msgstr "Logga in med ditt lösenord"
+msgstr "Loggade in med lösenord"
 
 #. RDS-8302
-#, fuzzy
 msgid "Couldn't sign in with a password"
-msgstr "Logga in med ditt lösenord"
+msgstr "Kunde inte logga in med lösenord"
 
 #. RDS-8303
-#, fuzzy
 msgid "Signed in with Google"
-msgstr "Logga in med Google"
+msgstr "Loggade in med Google"
 
 #. RDS-8304
-#, fuzzy
 msgid "Couldn't sign in with Google"
-msgstr "Logga in med Google"
+msgstr "Kunde inte logga in med Google"
 
 #. RDS-8305
-#, fuzzy
 msgid "Signed in with GitHub"
-msgstr "Logga in med GitHub"
+msgstr "Loggade in med GitHub"
 
 #. RDS-8306
-#, fuzzy
 msgid "Couldn't sign in with GitHub"
-msgstr "Logga in med GitHub"
+msgstr "Kunde inte logga in med GitHub"
 
 #. RDS-8307
 msgid "Turned on two-step sign-in with an authenticator app"
-msgstr ""
+msgstr "Aktiverade tvåstegsinloggning med en autentiseringsapp"
 
 #. RDS-8308
 #, python-brace-format
 msgid ""
 "Turned on two-step sign-in with text messages to the number ending "
 "{digits}"
-msgstr ""
+msgstr "Aktiverade tvåstegsinloggning med sms till numret som slutar på {digits}"
 
 #. RDS-8309
-#, fuzzy, python-brace-format
+#, python-brace-format
 msgid "Removed the authenticator app from {name}"
-msgstr "Förnyade certifikatet för {name}"
+msgstr "Tog bort autentiseringsappen från {name}"
 
 #. RDS-8310
 #, python-brace-format
 msgid "Removed text-message codes from {name}"
-msgstr ""
+msgstr "Tog bort sms-koder från {name}"
 
 #. RDS-8311
 msgid "Made new recovery codes"
-msgstr ""
+msgstr "Skapade nya återställningskoder"
 
 #. RDS-8312
-#, fuzzy
 msgid "Couldn't confirm the second step"
-msgstr "GitHub bekräftade inte token"
+msgstr "Kunde inte bekräfta det andra steget"
 
 #. RDS-8313
 #, python-brace-format
 msgid "Texted a sign-in code to the number ending {digits}"
-msgstr ""
+msgstr "Skickade en inloggningskod med sms till numret som slutar på {digits}"
 
 #. RDS-8314
 #, python-brace-format
 msgid "Set a password and confirmed the email {email}"
-msgstr ""
+msgstr "Angav ett lösenord och bekräftade e-postadressen {email}"
 
 #. RDS-8315
-#, fuzzy
 msgid "Reset the password"
-msgstr "Upprepa lösenordet"
+msgstr "Återställde lösenordet"
 
 #. RDS-8316
 #, python-brace-format
 msgid "Sent a password reset link to {email}"
-msgstr ""
+msgstr "Skickade en länk för att återställa lösenordet till {email}"
 
 #. RDS-8317
 #, python-brace-format
 msgid "Approved a CLI sign-in on {device}"
-msgstr ""
+msgstr "Godkände en CLI-inloggning på {device}"
 
 #. RDS-8318
 #, python-brace-format
 msgid "Cancelled a CLI sign-in on {device}"
-msgstr ""
+msgstr "Avbröt en CLI-inloggning på {device}"
 
 #. RDS-8319
-msgid "Set a password (the email wasn't confirmed: auth.verify_email is off)"
+msgid "Set a password (the email wasn't confirmed: auth.verify_email was off)"
 msgstr ""
+"Angav ett lösenord (e-postadressen var inte bekräftad: auth.verify_email "
+"var av)"
+
+#. RDS-8320
+#, python-brace-format
+msgid "Started signing up with Google as {email}"
+msgstr "Påbörjade registrering med Google som {email}"
+
+#. RDS-8321
+#, python-brace-format
+msgid "Sent a sign-up link to {email}"
+msgstr "Skickade en registreringslänk till {email}"
+
+#. RDS-8322
+#, python-brace-format
+msgid "Told {email} it already has an account"
+msgstr "Meddelade {email} att adressen redan har ett konto"
+
+#. RDS-8324
+#, python-brace-format
+msgid "Username {name} refused for {email}"
+msgstr "Användarnamnet {name} nekades för {email}"
 
 #. RDS-8601
 #, python-brace-format
@@ -3184,54 +3287,54 @@ msgid "Couldn't delete topic {topic} on {name}"
 msgstr "Kunde inte ta bort ämnet {topic} på {name}"
 
 #. RDS-9103
-#, fuzzy, python-brace-format
+#, python-brace-format
 msgid "Refreshed the connections of {name}"
-msgstr "Uppdaterade databaserna för {name}"
+msgstr "Uppdaterade anslutningarna för {name}"
 
 #. RDS-9104
-#, fuzzy, python-brace-format
+#, python-brace-format
 msgid "Couldn't refresh the connections of {name}"
-msgstr "Kunde inte uppdatera databaserna för {name}"
+msgstr "Kunde inte uppdatera anslutningarna för {name}"
 
 #. RDS-9201
 #, python-brace-format
 msgid "Created team {name}"
-msgstr ""
+msgstr "Skapade teamet {name}"
 
 #. RDS-9202
 #, python-brace-format
 msgid "Couldn't create team {name}"
-msgstr ""
+msgstr "Kunde inte skapa teamet {name}"
 
 #. RDS-9203
 #, python-brace-format
 msgid "Deleted team {name}"
-msgstr ""
+msgstr "Tog bort teamet {name}"
 
 #. RDS-9204
 #, python-brace-format
 msgid "Couldn't delete team {name}"
-msgstr ""
+msgstr "Kunde inte ta bort teamet {name}"
 
 #. RDS-9205
 #, python-brace-format
 msgid "Added {user} to team {name}"
-msgstr ""
+msgstr "Lade till {user} i teamet {name}"
 
 #. RDS-9206
 #, python-brace-format
 msgid "Removed {user} from team {name}"
-msgstr ""
+msgstr "Tog bort {user} från teamet {name}"
 
 #. RDS-9207
 #, python-brace-format
 msgid "Couldn't add {user} to team {name}"
-msgstr ""
+msgstr "Kunde inte lägga till {user} i teamet {name}"
 
 #. RDS-9208
 #, python-brace-format
 msgid "Couldn't remove {user} from team {name}"
-msgstr ""
+msgstr "Kunde inte ta bort {user} från teamet {name}"
 
 #. RDS-8801
 #, python-brace-format
@@ -3408,11 +3511,11 @@ msgstr ""
 
 #. RDS-9006
 msgid "no caller is set for this operation"
-msgstr ""
+msgstr "ingen anropare är angiven för den här åtgärden"
 
 #. RDS-9007
 msgid "a new resource wasn't given a team"
-msgstr ""
+msgstr "en ny resurs fick inget team"
 
 msgid "Nothing changed."
 msgstr "Inget ändrades."
@@ -3439,6 +3542,9 @@ msgstr "Tillgänglig"
 
 msgid "Stopped"
 msgstr "Stoppad"
+
+msgid "Deleted"
+msgstr "Borttagen"
 
 msgid "Failed"
 msgstr "Misslyckades"
@@ -3533,16 +3639,105 @@ msgstr "Typ"
 msgid "Size"
 msgstr "Storlek"
 
-msgid "Created"
-msgstr "Skapad"
-
 msgid "1–63 characters: letters, numbers, dots, hyphens or underscores."
 msgstr "1–63 tecken: bokstäver, siffror, punkter, bindestreck eller understreck."
+
+msgid ""
+"3–63 characters: lowercase letters, numbers, dots or hyphens; start and "
+"end with a letter or number."
+msgstr ""
+"3–63 tecken: gemener, siffror, punkter eller bindestreck; börjar och "
+"slutar med en bokstav eller siffra."
+
+msgid "Bucket names starting with “openrds” are reserved."
+msgstr "Bucketnamn som börjar med ”openrds” är reserverade."
+
+msgid "Choose a file to upload."
+msgstr "Välj en fil att ladda upp."
+
+#, python-format
+msgid "Files up to %(mb)s MB can be uploaded here."
+msgstr "Filer upp till %(mb)s MB kan laddas upp här."
+
+msgid "Public IP address"
+msgstr "Offentlig IP-adress"
+
+msgid "Data out"
+msgstr "Utgående data"
+
+msgid "Snapshot storage"
+msgstr "Lagring av ögonblicksbilder"
+
+msgid "Backup storage"
+msgstr "Lagring av säkerhetskopior"
+
+msgid "Object storage"
+msgstr "Objektlagring"
+
+msgid "Snapshots stored incrementally"
+msgstr "Ögonblicksbilder lagras inkrementellt"
+
+msgid "Free backup storage"
+msgstr "Gratis lagring av säkerhetskopior"
+
+msgid "Free data out and volume tiers"
+msgstr "Gratis utgående data och volymnivåer"
+
+msgid "Machine"
+msgstr "Maskin"
+
+msgid "Bucket"
+msgstr "Bucket"
+
+msgid "Automated snapshot"
+msgstr "Automatisk ögonblicksbild"
+
+msgid "Machine snapshot"
+msgstr "Ögonblicksbild av maskin"
+
+msgid "Backup"
+msgstr "Säkerhetskopia"
+
+msgid "Early adopter"
+msgstr "Tidig användare"
+
+msgid "Reference"
+msgstr "Referens"
+
+msgid "Standard"
+msgstr "Standard"
+
+#, python-format
+msgid "You save %(pct)d%%"
+msgstr "Du sparar %(pct)d%%"
+
+#, python-format
+msgid "%(num)d hour"
+msgid_plural "%(num)d hours"
+msgstr[0] "%(num)d timme"
+msgstr[1] "%(num)d timmar"
+
+#, python-format
+msgid "%(q)s GB"
+msgstr "%(q)s GB"
+
+#, python-format
+msgid "%(q)s GiB-months"
+msgstr "%(q)s GiB-månader"
 
 msgid ""
 "Up to 20 characters: lowercase letters, numbers, _ or -, starting with a "
 "letter or _."
 msgstr ""
+"Upp till 20 tecken: gemener, siffror, ”_” eller ”-”, börjar med en "
+"bokstav eller ”_”."
+
+msgid ""
+"Enter their email: they sign in with it, by Google or a password they "
+"create."
+msgstr ""
+"Ange deras e-postadress: de loggar in med den, via Google eller ett "
+"lösenord de skapar."
 
 msgid "You can't delete the user you're logged in as."
 msgstr "Du kan inte ta bort användaren du är inloggad som."
@@ -3554,7 +3749,7 @@ msgid "Time"
 msgstr "Tid"
 
 msgid "Who"
-msgstr ""
+msgstr "Vem"
 
 msgid "What"
 msgstr "Vad"
@@ -3574,14 +3769,17 @@ msgstr "1–64 tecken."
 msgid "You already have a token with this name."
 msgstr "Du har redan ett token med det här namnet."
 
-msgid "That isn't your current password."
-msgstr "Det är inte ditt nuvarande lösenord."
-
 msgid "Your authenticator app is set up."
-msgstr ""
+msgstr "Din autentiseringsapp är konfigurerad."
 
 msgid "Text-message codes are set up."
-msgstr ""
+msgstr "Sms-koder är konfigurerade."
+
+msgid "Choose a customer type."
+msgstr "Välj en kundtyp."
+
+msgid "About OpenRDS"
+msgstr "Om OpenRDS"
 
 msgid "My account"
 msgstr "Mitt konto"
@@ -3590,77 +3788,77 @@ msgstr "Mitt konto"
 msgid "Logged in as %(me)s."
 msgstr "Inloggad som %(me)s."
 
-#, fuzzy, python-format
+#, python-format
 msgid "You sign in as %(email)s."
-msgstr "Inloggad som %(me)s."
+msgstr "Du loggar in som %(email)s."
 
 msgid "Your teams"
-msgstr ""
+msgstr "Dina team"
 
 msgid "You see and manage what these teams own. Your own team has just you in it."
 msgstr ""
+"Du ser och hanterar det som de här teamen äger. Ditt eget team har bara "
+"dig som medlem."
 
 msgid "Two-factor authentication"
-msgstr ""
+msgstr "Tvåfaktorsautentisering"
 
 msgid ""
 "A password sign-in asks for a code too: from an authenticator app, a text"
 " message, or one of your recovery codes."
 msgstr ""
+"Inloggning med lösenord kräver också en kod: från en autentiseringsapp, "
+"ett sms eller en av dina återställningskoder."
 
 msgid "Authenticator app"
-msgstr ""
+msgstr "Autentiseringsapp"
 
 msgid "On"
 msgstr "På"
 
 msgid "Not set up"
-msgstr ""
+msgstr "Inte konfigurerad"
 
-#, fuzzy
 msgid "Replace"
-msgstr "Plats"
+msgstr "Ersätt"
 
-#, fuzzy
 msgid "Set up"
-msgstr "Ange"
+msgstr "Konfigurera"
 
 msgid "Remove"
 msgstr "Ta bort"
 
 msgid "Text message"
-msgstr ""
+msgstr "Sms"
 
 #, python-format
 msgid "number ending %(digits)s"
-msgstr ""
+msgstr "nummer som slutar på %(digits)s"
 
-#, fuzzy
 msgid "Change number"
-msgstr "Ändrade {name}"
+msgstr "Ändra nummer"
 
 msgid "Recovery codes"
-msgstr ""
+msgstr "Återställningskoder"
 
 msgid "Each works once, for a lost phone."
-msgstr ""
+msgstr "Varje kod fungerar en gång, för en förlorad telefon."
 
 msgid "Make new codes"
-msgstr ""
+msgstr "Skapa nya koder"
 
 msgid ""
 "Administrators use an authenticator app. Set one up to keep your "
 "administrator rights."
 msgstr ""
+"Administratörer använder en autentiseringsapp. Konfigurera en för att "
+"behålla dina administratörsrättigheter."
 
 msgid "Change your password"
 msgstr "Ändra ditt lösenord"
 
 msgid "Your password is changed."
 msgstr "Ditt lösenord har ändrats."
-
-msgid "Current password"
-msgstr "Nuvarande lösenord"
 
 msgid "New password"
 msgstr "Nytt lösenord"
@@ -3763,25 +3961,24 @@ msgstr "Det gick inte att läsa in dina inloggningar: %(api_error)s"
 
 msgid "If a sign-in here wasn't you, change your password and tell an admin."
 msgstr ""
+"Om en inloggning här inte var du, ändra ditt lösenord och kontakta en "
+"administratör."
 
-#, fuzzy
 msgid "Action log"
-msgstr "Åtgärd"
+msgstr "Åtgärdslogg"
 
 msgid ""
 "Every sign-in and every change made through the console, the API or the "
 "CLI: who, whether it worked and why not. Kept for 90 days."
 msgstr ""
+"Varje inloggning och varje ändring som görs via konsolen, API:et eller "
+"CLI: vem, om det lyckades och varför inte. Sparas i 90 dagar."
 
 msgid "Kind"
 msgstr "Typ"
 
-#, fuzzy
 msgid "Everything"
-msgstr "Tas bort"
-
-msgid "User"
-msgstr "Användare"
+msgstr "Allt"
 
 msgid "Any user"
 msgstr "Valfri användare"
@@ -3798,20 +3995,18 @@ msgid_plural "%(count)s entries"
 msgstr[0] "%(count)s post"
 msgstr[1] "%(count)s poster"
 
-#, fuzzy, python-format
+#, python-format
 msgid "Couldn't load the action log: %(api_error)s"
-msgstr "Det gick inte att läsa in maskiner: %(api_error)s"
+msgstr "Det gick inte att läsa in åtgärdsloggen: %(api_error)s"
 
-#, fuzzy
 msgid "Done"
-msgstr "Inga"
+msgstr "Klart"
 
 msgid "Refused"
 msgstr "Nekad"
 
-#, fuzzy
 msgid "Nothing yet."
-msgstr "Inget ändrades."
+msgstr "Inget ännu."
 
 msgid "Pages"
 msgstr "Sidor"
@@ -3872,62 +4067,60 @@ msgid "Services"
 msgstr "Tjänster"
 
 msgid "Approve CLI sign-in"
-msgstr ""
+msgstr "Godkänn CLI-inloggning"
 
-#, fuzzy
 msgid "CLI signed in"
-msgstr "Inloggad"
+msgstr "CLI inloggad"
 
 msgid "Go back to your terminal. You can revoke its token any time on My account."
 msgstr ""
+"Gå tillbaka till din terminal. Du kan återkalla dess token när som helst "
+"under Mitt konto."
 
 msgid "Go to the console"
-msgstr ""
+msgstr "Gå till konsolen"
 
 msgid "Sign-in cancelled"
-msgstr ""
+msgstr "Inloggningen avbröts"
 
 msgid "The CLI won't get a token."
-msgstr ""
+msgstr "CLI får ingen token."
 
 #, python-format
 msgid "Sign in to the %(product)s CLI?"
-msgstr ""
+msgstr "Logga in på %(product)s CLI?"
 
 #, python-format
 msgid ""
 "Signed in as %(current_user)s. Check that this code matches the one in "
 "your terminal."
 msgstr ""
+"Inloggad som %(current_user)s. Kontrollera att den här koden stämmer med "
+"den i din terminal."
 
-#, fuzzy
 msgid "Device"
-msgstr "Tjänst"
+msgstr "Enhet"
 
-#, fuzzy
 msgid "Requested"
-msgstr "Nekad"
+msgstr "Begärd"
 
 msgid "Token lifetime"
-msgstr ""
+msgstr "Tokens giltighetstid"
 
-#, fuzzy
 msgid "Approve"
-msgstr "Ta bort"
+msgstr "Godkänn"
 
 msgid "Only approve if you just ran <code class=\"mono\">openrds login</code>."
-msgstr ""
+msgstr "Godkänn bara om du nyss körde <code class=\"mono\">openrds login</code>."
 
 msgid "Enter the code your terminal shows."
-msgstr ""
+msgstr "Ange koden som din terminal visar."
 
-#, fuzzy
 msgid "Code"
-msgstr "Äldre"
+msgstr "Kod"
 
-#, fuzzy
 msgid "Continue"
-msgstr "Anslutning"
+msgstr "Fortsätt"
 
 #, python-format
 msgid "Back to %(name)s"
@@ -3958,6 +4151,9 @@ msgid ""
 " also runs the scheduled work: status checks and metrics. Open a worker "
 "to see what it is running and what is waiting to run."
 msgstr ""
+"Workers genomför ändringar av databaser, maskiner och buckets. En av dem "
+"kör också det schemalagda arbetet: statuskontroller och mätvärden. Öppna "
+"en worker för att se vad den kör och vad som väntar på att köras."
 
 msgid ""
 "Each workstation that backs up to the LAN pool sends a copy of all its "
@@ -4032,7 +4228,7 @@ msgid "Create one"
 msgstr "Skapa en"
 
 msgid "OpenRDS: Managed Relational DBMS Services"
-msgstr ""
+msgstr "OpenRDS: Managed Relational DBMS Services"
 
 #, python-format
 msgid "%(name)s created"
@@ -4096,112 +4292,115 @@ msgstr "Loggen %(file)s för %(name)s"
 msgid "Follow adds lines as they are written, and keeps the last 5,000 of them."
 msgstr "Följ lägger till rader när de skrivs och behåller de senaste 5 000."
 
-#, fuzzy
 msgid "Sign in"
-msgstr "Logga in som"
+msgstr "Logga in"
 
 msgid "Your databases, managed."
-msgstr ""
+msgstr "Dina databaser, hanterade."
 
 #, python-format
 msgid "Log in to your %(product)s account."
-msgstr ""
+msgstr "Logga in på ditt %(product)s-konto."
 
 #, python-format
 msgid "Create your secure %(product)s account."
-msgstr ""
+msgstr "Skapa ditt säkra %(product)s-konto."
 
-#, fuzzy
 msgid "OR"
-msgstr "Arbete"
+msgstr "ELLER"
 
 msgid "Work email"
-msgstr ""
-
-msgid "Username"
-msgstr "Användarnamn"
+msgstr "Jobbmejl"
 
 msgid "you@company.com"
-msgstr ""
+msgstr "du@företag.se"
 
 msgid "Continue with email"
-msgstr ""
+msgstr "Fortsätt med e-post"
 
-#, fuzzy
 msgid "Welcome back"
-msgstr "Ta bort säkerhetskopia"
+msgstr "Välkommen tillbaka"
 
-#, fuzzy, python-format
+#, python-format
 msgid "Enter your %(product)s password."
-msgstr "Ändra ditt lösenord"
+msgstr "Ange ditt lösenord för %(product)s."
 
 msgid "Password"
 msgstr "Lösenord"
 
-#, fuzzy
 msgid "Forgot password?"
-msgstr "fel lösenord"
+msgstr "Glömt lösenordet?"
 
-#, fuzzy
 msgid "Signed up with Google?"
-msgstr "Logga in med Google"
+msgstr "Registrerade du dig med Google?"
 
-#, fuzzy
 msgid "Create your account"
-msgstr "Skapa en maskin"
+msgstr "Skapa ditt konto"
 
 #, python-format
 msgid "Choose a password just for %(product)s."
-msgstr ""
+msgstr "Välj ett lösenord enbart för %(product)s."
 
-#, fuzzy
+msgid "Lowercase letters, digits, _ and -, up to 20."
+msgstr "Gemener, siffror, ”_” och ”-”, högst 20."
+
 msgid "Create account"
-msgstr "Skapa en"
+msgstr "Skapa konto"
 
 msgid ""
 "We'll email you a link to confirm this address. Then sign in, and set up "
 "your second step: an authenticator app or text messages."
 msgstr ""
+"Vi skickar en länk till din e-postadress för att bekräfta den. Logga "
+"sedan in och konfigurera ditt andra steg: en autentiseringsapp eller sms."
+
+msgid "Choose your username"
+msgstr "Välj ditt användarnamn"
+
+#, python-format
+msgid "You'll sign in as %(email)s. Others see your username."
+msgstr "Du loggar in som %(email)s. Andra ser ditt användarnamn."
 
 msgid "Check your email"
-msgstr ""
+msgstr "Kontrollera din e-post"
 
 #, python-format
 msgid ""
 "If %(email)s can have an account here, we sent it a link to confirm the "
 "address. Open it to finish creating your account."
 msgstr ""
+"Om %(email)s kan ha ett konto här har vi skickat en länk för att bekräfta"
+" adressen. Öppna den för att slutföra skapandet av ditt konto."
 
-#, fuzzy
 msgid "Back to sign in"
-msgstr "Tillbaka till Control Plane"
+msgstr "Tillbaka till inloggning"
 
-#, fuzzy
 msgid "Reset your password"
-msgstr "Ändra ditt lösenord"
+msgstr "Återställ ditt lösenord"
 
 msgid "We'll email you a link to choose a new one."
-msgstr ""
+msgstr "Vi skickar en länk till din e-postadress där du kan välja ett nytt."
 
 msgid "Email"
 msgstr "E-post"
 
 msgid "Enter your email"
-msgstr ""
+msgstr "Ange din e-postadress"
 
 msgid "Email me a link"
-msgstr ""
+msgstr "Skicka länk till mig"
 
 #, python-format
 msgid "If %(email)s has an account here, we sent it a link to reset the password."
 msgstr ""
+"Om %(email)s har ett konto här har vi skickat en länk för att återställa "
+"lösenordet."
 
-#, fuzzy
 msgid "Choose a new password"
-msgstr "Ändra lösenord"
+msgstr "Välj ett nytt lösenord"
 
 msgid "Your second sign-in step stays as it is."
-msgstr ""
+msgstr "Ditt andra inloggningssteg förblir oförändrat."
 
 msgid "Backups"
 msgstr "Säkerhetskopior"
@@ -4214,6 +4413,28 @@ msgstr[1] "behålls i %(count)s dagar"
 
 msgid "Hour"
 msgstr "Timme"
+
+msgid "Stop"
+msgstr "Stoppa"
+
+msgid "Start"
+msgstr "Starta"
+
+msgid "Back up now"
+msgstr "Säkerhetskopiera nu"
+
+msgid "Terminate"
+msgstr ""
+
+msgid "Toggle termination protection"
+msgstr ""
+
+msgid "Select"
+msgstr ""
+
+#, python-format
+msgid "Select %(name)s"
+msgstr ""
 
 msgid "Default"
 msgstr "Standard"
@@ -4338,25 +4559,24 @@ msgstr "Skapa parametergrupp"
 msgid "It starts with the default values; change them on its page."
 msgstr "Den börjar med standardvärdena; ändra dem på dess sida."
 
-#, fuzzy
 msgid "Your recovery codes"
-msgstr "Dina senaste inloggningar"
+msgstr "Dina återställningskoder"
 
-#, fuzzy
 msgid "Save your recovery codes"
-msgstr "Spara din privata nyckel"
+msgstr "Spara dina återställningskoder"
 
 msgid ""
 "If you lose your phone, each of these signs you in once. This is the only"
 " time they're shown."
 msgstr ""
+"Om du tappar bort din telefon loggar var och en av dessa in dig en gång. "
+"Det här är enda gången de visas."
 
 msgid "Download"
 msgstr "Ladda ned"
 
-#, fuzzy
 msgid "I've saved them: continue"
-msgstr "Jag har sparat den, fortsätt"
+msgstr "Jag har sparat dem: fortsätt"
 
 #, python-format
 msgid "Automated snapshot of <span class=\"mono\">%(source)s</span>"
@@ -4416,9 +4636,12 @@ msgid ""
 "address. In most installs that's your LAN; it's the internet only if the "
 "host's address is public."
 msgstr ""
+"Klienter utanför det privata databasnätverket kan ansluta, på värdens "
+"adress. I de flesta installationer är det ditt LAN; det är internet bara "
+"om värdens adress är offentlig."
 
 msgid "LAN access"
-msgstr ""
+msgstr "LAN-åtkomst"
 
 msgid "Restore"
 msgstr "Återställ"
@@ -4436,125 +4659,135 @@ msgid "Couldn't load snapshots: %(error)s"
 msgstr "Det gick inte att läsa in ögonblicksbilder: %(error)s"
 
 msgid "Teams"
-msgstr ""
+msgstr "Team"
 
 msgid ""
 "Everything belongs to a team, and people see only what their teams own. "
 "Each user also has a team of their own."
 msgstr ""
+"Allt tillhör ett team, och personer ser bara det som deras team äger. "
+"Varje användare har också ett eget team."
 
 msgid "New team"
-msgstr ""
+msgstr "Nytt team"
 
 msgid "Team name"
-msgstr ""
+msgstr "Teamnamn"
 
 msgid "Lowercase letters, digits, _ and -, starting with a letter or _; up to 32."
-msgstr ""
+msgstr "Gemener, siffror, ”_” och ”-”, börjar med en bokstav eller ”_”; högst 32."
 
 msgid "Create team"
-msgstr ""
+msgstr "Skapa team"
 
 msgid "Members"
-msgstr ""
+msgstr "Medlemmar"
+
+msgid "Customer type"
+msgstr "Kundtyp"
 
 msgid "Personal"
-msgstr ""
+msgstr "Personligt"
 
 #, python-format
 msgid "Take %(user)s out of %(team)s"
-msgstr ""
+msgstr "Ta bort %(user)s från %(team)s"
 
 msgid "Nobody yet"
-msgstr ""
+msgstr "Ingen ännu"
 
 msgid "Add member"
-msgstr ""
+msgstr "Lägg till medlem"
 
 msgid "Add"
-msgstr ""
+msgstr "Lägg till"
 
 msgid "Delete team"
-msgstr ""
+msgstr "Ta bort team"
+
+#, python-format
+msgid "Customer type of %(team)s"
+msgstr "Kundtyp för %(team)s"
 
 msgid "Enter the 6-digit code from your authenticator app."
-msgstr ""
+msgstr "Ange den sexsiffriga koden från din autentiseringsapp."
 
 #, python-format
 msgid ""
 "We texted a 6-digit code to the number ending %(digits)s. It expires in 5"
 " minutes."
 msgstr ""
+"Vi skickade en sexsiffrig kod med sms till numret som slutar på "
+"%(digits)s. Den gäller i 5 minuter."
 
 #, python-format
 msgid "We'll text a 6-digit code to the number ending %(digits)s."
-msgstr ""
+msgstr "Vi skickar en sexsiffrig kod med sms till numret som slutar på %(digits)s."
 
 msgid "Enter one of your recovery codes. Each works once."
-msgstr ""
+msgstr "Ange en av dina återställningskoder. Varje kod fungerar en gång."
 
 msgid "Text me a code"
-msgstr ""
+msgstr "Skicka en kod med sms"
 
 msgid "Recovery code"
-msgstr ""
+msgstr "Återställningskod"
 
-#, fuzzy
 msgid "Authentication code"
-msgstr "Platsens leverantör"
+msgstr "Autentiseringskod"
 
 msgid "Trust this browser for 30 days"
-msgstr ""
+msgstr "Lita på den här webbläsaren i 30 dagar"
 
-#, fuzzy
 msgid "Verify"
-msgstr "Version"
+msgstr "Verifiera"
 
 msgid "Didn't get it?"
-msgstr ""
+msgstr "Fick du ingen?"
 
-#, fuzzy
 msgid "Text it again"
-msgstr "Läs den igen"
+msgstr "Skicka igen"
 
 msgid "Use your authenticator app"
-msgstr ""
+msgstr "Använd din autentiseringsapp"
 
 #, python-format
 msgid "Text a code to the number ending %(digits)s instead"
-msgstr ""
+msgstr "Skicka i stället en kod till numret som slutar på %(digits)s"
 
 msgid "Lost your device?"
-msgstr ""
+msgstr "Har du tappat bort din enhet?"
 
 msgid "Use a recovery code"
-msgstr ""
+msgstr "Använd en återställningskod"
 
 msgid "Set up two-factor authentication"
-msgstr ""
+msgstr "Konfigurera tvåfaktorsautentisering"
 
 msgid ""
 "Administrators use an authenticator app. Add one to keep your "
 "administrator rights."
 msgstr ""
+"Administratörer använder en autentiseringsapp. Lägg till en för att "
+"behålla dina administratörsrättigheter."
 
 msgid "Administrators use an authenticator app."
-msgstr ""
+msgstr "Administratörer använder en autentiseringsapp."
 
 msgid "Required for password sign-in. Choose how you get your codes."
-msgstr ""
+msgstr "Krävs för inloggning med lösenord. Välj hur du får dina koder."
 
 msgid "Second step"
-msgstr ""
+msgstr "Andra steget"
 
 msgid "Codes from an app"
-msgstr ""
+msgstr "Koder från en app"
 
 msgid "SMS to your phone"
-msgstr ""
+msgstr "Sms till din telefon"
 
 msgid "Scan this with your phone's authenticator app."
-msgstr ""
+msgstr "Skanna den här med autentiseringsappen i din telefon."
 
 msgid ""
 "New to this? Get <a "
@@ -4564,9 +4797,15 @@ msgid ""
 "target=\"_blank\" rel=\"noopener\">Microsoft Authenticator</a>. Both are "
 "free. On an iPhone or Mac, the built-in Passwords app works too."
 msgstr ""
+"Ny på det här? Skaffa <a "
+"href=\"https://support.google.com/accounts/answer/1066447\" "
+"target=\"_blank\" rel=\"noopener\">Google Authenticator</a> eller <a "
+"href=\"https://www.microsoft.com/security/mobile-authenticator-app\" "
+"target=\"_blank\" rel=\"noopener\">Microsoft Authenticator</a>. Båda är "
+"gratis. På en iPhone eller Mac fungerar även den inbyggda appen Lösenord."
 
 msgid "Can't scan? Enter this key:"
-msgstr ""
+msgstr "Kan du inte skanna? Ange den här nyckeln:"
 
 #, python-format
 msgid ""
@@ -4574,38 +4813,156 @@ msgid ""
 "your %(product)s login, then ⋯ › Scan 2FA QR code. It fills the code "
 "below, and at every sign-in after this."
 msgstr ""
+"<b>Använder du 1Password?</b> Klicka på 1Password i webbläsarens "
+"verktygsfält, välj din %(product)s-inloggning och sedan ⋯ › Skanna 2FA-"
+"QR-kod. Den fyller i koden nedan, och vid varje inloggning därefter."
 
 msgid "Enter the 6-digit code it shows"
-msgstr ""
+msgstr "Ange den sexsiffriga koden som den visar"
 
 msgid "Turn on two-factor authentication"
-msgstr ""
+msgstr "Aktivera tvåfaktorsautentisering"
 
 msgid "Mobile number, with + and the country code"
-msgstr ""
+msgstr "Mobilnummer, med + och landskod"
 
 msgid "Send code"
-msgstr ""
+msgstr "Skicka kod"
 
 #, python-format
 msgid "Enter the 6-digit code we texted to the number ending %(digits)s"
 msgstr ""
+"Ange den sexsiffriga koden vi skickade med sms till numret som slutar på "
+"%(digits)s"
 
 msgid "Enter the 6-digit code we texted you"
-msgstr ""
+msgstr "Ange den sexsiffriga koden vi skickade till dig med sms"
 
 msgid ""
 "Next you'll get recovery codes: each works once, for when you lose your "
 "phone."
 msgstr ""
+"Därefter får du återställningskoder: var och en fungerar en gång, för när"
+" du tappar bort din telefon."
 
-#, fuzzy
+msgid "Usage"
+msgstr "Användning"
+
+#, python-format
+msgid "Usage: <span class=\"mono\">%(team)s</span>"
+msgstr "Användning: <span class=\"mono\">%(team)s</span>"
+
+msgid "(so far)"
+msgstr "(hittills)"
+
+#, python-format
+msgid ""
+"This page shows %(team)s; the other pages show %(top)s, the team at the "
+"top."
+msgstr ""
+"Den här sidan visar %(team)s; de andra sidorna visar %(top)s, teamet "
+"högst upp."
+
+msgid "Month"
+msgstr "Månad"
+
+msgid "Show"
+msgstr "Visa"
+
+#, python-format
+msgid "%(count)s hour this month has no usage recorded: the totals leave it out."
+msgid_plural ""
+"%(count)s hours this month have no usage recorded: the totals leave them "
+"out."
+msgstr[0] ""
+"%(count)s timme den här månaden saknar registrerad användning: summorna "
+"räknar inte med den."
+msgstr[1] ""
+"%(count)s timmar den här månaden saknar registrerad användning: summorna "
+"räknar inte med dem."
+
+#, python-format
+msgid "and %(more)s more"
+msgstr "och %(more)s till"
+
+msgid "No usage recorded for this month."
+msgstr "Ingen användning registrerad för den här månaden."
+
+msgid "Amount"
+msgstr "Belopp"
+
+msgid "OpenRDS"
+msgstr "OpenRDS"
+
+msgid "Same on AWS RDS"
+msgstr "Samma på AWS RDS"
+
+msgid "Across the team"
+msgstr "I hela teamet"
+
+msgid "Not priced yet"
+msgstr "Inte prissatt ännu"
+
+msgid "Included: $0"
+msgstr "Ingår: $0"
+
+#, python-format
+msgid "(would be %(aws)s on AWS)"
+msgstr "(skulle vara %(aws)s på AWS)"
+
+msgid "Total so far"
+msgstr "Totalt hittills"
+
+msgid "Total"
+msgstr "Totalt"
+
+msgid "Compared with AWS RDS"
+msgstr "Jämfört med AWS RDS"
+
+msgid "Lines not priced yet are left out of the totals."
+msgstr "Rader som inte är prissatta ännu är inte med i summorna."
+
+#, python-format
+msgid ""
+"The comparison covers only the lines with an AWS price: %(compared)s here"
+" against %(aws)s on AWS RDS."
+msgstr ""
+"Jämförelsen omfattar bara rader med ett AWS-pris: %(compared)s här mot "
+"%(aws)s på AWS RDS."
+
+#, python-format
+msgid "%(region)s on-demand, Single-AZ, prices checked %(checked)s."
+msgstr "%(region)s on-demand, Single-AZ, priser kontrollerade %(checked)s."
+
+msgid "Usage, all teams"
+msgstr "Användning, alla team"
+
+msgid "Price plan"
+msgstr "Prisplan"
+
+msgid "Each team's own plan"
+msgstr "Varje teams egen plan"
+
+msgid "AWS RDS"
+msgstr "AWS RDS"
+
+msgid "Saving"
+msgstr "Besparing"
+
+msgid "Missing hours"
+msgstr "Saknade timmar"
+
+msgid ""
+"The saving compares only the lines with an AWS price: machines and "
+"buckets have none yet."
+msgstr ""
+
 msgid ""
 "People who can sign in to this console. Administrators manage users and "
 "see the whole action log."
 msgstr ""
 "Personer som kan logga in i den här konsolen. Administratörer hanterar "
-"användare och ser inloggningshistoriken."
+"användare och ser hela åtgärdsloggen."
 
 #, python-format
 msgid "Couldn't load users: %(api_error)s"
@@ -4630,9 +4987,6 @@ msgstr "Senaste inloggning"
 msgid "You"
 msgstr "Du"
 
-msgid "Administrator"
-msgstr "Administratör"
-
 msgid "Disabled"
 msgstr "Inaktiverad"
 
@@ -4643,16 +4997,18 @@ msgid "Active"
 msgstr "Aktiv"
 
 msgid "App and text"
-msgstr ""
+msgstr "App och sms"
 
 msgid "Unlock"
 msgstr "Lås upp"
 
 msgid "For a lost phone: they set up a second step again at their next sign-in."
 msgstr ""
+"För en förlorad telefon: de konfigurerar ett andra steg igen vid nästa "
+"inloggning."
 
 msgid "Reset second step"
-msgstr ""
+msgstr "Återställ andra steget"
 
 msgid "Edit"
 msgstr "Redigera"
@@ -4677,11 +5033,8 @@ msgid ""
 "The address they sign in with: with a password they create, or as their "
 "Google account."
 msgstr ""
-
-msgid ""
-"Optional: leave it empty and they create their own on the sign-in page, "
-"confirming their email."
-msgstr ""
+"Adressen de loggar in med: med ett lösenord de skapar, eller som sitt "
+"Google-konto."
 
 msgid "Repeat the password"
 msgstr "Upprepa lösenordet"
@@ -4714,6 +5067,8 @@ msgid ""
 "Created in the location you pick. You can change its class and storage, "
 "and stop or delete it."
 msgstr ""
+"Skapas på den plats du väljer. Du kan ändra dess klass och lagring, samt "
+"stoppa eller ta bort den."
 
 msgid "Creating…"
 msgstr "Skapar …"
@@ -4722,19 +5077,19 @@ msgid "Asking openrds-api to create your instance."
 msgstr "Ber openrds-api att skapa din instans."
 
 msgid "1. Engine"
-msgstr ""
+msgstr "1. Databasmotor"
 
 msgid "Can't break it, can't break-in"
-msgstr ""
+msgstr "Kan inte gå sönder, kan inte brytas sig in i"
 
 msgid "The world's most popular open source database"
-msgstr ""
+msgstr "Världens mest populära databas med öppen källkod"
 
 msgid "Enterprise data, built for speed and scale"
-msgstr ""
+msgstr "Företagsdata, byggd för hastighet och skala"
 
 msgid "The world's most advanced open source relational database"
-msgstr ""
+msgstr "Världens mest avancerade relationsdatabas med öppen källkod"
 
 msgid "Version"
 msgstr "Version"
@@ -4744,18 +5099,24 @@ msgid ""
 "class=\"mono\">FREEPDB1</span> database on port 1521, snapshots and "
 "metrics. No read replicas or parameter groups."
 msgstr ""
+"Oracle 26ai: egen användare <span class=\"mono\">SYSTEM</span>, databasen"
+" <span class=\"mono\">FREEPDB1</span> på port 1521, ögonblicksbilder och "
+"mätvärden. Inga läsrepliker eller parametergrupper."
 
 #, python-format
 msgid ""
 "SQL Server 2025: its own <span class=\"mono\">sa</span> login on port "
 "%(port)s, snapshots and metrics. No read replicas or parameter groups."
 msgstr ""
+"SQL Server 2025: egen inloggning <span class=\"mono\">sa</span> på port "
+"%(port)s, ögonblicksbilder och mätvärden. Inga läsrepliker eller "
+"parametergrupper."
 
 msgid "2. Instance class"
-msgstr ""
+msgstr "2. Instansklass"
 
 msgid "CPU and memory."
-msgstr ""
+msgstr "CPU och minne."
 
 #, python-format
 msgid ""
@@ -4770,6 +5131,8 @@ msgid ""
 "SQL Server runs on db.medium: Express uses at most %(mb)s MB of memory "
 "for its buffer pool, and the rest is room for the system."
 msgstr ""
+"SQL Server körs på db.medium: Express använder högst %(mb)s MB minne för "
+"sin buffertpool, och resten är utrymme för systemet."
 
 msgid "3. Storage"
 msgstr "3. Lagring"
@@ -4787,7 +5150,7 @@ msgstr ""
 
 #, python-format
 msgid "Express holds up to %(gb)s GB in each database."
-msgstr ""
+msgstr "Express rymmer upp till %(gb)s GB i varje databas."
 
 msgid "Backup retention"
 msgstr "Lagringstid för säkerhetskopior"
@@ -4808,7 +5171,7 @@ msgid "Admin password"
 msgstr "Administratörslösenord"
 
 msgid "Generated if empty"
-msgstr ""
+msgstr "Genereras om tomt"
 
 msgid ""
 "For SYS, SYSTEM and PDBADMIN: upper- and lowercase letters and a digit. "
@@ -4825,11 +5188,10 @@ msgid "The Free edition’s database; clients connect to it on port %(port)s."
 msgstr "Free-utgåvans databas; klienter ansluter till den på port %(port)s."
 
 msgid "SQL Server’s own administrator login; fixed."
-msgstr ""
+msgstr "SQL Servers egen administratörsinloggning; fast."
 
-#, fuzzy
 msgid "The instance’s MariaDB root: it’s your server."
-msgstr "Instansens MySQL-root: det är din server."
+msgstr "Instansens MariaDB-root: det är din server."
 
 msgid "A user with every privilege, and GRANT OPTION."
 msgstr "En användare med alla behörigheter och GRANT OPTION."
@@ -4848,6 +5210,9 @@ msgid ""
 "and symbols; no / \" @ or spaces. Leave empty and one is generated and "
 "shown once."
 msgstr ""
+"För sa: minst 8 tecken och tre av versaler, gemener, siffror och "
+"symboler; inga / \" @ eller mellanslag. Lämna tomt så genereras ett som "
+"visas en gång."
 
 msgid ""
 "Leave empty and one is generated and shown once. 8–128 characters; no / "
@@ -4860,7 +5225,7 @@ msgid "Database name"
 msgstr "Databasnamn"
 
 msgid "Created for you."
-msgstr ""
+msgstr "Skapas åt dig."
 
 msgid "Created for you. Leave empty to use the postgres database."
 msgstr "Skapas åt dig. Lämna tomt för att använda databasen postgres."
@@ -4882,30 +5247,35 @@ msgid ""
 "rel=\"noopener\">Microsoft’s license terms for SQL Server 2025 "
 "Express</a>"
 msgstr ""
+"Jag godkänner <a href=\"%(url)s\" target=\"_blank\" "
+"rel=\"noopener\">Microsofts licensvillkor för SQL Server 2025 Express</a>"
 
 msgid "— you bring the license"
-msgstr ""
+msgstr "— du tar med licensen"
 
 msgid ""
 "Clients outside the private database network can connect, at the host's "
 "address. In most installs that's your LAN; it's the internet only if the "
 "host's address is public. Always on for now."
 msgstr ""
+"Klienter utanför det privata databasnätverket kan ansluta, på värdens "
+"adress. I de flesta installationer är det ditt LAN; det är internet bara "
+"om värdens adress är offentlig. Alltid på för tillfället."
 
 msgid "The instance can't be deleted until you turn this off"
-msgstr ""
+msgstr "Instansen kan inte tas bort förrän du stänger av detta"
 
 msgid "Deletion protection"
 msgstr "Raderingsskydd"
 
 msgid "Into Object Storage, every day at the hour you pick"
-msgstr ""
+msgstr "Till objektlagring, varje dag vid den timme du väljer"
 
 msgid "Daily backup"
 msgstr "Daglig säkerhetskopia"
 
 msgid "Hour (UTC)"
-msgstr ""
+msgstr "Timme (UTC)"
 
 #, python-format
 msgid "Backing up %(name)s. This page updates by itself."
@@ -4913,9 +5283,6 @@ msgstr "Säkerhetskopierar %(name)s. Den här sidan uppdateras av sig själv."
 
 msgid "This backup failed."
 msgstr "Den här säkerhetskopian misslyckades."
-
-msgid "Backup"
-msgstr "Säkerhetskopia"
 
 #, python-format
 msgid "Database %(db)s and its roles (pg_dump)"
@@ -4981,6 +5348,8 @@ msgid ""
 "Kept in Object Storage until you delete them. Open one to restore it into"
 " a new database."
 msgstr ""
+"Sparas i objektlagringen tills du tar bort dem. Öppna en för att "
+"återställa den till en ny databas."
 
 #, python-format
 msgid "Couldn't load backups: %(api_error)s"
@@ -4995,6 +5364,8 @@ msgstr ""
 
 msgid "No backups yet. Use Back up now on a PostgreSQL database's page."
 msgstr ""
+"Inga säkerhetskopior ännu. Använd Säkerhetskopiera nu på sidan för en "
+"PostgreSQL-databas."
 
 #, python-format
 msgid "%(count)s machine, in every location. Linux machines you reach over SSH."
@@ -5110,12 +5481,6 @@ msgstr "Den här maskinen har ingen SSH-slutpunkt just nu."
 msgid "Changes are available again once it settles."
 msgstr "Ändringar blir tillgängliga igen när den har stabiliserats."
 
-msgid "Start"
-msgstr "Starta"
-
-msgid "Stop"
-msgstr "Stoppa"
-
 msgid "Turn off deletion protection first"
 msgstr "Stäng först av raderingsskyddet"
 
@@ -5166,7 +5531,7 @@ msgid "Asking openrds-api to create your container."
 msgstr "Ber openrds-api skapa din container."
 
 msgid "1. Operating system"
-msgstr ""
+msgstr "1. Operativsystem"
 
 msgid "You log in as the image's own user, with passwordless sudo."
 msgstr "Du loggar in som avbildens egen användare, med sudo utan lösenord."
@@ -5182,10 +5547,10 @@ msgid "CPU and memory. You can change it later, even while it runs."
 msgstr "CPU och minne. Du kan ändra det senare, även medan den körs."
 
 msgid "3. NVMe storage"
-msgstr ""
+msgstr "3. NVMe-lagring"
 
 msgid "It can grow later but not shrink."
-msgstr ""
+msgstr "Den kan växa senare men inte krympa."
 
 msgid "Monthly total"
 msgstr "Månadssumma"
@@ -5211,7 +5576,7 @@ msgstr ""
 "annars går maskinen inte att nå via SSH."
 
 msgid "The machine can't be deleted until you turn this off"
-msgstr ""
+msgstr "Maskinen kan inte tas bort förrän du stänger av detta"
 
 #, python-format
 msgid "Snapshot of <span class=\"mono\">%(source)s</span>"
@@ -5263,17 +5628,42 @@ msgstr ""
 "Ögonblicksbilder överlever sin maskin. Öppna en för att återställa den "
 "till en ny maskin."
 
-msgid "Machine"
-msgstr "Maskin"
-
 msgid "© 2026 OpenRDS IO"
-msgstr ""
+msgstr "© 2026 OpenRDS IO"
 
 msgid "Terms"
-msgstr ""
+msgstr "Villkor"
 
 msgid "Privacy"
-msgstr ""
+msgstr "Integritet"
+
+msgid "Close"
+msgstr "Stäng"
+
+msgid "Current user"
+msgstr "Aktuell användare"
+
+msgid "Browser"
+msgstr "Webbläsare"
+
+msgid "Operating system"
+msgstr "Operativsystem"
+
+msgid "Language"
+msgstr "Språk"
+
+msgid "openrds-api endpoint"
+msgstr "Slutpunkt för openrds-api"
+
+msgid "Console server"
+msgstr "Konsolserver"
+
+msgid "Feature flags on"
+msgstr "Aktiverade funktionsflaggor"
+
+#, python-format
+msgid "© %(year)s OpenRDS IO. Licensed under the Business Source License 1.1."
+msgstr "© %(year)s OpenRDS IO. Licensierad under Business Source License 1.1."
 
 msgid ""
 "Nothing yet. Changes you make, like creating a machine, show up in this "
@@ -5297,14 +5687,13 @@ msgstr "Alla säkerhetskopior"
 msgid "No backups yet."
 msgstr "Inga säkerhetskopior ännu."
 
-msgid "Back up now"
-msgstr "Säkerhetskopiera nu"
-
 msgid "Daily backup at"
 msgstr "Daglig säkerhetskopia kl."
 
 msgid "Backups made with Back up now are kept until you delete them."
 msgstr ""
+"Säkerhetskopior som görs med Säkerhetskopiera nu sparas tills du tar bort"
+" dem."
 
 #, python-format
 msgid ""
@@ -5337,7 +5726,7 @@ msgid "Change"
 msgstr "Ändra"
 
 msgid "admin"
-msgstr ""
+msgstr "admin"
 
 msgid "Account menu"
 msgstr "Kontomeny"
@@ -5353,10 +5742,7 @@ msgid "Log in"
 msgstr "Logga in"
 
 msgid "All my teams"
-msgstr ""
-
-msgid "Show"
-msgstr ""
+msgstr "Alla mina team"
 
 msgid "Tools"
 msgstr "Verktyg"
@@ -5407,16 +5793,15 @@ msgstr "Befordra"
 
 msgid ""
 "The instance and its data are deleted, with its daily and failed backups."
-" Backups you made yourself are kept. Keep a final snapshot to restore it "
-"later."
+" Backups you made yourself are kept."
 msgstr ""
-"Instansen och dess data tas bort, liksom dess dagliga och misslyckade "
-"säkerhetskopior. Säkerhetskopior som du har gjort själv behålls. Behåll "
-"en slutlig ögonblicksbild för att kunna återställa den senare."
 
 msgid ""
 "The instance and its data are deleted, with its failed backups. Backups "
-"you made yourself are kept. Keep a final snapshot to restore it later."
+"you made yourself are kept."
+msgstr ""
+
+msgid "Keep a final snapshot to restore it later."
 msgstr ""
 
 msgid "Delete instance"
@@ -5487,7 +5872,7 @@ msgid "Oracle runs on db.medium."
 msgstr "Oracle körs på db.medium."
 
 msgid "SQL Server runs on db.medium."
-msgstr ""
+msgstr "SQL Server körs på db.medium."
 
 #, python-format
 msgid "%(c)s (current)"
@@ -5513,7 +5898,7 @@ msgstr ""
 "replikering kräver det."
 
 msgid "Reboots the database when a parameter group change needs it."
-msgstr ""
+msgstr "Startar om databasen när en ändring av en parametergrupp kräver det."
 
 msgid "Connection"
 msgstr "Anslutning"
@@ -5549,17 +5934,16 @@ msgid "App user"
 msgstr "Programanvändare"
 
 msgid "Copy the sqlcmd command"
-msgstr ""
+msgstr "Kopiera sqlcmd-kommandot"
 
 msgid "Copy the ADO.NET connection string"
-msgstr ""
+msgstr "Kopiera ADO.NET-anslutningssträngen"
 
 msgid "Copy endpoint"
 msgstr "Kopiera slutpunkten"
 
-#, fuzzy
 msgid "Copy the mariadb command"
-msgstr "Kopiera mysql-kommandot"
+msgstr "Kopiera mariadb-kommandot"
 
 msgid "Connection URI"
 msgstr "Anslutnings-URI"
@@ -5568,7 +5952,7 @@ msgid "Copy connection URI"
 msgstr "Kopiera anslutnings-URI:n"
 
 msgid "Open PSQL console"
-msgstr ""
+msgstr "Öppna PSQL-konsol"
 
 msgid "No password in it: use the master password you set at creation."
 msgstr "Inget lösenord ingår: använd huvudlösenordet som du angav vid skapandet."
@@ -5668,26 +6052,28 @@ msgid "View all"
 msgstr "Visa alla"
 
 msgid "authenticator app"
-msgstr ""
+msgstr "autentiseringsapp"
 
 msgid "text message"
-msgstr ""
+msgstr "sms"
 
 msgid "recovery code"
-msgstr ""
+msgstr "återställningskod"
 
 msgid "trusted browser"
-msgstr ""
+msgstr "betrodd webbläsare"
 
 #, python-format
 msgid ""
 "By continuing you agree to the %(product)s <a href=\"%(url)s\">terms of "
 "use</a>."
 msgstr ""
+"Genom att fortsätta godkänner du %(product)s <a "
+"href=\"%(url)s\">användarvillkor</a>."
 
 #, python-format
 msgid "By continuing you agree to the %(product)s terms of use."
-msgstr ""
+msgstr "Genom att fortsätta godkänner du %(product)s användarvillkor."
 
 #, python-format
 msgid "Every %(n)s min"
@@ -5956,4 +6342,212 @@ msgid ""
 msgstr ""
 "Klistra in innehållet i din .pub-fil. Stöds: ED25519, RSA (2048+ bitar), "
 "ECDSA."
+
+msgid "Managed"
+msgstr "Hanterad"
+
+msgid ""
+"openrds keeps database backups here. Back up, restore and delete backups "
+"from each database's Backups tab."
+msgstr ""
+"openrds lagrar databassäkerhetskopior här. Säkerhetskopiera, återställ "
+"och ta bort från fliken Säkerhetskopior för varje databas."
+
+msgid "Creating the bucket. This page updates by itself."
+msgstr "Skapar bucketen. Den här sidan uppdateras av sig själv."
+
+msgid "Deleting the bucket."
+msgstr "Tar bort bucketen."
+
+msgid "Something went wrong with this bucket."
+msgstr "Något gick fel med den här bucketen."
+
+msgid "Objects"
+msgstr "Objekt"
+
+msgid "Folder"
+msgstr "Mapp"
+
+#, python-format
+msgid "Delete “%(confirm_object)s”?"
+msgstr "Ta bort ”%(confirm_object)s”?"
+
+msgid "The object is removed from the bucket. This can't be undone."
+msgstr "Objektet tas bort från bucketen. Detta kan inte ångras."
+
+msgid "Delete object"
+msgstr "Ta bort objekt"
+
+msgid "Modified"
+msgstr "Ändrad"
+
+#, python-format
+msgid "Download %(fname)s"
+msgstr "Ladda ned %(fname)s"
+
+#, python-format
+msgid "Delete %(fname)s"
+msgstr ""
+
+msgid "This folder is empty."
+msgstr "Den här mappen är tom."
+
+msgid "No objects yet."
+msgstr "Inga objekt ännu."
+
+msgid "Show more"
+msgstr "Visa fler"
+
+msgid "File to upload"
+msgstr "Fil att ladda upp"
+
+#, python-format
+msgid "Upload to %(prefix)s"
+msgstr "Ladda upp till %(prefix)s"
+
+msgid "Upload"
+msgstr "Ladda upp"
+
+#, python-format
+msgid "One file at a time, up to %(mb)s MB."
+msgstr "En fil i taget, upp till %(mb)s MB."
+
+#, python-format
+msgid ""
+"This bucket holds %(count)s%(more)s object. Delete them first; only an "
+"empty bucket can be deleted."
+msgid_plural ""
+"This bucket holds %(count)s%(more)s objects. Delete them first; only an "
+"empty bucket can be deleted."
+msgstr[0] ""
+"Den här bucketen innehåller %(count)s%(more)s objekt. Ta bort det först; "
+"bara en tom bucket kan tas bort."
+msgstr[1] ""
+"Den här bucketen innehåller %(count)s%(more)s objekt. Ta bort dem först; "
+"bara en tom bucket kan tas bort."
+
+msgid "The bucket is removed. This can't be undone."
+msgstr "Bucketen tas bort. Detta kan inte ångras."
+
+msgid "Delete bucket…"
+msgstr "Ta bort bucket…"
+
+#, python-format
+msgid "%(count)s bucket."
+msgid_plural "%(count)s buckets."
+msgstr[0] "%(count)s bucket."
+msgstr[1] "%(count)s buckets."
+
+#, python-format
+msgid "Couldn't load buckets: %(api_error)s"
+msgstr "Det gick inte att läsa in buckets: %(api_error)s"
+
+msgid "No buckets yet."
+msgstr "Inga buckets ännu."
+
+msgid "New bucket"
+msgstr "Ny bucket"
+
+msgid "Create a bucket"
+msgstr "Skapa en bucket"
+
+msgid "S3 compatible storage for files"
+msgstr "S3-kompatibel lagring för filer"
+
+msgid "Bucket name"
+msgstr "Bucketnamn"
+
+msgid "3–63 characters: lowercase letters, numbers, dots or hyphens."
+msgstr "3–63 tecken: gemener, siffror, punkter eller bindestreck."
+
+msgid "Oracle Database Free terms"
+msgstr "Villkor för Oracle Database Free"
+
+msgid "Oracle Database Free: the terms you accept"
+msgstr "Oracle Database Free: villkoren du godkänner"
+
+msgid ""
+"Oracle Database 26ai Free is Oracle’s free edition of its database. "
+"Oracle licenses it, under the Oracle Free Use Terms and Conditions; "
+"OpenRDS doesn’t."
+msgstr ""
+"Oracle Database 26ai Free är Oracles gratisversion av sin databas. Oracle"
+" licensierar den, under Oracle Free Use Terms and Conditions; det gör "
+"inte OpenRDS."
+
+msgid ""
+"When you tick “I accept” on New database, you agree to those terms with "
+"Oracle. OpenRDS then gets Oracle’s own container image from Oracle’s "
+"container registry and runs it for you, unchanged. It doesn’t sell you "
+"Oracle software or a license for it."
+msgstr ""
+"När du kryssar i ”Jag godkänner” på Ny databas godkänner du dessa villkor"
+" gentemot Oracle. OpenRDS hämtar sedan Oracles egen containerimage från "
+"Oracles containerregister och kör den åt dig, oförändrad. OpenRDS säljer "
+"inte Oracle-programvara eller en licens för den."
+
+msgid ""
+"Oracle limits what the Free edition may use (processors, memory and the "
+"size of your data). Oracle’s page, linked below, has the figures."
+msgstr ""
+"Oracle begränsar vad Free-utgåvan får använda (processorer, minne och "
+"datastorlek). Oracles sida, länkad nedan, har siffrorna."
+
+#, python-format
+msgid ""
+"More on Oracle Database Free, and its terms, on <a href=\"%(url)s\" "
+"target=\"_blank\" rel=\"noopener\">Oracle’s own page</a>. Oracle’s terms "
+"are what count; this page is a summary, not legal advice."
+msgstr ""
+"Mer om Oracle Database Free och dess villkor finns på <a href=\"%(url)s\""
+" target=\"_blank\" rel=\"noopener\">Oracles egen sida</a>. Oracles "
+"villkor är de som gäller; den här sidan är en sammanfattning, inte "
+"juridisk rådgivning."
+
+msgid "SQL Server 2025 Express terms"
+msgstr "Villkor för SQL Server 2025 Express"
+
+msgid "SQL Server 2025 Express: the terms you accept"
+msgstr "SQL Server 2025 Express: villkoren du godkänner"
+
+msgid ""
+"SQL Server 2025 Express is Microsoft’s free edition of SQL Server. "
+"Microsoft licenses it, under its license terms for SQL Server 2025 "
+"Express; OpenRDS doesn’t."
+msgstr ""
+"SQL Server 2025 Express är Microsofts gratisversion av SQL Server. "
+"Microsoft licensierar den, under sina licensvillkor för SQL Server 2025 "
+"Express; det gör inte OpenRDS."
+
+msgid ""
+"When you tick “I accept” on New database, you agree to those terms with "
+"Microsoft: the license is between you and Microsoft. OpenRDS then gets "
+"Microsoft’s own container image from Microsoft’s container registry and "
+"runs it for you, unchanged. It doesn’t sell you Microsoft software or a "
+"license for it."
+msgstr ""
+"När du kryssar i ”Jag godkänner” på Ny databas godkänner du dessa villkor"
+" gentemot Microsoft: licensen gäller mellan dig och Microsoft. OpenRDS "
+"hämtar sedan Microsofts egen containerimage från Microsofts "
+"containerregister och kör den åt dig, oförändrad. OpenRDS säljer inte "
+"Microsoft-programvara eller en licens för den."
+
+msgid ""
+"Microsoft limits what Express may use (processors, memory and the size of"
+" each database). Wikipedia’s page, linked below, lists them."
+msgstr ""
+"Microsoft begränsar vad Express får använda (processorer, minne och "
+"storleken på varje databas). Wikipedias sida, länkad nedan, listar dem."
+
+#, python-format
+msgid ""
+"More on SQL Server Express, its editions and its limits: <a "
+"href=\"%(url)s\" target=\"_blank\" rel=\"noopener\">SQL Server Express on"
+" Wikipedia</a>. Microsoft’s license terms are what count; this page is a "
+"summary, not legal advice."
+msgstr ""
+"Mer om SQL Server Express, dess utgåvor och begränsningar: <a "
+"href=\"%(url)s\" target=\"_blank\" rel=\"noopener\">SQL Server Express på"
+" Wikipedia</a>. Microsofts licensvillkor är de som gäller; den här sidan "
+"är en sammanfattning, inte juridisk rådgivning."
 

@@ -2,7 +2,7 @@
 # Runs inside a Debian 13 container (see build.sh): builds the .deb from /src/{api,cli,ui}. In the
 # OpenRDS base image it needs neither apt nor PyPI: Python's venv is there, and so are the wheels.
 #
-#   /opt/openrds/venv            openrds-api, openrds-cli, the console's packages, gunicorn
+#   /opt/openrds/venv            openrds-api (with the PostgreSQL driver), openrds-cli, the console's packages, gunicorn
 #   /opt/openrds/api             openrds-api's wsgi.py and gunicorn.conf.py
 #   /opt/openrds/ui              the web console (app/) and its wsgi.py
 #   /usr/sbin/openrds-api        the server's own commands, run as the openrds user
@@ -44,7 +44,8 @@ make_venv() {
   python3 -m venv "$PREFIX/venv"
   # The console's own requirements, less the tests and the editable sibling repos.
   grep -vE '^[[:space:]]*(-e|pytest)' "$SRC/ui/requirements.txt" > /tmp/ui-requirements.txt
-  local want=("$SRC/api" "$SRC/cli" -r /tmp/ui-requirements.txt gunicorn)
+  # api[postgres]: the PostgreSQL driver (psycopg), so `database:` can be a postgresql+psycopg:// URL
+  local want=("$SRC/api[postgres]" "$SRC/cli" -r /tmp/ui-requirements.txt gunicorn)
   if [ -d "$WHEELS" ] && "$pip" install -q --no-index --find-links "$WHEELS" --upgrade pip \
      && "$pip" install -q --no-index --find-links "$WHEELS" "${want[@]}"; then
     echo "==> The venv: from the base image's wheel cache, without PyPI"
@@ -89,7 +90,7 @@ smoke() {
       "$STAGE$PREFIX/venv/bin/python" -c '
 import os
 os.setgroups([]); os.setgid(65534); os.setuid(65534)
-import importlib.resources, gunicorn, openrds, openrds.api, openrds.command, openrds_cli.cli, wsgi
+import importlib.resources, gunicorn, openrds, openrds.api, openrds.command, openrds_cli.cli, psycopg, wsgi
 assert importlib.resources.files("openrds.providers.incus").joinpath("agent.sh").read_text()
 assert importlib.resources.files("openrds.migrations").joinpath("versions").is_dir()
 print("the staged package loads: openrds", openrds.__version__, "and", wsgi.app.name, "as uid", os.getuid())' )

@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}{{ _('Usage, all teams') }}{% endblock %}
+{% block crumbs %}<span class="here">{{ _('Usage, all teams') }}</span>{% endblock %}
+{% block content %}
+{# usage.teams, for administrators: every team's month in totals (GET /v1/usage/teams), each under its own customer
+   type's plan, or all under the plan picked ("what if"). A team links to its own Usage page. #}
+<div class="mb-24"><h1 class="page-title">{{ _('Usage, all teams') }}</h1>
+  {% if u %}<p class="muted fs-15">{{ u.month }}</p>{% endif %}</div>
+<form method="get" action="{{ url_for('usage.teams') }}" class="card row gap-12 items-end mb-24">
+  <div class="field"><label for="ut-month">{{ _('Month') }}</label>
+    <input id="ut-month" class="input" type="month" name="month" value="{{ month }}"></div>
+  <div class="field"><label for="ut-plan">{{ _('Price plan') }}</label>
+    <select id="ut-plan" class="input mono w-auto" name="plan"><option value="">{{ _("Each team's own plan") }}</option>
+      {% for p in plans %}<option {{ 'selected' if p == plan }}>{{ p }}</option>{% endfor %}</select></div>
+  <button type="submit" class="btn">{{ _('Show') }}</button>
+</form>
+{% if error %}<p class="alert" role="alert">{{ error }}</p>{% endif %}
+{% if u %}
+<section class="card"><div class="tbl-wrap"><table class="fits">
+  <thead><tr><th scope="col">{{ _('Team') }}</th><th scope="col">{{ _('Customer type') }}</th><th scope="col">{{ _('Price plan') }}</th>
+    <th scope="col" class="text-right">{{ _('OpenRDS') }}</th><th scope="col" class="text-right">{{ _('AWS RDS') }}</th>
+    <th scope="col" class="text-right">{{ _('Saving') }}<sup>*</sup></th><th scope="col" class="text-right">{{ _('Missing hours') }}</th></tr></thead>
+  <tbody>{% for t in u.teams %}<tr>
+    <td class="mono fs-13 nowrap"><a href="{{ url_for('usage.page', team=t.team, month=u.month) }}">{{ t.team }}</a></td>
+    <td>{{ _(types[t.customer_type]) if t.customer_type in types else t.customer_type }}</td>
+    <td class="mono fs-13">{{ t.plan }}</td>
+    <td class="text-right nowrap">{{ t.cost|money }}</td><td class="text-right nowrap">{{ t.aws_cost|money }}</td>
+    <td class="text-right nowrap">{{ ('%d%%'|format(t.saving)) if t.saving else '—' }}</td>
+    <td class="text-right nowrap">{{ t.missing_hours or '—' }}</td>
+  </tr>{% endfor %}</tbody>
+  <tfoot><tr><th scope="row" colspan="3">{{ _('Total') }}</th><td class="text-right nowrap"><strong>{{ total|money }}</strong></td>
+    <td class="text-right nowrap"><strong>{{ aws_total|money }}</strong></td><td colspan="2"></td></tr></tfoot>
+</table></div></section>
+<p class="small muted mt-12">* {{ _('The saving compares only the lines with an AWS price: machines and buckets have none yet.') }}</p>
+{% endif %}
+{% endblock %}

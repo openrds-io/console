@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}{{ _('SQL Server 2025 Express terms') }}{% endblock %}
+{% block crumbs %}<span class="here">{{ _('SQL Server 2025 Express terms') }}</span>{% endblock %}
+{% block content %}
+<div class="mb-24"><h1 class="page-title">{{ _('SQL Server 2025 Express: the terms you accept') }}</h1></div>
+<section class="card stack gap-12">
+  <p>{{ _('SQL Server 2025 Express is Microsoft’s free edition of SQL Server. Microsoft licenses it, under its license terms for SQL Server 2025 Express; OpenRDS doesn’t.') }}</p>
+  <p>{{ _('When you tick “I accept” on New database, you agree to those terms with Microsoft: the license is between you and Microsoft. OpenRDS then gets Microsoft’s own container image from Microsoft’s container registry and runs it for you, unchanged. It doesn’t sell you Microsoft software or a license for it.') }}</p>
+  <p>{{ _('Microsoft limits what Express may use (processors, memory and the size of each database). Wikipedia’s page, linked below, lists them.') }}</p>
+  <p>{% trans url=official %}More on SQL Server Express, its editions and its limits: <a href="{{ url }}" target="_blank" rel="noopener">SQL Server Express on Wikipedia</a>. Microsoft’s license terms are what count; this page is a summary, not legal advice.{% endtrans %}</p>
+</section>
+{% endblock %}

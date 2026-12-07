@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: OpenRDS console 0.1\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-05 00:45-0500\n"
+"POT-Creation-Date: 2026-12-07 09:07-0500\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: cs\n"
@@ -19,9 +19,17 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Babel 2.19.0\n"
 
-#, fuzzy
+msgid "unknown (openrds-api can't be reached)"
+msgstr "neznámé (openrds-api není dostupné)"
+
+msgid "Administrator"
+msgstr "Správce"
+
+msgid "User"
+msgstr "Uživatel"
+
 msgid "Sign-ins"
-msgstr "Přihlásit jako"
+msgstr "Přihlášení"
 
 msgid "Databases"
 msgstr "Databáze"
@@ -67,11 +75,11 @@ msgstr ""
 "pomlčky. Bez pomlčky na konci a bez dvou pomlček za sebou."
 
 msgid "SQL Server"
-msgstr ""
+msgstr "SQL Server"
 
 #. RDS-1073
 msgid "Coming soon"
-msgstr ""
+msgstr "Již brzy"
 
 #, python-format
 msgid "Compute (%(n)s × %(cls)s)"
@@ -98,25 +106,21 @@ msgstr ""
 "Příliš mnoho neúspěšných pokusů. Zkuste to později nebo požádejte správce"
 " o odemčení účtu."
 
-#, fuzzy
 msgid "Wrong email or password."
-msgstr "Nesprávné uživatelské jméno nebo heslo."
+msgstr "Nesprávný e-mail nebo heslo."
 
-#, fuzzy
 msgid "That code isn't right. Try again."
-msgstr "Čeká na opakování"
+msgstr "Kód není správný. Zkuste to znovu."
 
 msgid "That took too long. Sign in again."
-msgstr ""
+msgstr "Trvalo to příliš dlouho. Přihlaste se znovu."
 
 msgid "8–128 characters."
 msgstr "8–128 znaků."
 
-#, fuzzy
 msgid "Continue with Google"
-msgstr "Přihlásit se přes Google"
+msgstr "Pokračovat přes Google"
 
-#, fuzzy
 msgid ""
 "This Google account can't sign in here. Ask an administrator to add its "
 "email."
@@ -124,36 +128,34 @@ msgstr ""
 "Tento účet Google se zde nemůže přihlásit. Požádejte správce, aby přidal "
 "jeho e-mail."
 
-#, fuzzy
 msgid "Signing in didn't complete. Try again."
 msgstr "Přihlášení se nedokončilo. Zkuste to znovu."
 
+msgid "This sign-up has expired. Start again."
+msgstr "Platnost tohoto registračního odkazu vypršela. Začněte znovu."
+
+msgid "Your email is confirmed. Sign in with your new password."
+msgstr "Váš e-mail je potvrzen. Přihlaste se novým heslem."
+
 msgid "Enter your email."
-msgstr ""
+msgstr "Zadejte svůj e-mail."
 
 msgid "Enter your username."
-msgstr ""
+msgstr "Zadejte své uživatelské jméno."
 
 msgid "The two passwords don't match."
 msgstr "Obě hesla se neshodují."
 
-#, fuzzy
-msgid "Your password is set. Sign in with it."
-msgstr "není nastaveno heslo: tento uživatel se přihlašuje přes Google"
-
 msgid "This link has expired or was already used. Create your password again."
 msgstr ""
-
-#, fuzzy
-msgid "Your email is confirmed. Sign in with your new password."
-msgstr "Přihlaste se svým heslem"
+"Platnost tohoto odkazu vypršela nebo byl již použit. Vytvořte si heslo "
+"znovu."
 
 msgid "This link has expired or was already used. Ask for a new one."
-msgstr ""
+msgstr "Platnost tohoto odkazu vypršela nebo byl již použit. Požádejte o nový."
 
-#, fuzzy
 msgid "Your password is changed. Sign in with it."
-msgstr "Heslo bylo změněno."
+msgstr "Heslo bylo změněno. Přihlaste se s ním."
 
 msgid "Database backups"
 msgstr "Zálohy databází"
@@ -161,11 +163,20 @@ msgstr "Zálohy databází"
 msgid "Managed Databases"
 msgstr "Spravované databáze"
 
-msgid "Managed PostgreSQL, MariaDB, Oracle and SQL Server"
-msgstr ""
+msgid "Postgres, MariaDB, Oracle & SQL Svr"
+msgstr "Postgres, MariaDB, Oracle a SQL Server"
 
 msgid "Create database"
 msgstr "Vytvořit databázi"
+
+msgid "Object Storage"
+msgstr "Objektové úložiště"
+
+msgid "S3 style buckets"
+msgstr "Buckety ve stylu S3"
+
+msgid "Create bucket"
+msgstr "Vytvořit bucket"
 
 msgid "Compute"
 msgstr "Výpočetní výkon"
@@ -234,8 +245,20 @@ msgstr "Lokalita"
 msgid "SSH"
 msgstr "SSH"
 
+msgid "Created"
+msgstr "Vytvořeno"
+
+msgid "Username"
+msgstr "Uživatelské jméno"
+
+msgid "Team"
+msgstr "Tým"
+
 msgid "Status"
 msgstr "Stav"
+
+msgid "Choose a machine first."
+msgstr ""
 
 #, python-format
 msgid "Compute (%(cls)s)"
@@ -360,9 +383,6 @@ msgstr "Smazat pgAdmin"
 msgid "Move pgAdmin data to its own volume"
 msgstr "Přesunout data pgAdminu na vlastní svazek"
 
-msgid "Create bucket"
-msgstr "Vytvořit bucket"
-
 msgid "Delete bucket"
 msgstr "Smazat bucket"
 
@@ -383,12 +403,12 @@ msgid "Samples the charts on each resource's Monitoring tab."
 msgstr "Vzorkuje grafy na kartě Monitorování každého zdroje."
 
 msgid "Status checks"
-msgstr ""
+msgstr "Kontroly stavu"
 
 msgid "Checks each resource's status."
-msgstr ""
+msgstr "Kontroluje stav každého prostředku."
 
-msgid "Team"
+msgid "Choose a database first."
 msgstr ""
 
 msgid "Engine"
@@ -420,13 +440,15 @@ msgid ""
 "sqlcmd as an administrator login. <span class=\"mono\">exit</span> ends "
 "the session."
 msgstr ""
+"sqlcmd jako přihlášení správce. Příkaz <span class=\"mono\">exit</span> "
+"ukončí relaci."
 
-#, fuzzy, python-format
+#, python-format
 msgid ""
 "mariadb as <span class=\"mono\">%(user)s</span>. <span "
 "class=\"mono\">exit</span> ends the session."
 msgstr ""
-"mysql jako <span class=\"mono\">%(user)s</span>. Příkaz <span "
+"mariadb jako <span class=\"mono\">%(user)s</span>. Příkaz <span "
 "class=\"mono\">exit</span> ukončí relaci."
 
 #, python-format
@@ -462,6 +484,13 @@ msgid_plural "%(n)s machines"
 msgstr[0] "%(n)s stroj"
 msgstr[1] "%(n)s stroje"
 msgstr[2] "%(n)s strojů"
+
+#, python-format
+msgid "%(n)s bucket"
+msgid_plural "%(n)s buckets"
+msgstr[0] "%(n)s bucket"
+msgstr[1] "%(n)s buckety"
+msgstr[2] "%(n)s bucketů"
 
 #, python-format
 msgid "%(n)s key"
@@ -663,12 +692,12 @@ msgstr "neznámý druh aktivity {kind!r}; známé: {known}"
 
 #. RDS-1026
 msgid "since and until must be timestamps like 2026-11-30T17:00:00Z"
-msgstr ""
+msgstr "since a until musí být časové značky ve tvaru 2026-11-30T17:00:00Z"
 
 #. RDS-1027
 #, python-brace-format
 msgid "unknown sort column {sort!r}; known: {known}"
-msgstr ""
+msgstr "neznámý sloupec řazení {sort!r}; známé: {known}"
 
 #. RDS-1030
 #, python-brace-format
@@ -761,27 +790,27 @@ msgid "Database logs are not supported at location {location!r}"
 msgstr "Protokoly databází nejsou v lokalitě {location!r} podporovány"
 
 #. RDS-1070
-#, fuzzy, python-brace-format
+#, python-brace-format
 msgid "MariaDB is not supported at location {location!r}"
-msgstr "Multi-AZ není v lokalitě {location!r} podporováno"
+msgstr "MariaDB není v lokalitě {location!r} podporována"
 
 #. RDS-1072
 msgid "Not supported on ARM platform"
-msgstr ""
+msgstr "Není podporováno na platformě ARM"
 
 #. RDS-1074
 msgid "Needs OCI container support on the host"
-msgstr ""
+msgstr "Vyžaduje na hostiteli podporu kontejnerů OCI"
 
 #. RDS-1075
 #, python-brace-format
 msgid "SQL Server 2025 Express is not supported at location {location!r}"
-msgstr ""
+msgstr "SQL Server 2025 Express není v lokalitě {location!r} podporován"
 
 #. RDS-1076
 #, python-brace-format
 msgid "the host at location {location!r} can't be reached"
-msgstr ""
+msgstr "hostitel v lokalitě {location!r} není dostupný"
 
 #. RDS-1063
 #, python-brace-format
@@ -1170,9 +1199,9 @@ msgid "Oracle 26ai Free's database is {name}"
 msgstr "databáze Oracle 26ai Free je {name}"
 
 #. RDS-2084
-#, fuzzy, python-brace-format
+#, python-brace-format
 msgid "{engine} listens on port {port}"
-msgstr "listener Oracle běží na portu {port}"
+msgstr "{engine} naslouchá na portu {port}"
 
 #. RDS-2085
 #, python-brace-format
@@ -1222,27 +1251,31 @@ msgid ""
 "accept Microsoft's license terms for SQL Server 2025 Express to create a "
 "SQL Server database ({url})"
 msgstr ""
+"pro vytvoření databáze SQL Server přijměte licenční podmínky Microsoftu "
+"pro SQL Server 2025 Express ({url})"
 
 #. RDS-2105
 #, python-brace-format
 msgid "SQL Server 2025 Express needs at least {min} GiB"
-msgstr ""
+msgstr "SQL Server 2025 Express vyžaduje alespoň {min} GiB"
 
 #. RDS-2106
 #, python-brace-format
 msgid "SQL Server's master user is {user}"
-msgstr ""
+msgstr "hlavní uživatel SQL Serveru je {user}"
 
 #. RDS-2107
 msgid ""
 "for SQL Server, use at least 8 characters and three of: uppercase, "
 "lowercase, digits, symbols"
 msgstr ""
+"pro SQL Server použijte alespoň 8 znaků a tři z těchto druhů: velká "
+"písmena, malá písmena, číslice, symboly"
 
 #. RDS-2108
 #, python-brace-format
 msgid "{name!r} is a SQL Server system database"
-msgstr ""
+msgstr "{name!r} je systémová databáze SQL Serveru"
 
 #. RDS-2102
 #, python-brace-format
@@ -1272,6 +1305,13 @@ msgstr ""
 #. RDS-2098
 msgid "lines must be a whole number, 0 or more"
 msgstr "lines musí být celé číslo, 0 nebo více"
+
+#. RDS-2099
+#, python-brace-format
+msgid "Your account can have {limit} {kind}. Delete one to make another."
+msgstr ""
+"Váš účet může mít {limit} {kind}. Smažte jednu, abyste mohli vytvořit "
+"další."
 
 #. RDS-2091
 #, python-brace-format
@@ -1437,6 +1477,8 @@ msgid ""
 "this location's S3 server is off, so buckets have no S3 address: set "
 "core.storage_buckets_address (sudo openrds-setup does)"
 msgstr ""
+"S3 server této lokality je vypnutý, takže buckety nemají adresu S3: "
+"nastavte core.storage_buckets_address (sudo openrds-setup to udělá)"
 
 #. RDS-4020
 #, python-brace-format
@@ -1548,6 +1590,8 @@ msgid ""
 "not a valid user name: lowercase letters, digits, '_' and '-', starting "
 "with a letter or '_', up to 20"
 msgstr ""
+"neplatné uživatelské jméno: malá písmena, číslice, „_“ a „-“, začíná "
+"písmenem nebo „_“, nejvýše 20 znaků"
 
 #. RDS-5023
 msgid "password must be 8-128 characters"
@@ -1575,7 +1619,7 @@ msgstr "{name!r} je poslední správce: nejprve nastavte správcem jiného uživ
 
 #. RDS-5028
 msgid "only administrators can manage users and teams"
-msgstr ""
+msgstr "uživatele a týmy mohou spravovat pouze správci"
 
 #. RDS-5029
 msgid "the current password is wrong"
@@ -1697,26 +1741,27 @@ msgstr "žádný token {id!r}"
 
 #. RDS-5061
 msgid "this sign-in step has expired; sign in again"
-msgstr ""
+msgstr "tento krok přihlášení vypršel; přihlaste se znovu"
 
 #. RDS-5062
-#, fuzzy
 msgid "that code isn't right; try again"
-msgstr "Čeká na opakování"
+msgstr "kód není správný; zkuste to znovu"
 
 #. RDS-5063
 msgid "this link has expired or was already used; ask for a new one"
-msgstr ""
+msgstr "platnost tohoto odkazu vypršela nebo byl již použit; požádejte o nový"
 
 #. RDS-5064
 msgid "set up an authenticator app or text messages first"
-msgstr ""
+msgstr "nejprve nastavte aplikaci pro ověřování nebo textové zprávy"
 
 #. RDS-5065
 msgid ""
 "administrators use an authenticator app; text-message codes aren't "
 "available to them"
 msgstr ""
+"správci používají aplikaci pro ověřování; kódy v textových zprávách pro "
+"ně nejsou k dispozici"
 
 #. RDS-5066
 #, python-brace-format
@@ -1724,145 +1769,184 @@ msgid ""
 "{phone!r} isn't a mobile number we can text: start it with + and the "
 "country code"
 msgstr ""
+"{phone!r} není mobilní číslo, na které můžeme poslat zprávu: začněte "
+"znakem + a předvolbou země"
 
 #. RDS-5067
 #, python-brace-format
 msgid "wait {seconds} seconds before asking for another code"
-msgstr ""
+msgstr "počkejte {seconds} s, než požádáte o další kód"
 
 #. RDS-5068
-#, fuzzy
 msgid "too many text messages this hour; try again later or use another way"
-msgstr "příliš mnoho neúspěšných pokusů; zkuste to později nebo požádejte správce"
+msgstr ""
+"příliš mnoho textových zpráv za hodinu; zkuste to později nebo použijte "
+"jiný způsob"
 
 #. RDS-5069
 msgid ""
 "two-step sign-in needs secret_key set in the configuration, so its "
 "secrets survive a restart"
 msgstr ""
+"dvoufázové přihlášení vyžaduje nastavení secret_key v konfiguraci, aby "
+"tajné klíče přežily restart"
 
 #. RDS-5070
 msgid "that password has appeared in a data breach; choose another one"
-msgstr ""
+msgstr "toto heslo se objevilo v úniku dat; zvolte jiné"
 
 #. RDS-5071
-#, fuzzy
 msgid "this Google account is linked to another user"
-msgstr "e-mail účtu Google není ověřen"
+msgstr "tento účet Google je propojen s jiným uživatelem"
 
 #. RDS-5072
 msgid "this needs a signed-in user or a sign-in step in progress"
-msgstr ""
+msgstr "vyžaduje přihlášeného uživatele nebo probíhající krok přihlášení"
 
 #. RDS-5073
 #, python-brace-format
 msgid "{name} has no {method} to remove"
-msgstr ""
+msgstr "{name} nemá žádný způsob {method}, který by šel odebrat"
 
 #. RDS-5074
 msgid "two-step sign-in is required: set up another way before removing this one"
 msgstr ""
+"dvoufázové přihlášení je povinné: před odebráním tohoto způsobu nastavte "
+"jiný"
 
 #. RDS-5075
 msgid "no mobile number is set up for text-message codes"
-msgstr ""
+msgstr "pro kódy v textových zprávách není nastaveno žádné mobilní číslo"
 
 #. RDS-5076
 #, python-brace-format
 msgid "the email couldn't be sent: {detail}"
-msgstr ""
+msgstr "e-mail se nepodařilo odeslat: {detail}"
 
 #. RDS-5077
 #, python-brace-format
 msgid "the text message couldn't be sent: {detail}"
-msgstr ""
+msgstr "textovou zprávu se nepodařilo odeslat: {detail}"
 
 #. RDS-5078
 msgid "no setup is in progress; start again"
-msgstr ""
+msgstr "neprobíhá žádné nastavení; začněte znovu"
 
 #. RDS-5079
 msgid "wrong authenticator code"
-msgstr ""
+msgstr "nesprávný kód z aplikace pro ověřování"
 
 #. RDS-5080
 msgid "wrong text-message code"
-msgstr ""
+msgstr "nesprávný kód z textové zprávy"
 
 #. RDS-5081
 msgid "wrong recovery code"
-msgstr ""
+msgstr "nesprávný záložní kód"
 
 #. RDS-5082
 msgid "too many wrong codes for this sign-in"
-msgstr ""
+msgstr "příliš mnoho nesprávných kódů pro toto přihlášení"
 
 #. RDS-5084
 msgid "waiting for you to approve this sign-in in the browser"
-msgstr ""
+msgstr "čeká se na schválení tohoto přihlášení v prohlížeči"
 
 #. RDS-5085
 msgid "this sign-in was cancelled in the browser"
-msgstr ""
+msgstr "toto přihlášení bylo v prohlížeči zrušeno"
 
 #. RDS-5086
 #, python-brace-format
 msgid "no CLI sign-in is waiting for the code {code}; it may have expired"
+msgstr "žádné přihlášení z CLI nečeká na kód {code}; možná vypršela jeho platnost"
+
+#. RDS-5087
+msgid "signing up isn't open on this server"
+msgstr "registrace na tomto serveru není otevřena"
+
+#. RDS-5088
+msgid "choose a username"
+msgstr "zvolte uživatelské jméno"
+
+#. RDS-5089
+msgid "too many usernames tried from your address; try again in an hour"
 msgstr ""
+"z vaší adresy bylo vyzkoušeno příliš mnoho uživatelských jmen; zkuste to "
+"znovu za hodinu"
 
 #. RDS-5301
 #, python-brace-format
 msgid "no team named {name}"
-msgstr ""
+msgstr "žádný tým s názvem {name}"
 
 #. RDS-5302
 #, python-brace-format
 msgid "the name {name} is already a team's or a user's"
-msgstr ""
+msgstr "název {name} už patří týmu nebo uživateli"
 
 #. RDS-5303
 #, python-brace-format
 msgid "the team {name} still owns resources; delete or keep them first"
-msgstr ""
+msgstr "tým {name} stále vlastní prostředky; nejprve je smažte nebo ponechte"
 
 #. RDS-5304
 #, python-brace-format
 msgid "{name} is a personal team: its only member is its user"
-msgstr ""
+msgstr "{name} je osobní tým: jeho jediným členem je jeho uživatel"
 
 #. RDS-5305
 msgid "the team default cannot be deleted"
-msgstr ""
+msgstr "tým default nelze smazat"
 
 #. RDS-5306
 #, python-brace-format
 msgid "{user} is not a member of {name}"
-msgstr ""
+msgstr "{user} není členem týmu {name}"
 
 #. RDS-5307
 #, python-brace-format
 msgid "{user} can't be deleted while their team owns resources"
-msgstr ""
+msgstr "{user} nelze smazat, dokud jeho tým vlastní prostředky"
 
 #. RDS-5309
 msgid ""
 "not a valid team name: lowercase letters, digits, '_' and '-', starting "
 "with a letter or '_', up to 32"
 msgstr ""
+"neplatný název týmu: malá písmena, číslice, „_“ a „-“, začíná písmenem "
+"nebo „_“, nejvýše 32 znaků"
 
 #. RDS-5310
 msgid "say which team it goes in: team"
-msgstr ""
+msgstr "uveďte, do kterého týmu patří: team"
 
 #. RDS-5311
 #, python-brace-format
 msgid "the user {old} was renamed {new}: user names now follow Linux's rules"
 msgstr ""
+"uživatel {old} byl přejmenován na {new}: uživatelská jména nyní dodržují "
+"pravidla Linuxu"
 
 #. RDS-5312
 #, python-brace-format
 msgid "the name {name} belonged to a deleted user and can't be used again"
-msgstr ""
+msgstr "název {name} patřil smazanému uživateli a nelze jej znovu použít"
+
+#. RDS-5313
+#, python-brace-format
+msgid "Customer type {type} isn't one of {valid}"
+msgstr "Typ zákazníka {type} není jedním z: {valid}"
+
+#. RDS-5401
+#, python-brace-format
+msgid "not a month: {month}; give it as YYYY-MM"
+msgstr "není měsíc: {month}; zadejte jej jako RRRR-MM"
+
+#. RDS-5402
+#, python-brace-format
+msgid "no price plan named {plan}; plans: {valid}"
+msgstr "žádný cenový plán s názvem {plan}; plány: {valid}"
 
 #. RDS-6001
 #, python-brace-format
@@ -2142,6 +2226,14 @@ msgid ""
 "outlive it)"
 msgstr "Snímek odstraněn spolu se strojem (snímky v této lokalitě jej nepřežijí)"
 
+#. RDS-7108
+msgid "No final snapshot: the instance's backing resource no longer exists"
+msgstr ""
+
+#. RDS-7109
+msgid "No final snapshot: the machine has failed"
+msgstr ""
+
 #. RDS-7201
 msgid "Machine creation requested"
 msgstr "Požadováno vytvoření stroje"
@@ -2318,9 +2410,8 @@ msgid "Topic {name} deleted"
 msgstr "Téma {name} smazáno"
 
 #. RDS-7813
-#, fuzzy
 msgid "Connections refresh requested"
-msgstr "Požadováno obnovení databází"
+msgstr "Požadováno obnovení připojení"
 
 #. RDS-7701
 msgid "pgAdmin creation requested"
@@ -3015,39 +3106,38 @@ msgstr "Zrušen osobní token {token}"
 msgid "Couldn't revoke the personal token {token}"
 msgstr "Nepodařilo se zrušit osobní token {token}"
 
+#. RDS-8523
+#, python-brace-format
+msgid "Signed up as {name} with {provider}"
+msgstr "Registrace jako {name} přes {provider}"
+
 #. RDS-8301
-#, fuzzy
 msgid "Signed in with a password"
-msgstr "Přihlaste se svým heslem"
+msgstr "Přihlášení heslem"
 
 #. RDS-8302
-#, fuzzy
 msgid "Couldn't sign in with a password"
-msgstr "Přihlaste se svým heslem"
+msgstr "Přihlášení heslem se nezdařilo"
 
 #. RDS-8303
-#, fuzzy
 msgid "Signed in with Google"
-msgstr "Přihlásit se přes Google"
+msgstr "Přihlášení přes Google"
 
 #. RDS-8304
-#, fuzzy
 msgid "Couldn't sign in with Google"
-msgstr "Přihlásit se přes Google"
+msgstr "Přihlášení přes Google se nezdařilo"
 
 #. RDS-8305
-#, fuzzy
 msgid "Signed in with GitHub"
-msgstr "Přihlásit se přes GitHub"
+msgstr "Přihlášení přes GitHub"
 
 #. RDS-8306
-#, fuzzy
 msgid "Couldn't sign in with GitHub"
-msgstr "Přihlásit se přes GitHub"
+msgstr "Přihlášení přes GitHub se nezdařilo"
 
 #. RDS-8307
 msgid "Turned on two-step sign-in with an authenticator app"
-msgstr ""
+msgstr "Zapnuto dvoufázové přihlášení pomocí aplikace pro ověřování"
 
 #. RDS-8308
 #, python-brace-format
@@ -3055,59 +3145,79 @@ msgid ""
 "Turned on two-step sign-in with text messages to the number ending "
 "{digits}"
 msgstr ""
+"Zapnuto dvoufázové přihlášení pomocí textových zpráv na číslo končící "
+"{digits}"
 
 #. RDS-8309
-#, fuzzy, python-brace-format
+#, python-brace-format
 msgid "Removed the authenticator app from {name}"
-msgstr "Certifikát {name} obnoven"
+msgstr "Aplikace pro ověřování odebrána uživateli {name}"
 
 #. RDS-8310
 #, python-brace-format
 msgid "Removed text-message codes from {name}"
-msgstr ""
+msgstr "Kódy v textových zprávách odebrány uživateli {name}"
 
 #. RDS-8311
 msgid "Made new recovery codes"
-msgstr ""
+msgstr "Vytvořeny nové záložní kódy"
 
 #. RDS-8312
-#, fuzzy
 msgid "Couldn't confirm the second step"
-msgstr "GitHub token nepotvrdil"
+msgstr "Druhý krok se nepodařilo potvrdit"
 
 #. RDS-8313
 #, python-brace-format
 msgid "Texted a sign-in code to the number ending {digits}"
-msgstr ""
+msgstr "Přihlašovací kód odeslán textovou zprávou na číslo končící {digits}"
 
 #. RDS-8314
 #, python-brace-format
 msgid "Set a password and confirmed the email {email}"
-msgstr ""
+msgstr "Nastaveno heslo a potvrzen e-mail {email}"
 
 #. RDS-8315
-#, fuzzy
 msgid "Reset the password"
-msgstr "Zopakujte heslo"
+msgstr "Heslo obnoveno"
 
 #. RDS-8316
 #, python-brace-format
 msgid "Sent a password reset link to {email}"
-msgstr ""
+msgstr "Odkaz pro obnovení hesla odeslán na {email}"
 
 #. RDS-8317
 #, python-brace-format
 msgid "Approved a CLI sign-in on {device}"
-msgstr ""
+msgstr "Schváleno přihlášení z CLI na zařízení {device}"
 
 #. RDS-8318
 #, python-brace-format
 msgid "Cancelled a CLI sign-in on {device}"
-msgstr ""
+msgstr "Zrušeno přihlášení z CLI na zařízení {device}"
 
 #. RDS-8319
-msgid "Set a password (the email wasn't confirmed: auth.verify_email is off)"
-msgstr ""
+msgid "Set a password (the email wasn't confirmed: auth.verify_email was off)"
+msgstr "Nastaveno heslo (e-mail nebyl potvrzen: auth.verify_email bylo vypnuto)"
+
+#. RDS-8320
+#, python-brace-format
+msgid "Started signing up with Google as {email}"
+msgstr "Zahájena registrace přes Google jako {email}"
+
+#. RDS-8321
+#, python-brace-format
+msgid "Sent a sign-up link to {email}"
+msgstr "Odeslán registrační odkaz na {email}"
+
+#. RDS-8322
+#, python-brace-format
+msgid "Told {email} it already has an account"
+msgstr "Adrese {email} bylo sděleno, že již má účet"
+
+#. RDS-8324
+#, python-brace-format
+msgid "Username {name} refused for {email}"
+msgstr "Uživatelské jméno {name} odmítnuto pro {email}"
 
 #. RDS-8601
 #, python-brace-format
@@ -3185,54 +3295,54 @@ msgid "Couldn't delete topic {topic} on {name}"
 msgstr "Nepodařilo se smazat téma {topic} v {name}"
 
 #. RDS-9103
-#, fuzzy, python-brace-format
+#, python-brace-format
 msgid "Refreshed the connections of {name}"
-msgstr "Databáze {name} obnoveny"
+msgstr "Obnovena připojení Data Manageru {name}"
 
 #. RDS-9104
-#, fuzzy, python-brace-format
+#, python-brace-format
 msgid "Couldn't refresh the connections of {name}"
-msgstr "Nepodařilo se obnovit databáze {name}"
+msgstr "Nepodařilo se obnovit připojení Data Manageru {name}"
 
 #. RDS-9201
 #, python-brace-format
 msgid "Created team {name}"
-msgstr ""
+msgstr "Vytvořen tým {name}"
 
 #. RDS-9202
 #, python-brace-format
 msgid "Couldn't create team {name}"
-msgstr ""
+msgstr "Nepodařilo se vytvořit tým {name}"
 
 #. RDS-9203
 #, python-brace-format
 msgid "Deleted team {name}"
-msgstr ""
+msgstr "Smazán tým {name}"
 
 #. RDS-9204
 #, python-brace-format
 msgid "Couldn't delete team {name}"
-msgstr ""
+msgstr "Nepodařilo se smazat tým {name}"
 
 #. RDS-9205
 #, python-brace-format
 msgid "Added {user} to team {name}"
-msgstr ""
+msgstr "Uživatel {user} přidán do týmu {name}"
 
 #. RDS-9206
 #, python-brace-format
 msgid "Removed {user} from team {name}"
-msgstr ""
+msgstr "Uživatel {user} odebrán z týmu {name}"
 
 #. RDS-9207
 #, python-brace-format
 msgid "Couldn't add {user} to team {name}"
-msgstr ""
+msgstr "Nepodařilo se přidat uživatele {user} do týmu {name}"
 
 #. RDS-9208
 #, python-brace-format
 msgid "Couldn't remove {user} from team {name}"
-msgstr ""
+msgstr "Nepodařilo se odebrat uživatele {user} z týmu {name}"
 
 #. RDS-8801
 #, python-brace-format
@@ -3407,11 +3517,11 @@ msgstr ""
 
 #. RDS-9006
 msgid "no caller is set for this operation"
-msgstr ""
+msgstr "pro tuto operaci není nastaven žádný volající"
 
 #. RDS-9007
 msgid "a new resource wasn't given a team"
-msgstr ""
+msgstr "nový prostředek nebyl přiřazen žádnému týmu"
 
 msgid "Nothing changed."
 msgstr "Nic se nezměnilo."
@@ -3438,6 +3548,9 @@ msgstr "Dostupná"
 
 msgid "Stopped"
 msgstr "Zastavená"
+
+msgid "Deleted"
+msgstr "Smazáno"
 
 msgid "Failed"
 msgstr "Neúspěšné"
@@ -3532,16 +3645,104 @@ msgstr "Typ"
 msgid "Size"
 msgstr "Velikost"
 
-msgid "Created"
-msgstr "Vytvořeno"
-
 msgid "1–63 characters: letters, numbers, dots, hyphens or underscores."
 msgstr "1–63 znaků: písmena, číslice, tečky, pomlčky nebo podtržítka."
 
 msgid ""
+"3–63 characters: lowercase letters, numbers, dots or hyphens; start and "
+"end with a letter or number."
+msgstr ""
+"3–63 znaků: malá písmena, číslice, tečky nebo pomlčky; začíná a končí "
+"písmenem nebo číslicí."
+
+msgid "Bucket names starting with “openrds” are reserved."
+msgstr "Názvy bucketů začínající „openrds“ jsou vyhrazeny."
+
+msgid "Choose a file to upload."
+msgstr "Vyberte soubor k nahrání."
+
+#, python-format
+msgid "Files up to %(mb)s MB can be uploaded here."
+msgstr "Zde lze nahrát soubory do %(mb)s MB."
+
+msgid "Public IP address"
+msgstr "Veřejná IP adresa"
+
+msgid "Data out"
+msgstr "Odchozí data"
+
+msgid "Snapshot storage"
+msgstr "Úložiště snímků"
+
+msgid "Backup storage"
+msgstr "Úložiště záloh"
+
+msgid "Object storage"
+msgstr "Objektové úložiště"
+
+msgid "Snapshots stored incrementally"
+msgstr "Snímky ukládané přírůstkově"
+
+msgid "Free backup storage"
+msgstr "Bezplatné úložiště záloh"
+
+msgid "Free data out and volume tiers"
+msgstr "Bezplatná odchozí data a objemové úrovně"
+
+msgid "Machine"
+msgstr "Stroj"
+
+msgid "Bucket"
+msgstr "Bucket"
+
+msgid "Automated snapshot"
+msgstr "Automatický snímek"
+
+msgid "Machine snapshot"
+msgstr "Snímek stroje"
+
+msgid "Backup"
+msgstr "Záloha"
+
+msgid "Early adopter"
+msgstr "Early adopter"
+
+msgid "Reference"
+msgstr "Referenční"
+
+msgid "Standard"
+msgstr "Standardní"
+
+#, python-format
+msgid "You save %(pct)d%%"
+msgstr "Ušetříte %(pct)d %%"
+
+#, python-format
+msgid "%(num)d hour"
+msgid_plural "%(num)d hours"
+msgstr[0] "%(num)d hodina"
+msgstr[1] "%(num)d hodiny"
+msgstr[2] "%(num)d hodin"
+
+#, python-format
+msgid "%(q)s GB"
+msgstr "%(q)s GB"
+
+#, python-format
+msgid "%(q)s GiB-months"
+msgstr "%(q)s GiB-měsíců"
+
+msgid ""
 "Up to 20 characters: lowercase letters, numbers, _ or -, starting with a "
 "letter or _."
+msgstr "Nejvýše 20 znaků: malá písmena, číslice, _ nebo -, začíná písmenem nebo _."
+
+msgid ""
+"Enter their email: they sign in with it, by Google or a password they "
+"create."
 msgstr ""
+"Zadejte jeho e-mail: přihlásí se jím přes Google nebo heslem, které si "
+"vytvoří."
 
 msgid "You can't delete the user you're logged in as."
 msgstr "Nemůžete smazat uživatele, pod kterým jste přihlášeni."
@@ -3553,7 +3754,7 @@ msgid "Time"
 msgstr "Čas"
 
 msgid "Who"
-msgstr ""
+msgstr "Kdo"
 
 msgid "What"
 msgstr "Co"
@@ -3573,14 +3774,17 @@ msgstr "1–64 znaků."
 msgid "You already have a token with this name."
 msgstr "Token s tímto názvem už máte."
 
-msgid "That isn't your current password."
-msgstr "To není vaše současné heslo."
-
 msgid "Your authenticator app is set up."
-msgstr ""
+msgstr "Vaše aplikace pro ověřování je nastavena."
 
 msgid "Text-message codes are set up."
-msgstr ""
+msgstr "Kódy v textových zprávách jsou nastaveny."
+
+msgid "Choose a customer type."
+msgstr "Zvolte typ zákazníka."
+
+msgid "About OpenRDS"
+msgstr "O OpenRDS"
 
 msgid "My account"
 msgstr "Můj účet"
@@ -3589,38 +3793,40 @@ msgstr "Můj účet"
 msgid "Logged in as %(me)s."
 msgstr "Přihlášen jako %(me)s."
 
-#, fuzzy, python-format
+#, python-format
 msgid "You sign in as %(email)s."
-msgstr "Přihlášen jako %(me)s."
+msgstr "Přihlašujete se jako %(email)s."
 
 msgid "Your teams"
-msgstr ""
+msgstr "Vaše týmy"
 
 msgid "You see and manage what these teams own. Your own team has just you in it."
 msgstr ""
+"Vidíte a spravujete to, co tyto týmy vlastní. Ve vašem vlastním týmu jste"
+" jen vy."
 
 msgid "Two-factor authentication"
-msgstr ""
+msgstr "Dvoufázové ověření"
 
 msgid ""
 "A password sign-in asks for a code too: from an authenticator app, a text"
 " message, or one of your recovery codes."
 msgstr ""
+"Přihlášení heslem vyžaduje také kód: z aplikace pro ověřování, z textové "
+"zprávy nebo jeden ze záložních kódů."
 
 msgid "Authenticator app"
-msgstr ""
+msgstr "Aplikace pro ověřování"
 
 msgid "On"
 msgstr "Zapnuto"
 
 msgid "Not set up"
-msgstr ""
+msgstr "Nenastaveno"
 
-#, fuzzy
 msgid "Replace"
-msgstr "Místo"
+msgstr "Nahradit"
 
-#, fuzzy
 msgid "Set up"
 msgstr "Nastavit"
 
@@ -3628,38 +3834,36 @@ msgid "Remove"
 msgstr "Odebrat"
 
 msgid "Text message"
-msgstr ""
+msgstr "Textová zpráva"
 
 #, python-format
 msgid "number ending %(digits)s"
-msgstr ""
+msgstr "číslo končící %(digits)s"
 
-#, fuzzy
 msgid "Change number"
-msgstr "Změněno: {name}"
+msgstr "Změnit číslo"
 
 msgid "Recovery codes"
-msgstr ""
+msgstr "Záložní kódy"
 
 msgid "Each works once, for a lost phone."
-msgstr ""
+msgstr "Každý funguje jen jednou, pro případ ztráty telefonu."
 
 msgid "Make new codes"
-msgstr ""
+msgstr "Vytvořit nové kódy"
 
 msgid ""
 "Administrators use an authenticator app. Set one up to keep your "
 "administrator rights."
 msgstr ""
+"Správci používají aplikaci pro ověřování. Nastavte ji, abyste si "
+"zachovali práva správce."
 
 msgid "Change your password"
 msgstr "Změna hesla"
 
 msgid "Your password is changed."
 msgstr "Heslo bylo změněno."
-
-msgid "Current password"
-msgstr "Současné heslo"
 
 msgid "New password"
 msgstr "Nové heslo"
@@ -3764,26 +3968,23 @@ msgid "Couldn't load your logins: %(api_error)s"
 msgstr "Vaše přihlášení se nepodařilo načíst: %(api_error)s"
 
 msgid "If a sign-in here wasn't you, change your password and tell an admin."
-msgstr ""
+msgstr "Pokud jste se sem nepřihlásili vy, změňte si heslo a informujte správce."
 
-#, fuzzy
 msgid "Action log"
-msgstr "Akce"
+msgstr "Protokol akcí"
 
 msgid ""
 "Every sign-in and every change made through the console, the API or the "
 "CLI: who, whether it worked and why not. Kept for 90 days."
 msgstr ""
+"Každé přihlášení a každá změna provedená přes konzoli, API nebo CLI: kdo,"
+" zda se to povedlo a proč ne. Uchovává se 90 dní."
 
 msgid "Kind"
 msgstr "Druh"
 
-#, fuzzy
 msgid "Everything"
-msgstr "Maže se"
-
-msgid "User"
-msgstr "Uživatel"
+msgstr "Vše"
 
 msgid "Any user"
 msgstr "Kdokoli"
@@ -3801,20 +4002,18 @@ msgstr[0] "%(count)s záznam"
 msgstr[1] "%(count)s záznamy"
 msgstr[2] "%(count)s záznamů"
 
-#, fuzzy, python-format
+#, python-format
 msgid "Couldn't load the action log: %(api_error)s"
-msgstr "Stroje se nepodařilo načíst: %(api_error)s"
+msgstr "Protokol akcí se nepodařilo načíst: %(api_error)s"
 
-#, fuzzy
 msgid "Done"
-msgstr "Žádné"
+msgstr "Hotovo"
 
 msgid "Refused"
 msgstr "Odmítnuto"
 
-#, fuzzy
 msgid "Nothing yet."
-msgstr "Nic se nezměnilo."
+msgstr "Zatím nic."
 
 msgid "Pages"
 msgstr "Stránky"
@@ -3873,62 +4072,60 @@ msgid "Services"
 msgstr "Služby"
 
 msgid "Approve CLI sign-in"
-msgstr ""
+msgstr "Schválit přihlášení z CLI"
 
-#, fuzzy
 msgid "CLI signed in"
-msgstr "Přihlášen"
+msgstr "CLI přihlášeno"
 
 msgid "Go back to your terminal. You can revoke its token any time on My account."
-msgstr ""
+msgstr "Vraťte se do terminálu. Jeho token můžete kdykoli zrušit v části Můj účet."
 
 msgid "Go to the console"
-msgstr ""
+msgstr "Přejít do konzole"
 
 msgid "Sign-in cancelled"
-msgstr ""
+msgstr "Přihlášení zrušeno"
 
 msgid "The CLI won't get a token."
-msgstr ""
+msgstr "CLI token nezíská."
 
 #, python-format
 msgid "Sign in to the %(product)s CLI?"
-msgstr ""
+msgstr "Přihlásit se do CLI %(product)s?"
 
 #, python-format
 msgid ""
 "Signed in as %(current_user)s. Check that this code matches the one in "
 "your terminal."
 msgstr ""
+"Přihlášen jako %(current_user)s. Ověřte, že tento kód odpovídá kódu ve "
+"vašem terminálu."
 
-#, fuzzy
 msgid "Device"
-msgstr "Služba"
+msgstr "Zařízení"
 
-#, fuzzy
 msgid "Requested"
-msgstr "Odmítnuto"
+msgstr "Vyžádáno"
 
 msgid "Token lifetime"
-msgstr ""
+msgstr "Platnost tokenu"
 
-#, fuzzy
 msgid "Approve"
-msgstr "Odebrat"
+msgstr "Schválit"
 
 msgid "Only approve if you just ran <code class=\"mono\">openrds login</code>."
 msgstr ""
+"Schvalte jen tehdy, pokud jste právě spustili <code "
+"class=\"mono\">openrds login</code>."
 
 msgid "Enter the code your terminal shows."
-msgstr ""
+msgstr "Zadejte kód, který zobrazuje váš terminál."
 
-#, fuzzy
 msgid "Code"
-msgstr "Starší"
+msgstr "Kód"
 
-#, fuzzy
 msgid "Continue"
-msgstr "Připojení"
+msgstr "Pokračovat"
 
 #, python-format
 msgid "Back to %(name)s"
@@ -3958,6 +4155,9 @@ msgid ""
 " also runs the scheduled work: status checks and metrics. Open a worker "
 "to see what it is running and what is waiting to run."
 msgstr ""
+"Pracovní procesy provádějí změny databází, strojů a bucketů. Jeden z nich"
+" také spouští plánované úlohy: kontroly stavu a metriky. Otevřete "
+"pracovní proces, abyste viděli, co právě provádí a co čeká na spuštění."
 
 msgid ""
 "Each workstation that backs up to the LAN pool sends a copy of all its "
@@ -4033,7 +4233,7 @@ msgid "Create one"
 msgstr "Vytvořit"
 
 msgid "OpenRDS: Managed Relational DBMS Services"
-msgstr ""
+msgstr "OpenRDS: Spravované služby relačních databází"
 
 #, python-format
 msgid "%(name)s created"
@@ -4095,112 +4295,117 @@ msgstr "Protokol %(file)s databáze %(name)s"
 msgid "Follow adds lines as they are written, and keeps the last 5,000 of them."
 msgstr "Sledování přidává řádky, jak se zapisují, a ponechává posledních 5 000."
 
-#, fuzzy
 msgid "Sign in"
-msgstr "Přihlásit jako"
+msgstr "Přihlásit se"
 
 msgid "Your databases, managed."
-msgstr ""
+msgstr "Vaše databáze, spravované."
 
 #, python-format
 msgid "Log in to your %(product)s account."
-msgstr ""
+msgstr "Přihlaste se ke svému účtu %(product)s."
 
 #, python-format
 msgid "Create your secure %(product)s account."
-msgstr ""
+msgstr "Vytvořte si zabezpečený účet %(product)s."
 
-#, fuzzy
 msgid "OR"
-msgstr "Úloha"
+msgstr "NEBO"
 
 msgid "Work email"
-msgstr ""
-
-msgid "Username"
-msgstr "Uživatelské jméno"
+msgstr "Pracovní e-mail"
 
 msgid "you@company.com"
-msgstr ""
+msgstr "vy@firma.cz"
 
 msgid "Continue with email"
-msgstr ""
+msgstr "Pokračovat e-mailem"
 
-#, fuzzy
 msgid "Welcome back"
-msgstr "Smazat zálohu"
+msgstr "Vítejte zpět"
 
-#, fuzzy, python-format
+#, python-format
 msgid "Enter your %(product)s password."
-msgstr "Změna hesla"
+msgstr "Zadejte své heslo k %(product)s."
 
 msgid "Password"
 msgstr "Heslo"
 
-#, fuzzy
 msgid "Forgot password?"
-msgstr "chybné heslo"
+msgstr "Zapomněli jste heslo?"
 
-#, fuzzy
 msgid "Signed up with Google?"
-msgstr "Přihlásit se přes Google"
+msgstr "Registrovali jste se přes Google?"
 
-#, fuzzy
 msgid "Create your account"
-msgstr "Vytvořit stroj"
+msgstr "Vytvořte si účet"
 
 #, python-format
 msgid "Choose a password just for %(product)s."
-msgstr ""
+msgstr "Zvolte heslo určené jen pro %(product)s."
 
-#, fuzzy
+msgid "Lowercase letters, digits, _ and -, up to 20."
+msgstr "Malá písmena, číslice, _ a -, nejvýše 20 znaků."
+
 msgid "Create account"
-msgstr "Vytvořit"
+msgstr "Vytvořit účet"
 
 msgid ""
 "We'll email you a link to confirm this address. Then sign in, and set up "
 "your second step: an authenticator app or text messages."
 msgstr ""
+"Pošleme vám e-mailem odkaz pro potvrzení této adresy. Poté se přihlaste a"
+" nastavte druhý krok: aplikaci pro ověřování nebo textové zprávy."
+
+msgid "Choose your username"
+msgstr "Zvolte své uživatelské jméno"
+
+#, python-format
+msgid "You'll sign in as %(email)s. Others see your username."
+msgstr ""
+"Budete se přihlašovat jako %(email)s. Ostatní uvidí vaše uživatelské "
+"jméno."
 
 msgid "Check your email"
-msgstr ""
+msgstr "Zkontrolujte svůj e-mail"
 
 #, python-format
 msgid ""
 "If %(email)s can have an account here, we sent it a link to confirm the "
 "address. Open it to finish creating your account."
 msgstr ""
+"Pokud může mít adresa %(email)s zde účet, poslali jsme na ni odkaz pro "
+"potvrzení adresy. Otevřením odkazu dokončíte vytvoření účtu."
 
-#, fuzzy
 msgid "Back to sign in"
-msgstr "Zpět na Control Plane"
+msgstr "Zpět na přihlášení"
 
-#, fuzzy
 msgid "Reset your password"
-msgstr "Změna hesla"
+msgstr "Obnovte své heslo"
 
 msgid "We'll email you a link to choose a new one."
-msgstr ""
+msgstr "Pošleme vám e-mailem odkaz pro zvolení nového hesla."
 
 msgid "Email"
 msgstr "E-mail"
 
 msgid "Enter your email"
-msgstr ""
+msgstr "Zadejte svůj e-mail"
 
 msgid "Email me a link"
-msgstr ""
+msgstr "Poslat odkaz e-mailem"
 
 #, python-format
 msgid "If %(email)s has an account here, we sent it a link to reset the password."
 msgstr ""
+"Pokud má adresa %(email)s zde účet, poslali jsme na ni odkaz pro obnovení"
+" hesla."
 
-#, fuzzy
 msgid "Choose a new password"
-msgstr "Změnit heslo"
+msgstr "Zvolte nové heslo"
 
 msgid "Your second sign-in step stays as it is."
-msgstr ""
+msgstr "Váš druhý krok přihlášení zůstává beze změny."
 
 msgid "Backups"
 msgstr "Zálohy"
@@ -4214,6 +4419,28 @@ msgstr[2] "uchováno %(count)s dní"
 
 msgid "Hour"
 msgstr "Hodina"
+
+msgid "Stop"
+msgstr "Zastavit"
+
+msgid "Start"
+msgstr "Spustit"
+
+msgid "Back up now"
+msgstr "Zálohovat nyní"
+
+msgid "Terminate"
+msgstr ""
+
+msgid "Toggle termination protection"
+msgstr ""
+
+msgid "Select"
+msgstr ""
+
+#, python-format
+msgid "Select %(name)s"
+msgstr ""
 
 msgid "Default"
 msgstr "Výchozí"
@@ -4339,25 +4566,24 @@ msgstr "Vytvořit skupinu parametrů"
 msgid "It starts with the default values; change them on its page."
 msgstr "Začíná s výchozími hodnotami; změníte je na její stránce."
 
-#, fuzzy
 msgid "Your recovery codes"
-msgstr "Vaše poslední přihlášení"
+msgstr "Vaše záložní kódy"
 
-#, fuzzy
 msgid "Save your recovery codes"
-msgstr "Uložte si soukromý klíč"
+msgstr "Uložte si záložní kódy"
 
 msgid ""
 "If you lose your phone, each of these signs you in once. This is the only"
 " time they're shown."
 msgstr ""
+"Pokud ztratíte telefon, každý z nich vás jednou přihlásí. Zobrazují se "
+"jen tentokrát."
 
 msgid "Download"
 msgstr "Stáhnout"
 
-#, fuzzy
 msgid "I've saved them: continue"
-msgstr "Uložil jsem jej, pokračovat"
+msgstr "Uložil(a) jsem je: pokračovat"
 
 #, python-format
 msgid "Automated snapshot of <span class=\"mono\">%(source)s</span>"
@@ -4417,9 +4643,12 @@ msgid ""
 "address. In most installs that's your LAN; it's the internet only if the "
 "host's address is public."
 msgstr ""
+"Klienti mimo privátní síť databází se mohou připojit na adrese hostitele."
+" Ve většině instalací je to vaše síť LAN; internet je to jen tehdy, pokud"
+" je adresa hostitele veřejná."
 
 msgid "LAN access"
-msgstr ""
+msgstr "Přístup z LAN"
 
 msgid "Restore"
 msgstr "Obnovit"
@@ -4436,125 +4665,135 @@ msgid "Couldn't load snapshots: %(error)s"
 msgstr "Snímky se nepodařilo načíst: %(error)s"
 
 msgid "Teams"
-msgstr ""
+msgstr "Týmy"
 
 msgid ""
 "Everything belongs to a team, and people see only what their teams own. "
 "Each user also has a team of their own."
 msgstr ""
+"Vše patří nějakému týmu a lidé vidí jen to, co vlastní jejich týmy. Každý"
+" uživatel má také svůj vlastní tým."
 
 msgid "New team"
-msgstr ""
+msgstr "Nový tým"
 
 msgid "Team name"
-msgstr ""
+msgstr "Název týmu"
 
 msgid "Lowercase letters, digits, _ and -, starting with a letter or _; up to 32."
-msgstr ""
+msgstr "Malá písmena, číslice, _ a -, začíná písmenem nebo _; nejvýše 32 znaků."
 
 msgid "Create team"
-msgstr ""
+msgstr "Vytvořit tým"
 
 msgid "Members"
-msgstr ""
+msgstr "Členové"
+
+msgid "Customer type"
+msgstr "Typ zákazníka"
 
 msgid "Personal"
-msgstr ""
+msgstr "Osobní"
 
 #, python-format
 msgid "Take %(user)s out of %(team)s"
-msgstr ""
+msgstr "Odebrat uživatele %(user)s z týmu %(team)s"
 
 msgid "Nobody yet"
-msgstr ""
+msgstr "Zatím nikdo"
 
 msgid "Add member"
-msgstr ""
+msgstr "Přidat člena"
 
 msgid "Add"
-msgstr ""
+msgstr "Přidat"
 
 msgid "Delete team"
-msgstr ""
+msgstr "Smazat tým"
+
+#, python-format
+msgid "Customer type of %(team)s"
+msgstr "Typ zákazníka týmu %(team)s"
 
 msgid "Enter the 6-digit code from your authenticator app."
-msgstr ""
+msgstr "Zadejte 6místný kód z aplikace pro ověřování."
 
 #, python-format
 msgid ""
 "We texted a 6-digit code to the number ending %(digits)s. It expires in 5"
 " minutes."
 msgstr ""
+"Poslali jsme 6místný kód textovou zprávou na číslo končící %(digits)s. "
+"Platí 5 minut."
 
 #, python-format
 msgid "We'll text a 6-digit code to the number ending %(digits)s."
-msgstr ""
+msgstr "Pošleme 6místný kód textovou zprávou na číslo končící %(digits)s."
 
 msgid "Enter one of your recovery codes. Each works once."
-msgstr ""
+msgstr "Zadejte jeden ze svých záložních kódů. Každý funguje jen jednou."
 
 msgid "Text me a code"
-msgstr ""
+msgstr "Poslat kód textovou zprávou"
 
 msgid "Recovery code"
-msgstr ""
+msgstr "Záložní kód"
 
-#, fuzzy
 msgid "Authentication code"
-msgstr "Poskytovatel lokality"
+msgstr "Ověřovací kód"
 
 msgid "Trust this browser for 30 days"
-msgstr ""
+msgstr "Důvěřovat tomuto prohlížeči 30 dní"
 
-#, fuzzy
 msgid "Verify"
-msgstr "Verze"
+msgstr "Ověřit"
 
 msgid "Didn't get it?"
-msgstr ""
+msgstr "Nepřišel?"
 
-#, fuzzy
 msgid "Text it again"
-msgstr "Načíst znovu"
+msgstr "Poslat znovu"
 
 msgid "Use your authenticator app"
-msgstr ""
+msgstr "Použít aplikaci pro ověřování"
 
 #, python-format
 msgid "Text a code to the number ending %(digits)s instead"
-msgstr ""
+msgstr "Místo toho poslat kód na číslo končící %(digits)s"
 
 msgid "Lost your device?"
-msgstr ""
+msgstr "Ztratili jste zařízení?"
 
 msgid "Use a recovery code"
-msgstr ""
+msgstr "Použít záložní kód"
 
 msgid "Set up two-factor authentication"
-msgstr ""
+msgstr "Nastavit dvoufázové ověření"
 
 msgid ""
 "Administrators use an authenticator app. Add one to keep your "
 "administrator rights."
 msgstr ""
+"Správci používají aplikaci pro ověřování. Přidejte ji, abyste si "
+"zachovali práva správce."
 
 msgid "Administrators use an authenticator app."
-msgstr ""
+msgstr "Správci používají aplikaci pro ověřování."
 
 msgid "Required for password sign-in. Choose how you get your codes."
-msgstr ""
+msgstr "Vyžadováno pro přihlášení heslem. Zvolte, jak budete získávat kódy."
 
 msgid "Second step"
-msgstr ""
+msgstr "Druhý krok"
 
 msgid "Codes from an app"
-msgstr ""
+msgstr "Kódy z aplikace"
 
 msgid "SMS to your phone"
-msgstr ""
+msgstr "SMS na váš telefon"
 
 msgid "Scan this with your phone's authenticator app."
-msgstr ""
+msgstr "Naskenujte to aplikací pro ověřování v telefonu."
 
 msgid ""
 "New to this? Get <a "
@@ -4564,9 +4803,15 @@ msgid ""
 "target=\"_blank\" rel=\"noopener\">Microsoft Authenticator</a>. Both are "
 "free. On an iPhone or Mac, the built-in Passwords app works too."
 msgstr ""
+"Jste v tom noví? Pořiďte si <a "
+"href=\"https://support.google.com/accounts/answer/1066447\" "
+"target=\"_blank\" rel=\"noopener\">Google Authenticator</a> nebo <a "
+"href=\"https://www.microsoft.com/security/mobile-authenticator-app\" "
+"target=\"_blank\" rel=\"noopener\">Microsoft Authenticator</a>. Obě jsou "
+"zdarma. Na iPhonu nebo Macu funguje i vestavěná aplikace Hesla."
 
 msgid "Can't scan? Enter this key:"
-msgstr ""
+msgstr "Nelze naskenovat? Zadejte tento klíč:"
 
 #, python-format
 msgid ""
@@ -4574,38 +4819,159 @@ msgid ""
 "your %(product)s login, then ⋯ › Scan 2FA QR code. It fills the code "
 "below, and at every sign-in after this."
 msgstr ""
+"<b>Používáte 1Password?</b> Klikněte na 1Password na panelu nástrojů "
+"prohlížeče, vyberte své přihlášení k %(product)s, pak ⋯ › Scan 2FA QR "
+"code. Vyplní kód níže, a to i při každém dalším přihlášení."
 
 msgid "Enter the 6-digit code it shows"
-msgstr ""
+msgstr "Zadejte 6místný kód, který zobrazuje"
 
 msgid "Turn on two-factor authentication"
-msgstr ""
+msgstr "Zapnout dvoufázové ověření"
 
 msgid "Mobile number, with + and the country code"
-msgstr ""
+msgstr "Mobilní číslo s + a předvolbou země"
 
 msgid "Send code"
-msgstr ""
+msgstr "Poslat kód"
 
 #, python-format
 msgid "Enter the 6-digit code we texted to the number ending %(digits)s"
 msgstr ""
+"Zadejte 6místný kód, který jsme poslali textovou zprávou na číslo končící"
+" %(digits)s"
 
 msgid "Enter the 6-digit code we texted you"
-msgstr ""
+msgstr "Zadejte 6místný kód, který jsme vám poslali textovou zprávou"
 
 msgid ""
 "Next you'll get recovery codes: each works once, for when you lose your "
 "phone."
 msgstr ""
+"Poté získáte záložní kódy: každý funguje jen jednou, pro případ ztráty "
+"telefonu."
 
-#, fuzzy
+msgid "Usage"
+msgstr "Využití"
+
+#, python-format
+msgid "Usage: <span class=\"mono\">%(team)s</span>"
+msgstr "Využití: <span class=\"mono\">%(team)s</span>"
+
+msgid "(so far)"
+msgstr "(zatím)"
+
+#, python-format
+msgid ""
+"This page shows %(team)s; the other pages show %(top)s, the team at the "
+"top."
+msgstr ""
+"Tato stránka zobrazuje tým %(team)s; ostatní stránky zobrazují tým "
+"%(top)s, tedy nejvyšší tým."
+
+msgid "Month"
+msgstr "Měsíc"
+
+msgid "Show"
+msgstr "Zobrazit"
+
+#, python-format
+msgid "%(count)s hour this month has no usage recorded: the totals leave it out."
+msgid_plural ""
+"%(count)s hours this month have no usage recorded: the totals leave them "
+"out."
+msgstr[0] ""
+"%(count)s hodina tohoto měsíce nemá zaznamenané využití: součty ji "
+"vynechávají."
+msgstr[1] ""
+"%(count)s hodiny tohoto měsíce nemají zaznamenané využití: součty je "
+"vynechávají."
+msgstr[2] ""
+"%(count)s hodin tohoto měsíce nemá zaznamenané využití: součty je "
+"vynechávají."
+
+#, python-format
+msgid "and %(more)s more"
+msgstr "a %(more)s dalších"
+
+msgid "No usage recorded for this month."
+msgstr "Pro tento měsíc není zaznamenáno žádné využití."
+
+msgid "Amount"
+msgstr "Částka"
+
+msgid "OpenRDS"
+msgstr "OpenRDS"
+
+msgid "Same on AWS RDS"
+msgstr "Totéž na AWS RDS"
+
+msgid "Across the team"
+msgstr "Napříč týmem"
+
+msgid "Not priced yet"
+msgstr "Zatím bez ceny"
+
+msgid "Included: $0"
+msgstr "Zahrnuto: 0 $"
+
+#, python-format
+msgid "(would be %(aws)s on AWS)"
+msgstr "(na AWS by to bylo %(aws)s)"
+
+msgid "Total so far"
+msgstr "Celkem zatím"
+
+msgid "Total"
+msgstr "Celkem"
+
+msgid "Compared with AWS RDS"
+msgstr "Srovnání s AWS RDS"
+
+msgid "Lines not priced yet are left out of the totals."
+msgstr "Řádky, které zatím nemají cenu, jsou ze součtů vynechány."
+
+#, python-format
+msgid ""
+"The comparison covers only the lines with an AWS price: %(compared)s here"
+" against %(aws)s on AWS RDS."
+msgstr ""
+"Srovnání zahrnuje jen řádky s cenou na AWS: zde %(compared)s oproti "
+"%(aws)s na AWS RDS."
+
+#, python-format
+msgid "%(region)s on-demand, Single-AZ, prices checked %(checked)s."
+msgstr "%(region)s na vyžádání, Single-AZ, ceny ověřeny %(checked)s."
+
+msgid "Usage, all teams"
+msgstr "Využití, všechny týmy"
+
+msgid "Price plan"
+msgstr "Cenový plán"
+
+msgid "Each team's own plan"
+msgstr "Vlastní plán každého týmu"
+
+msgid "AWS RDS"
+msgstr "AWS RDS"
+
+msgid "Saving"
+msgstr "Úspora"
+
+msgid "Missing hours"
+msgstr "Chybějící hodiny"
+
+msgid ""
+"The saving compares only the lines with an AWS price: machines and "
+"buckets have none yet."
+msgstr ""
+
 msgid ""
 "People who can sign in to this console. Administrators manage users and "
 "see the whole action log."
 msgstr ""
 "Lidé, kteří se mohou přihlásit do této konzole. Správci spravují "
-"uživatele a vidí historii přihlášení."
+"uživatele a vidí celý protokol akcí."
 
 #, python-format
 msgid "Couldn't load users: %(api_error)s"
@@ -4630,9 +4996,6 @@ msgstr "Poslední přihlášení"
 msgid "You"
 msgstr "Vy"
 
-msgid "Administrator"
-msgstr "Správce"
-
 msgid "Disabled"
 msgstr "Zakázán"
 
@@ -4643,16 +5006,18 @@ msgid "Active"
 msgstr "Aktivní"
 
 msgid "App and text"
-msgstr ""
+msgstr "Aplikace a SMS"
 
 msgid "Unlock"
 msgstr "Odemknout"
 
 msgid "For a lost phone: they set up a second step again at their next sign-in."
 msgstr ""
+"Pro případ ztráty telefonu: při příštím přihlášení si druhý krok nastaví "
+"znovu."
 
 msgid "Reset second step"
-msgstr ""
+msgstr "Obnovit druhý krok"
 
 msgid "Edit"
 msgstr "Upravit"
@@ -4677,11 +5042,8 @@ msgid ""
 "The address they sign in with: with a password they create, or as their "
 "Google account."
 msgstr ""
-
-msgid ""
-"Optional: leave it empty and they create their own on the sign-in page, "
-"confirming their email."
-msgstr ""
+"Adresa, kterou se přihlašují: s heslem, které si vytvoří, nebo přes svůj "
+"účet Google."
 
 msgid "Repeat the password"
 msgstr "Zopakujte heslo"
@@ -4715,6 +5077,8 @@ msgid ""
 "Created in the location you pick. You can change its class and storage, "
 "and stop or delete it."
 msgstr ""
+"Vytvoří se v lokalitě, kterou vyberete. Můžete změnit její třídu a "
+"úložiště a zastavit ji nebo smazat."
 
 msgid "Creating…"
 msgstr "Vytváření…"
@@ -4723,19 +5087,19 @@ msgid "Asking openrds-api to create your instance."
 msgstr "Žádám openrds-api o vytvoření vaší instance."
 
 msgid "1. Engine"
-msgstr ""
+msgstr "1. Databázový stroj"
 
 msgid "Can't break it, can't break-in"
-msgstr ""
+msgstr "Nerozbitná a neproniknutelná"
 
 msgid "The world's most popular open source database"
-msgstr ""
+msgstr "Nejoblíbenější open source databáze na světě"
 
 msgid "Enterprise data, built for speed and scale"
-msgstr ""
+msgstr "Podniková data, vytvořená pro rychlost a škálu"
 
 msgid "The world's most advanced open source relational database"
-msgstr ""
+msgstr "Nejpokročilejší open source relační databáze na světě"
 
 msgid "Version"
 msgstr "Verze"
@@ -4745,18 +5109,23 @@ msgid ""
 "class=\"mono\">FREEPDB1</span> database on port 1521, snapshots and "
 "metrics. No read replicas or parameter groups."
 msgstr ""
+"Oracle 26ai: vlastní uživatel <span class=\"mono\">SYSTEM</span>, "
+"databáze <span class=\"mono\">FREEPDB1</span> na portu 1521, snímky a "
+"metriky. Bez read replik a skupin parametrů."
 
 #, python-format
 msgid ""
 "SQL Server 2025: its own <span class=\"mono\">sa</span> login on port "
 "%(port)s, snapshots and metrics. No read replicas or parameter groups."
 msgstr ""
+"SQL Server 2025: vlastní přihlášení <span class=\"mono\">sa</span> na "
+"portu %(port)s, snímky a metriky. Bez read replik a skupin parametrů."
 
 msgid "2. Instance class"
-msgstr ""
+msgstr "2. Třída instance"
 
 msgid "CPU and memory."
-msgstr ""
+msgstr "Procesor a paměť."
 
 #, python-format
 msgid ""
@@ -4771,6 +5140,8 @@ msgid ""
 "SQL Server runs on db.medium: Express uses at most %(mb)s MB of memory "
 "for its buffer pool, and the rest is room for the system."
 msgstr ""
+"SQL Server běží na db.medium: Express využívá pro vyrovnávací paměť "
+"nejvýše %(mb)s MB paměti a zbytek zůstává systému."
 
 msgid "3. Storage"
 msgstr "3. Úložiště"
@@ -4788,7 +5159,7 @@ msgstr ""
 
 #, python-format
 msgid "Express holds up to %(gb)s GB in each database."
-msgstr ""
+msgstr "Express pojme v každé databázi až %(gb)s GB."
 
 msgid "Backup retention"
 msgstr "Uchovávání záloh"
@@ -4809,7 +5180,7 @@ msgid "Admin password"
 msgstr "Heslo správce"
 
 msgid "Generated if empty"
-msgstr ""
+msgstr "Vygeneruje se, pokud zůstane prázdné"
 
 msgid ""
 "For SYS, SYSTEM and PDBADMIN: upper- and lowercase letters and a digit. "
@@ -4826,11 +5197,10 @@ msgid "The Free edition’s database; clients connect to it on port %(port)s."
 msgstr "Databáze edice Free; klienti se k ní připojují na portu %(port)s."
 
 msgid "SQL Server’s own administrator login; fixed."
-msgstr ""
+msgstr "Vlastní přihlášení správce SQL Serveru; pevné."
 
-#, fuzzy
 msgid "The instance’s MariaDB root: it’s your server."
-msgstr "Uživatel root MySQL této instance: je to váš server."
+msgstr "Uživatel root MariaDB této instance: je to váš server."
 
 msgid "A user with every privilege, and GRANT OPTION."
 msgstr "Uživatel se všemi oprávněními a s GRANT OPTION."
@@ -4849,6 +5219,9 @@ msgid ""
 "and symbols; no / \" @ or spaces. Leave empty and one is generated and "
 "shown once."
 msgstr ""
+"Pro sa: alespoň 8 znaků a tři z těchto druhů: velká písmena, malá "
+"písmena, číslice a symboly; bez / \" @ a mezer. Pokud pole necháte "
+"prázdné, heslo se vygeneruje a zobrazí jen jednou."
 
 msgid ""
 "Leave empty and one is generated and shown once. 8–128 characters; no / "
@@ -4861,7 +5234,7 @@ msgid "Database name"
 msgstr "Název databáze"
 
 msgid "Created for you."
-msgstr ""
+msgstr "Vytvořeno za vás."
 
 msgid "Created for you. Leave empty to use the postgres database."
 msgstr ""
@@ -4885,30 +5258,36 @@ msgid ""
 "rel=\"noopener\">Microsoft’s license terms for SQL Server 2025 "
 "Express</a>"
 msgstr ""
+"Souhlasím s <a href=\"%(url)s\" target=\"_blank\" "
+"rel=\"noopener\">licenčními podmínkami Microsoftu pro SQL Server 2025 "
+"Express</a>"
 
 msgid "— you bring the license"
-msgstr ""
+msgstr "— licenci zajišťujete vy"
 
 msgid ""
 "Clients outside the private database network can connect, at the host's "
 "address. In most installs that's your LAN; it's the internet only if the "
 "host's address is public. Always on for now."
 msgstr ""
+"Klienti mimo privátní síť databází se mohou připojit na adrese hostitele."
+" Ve většině instalací je to vaše síť LAN; internet je to jen tehdy, pokud"
+" je adresa hostitele veřejná. Zatím vždy zapnuto."
 
 msgid "The instance can't be deleted until you turn this off"
-msgstr ""
+msgstr "Instanci nelze smazat, dokud tuto volbu nevypnete"
 
 msgid "Deletion protection"
 msgstr "Ochrana proti smazání"
 
 msgid "Into Object Storage, every day at the hour you pick"
-msgstr ""
+msgstr "Do objektového úložiště, každý den v hodinu, kterou zvolíte"
 
 msgid "Daily backup"
 msgstr "Denní záloha"
 
 msgid "Hour (UTC)"
-msgstr ""
+msgstr "Hodina (UTC)"
 
 #, python-format
 msgid "Backing up %(name)s. This page updates by itself."
@@ -4916,9 +5295,6 @@ msgstr "Zálohuje se %(name)s. Tato stránka se aktualizuje sama."
 
 msgid "This backup failed."
 msgstr "Tato záloha selhala."
-
-msgid "Backup"
-msgstr "Záloha"
 
 #, python-format
 msgid "Database %(db)s and its roles (pg_dump)"
@@ -4984,6 +5360,8 @@ msgid ""
 "Kept in Object Storage until you delete them. Open one to restore it into"
 " a new database."
 msgstr ""
+"Uchovávají se v objektovém úložišti, dokud je nesmažete. Otevřením zálohy"
+" ji obnovíte do nové databáze."
 
 #, python-format
 msgid "Couldn't load backups: %(api_error)s"
@@ -4998,6 +5376,8 @@ msgstr ""
 
 msgid "No backups yet. Use Back up now on a PostgreSQL database's page."
 msgstr ""
+"Zatím žádné zálohy. Použijte Zálohovat nyní na stránce databáze "
+"PostgreSQL."
 
 #, python-format
 msgid "%(count)s machine, in every location. Linux machines you reach over SSH."
@@ -5121,12 +5501,6 @@ msgstr "Tento stroj momentálně nemá žádný koncový bod SSH."
 msgid "Changes are available again once it settles."
 msgstr "Změny budou znovu k dispozici, jakmile se stroj ustálí."
 
-msgid "Start"
-msgstr "Spustit"
-
-msgid "Stop"
-msgstr "Zastavit"
-
 msgid "Turn off deletion protection first"
 msgstr "Nejdřív vypněte ochranu proti smazání"
 
@@ -5179,7 +5553,7 @@ msgid "Asking openrds-api to create your container."
 msgstr "Žádáme openrds-api o vytvoření vašeho kontejneru."
 
 msgid "1. Operating system"
-msgstr ""
+msgstr "1. Operační systém"
 
 msgid "You log in as the image's own user, with passwordless sudo."
 msgstr "Přihlašujete se jako vlastní uživatel obrazu, s sudo bez hesla."
@@ -5195,10 +5569,10 @@ msgid "CPU and memory. You can change it later, even while it runs."
 msgstr "CPU a paměť. Můžete je později změnit, i za běhu."
 
 msgid "3. NVMe storage"
-msgstr ""
+msgstr "3. Úložiště NVMe"
 
 msgid "It can grow later but not shrink."
-msgstr ""
+msgstr "Může později růst, ale nemůže se zmenšit."
 
 msgid "Monthly total"
 msgstr "Měsíční celkem"
@@ -5224,7 +5598,7 @@ msgstr ""
 "jeden</a>, jinak se ke stroji nepřipojíte přes SSH."
 
 msgid "The machine can't be deleted until you turn this off"
-msgstr ""
+msgstr "Stroj nelze smazat, dokud tuto volbu nevypnete"
 
 #, python-format
 msgid "Snapshot of <span class=\"mono\">%(source)s</span>"
@@ -5272,17 +5646,42 @@ msgstr "Zatím žádné snímky."
 msgid "Snapshots outlive their machine. Open one to restore it to a new machine."
 msgstr "Snímky přežijí svůj stroj. Otevřete jeden a obnovte jej do nového stroje."
 
-msgid "Machine"
-msgstr "Stroj"
-
 msgid "© 2026 OpenRDS IO"
-msgstr ""
+msgstr "© 2026 OpenRDS IO"
 
 msgid "Terms"
-msgstr ""
+msgstr "Podmínky"
 
 msgid "Privacy"
-msgstr ""
+msgstr "Ochrana soukromí"
+
+msgid "Close"
+msgstr "Zavřít"
+
+msgid "Current user"
+msgstr "Aktuální uživatel"
+
+msgid "Browser"
+msgstr "Prohlížeč"
+
+msgid "Operating system"
+msgstr "Operační systém"
+
+msgid "Language"
+msgstr "Jazyk"
+
+msgid "openrds-api endpoint"
+msgstr "Koncový bod openrds-api"
+
+msgid "Console server"
+msgstr "Server konzole"
+
+msgid "Feature flags on"
+msgstr "Zapnuté příznaky funkcí"
+
+#, python-format
+msgid "© %(year)s OpenRDS IO. Licensed under the Business Source License 1.1."
+msgstr "© %(year)s OpenRDS IO. Licencováno podle Business Source License 1.1."
 
 msgid ""
 "Nothing yet. Changes you make, like creating a machine, show up in this "
@@ -5306,14 +5705,11 @@ msgstr "Všechny zálohy"
 msgid "No backups yet."
 msgstr "Zatím žádné zálohy."
 
-msgid "Back up now"
-msgstr "Zálohovat nyní"
-
 msgid "Daily backup at"
 msgstr "Denní záloha v"
 
 msgid "Backups made with Back up now are kept until you delete them."
-msgstr ""
+msgstr "Zálohy vytvořené pomocí Zálohovat nyní se uchovávají, dokud je nesmažete."
 
 #, python-format
 msgid ""
@@ -5347,7 +5743,7 @@ msgid "Change"
 msgstr "Změnit"
 
 msgid "admin"
-msgstr ""
+msgstr "admin"
 
 msgid "Account menu"
 msgstr "Nabídka účtu"
@@ -5363,10 +5759,7 @@ msgid "Log in"
 msgstr "Přihlásit se"
 
 msgid "All my teams"
-msgstr ""
-
-msgid "Show"
-msgstr ""
+msgstr "Všechny mé týmy"
 
 msgid "Tools"
 msgstr "Nástroje"
@@ -5417,16 +5810,15 @@ msgstr "Povýšit"
 
 msgid ""
 "The instance and its data are deleted, with its daily and failed backups."
-" Backups you made yourself are kept. Keep a final snapshot to restore it "
-"later."
+" Backups you made yourself are kept."
 msgstr ""
-"Instance a její data budou smazána, spolu s denními a neúspěšnými "
-"zálohami. Zálohy, které jste vytvořili sami, zůstanou. Ponechte si "
-"poslední snímek, abyste ji mohli později obnovit."
 
 msgid ""
 "The instance and its data are deleted, with its failed backups. Backups "
-"you made yourself are kept. Keep a final snapshot to restore it later."
+"you made yourself are kept."
+msgstr ""
+
+msgid "Keep a final snapshot to restore it later."
 msgstr ""
 
 msgid "Delete instance"
@@ -5497,7 +5889,7 @@ msgid "Oracle runs on db.medium."
 msgstr "Oracle běží na db.medium."
 
 msgid "SQL Server runs on db.medium."
-msgstr ""
+msgstr "SQL Server běží na db.medium."
 
 #, python-format
 msgid "%(c)s (current)"
@@ -5523,7 +5915,7 @@ msgstr ""
 "logické replikace."
 
 msgid "Reboots the database when a parameter group change needs it."
-msgstr ""
+msgstr "Restartuje databázi, když to změna skupiny parametrů vyžaduje."
 
 msgid "Connection"
 msgstr "Připojení"
@@ -5561,17 +5953,16 @@ msgid "App user"
 msgstr "Uživatel aplikace"
 
 msgid "Copy the sqlcmd command"
-msgstr ""
+msgstr "Kopírovat příkaz sqlcmd"
 
 msgid "Copy the ADO.NET connection string"
-msgstr ""
+msgstr "Kopírovat připojovací řetězec ADO.NET"
 
 msgid "Copy endpoint"
 msgstr "Zkopírovat koncový bod"
 
-#, fuzzy
 msgid "Copy the mariadb command"
-msgstr "Zkopírovat příkaz mysql"
+msgstr "Kopírovat příkaz mariadb"
 
 msgid "Connection URI"
 msgstr "URI připojení"
@@ -5580,7 +5971,7 @@ msgid "Copy connection URI"
 msgstr "Zkopírovat URI připojení"
 
 msgid "Open PSQL console"
-msgstr ""
+msgstr "Otevřít konzoli PSQL"
 
 msgid "No password in it: use the master password you set at creation."
 msgstr ""
@@ -5682,26 +6073,28 @@ msgid "View all"
 msgstr "Zobrazit vše"
 
 msgid "authenticator app"
-msgstr ""
+msgstr "aplikace pro ověřování"
 
 msgid "text message"
-msgstr ""
+msgstr "textová zpráva"
 
 msgid "recovery code"
-msgstr ""
+msgstr "záložní kód"
 
 msgid "trusted browser"
-msgstr ""
+msgstr "důvěryhodný prohlížeč"
 
 #, python-format
 msgid ""
 "By continuing you agree to the %(product)s <a href=\"%(url)s\">terms of "
 "use</a>."
 msgstr ""
+"Pokračováním souhlasíte s <a href=\"%(url)s\">podmínkami použití</a> "
+"%(product)s."
 
 #, python-format
 msgid "By continuing you agree to the %(product)s terms of use."
-msgstr ""
+msgstr "Pokračováním souhlasíte s podmínkami použití %(product)s."
 
 #, python-format
 msgid "Every %(n)s min"
@@ -5968,4 +6361,215 @@ msgid ""
 msgstr ""
 "Vložte obsah svého souboru .pub. Podporováno: ED25519, RSA (2048+ bitů), "
 "ECDSA."
+
+msgid "Managed"
+msgstr "Spravováno"
+
+msgid ""
+"openrds keeps database backups here. Back up, restore and delete backups "
+"from each database's Backups tab."
+msgstr ""
+"openrds zde uchovává zálohy databází. Zálohujte, obnovujte a mažte zálohy"
+" na kartě Zálohy každé databáze."
+
+msgid "Creating the bucket. This page updates by itself."
+msgstr "Vytváří se bucket. Tato stránka se aktualizuje sama."
+
+msgid "Deleting the bucket."
+msgstr "Maže se bucket."
+
+msgid "Something went wrong with this bucket."
+msgstr "S tímto bucketem se něco pokazilo."
+
+msgid "Objects"
+msgstr "Objekty"
+
+msgid "Folder"
+msgstr "Složka"
+
+#, python-format
+msgid "Delete “%(confirm_object)s”?"
+msgstr "Smazat „%(confirm_object)s“?"
+
+msgid "The object is removed from the bucket. This can't be undone."
+msgstr "Objekt bude z bucketu odstraněn. Nelze vrátit zpět."
+
+msgid "Delete object"
+msgstr "Smazat objekt"
+
+msgid "Modified"
+msgstr "Změněno"
+
+#, python-format
+msgid "Download %(fname)s"
+msgstr "Stáhnout %(fname)s"
+
+#, python-format
+msgid "Delete %(fname)s"
+msgstr ""
+
+msgid "This folder is empty."
+msgstr "Tato složka je prázdná."
+
+msgid "No objects yet."
+msgstr "Zatím žádné objekty."
+
+msgid "Show more"
+msgstr "Zobrazit více"
+
+msgid "File to upload"
+msgstr "Soubor k nahrání"
+
+#, python-format
+msgid "Upload to %(prefix)s"
+msgstr "Nahrát do %(prefix)s"
+
+msgid "Upload"
+msgstr "Nahrát"
+
+#, python-format
+msgid "One file at a time, up to %(mb)s MB."
+msgstr "Jeden soubor najednou, do %(mb)s MB."
+
+#, python-format
+msgid ""
+"This bucket holds %(count)s%(more)s object. Delete them first; only an "
+"empty bucket can be deleted."
+msgid_plural ""
+"This bucket holds %(count)s%(more)s objects. Delete them first; only an "
+"empty bucket can be deleted."
+msgstr[0] ""
+"Tento bucket obsahuje %(count)s%(more)s objekt. Nejprve je smažte; smazat"
+" lze jen prázdný bucket."
+msgstr[1] ""
+"Tento bucket obsahuje %(count)s%(more)s objekty. Nejprve je smažte; "
+"smazat lze jen prázdný bucket."
+msgstr[2] ""
+"Tento bucket obsahuje %(count)s%(more)s objektů. Nejprve je smažte; "
+"smazat lze jen prázdný bucket."
+
+msgid "The bucket is removed. This can't be undone."
+msgstr "Bucket bude odstraněn. Nelze vrátit zpět."
+
+msgid "Delete bucket…"
+msgstr "Smazat bucket…"
+
+#, python-format
+msgid "%(count)s bucket."
+msgid_plural "%(count)s buckets."
+msgstr[0] "%(count)s bucket."
+msgstr[1] "%(count)s buckety."
+msgstr[2] "%(count)s bucketů."
+
+#, python-format
+msgid "Couldn't load buckets: %(api_error)s"
+msgstr "Buckety se nepodařilo načíst: %(api_error)s"
+
+msgid "No buckets yet."
+msgstr "Zatím žádné buckety."
+
+msgid "New bucket"
+msgstr "Nový bucket"
+
+msgid "Create a bucket"
+msgstr "Vytvořit bucket"
+
+msgid "S3 compatible storage for files"
+msgstr "Úložiště kompatibilní s S3 pro soubory"
+
+msgid "Bucket name"
+msgstr "Název bucketu"
+
+msgid "3–63 characters: lowercase letters, numbers, dots or hyphens."
+msgstr "3–63 znaků: malá písmena, číslice, tečky nebo pomlčky."
+
+msgid "Oracle Database Free terms"
+msgstr "Podmínky Oracle Database Free"
+
+msgid "Oracle Database Free: the terms you accept"
+msgstr "Oracle Database Free: podmínky, které přijímáte"
+
+msgid ""
+"Oracle Database 26ai Free is Oracle’s free edition of its database. "
+"Oracle licenses it, under the Oracle Free Use Terms and Conditions; "
+"OpenRDS doesn’t."
+msgstr ""
+"Oracle Database 26ai Free je bezplatná edice databáze od společnosti "
+"Oracle. Licencuje ji Oracle, podle Oracle Free Use Terms and Conditions; "
+"OpenRDS nikoli."
+
+msgid ""
+"When you tick “I accept” on New database, you agree to those terms with "
+"Oracle. OpenRDS then gets Oracle’s own container image from Oracle’s "
+"container registry and runs it for you, unchanged. It doesn’t sell you "
+"Oracle software or a license for it."
+msgstr ""
+"Když na stránce Nová databáze zaškrtnete „Souhlasím“, přijímáte tyto "
+"podmínky vůči společnosti Oracle. OpenRDS pak získá z registru kontejnerů"
+" společnosti Oracle její vlastní kontejnerový obraz a spustí vám jej beze"
+" změn. Neprodává vám software Oracle ani licenci k němu."
+
+msgid ""
+"Oracle limits what the Free edition may use (processors, memory and the "
+"size of your data). Oracle’s page, linked below, has the figures."
+msgstr ""
+"Oracle omezuje, co smí edice Free využívat (procesory, paměť a velikost "
+"vašich dat). Údaje najdete na stránce Oracle, odkaz je níže."
+
+#, python-format
+msgid ""
+"More on Oracle Database Free, and its terms, on <a href=\"%(url)s\" "
+"target=\"_blank\" rel=\"noopener\">Oracle’s own page</a>. Oracle’s terms "
+"are what count; this page is a summary, not legal advice."
+msgstr ""
+"Více o Oracle Database Free a jejích podmínkách na <a href=\"%(url)s\" "
+"target=\"_blank\" rel=\"noopener\">stránce Oracle</a>. Rozhodující jsou "
+"podmínky Oracle; tato stránka je jen shrnutí, nikoli právní poradenství."
+
+msgid "SQL Server 2025 Express terms"
+msgstr "Podmínky SQL Server 2025 Express"
+
+msgid "SQL Server 2025 Express: the terms you accept"
+msgstr "SQL Server 2025 Express: podmínky, které přijímáte"
+
+msgid ""
+"SQL Server 2025 Express is Microsoft’s free edition of SQL Server. "
+"Microsoft licenses it, under its license terms for SQL Server 2025 "
+"Express; OpenRDS doesn’t."
+msgstr ""
+"SQL Server 2025 Express je bezplatná edice SQL Serveru od společnosti "
+"Microsoft. Licencuje ji Microsoft, podle svých licenčních podmínek pro "
+"SQL Server 2025 Express; OpenRDS nikoli."
+
+msgid ""
+"When you tick “I accept” on New database, you agree to those terms with "
+"Microsoft: the license is between you and Microsoft. OpenRDS then gets "
+"Microsoft’s own container image from Microsoft’s container registry and "
+"runs it for you, unchanged. It doesn’t sell you Microsoft software or a "
+"license for it."
+msgstr ""
+"Když na stránce Nová databáze zaškrtnete „Souhlasím“, přijímáte tyto "
+"podmínky vůči společnosti Microsoft: licence je mezi vámi a Microsoftem. "
+"OpenRDS pak získá z registru kontejnerů společnosti Microsoft její "
+"vlastní kontejnerový obraz a spustí vám jej beze změn. Neprodává vám "
+"software Microsoftu ani licenci k němu."
+
+msgid ""
+"Microsoft limits what Express may use (processors, memory and the size of"
+" each database). Wikipedia’s page, linked below, lists them."
+msgstr ""
+"Microsoft omezuje, co smí Express využívat (procesory, paměť a velikost "
+"každé databáze). Uvádí je stránka Wikipedie, odkaz je níže."
+
+#, python-format
+msgid ""
+"More on SQL Server Express, its editions and its limits: <a "
+"href=\"%(url)s\" target=\"_blank\" rel=\"noopener\">SQL Server Express on"
+" Wikipedia</a>. Microsoft’s license terms are what count; this page is a "
+"summary, not legal advice."
+msgstr ""
+"Více o SQL Server Express, jeho edicích a omezeních: <a href=\"%(url)s\" "
+"target=\"_blank\" rel=\"noopener\">SQL Server Express na Wikipedii</a>. "
+"Rozhodující jsou licenční podmínky Microsoftu; tato stránka je jen "
+"shrnutí, nikoli právní poradenství."
 

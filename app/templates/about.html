@@ -1,0 +1,6 @@
+{% extends "base.html" %}
+{% block title %}{{ _('About OpenRDS') }}{% endblock %}
+{% block crumbs %}<span class="here">{{ _('About OpenRDS') }}</span>{% endblock %}
+{% block content %}{# without JavaScript: the About box as a page #}
+<div class="about-page card">{% with dialog = false %}{% include "partials/about_box.html" %}{% endwith %}</div>
+{% endblock %}

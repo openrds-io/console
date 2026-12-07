@@ -35,11 +35,6 @@
   <h2 id="h-pw" class="m-0">{{ _('Change your password') }}</h2>
   {% if done %}<p class="notice m-0" role="status">{{ _('Your password is changed.') }}</p>{% endif %}
   <div class="field maxw-420">
-    <label for="a-cur">{{ _('Current password') }}</label>
-    <input id="a-cur" class="input" type="password" name="current_password" autocomplete="current-password" {{ 'required' if user.has_password }} aria-invalid="{{ 'true' if errors.current_password else 'false' }}">
-    {% if errors.current_password %}<span class="help bad">{{ errors.current_password }}</span>{% endif %}
-  </div>
-  <div class="field maxw-420">
     <label for="a-new">{{ _('New password') }}</label>
     <input id="a-new" class="input" type="password" name="new_password" autocomplete="new-password" required minlength="8" aria-invalid="{{ 'true' if errors.new_password else 'false' }}">
     <span class="help{{ ' bad' if errors.new_password }}">{{ errors.new_password or _('8–128 characters.') }}</span>

@@ -4,8 +4,9 @@
 #
 #   packaging/build.sh   -> dist/openrds_<version>_<arch>~debian13.deb
 #
-# The api and cli repos must be checked out beside this one (~/dev/openrds-io/{api,cli,ui}):
-# the package is built from all three as they are on disk. Needs docker or podman (on a
+# The api and cli repos must be checked out beside this one (~/dev/openrds-io/{api,cli-src,console-src}):
+# the package is built from all three as they are on disk. The cli is the private cli-src (where it is
+# developed; the public cli checkout is only its release snapshot), or cli where there is no cli-src. Needs docker or podman (on a
 # Mac: Colima or Docker Desktop). The package is built inside a Debian 13 container, so
 # its bundled Python environment matches Debian 13's Python: the OpenRDS base image when
 # docker or podman has it (packaging/base-image.sh puts it there), whose wheel cache makes
@@ -26,7 +27,9 @@ DIST="$UI/dist"
 die() { echo "build.sh: $*" >&2; exit 1; }
 
 [ -f "$TOP/api/openrds/__init__.py" ] || die "no api repo at $TOP/api"
-[ -f "$TOP/cli/openrds_cli/__init__.py" ] || die "no cli repo at $TOP/cli"
+CLI="$TOP/cli-src"
+[ -f "$CLI/openrds_cli/__init__.py" ] || CLI="$TOP/cli"
+[ -f "$CLI/openrds_cli/__init__.py" ] || die "no cli repo at $TOP/cli-src or $TOP/cli"
 
 TOOL="${CONTAINER_TOOL:-}"
 if [ -z "$TOOL" ]; then
@@ -37,7 +40,7 @@ fi
 
 version() { sed -n 's/^__version__ = "\([^"]*\)".*/\1/p' "$1"; }
 VERSION="$(version "$TOP/api/openrds/__init__.py")"
-CLI_VERSION="$(version "$TOP/cli/openrds_cli/__init__.py")"
+CLI_VERSION="$(version "$CLI/openrds_cli/__init__.py")"
 [ -n "$VERSION" ] || die "no version in api/openrds/__init__.py"
 [ "$VERSION" = "$CLI_VERSION" ] || die "api is $VERSION but cli is $CLI_VERSION: they are released together"
 
@@ -59,7 +62,7 @@ fi
 mkdir -p "$DIST"
 echo "==> openrds $VERSION for Debian 13, built on $BUILD_IMAGE"
 "$TOOL" run --rm ${PLATFORM_ARGS[@]+"${PLATFORM_ARGS[@]}"} \
-  -v "$TOP:/src:ro" -v "$DIST:/out" \
+  -v "$TOP/api:/src/api:ro" -v "$CLI:/src/cli:ro" -v "$UI:/src/ui:ro" -v "$DIST:/out" \
   -v openrds-pip:/pip-cache -e PIP_CACHE_DIR=/pip-cache \
   -e VERSION="$VERSION" \
   "$BUILD_IMAGE" bash /src/ui/packaging/inside-deb.sh

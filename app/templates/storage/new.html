@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}{{ _('Create bucket') }}{% endblock %}
+{% block crumbs %}<a href="{{ url_for('storage.index') }}">{{ _('Object Storage') }}</a><span aria-hidden="true">/</span><span class="here">{{ _('New bucket') }}</span>{% endblock %}
+{% block content %}
+<h1 class="page-title">{{ _('Create a bucket') }}</h1>
+<p class="page-sub">{{ _('S3 compatible storage for files') }}</p>
+{% if errors.page %}<p class="alert maxw-760" role="alert">{{ errors.page }}</p>{% endif %}
+<form method="post" action="{{ url_for('storage.create') }}" class="stack maxw-760 gap-20">
+  <section class="card sec stack gap-12">
+    {% with cls = "maxw-420" %}{% include "partials/team_field.html" %}{% endwith %}
+    <div class="field maxw-420">
+      <label for="b-name">{{ _('Bucket name') }}</label>
+      <input id="b-name" class="input mono" name="name" value="{{ form.name or '' }}" autocomplete="off" required aria-invalid="{{ 'true' if errors.name else 'false' }}" aria-describedby="b-name-help">
+      <span id="b-name-help" class="help{{ ' bad' if errors.name }}">{{ errors.name or _('3–63 characters: lowercase letters, numbers, dots or hyphens.') }}</span>
+    </div>
+  </section>
+  <div class="row gap-8"><button type="submit" class="btn btn-primary btn-lg">{{ _('Create bucket') }}</button><a class="btn btn-lg" href="{{ url_for('storage.index') }}">{{ _('Cancel') }}</a></div>
+</form>
+{% endblock %}

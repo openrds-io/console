@@ -1,0 +1,88 @@
+{% extends "base.html" %}
+{% from "macros.html" import empty_row, polling %}
+{% block title %}{{ b.name }}{% endblock %}
+{% block crumbs %}<a href="{{ url_for('storage.index') }}">{{ _('Object Storage') }}</a><span aria-hidden="true">/</span><span class="here">{{ b.name }}</span>{% endblock %}
+{% block content %}
+<div id="bk-detail" class="stack gap-20 maxw-960" {{ polling(url_for('storage.detail', name=b.name), "#bk-detail", poll) }}>
+  <div class="row"><h1 class="mono detail-title">{{ b.name }}</h1><span class="badge {{ b.badge }}">{{ b.status_label }}</span>{% if managed %}<span class="badge off">{{ _('Managed') }}</span>{% endif %}</div>
+  {% if managed %}<p class="notice" role="note">{{ _("openrds keeps database backups here. Back up, restore and delete backups from each database's Backups tab.") }}</p>{% endif %}
+  {% if b.status == 'creating' %}<p class="notice" role="status">{{ _('Creating the bucket. This page updates by itself.') }}</p>
+  {% elif b.status == 'deleting' %}<p class="notice" role="status">{{ _('Deleting the bucket.') }}</p>
+  {% elif b.status == 'failed' %}<p class="alert" role="alert">{{ b.status_reason or _('Something went wrong with this bucket.') }}</p>{% endif %}
+
+  {% if b.status == 'available' %}
+  {# openrds-managed: browse and download only, no upload or delete (its backups belong to each database's Backups tab) #}
+  <section class="card" aria-labelledby="h-objects">
+    <h2 id="h-objects">{{ _('Objects') }}</h2>
+    <nav class="row small gap-8 m-0 mt-12 mb-12 flex-wrap" aria-label="{{ _('Folder') }}">
+      {% if prefix %}<a class="mono" href="{{ url_for('storage.detail', name=b.name) }}#h-objects">{{ b.name }}</a>{% else %}<span class="mono" aria-current="page">{{ b.name }}</span>{% endif %}
+      {% for part, path in crumbs %}<span aria-hidden="true">/</span>{% if loop.last %}<span class="mono" aria-current="page">{{ part }}</span>{% else %}<a class="mono" href="{{ url_for('storage.detail', name=b.name, prefix=path) }}#h-objects">{{ part }}</a>{% endif %}{% endfor %}
+    </nav>
+    {% if errors.upload %}<p class="alert m-0 mb-12" role="alert">{{ errors.upload }}</p>{% endif %}
+    {% if confirm_object %}
+    <div class="confirm danger mb-12" role="alertdialog" aria-labelledby="o-title">
+      <h3 id="o-title" class="m-0 mb-4">{% trans %}Delete “{{ confirm_object }}”?{% endtrans %}</h3>
+      <p>{{ _("The object is removed from the bucket. This can't be undone.") }}</p>
+      <form method="post" action="{{ url_for('storage.delete_object', name=b.name, key=confirm_object) }}" class="row gap-8">
+        <button type="submit" class="btn btn-danger-solid">{{ _('Delete object') }}</button>
+        <a class="btn" href="{{ url_for('storage.detail', name=b.name, prefix=prefix or None) }}#h-objects">{{ _('Cancel') }}</a>
+      </form>
+    </div>{% endif %}
+    {% if listing %}<div class="tbl-wrap"><table>
+      <thead><tr><th scope="col">{{ _('Name') }}</th><th scope="col">{{ _('Size') }}</th><th scope="col">{{ _('Modified') }}</th><th scope="col"><span class="sr-only">{{ _('Actions') }}</span></th></tr></thead>
+      <tbody>
+      {% for f in listing.folders %}<tr>
+        <td><a class="mono fs-13" href="{{ url_for('storage.detail', name=b.name, prefix=f) }}#h-objects">{{ f[prefix|length:] }}</a></td>
+        <td class="muted">{{ _('Folder') }}</td><td class="muted">—</td><td></td>
+      </tr>{% endfor %}
+      {% for o in listing.objects %}{% set fname = o.key[prefix|length:] %}<tr>
+        <td class="mono fs-13">{{ fname }}</td>
+        <td>{{ o.size|filesizeformat(true) }}</td>
+        <td class="muted">{{ o.modified|when if o.modified else '—' }}</td>
+        <td class="text-right nowrap"><a class="btn" href="{{ url_for('storage.download', name=b.name, key=o.key) }}" aria-label="{% trans %}Download {{ fname }}{% endtrans %}">{{ _('Download') }}</a>
+          {% if not managed %}<a class="btn btn-danger" href="{{ url_for('storage.detail', name=b.name, prefix=prefix or None, delete_object=o.key) }}#h-objects" aria-label="{% trans %}Delete {{ fname }}{% endtrans %}">{{ _('Delete') }}</a>{% endif %}</td>
+      </tr>{% endfor %}
+      {% if not listing.folders and not listing.objects %}{% call empty_row(4) %}{{ _('This folder is empty.') if prefix else _('No objects yet.') }}{% endcall %}{% endif %}
+      </tbody></table></div>
+    {% if listing.next %}<p class="mt-12"><a class="btn" href="{{ url_for('storage.detail', name=b.name, prefix=prefix or None, token=listing.next) }}#h-objects">{{ _('Show more') }}</a></p>{% endif %}
+    {% endif %}
+    {% if not managed %}<form method="post" action="{{ url_for('storage.upload', name=b.name) }}" enctype="multipart/form-data" class="row gap-8 mt-12 flex-wrap">
+      <input type="hidden" name="prefix" value="{{ prefix }}">
+      <label for="o-file" class="sr-only">{{ _('File to upload') }}</label>
+      <input id="o-file" type="file" name="file" required>
+      <button type="submit" class="btn btn-primary">{% if prefix %}{% trans %}Upload to {{ prefix }}{% endtrans %}{% else %}{{ _('Upload') }}{% endif %}</button>
+      <span class="help">{% trans mb=upload_max // (1024 * 1024) %}One file at a time, up to {{ mb }} MB.{% endtrans %}</span>
+    </form>{% endif %}
+  </section>
+
+  <section class="card" aria-labelledby="h-usage">
+    <h2 id="h-usage">{{ _('Usage') }}</h2>
+    {% if usage_error %}<p class="alert m-0 mt-12" role="alert">{{ usage_error }}</p>
+    {% elif usage %}<dl class="kv kv-grid mt-12">
+      <div><dt>{{ _('Objects') }}</dt><dd>{{ usage.objects }}{{ '' if usage.complete else '+' }}</dd></div>
+      <div><dt>{{ _('Size') }}</dt><dd>{{ usage.bytes|filesizeformat(true) }}</dd></div>
+      <div><dt>{{ _('Created') }}</dt><dd>{{ b.created|when if b.created else '—' }}</dd></div>
+    </dl>{% endif %}
+  </section>
+  {% endif %}
+
+  {% if b.status in ('available', 'failed') and not managed %}
+  <section class="card danger" aria-labelledby="h-del">
+    <h2 id="h-del">{{ _('Delete') }}</h2>
+    {% if errors.delete %}<p class="alert m-0 mb-12" role="alert">{{ errors.delete }}</p>{% endif %}
+    {% if usage and usage.objects %}
+    <p class="small">{% trans count=usage.objects, more='' if usage.complete else '+' %}This bucket holds {{ count }}{{ more }} object. Delete them first; only an empty bucket can be deleted.{% pluralize %}This bucket holds {{ count }}{{ more }} objects. Delete them first; only an empty bucket can be deleted.{% endtrans %}</p>
+    {% elif confirm %}
+    <div class="confirm danger" role="alertdialog" aria-labelledby="d-title">
+      <h2 id="d-title">{% trans name=b.name %}Delete “{{ name }}”?{% endtrans %}</h2>
+      <p>{{ _("The bucket is removed. This can't be undone.") }}</p>
+      <form method="post" action="{{ url_for('storage.delete', name=b.name) }}" class="row gap-8">
+        <button type="submit" class="btn btn-danger-solid">{{ _('Delete bucket') }}</button>
+        <a class="btn" href="{{ url_for('storage.detail', name=b.name) }}">{{ _('Cancel') }}</a>
+      </form>
+    </div>
+    {% else %}<a class="btn btn-danger" href="{{ url_for('storage.detail', name=b.name, confirm='delete') }}">{{ _('Delete bucket…') }}</a>{% endif %}
+  </section>
+  {% endif %}
+</div>
+{% endblock %}

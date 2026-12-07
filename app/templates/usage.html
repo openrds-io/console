@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block title %}{{ _('Usage') }}{% endblock %}
+{% block crumbs %}<span class="here">{{ _('Usage') }}</span>{% endblock %}
+{% block content %}
+{# usage.page: a team's month as openrds-api priced it (GET /v1/usage), each line under the team's plan and the same
+   on AWS RDS, with how the AWS figure was estimated as numbered notes. #}
+<div class="mb-24">{% if u %}<h1 class="page-title">{% trans team=u.team %}Usage: <span class="mono">{{ team }}</span>{% endtrans %}</h1>
+  <p class="muted fs-15">{{ u.month }}{% if so_far %} {{ _('(so far)') }}{% endif %}</p>
+  {% set top = chosen_team or default_team %}{% if top and top != u.team %}<p class="muted fs-13">{% trans team=u.team, top=top %}This page shows {{ team }}; the other pages show {{ top }}, the team at the top.{% endtrans %}</p>{% endif %}
+  {% else %}<h1 class="page-title">{{ _('Usage') }}</h1>{% endif %}</div>
+<form method="get" action="{{ url_for('usage.page') }}" class="card row gap-12 items-end mb-24">
+  <div class="field"><label for="u-month">{{ _('Month') }}</label>
+    <input id="u-month" class="input" type="month" name="month" value="{{ month }}"></div>
+  {% if picker and picker|length > 1 %}<div class="field"><label for="u-team">{{ _('Team') }}</label>
+    <select id="u-team" class="input mono w-auto" name="team">{% for t in picker %}<option {{ 'selected' if t == u.team }}>{{ t }}</option>{% endfor %}</select></div>
+  {% elif u %}<input type="hidden" name="team" value="{{ u.team }}">{% endif %}
+  <button type="submit" class="btn">{{ _('Show') }}</button>
+</form>
+{% if error %}<p class="alert" role="alert">{{ error }}</p>{% endif %}
+{% if u %}
+  {% if u.missing_hours %}<p class="alert" role="status">
+    {% trans count=u.missing_hours|length %}{{ count }} hour this month has no usage recorded: the totals leave it out.{% pluralize %}{{ count }} hours this month have no usage recorded: the totals leave them out.{% endtrans %}
+    <span class="small mono">{{ u.missing_hours[:missing_shown]|join(', ') }}{% if u.missing_hours|length > missing_shown %} {% trans more=u.missing_hours|length - missing_shown %}and {{ more }} more{% endtrans %}{% endif %}</span></p>{% endif %}
+  {% if not u.lines %}<p class="card muted">{{ _('No usage recorded for this month.') }}</p>
+  {% else %}
+  <section class="card"><div class="tbl-wrap"><table class="fits">
+    <thead><tr><th scope="col">{{ _('Resource') }}</th><th scope="col">{{ _('What') }}</th><th scope="col">{{ _('Amount') }}</th>
+      <th scope="col" class="text-right">{{ _('OpenRDS') }}</th><th scope="col" class="text-right">{{ _('Same on AWS RDS') }}*</th></tr></thead>
+    <tbody>{% for grp in groups %}{% for l in grp.lines %}<tr>
+      <td class="nowrap">{% if loop.first %}{% if grp.resource %}<span class="mono fs-13">{{ grp.resource }}</span> <span class="small muted">{{ grp.kind }}</span>{% else %}<span class="muted">{{ _('Across the team') }}</span>{% endif %}{% endif %}</td>
+      <td>{{ l.what }}{% if l.meter == 'compute' and l.detail %} <span class="mono fs-13">{{ l.detail }}</span>{% endif %}</td>
+      <td class="nowrap">{{ l.amount }}</td>
+      <td class="text-right nowrap">{% if not l.priced %}<span class="muted">{{ _('Not priced yet') }}</span>{% elif l.included %}{{ _('Included: $0') }}<br><span class="small muted">{% trans aws=l.aws_cost|money %}(would be {{ aws }} on AWS){% endtrans %}</span>{% else %}{{ l.cost|money }}{% endif %}</td>
+      <td class="text-right nowrap">{{ l.aws_cost|money }}{% if l.note %}<sup>{{ l.note }}</sup>{% endif %}</td>
+    </tr>{% endfor %}{% endfor %}</tbody>
+    {# Beside the AWS total, only what it was compared with: the whole OpenRDS total when every line has an AWS
+       price, else a row of its own for the compared lines. #}
+    {% set all_compared = u.totals.compared_cost == u.totals.cost %}
+    <tfoot><tr><th scope="row" colspan="3">{{ _('Total so far') if so_far else _('Total') }}</th>
+      <td class="text-right nowrap"><strong>{{ u.totals.cost|money }}</strong></td>
+      <td class="text-right nowrap">{% if all_compared %}<strong>{{ u.totals.aws_cost|money }}</strong>{% if saving %}<br><span class="pill">{{ saving }}</span>{% endif %}{% else %}—{% endif %}</td></tr>
+      {% if not all_compared %}<tr><th scope="row" colspan="3">{{ _('Compared with AWS RDS') }}</th>
+      <td class="text-right nowrap">{{ u.totals.compared_cost|money }}</td>
+      <td class="text-right nowrap"><strong>{{ u.totals.aws_cost|money }}</strong>{% if saving %}<br><span class="pill">{{ saving }}</span>{% endif %}</td></tr>{% endif %}</tfoot>
+  </table></div></section>
+  {% if unpriced %}<p class="small muted mt-12">{{ _('Lines not priced yet are left out of the totals.') }}</p>{% endif %}
+  {% if u.totals.compared_cost != u.totals.cost %}<p class="small muted mt-12">{% trans compared=u.totals.compared_cost|money, aws=u.totals.aws_cost|money %}The comparison covers only the lines with an AWS price: {{ compared }} here against {{ aws }} on AWS RDS.{% endtrans %}</p>{% endif %}
+  <div class="small muted mt-12">
+    <div>* {% trans region=u.aws.region, checked=u.aws.checked_at %}{{ region }} on-demand, Single-AZ, prices checked {{ checked }}.{% endtrans %}</div>
+    {% for text, n in notes %}<div><sup>{{ n }}</sup> {{ text }}</div>{% endfor %}
+  </div>
+  {% endif %}
+{% endif %}
+{% endblock %}

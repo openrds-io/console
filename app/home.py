@@ -25,10 +25,12 @@ def _services():
         except rds.APIError:
             return None
     calls = {"db": rds.list_instances, "compute": rds.list_containers, "secrets": rds.ssh_keys,
+             "storage": lambda: rds.buckets(include_managed=True),
              }
     found = {k: fetch(fn) for k, fn in calls.items() if k not in hidden}   # no API calls for hidden cards
     counts = {"db": lambda n: ngettext("%(n)s instance", "%(n)s instances", n),
               "compute": lambda n: ngettext("%(n)s machine", "%(n)s machines", n),
+              "storage": lambda n: ngettext("%(n)s bucket", "%(n)s buckets", n),
               "secrets": lambda n: ngettext("%(n)s key", "%(n)s keys", n)}
     out = []
     for s in shown:

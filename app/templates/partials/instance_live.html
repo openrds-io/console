@@ -37,9 +37,11 @@
   {% elif confirm == 'delete' %}
   <div class="confirm danger" role="alertdialog" aria-labelledby="del-title">
     <h2 id="del-title">{% trans name=i.name %}Delete {{ name }}?{% endtrans %}</h2>
-    <p>{% if feature('scheduled-backups') %}{{ _('The instance and its data are deleted, with its daily and failed backups. Backups you made yourself are kept. Keep a final snapshot to restore it later.') }}{% else %}{{ _('The instance and its data are deleted, with its failed backups. Backups you made yourself are kept. Keep a final snapshot to restore it later.') }}{% endif %}</p>
+    {# A failed one gets no final snapshot: there is nothing left to take one of. #}
+    {% set final = i.status != 'failed' %}
+    <p>{% if feature('scheduled-backups') %}{{ _('The instance and its data are deleted, with its daily and failed backups. Backups you made yourself are kept.') }}{% else %}{{ _('The instance and its data are deleted, with its failed backups. Backups you made yourself are kept.') }}{% endif %}{% if final %} {{ _('Keep a final snapshot to restore it later.') }}{% endif %}</p>
     <form method="post" action="{{ url_for('console.delete', name=i.name) }}" class="stack gap-8">
-      <label class="check"><input type="hidden" name="final_stamp" value="" data-stamp="" data-stamp-format="%Y%m%d%H%M%S"><input type="checkbox" name="final_snapshot" value="1" checked><span>{{ _('Take a final snapshot first') }}</span></label>
+      {% if final %}<label class="check"><input type="hidden" name="final_stamp" value="" data-stamp="" data-stamp-format="%Y%m%d%H%M%S"><input type="checkbox" name="final_snapshot" value="1" checked><span>{{ _('Take a final snapshot first') }}</span></label>{% endif %}
       <div class="row gap-8"><button type="submit" class="btn btn-danger-solid">{{ _('Delete instance') }}</button>
         <a class="btn" href="{{ url_for('console.detail', name=i.name) }}">{{ _('Cancel') }}</a></div>
     </form>
@@ -137,6 +139,10 @@
             {% else %}<span class="btn btn-danger disabled" aria-disabled="true" title="{{ _('Turn off deletion protection first') if i.deletion_protection else _('Wait until it settles') }}">{{ _('Delete…') }}</span>{% endif %}
           </div>
           {% if i.deletion_protection %}<p class="small muted m-n6-0-0">{{ _('Deletion protection is on: turn it off to delete.') }}</p>{% endif %}
+          <div class="row gap-8">{# on demand, here as well as in the Snapshots and Backups cards (rolled up while empty) #}
+            <form method="post" action="{{ url_for('console.take_snapshot', name=i.name) }}"><input type="hidden" name="snapshot_id" value="{{ snapshot_default }}"><button type="submit" class="btn" {{ 'disabled' if not can_snapshot or i.transitional }}>{{ _('Take snapshot') }}</button></form>
+            {% if i.supports.logical_backups %}<form method="post" action="{{ url_for('backups.back_up_now', kind='databases', name=i.name) }}"><button type="submit" class="btn" {{ 'disabled' if not can_backup }}>{{ _('Back up now') }}</button></form>{% endif %}
+          </div>
           {% if needs_reboot or logical_needs_reboot %}<div class="stack gap-8"><p class="small m-0"><span class="tag">{{ _('Reboot') }}</span> {{ _('Parameter changes are waiting for a reboot.') if needs_reboot else _('Logical replication is waiting for a reboot.') }}{% if i.auto_reboot %} {{ _('Automatic reboot is on: it reboots by itself shortly.') }}{% endif %}</p>
             <form method="post" action="{{ url_for('console.power', name=i.name) }}"><input type="hidden" name="action" value="reboot"><button type="submit" class="btn" {{ 'disabled' if not can.modify }}>{{ _('Reboot now') }}</button></form></div>{% endif %}
           {% if i.supports.parameter_groups %}
@@ -163,7 +169,7 @@
           </form>
           <form method="post" action="{{ url_for('console.modify', name=i.name) }}">
             <input type="hidden" name="deletion_protection" value="{{ '0' if i.deletion_protection else '1' }}">
-            <button type="submit" class="btn" role="switch" aria-checked="{{ 'true' if i.deletion_protection else 'false' }}" {{ 'disabled' if not can.modify }}>
+            <button type="submit" class="btn" role="switch" aria-checked="{{ 'true' if i.deletion_protection else 'false' }}" {{ 'disabled' if i.transitional }}>
               <span class="dot" style="background:{{ '#127A3E' if i.deletion_protection else '#9CA3AF' }}" aria-hidden="true"></span> {{ _('Deletion protection on') if i.deletion_protection else _('Deletion protection off') }}</button>
           </form>
           {% if logical and not i.replica_of %}<form method="post" action="{{ url_for('console.modify', name=i.name) }}">

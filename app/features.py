@@ -8,31 +8,39 @@ from flask import Blueprint, abort, current_app, request
 
 bp = Blueprint("features", __name__)
 
-# name: on unless FEATURE_FLAGS says otherwise. All off for private beta 1.
+# name: on unless FEATURE_FLAGS says otherwise. All off for private beta 1 but email-logins (its invited users),
+# usage, object-storage and scheduled-backups.
 FLAGS = {
+    "object-storage": True,       # Object Storage
     "secrets": False,             # the Secrets home card (the SSH key pages stay: Compute needs them)
-    "scheduled-backups": False,   # daily backups; Back up now stays
-    "larger-instances": False,    # New database sizes above db.micro (off: the others are greyed out, and so are
-                                  # the engines that need a bigger one: Oracle, SQL Server), and a database's
-                                  # Resize and Grow
+    "scheduled-backups": True,    # daily backups; Back up now stays
+    "larger-instances": True,     # New database sizes above db.medium and storage above 50 GiB (off: those are
+                                  # greyed out), and a database's Resize and Grow; on from 2026-12-07
     "private-databases": False,   # New database's LAN access can be turned off (off: it is on and stays on)
     "two-factor": False,          # My account's Two-factor authentication card and its pages
     "personal-tokens": False,     # My account's Personal tokens card
-    "email-logins": False,        # signing in by email (a password they create, Forgot password) and with Google;
+    "usage": True,                # Usage: a team's month beside the same on AWS RDS, every team's for administrators,
+                                  # and a team's customer type on Teams (the point of the beta: showing the saving)
+    "email-logins": True,         # signing in by email (a password they create, Forgot password) and with Google;
                                   # off: a username and the password an administrator set, nothing else
 }
 CARDS = {   # catalog.SERVICES key: flag
+    "storage": "object-storage",
     "secrets": "secrets",
 }
 # Pages that go with a flag: a whole blueprint, or single endpoints.
 BLUEPRINTS = {
+    "storage": "object-storage",
+    "usage": "usage",
 }
-ENDPOINTS = {"backups.daily_backup": "scheduled-backups",
+ENDPOINTS = {"backups.daily_backup": "scheduled-backups", "users.set_customer_type": "usage",
+             "console.storage_activity": "object-storage",
              "users.account_totp": "two-factor", "users.account_sms": "two-factor",
              "users.account_remove": "two-factor", "users.account_recovery_codes": "two-factor",
              "users.account_tokens": "personal-tokens", "users.account_revoke": "personal-tokens",
              "auth.login_with": "email-logins", "auth.login_callback": "email-logins",
              "auth.login_create": "email-logins", "auth.verify_email": "email-logins",
+             "auth.choose_name": "email-logins",
              "auth.forgot_password": "email-logins", "auth.reset_password": "email-logins"}
 ON, OFF = ("on", "true", "yes", "1"), ("off", "false", "no", "0")
 

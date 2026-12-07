@@ -18,6 +18,7 @@ SYSTEM_ACTORS = {"daily backup": N_("daily backup"), "lan pool prune": N_("backu
 LINKS = {"cluster": ("console.detail", "name"), "snapshot": ("console.snapshot_detail", "sid"),
          "parameter-group": ("console.pg_detail", "name"), "container": ("containers.detail", "name"),
          "container-snapshot": ("containers.snapshot_detail", "sid"),
+         "bucket": ("storage.detail", "name"),
          }
 
 
@@ -40,6 +41,7 @@ def _activity_rows(entries):
 
 # Each service's Activity tab shows only its own kinds.
 SERVICE_KINDS = {"database": ("cluster", "snapshot", "parameter-group"), "compute": ("container", "container-snapshot"),
+                 "storage": ("bucket",),
                  }
 
 
@@ -64,6 +66,9 @@ def compute_activity():
 
 
 
+@bp.get("/activity/storage")
+def storage_activity():
+    return _activity_page("storage")
 
 
 def _activity_page(service):
@@ -84,6 +89,7 @@ def _activity_page(service):
         rows, total, api_error = [], 0, str(e)
     entries = _activity_rows(rows)
     endpoint = {None: "console.activity_page", "database": "console.database_activity", "compute": "console.compute_activity",
+                "storage": "console.storage_activity",
                 }[service]
     return render_template("activity.html", entries=entries, total=total, kind=kind, result=request.args.get("result", ""),
                            api_error=api_error,

@@ -2,7 +2,8 @@
 {% block title %}{{ _('Sign in') }}{% endblock %}
 {% block content %}
 {# The sign-in page, one step at a time (app/auth.py): start (Continue with Google, or an email), password, create
-   (a user an administrator added chooses a password), sent, forgot, forgot_sent, reset. #}
+   (a password, and with self sign-up a username), choose_name (signing up: the username), sent, forgot,
+   forgot_sent, reset. #}
 <div class="signin">
 <div class="card signin-card stack gap-16">
 {% if step == 'start' %}
@@ -47,14 +48,28 @@
   <form method="post" action="{{ url_for('auth.login_create') }}" class="stack gap-12">
     <input type="hidden" name="next" value="{{ next }}">
     <input type="text" name="email" value="{{ email }}" autocomplete="username" class="sr-only" tabindex="-1" aria-hidden="true">
+    {% if sign_up %}<div class="field"><label for="c-name">{{ _('Username') }}</label>
+      <input id="c-name" class="input input-lg" type="text" name="user_name" value="{{ user_name }}" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="20" required autofocus{% if name_error %} aria-invalid="true" aria-describedby="c-name-err"{% endif %}>
+      {% if name_error %}<span id="c-name-err" class="field-error" role="alert">{{ name_error }}</span>{% endif %}
+      <span class="help">{{ _('Lowercase letters, digits, _ and -, up to 20.') }}</span></div>{% endif %}
     <div class="field"><label for="c-pw">{{ _('New password') }}</label>
-      <input id="c-pw" class="input input-lg" type="password" name="password" autocomplete="new-password" required minlength="8" maxlength="128" autofocus>
+      <input id="c-pw" class="input input-lg" type="password" name="password" autocomplete="new-password" required minlength="8" maxlength="128"{% if not sign_up %} autofocus{% endif %}>
       <span class="help">{{ pw_help }}</span></div>
     <div class="field"><label for="c-pw2">{{ _('Repeat it') }}</label>
       <input id="c-pw2" class="input input-lg" type="password" name="password2" autocomplete="new-password" required minlength="8" maxlength="128"></div>
     <button type="submit" class="btn btn-ink btn-lg btn-block">{{ _('Create account') }}</button>
   </form>
   <p class="info m-0">{{ _("We'll email you a link to confirm this address. Then sign in, and set up your second step: an authenticator app or text messages.") }}</p>
+{% elif step == 'choose_name' %}
+  <div class="stack gap-4 text-center"><h1 class="signin-title">{{ _('Choose your username') }}</h1>
+  <p class="muted m-0">{% trans %}You'll sign in as {{ email }}. Others see your username.{% endtrans %}</p></div>
+  <form method="post" action="{{ url_for('auth.choose_name') }}" class="stack gap-12">
+    <div class="field"><label for="n-name">{{ _('Username') }}</label>
+      <input id="n-name" class="input input-lg" type="text" name="user_name" value="{{ user_name }}" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="20" required autofocus{% if name_error %} aria-invalid="true" aria-describedby="n-name-err"{% endif %}>
+      {% if name_error %}<span id="n-name-err" class="field-error" role="alert">{{ name_error }}</span>{% endif %}
+      <span class="help">{{ _('Lowercase letters, digits, _ and -, up to 20.') }}</span></div>
+    <button type="submit" class="btn btn-ink btn-lg btn-block">{{ _('Create account') }}</button>
+  </form>
 {% elif step == 'sent' %}
   <div class="stack gap-8 text-center"><h1 class="signin-title">{{ _('Check your email') }}</h1>
   <p class="muted m-0">{% trans %}If {{ email }} can have an account here, we sent it a link to confirm the address. Open it to finish creating your account.{% endtrans %}</p></div>
@@ -87,7 +102,7 @@
     <button type="submit" class="btn btn-ink btn-lg btn-block">{{ _('Change password') }}</button>
   </form>
 {% endif %}
-{% if step in ('password', 'create') %}<p class="small muted text-center m-0">{% include "partials/terms_line.html" %}</p>{% endif %}
+{% if step in ('password', 'create', 'choose_name') %}<p class="small muted text-center m-0">{% include "partials/terms_line.html" %}</p>{% endif %}
 </div>
 </div>
 {% endblock %}

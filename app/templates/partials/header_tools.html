@@ -3,9 +3,12 @@
   <summary class="navlink">{{ _('Tools') }}</summary>
   <ul class="tools-menu">
     <li><a href="{{ url_for('console.activity_page') }}" {{ 'aria-current=page' if request.endpoint == 'console.activity_page' }}>{{ _('Console Activity') }}</a></li>
+    {% if feature('usage') %}<li><a href="{{ url_for('usage.page') }}" {{ 'aria-current=page' if request.endpoint == 'usage.page' }}>{{ _('Usage') }}</a></li>{% endif %}
     {% if is_admin %}<li><a href="{{ url_for('users.index') }}" {{ 'aria-current=page' if request.endpoint == 'users.index' }}>{{ _('Users') }}</a></li>
     <li><a href="{{ url_for('users.teams') }}" {{ 'aria-current=page' if request.endpoint == 'users.teams' }}>{{ _('Teams') }}</a></li>
+    {% if feature('usage') %}<li><a href="{{ url_for('usage.teams') }}" {{ 'aria-current=page' if request.endpoint == 'usage.teams' }}>{{ _('Usage, all teams') }}</a></li>{% endif %}
     <li><a href="{{ url_for('users.action_log') }}" {{ 'aria-current=page' if request.endpoint == 'users.action_log' }}>{{ _('Action log') }}</a></li>
     <li><a href="{{ url_for('console.control_plane') }}" {{ 'aria-current=page' if request.endpoint == 'console.control_plane' }}>{{ _('Control Plane Status') }}</a></li>{% endif %}
+    {% if current_user or not require_logins %}<li><a href="{{ url_for('about.about') }}" hx-get="{{ url_for('about.about') }}" hx-target="#about-dialog" hx-swap="innerHTML">{{ _('About OpenRDS') }}</a></li>{% endif %}
   </ul>
 </details>

@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% from "macros.html" import empty_row, page_header, polling, sort_head %}
+{% block title %}{{ _('Buckets') }}{% endblock %}
+{% block crumbs %}<a href="{{ url_for('storage.index') }}">{{ _('Object Storage') }}</a><span aria-hidden="true">/</span><span class="here">{{ _('Buckets') }}</span>{% endblock %}
+{% block content %}
+{# No Status column (2026-12-07): a bucket is ready at once and has nothing to start or stop; a badge by its name
+   says when it isn't (Creating, Deleting, Failed). #}
+{% from "macros.html" import service_tabs %}{{ service_tabs('storage', 'buckets') }}
+<div id="bk-page" {{ polling(url_for('storage.index', sort=sort, dir='desc' if desc else 'asc'), "#bk-page", poll) }}>
+{% set sub %}{% if not api_error %}{% trans count=rows|length %}{{ count }} bucket.{% pluralize %}{{ count }} buckets.{% endtrans %}{% endif %}{% endset %}
+{% call page_header(_("Buckets"), sub) %}
+  <a class="btn btn-primary" href="{{ url_for('storage.new') }}">{{ _('Create bucket') }}</a>
+{% endcall %}
+<section class="card" aria-label="{{ _('Buckets') }}">
+  {% if api_error %}<p class="alert m-0" role="alert">{% trans %}Couldn't load buckets: {{ api_error }}{% endtrans %}</p>
+  {% else %}<div class="tbl-wrap"><table>
+  <thead>{{ sort_head(columns, sort, desc, 'storage.index', newest_first=('created',)) }}</thead>
+  <tbody>{% for b in rows %}<tr>
+    <td><a class="mono fs-13 fw-500" href="{{ url_for('storage.detail', name=b.name) }}">{{ b.name }}</a>{% if b.status != 'available' %} <span class="badge {{ b.badge }}">{{ b.status_label }}</span>{% endif %}{% if b.managed %} <span class="badge off">{{ _('Managed') }}</span>{% endif %}</td>{% if show_team %}<td class="mono fs-13">{{ b.team or '—' }}</td>{% endif %}
+    <td class="muted">{{ b.created|when if b.created else '—' }}</td>
+  </tr>{% else %}{% call empty_row(columns|length) %}{{ _('No buckets yet.') }} <a href="{{ url_for('storage.new') }}">{{ _('Create one') }}</a>.{% endcall %}{% endfor %}</tbody>
+  </table></div>{% endif %}
+</section>
+</div>
+{% endblock %}

@@ -51,9 +51,9 @@ window.addEventListener("pageshow", function (e) {   // back to the form from th
 
 // Tools menu: close on outside click or Escape. Region choice sticks across pages.
 (function () {
-  var menu = function () { return document.querySelector("details.tools"); };
-  document.addEventListener("click", function (e) { var m = menu(); if (m && m.open && !m.contains(e.target)) m.open = false; });
-  document.addEventListener("keydown", function (e) { var m = menu(); if (e.key === "Escape" && m && m.open) { m.open = false; m.querySelector("summary").focus(); } });
+  var open = function () { return document.querySelectorAll("details.tools[open]"); };   // Tools, Language, Team, Actions
+  document.addEventListener("click", function (e) { open().forEach(function (m) { if (!m.contains(e.target)) m.open = false; }); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") open().forEach(function (m) { m.open = false; m.querySelector("summary").focus(); }); });
   var region = document.getElementById("region");
   if (region) region.addEventListener("change", function () { region.form.submit(); });   // the server keeps the choice in a cookie
 })();
@@ -125,7 +125,8 @@ window.addEventListener("pageshow", function (e) {   // back to the form from th
   }
   function date(d) { return d.toLocaleDateString(document.documentElement.lang, {year: "numeric", month: "short", day: "numeric"}); }
   function full(d) { return stamp(d, "%Y-%m-%d %H:%M:%S"); }   // the whole timestamp, in local time
-  var STYLES = {when: when, ago: ago, hhmm: hhmm, date: date, until: until, full: full};
+  function day(d) { return stamp(d, "%Y-%m-%d"); }              // the lists' Created column
+  var STYLES = {when: when, ago: ago, hhmm: hhmm, date: date, until: until, full: full, day: day};
   function localize(root) {
     (root || document).querySelectorAll("time[data-local]").forEach(function (el) {
       var d = new Date(el.getAttribute("datetime")), f = STYLES[el.dataset.local];
@@ -267,5 +268,51 @@ window.addEventListener("pageshow", function (e) {   // back to the form from th
       if (ws) stop("", "off", t("Follow")); else start();
     });
     if (btn.hasAttribute("data-autofollow")) start();
+  });
+})();
+
+// Tools -> About OpenRDS: htmx fills base.html's #about-dialog, then it opens over the page (pgAdmin's About box).
+// The Tools menu closes behind it; a click on the backdrop closes it, as Esc and its Close buttons do.
+document.addEventListener("htmx:afterSwap", function (e) {
+  var dlg = e.detail.target;
+  if (!dlg || dlg.id !== "about-dialog") return;
+  var menu = document.querySelector("details.tools[open]");
+  if (menu) menu.open = false;
+  if (!dlg.open) dlg.showModal();
+});
+document.addEventListener("click", function (e) {
+  if (e.target.id === "about-dialog") e.target.close();   // the backdrop: the dialog itself, outside its box
+});
+
+// The Actions menu on the Databases and Machines lists (app/row_actions.py): only what the picked row's data-can
+// lists is offered. The list refreshes itself while something changes; the pick and an open menu survive that.
+(function () {
+  function picked(form) { return document.querySelector('input[name="selected"][form="' + form.id + '"]:checked'); }
+  function refresh(form) {
+    var sel = picked(form), can = sel ? (sel.closest("tr").dataset.can || "").split(" ") : [];
+    document.querySelectorAll('button[form="' + form.id + '"][data-needs]').forEach(function (b) {
+      b.disabled = can.indexOf(b.dataset.needs) < 0;
+    });
+  }
+  function all() { document.querySelectorAll("form[data-row-actions]").forEach(refresh); }
+  document.addEventListener("DOMContentLoaded", all);
+  document.addEventListener("change", function (e) {
+    var f = e.target.form;
+    if (e.target.name === "selected" && f && f.hasAttribute("data-row-actions")) refresh(f);
+  });
+  var kept = null;
+  document.addEventListener("htmx:beforeSwap", function () {
+    var f = document.querySelector("form[data-row-actions]"), m = document.querySelector("details.row-actions");
+    kept = f ? {id: f.id, name: picked(f) && picked(f).value, open: !!(m && m.open)} : null;
+  });
+  document.addEventListener("htmx:afterSettle", function () {
+    if (kept && kept.name) {
+      var r = document.querySelector('input[name="selected"][form="' + kept.id + '"][value="' + CSS.escape(kept.name) + '"]');
+      if (r) r.checked = true;
+    }
+    var m = document.querySelector("details.row-actions");
+    if (kept && kept.open && m) m.open = true;
+    kept = null;
+    all();
   });
 })();

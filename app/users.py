@@ -55,13 +55,19 @@ def index():
 def create():
     f = request.form
     name, email = (f.get("name") or "").strip(), (f.get("email") or "").strip()
-    if not features.on("email-logins"):   # a username and a password set here; no email to sign in by
-        email = ""
+    by_email = features.on("email-logins")
     if not NAME_RE.match(name):
         return _page(422, {"name": _(NAME_HELP)}, f)
-    pw, err = _passwords(f, optional=bool(email))
-    if err:
-        return _page(422, {"password": err}, f)
+    if by_email:   # invited by email: they sign in with Google, or a password they create and confirm by link
+        if not email:
+            return _page(422, {"email": _("Enter their email: they sign in with it, by Google or a password they "
+                                          "create.")}, f)
+        pw = None
+    else:          # a username and a password set here; no email to sign in by
+        email = ""
+        pw, err = _passwords(f)
+        if err:
+            return _page(422, {"password": err}, f)
     try:
         rds.create_user(name, pw, "admin" if f.get("role") == "admin" else "user", email)
     except rds.APIError as e:
@@ -73,7 +79,8 @@ def create():
 
 @bp.post("/users/<name>")
 def change(name):
-    """The edit row: role, email, enabled and an optional new password; only what changed is sent."""
+    """The edit row: role, email, enabled and (email logins off) an optional new password; only what changed is
+    sent. With email logins on, nobody sets another's password: Forgot password is the way."""
     try:
         u = rds.get_user(name)
     except rds.APIError as e:
@@ -81,7 +88,7 @@ def change(name):
     if u is None:
         abort(404)
     f = request.form
-    pw, err = _passwords(f, "new_", optional=True)
+    pw, err = (None, None) if features.on("email-logins") else _passwords(f, "new_", optional=True)
     if err:
         return _page(422, {"edit": err}, edit=name)
     wanted = {"role": "admin" if f.get("role") == "admin" else "user", "email": (f.get("email") or "").strip().lower(),
@@ -237,12 +244,10 @@ def account():
             errors["new_password"], status = err, 422
         else:
             try:
-                rds.set_user_password(me, pw, request.form.get("current_password") or "")
+                rds.set_user_password(me, pw)        # the current one isn't asked (2026-12-07)
                 done = True
             except rds.APIError as e:
-                key = "current_password" if e.message_code == "RDS-5029" else "page"
-                errors[key], status = (_("That isn't your current password.") if key == "current_password"
-                                       else str(e)), 422
+                errors["page"], status = str(e), 422
     return _account(me, status, errors, done, confirm=request.args.get("revoke"))
 
 
@@ -337,7 +342,9 @@ def _teams_page(status=200, error=None, form=None):
         rows, users = rds.teams(), [u["user_name"] for u in rds.users()]
     except rds.APIError as e:
         error = error or str(e)
-    return render_template("teams.html", rows=rows, users=users, error=error, form=form or {}), status
+    from .usage import CUSTOMER_TYPES
+    return render_template("teams.html", rows=rows, users=users, error=error, form=form or {},
+                           customer_types=CUSTOMER_TYPES), status
 
 
 def _team_change(fn):
@@ -369,6 +376,15 @@ def delete_team(name):
 @bp.post("/teams/<name>/members")
 def add_team_member(name):
     return _team_change(lambda: rds.add_team_member(name, (request.form.get("user_name") or "").strip()))
+
+
+@bp.post("/teams/<name>/customer-type")
+def set_customer_type(name):
+    """A team's customer type, which picks its price plan (the usage flag)."""
+    ctype = (request.form.get("customer_type") or "").strip()
+    if not ctype:   # said here rather than as openrds-api's "isn't one of" with nothing in it
+        return _teams_page(422, _("Choose a customer type."), request.form)
+    return _team_change(lambda: rds.set_customer_type(name, ctype))
 
 
 @bp.post("/teams/<name>/members/<user>/remove")

@@ -17,7 +17,7 @@
 {# One row per team: its name, its members, and under them (shared teams) Add member and Delete team, so nothing hides
    off the side of a narrow window. #}
 <section class="card"><div class="tbl-wrap"><table class="fits">
-  <thead><tr><th scope="col">{{ _('Team') }}</th><th scope="col">{{ _('Members') }}</th></tr></thead>
+  <thead><tr><th scope="col">{{ _('Team') }}</th><th scope="col">{{ _('Members') }}</th>{% if feature('usage') %}<th scope="col">{{ _('Customer type') }}</th>{% endif %}</tr></thead>
   <tbody>{% for t in rows %}<tr>
     <td class="mono fs-13 nowrap">{{ t.team_name }}{% if t.personal %} <span class="tag">{{ _('Personal') }}</span>{% endif %}</td>
     <td><div class="stack gap-8">
@@ -31,5 +31,9 @@
         {% if t.team_name != 'default' %}<form method="post" action="{{ url_for('users.delete_team', name=t.team_name) }}"><button type="submit" class="btn btn-danger">{{ _('Delete team') }}</button></form>{% endif %}
       </div>{% endif %}
     </div></td>
+    {% if feature('usage') %}<td><form method="post" action="{{ url_for('users.set_customer_type', name=t.team_name) }}" class="row gap-8">
+      <label for="ct-{{ t.team_name }}" class="sr-only">{% trans team=t.team_name %}Customer type of {{ team }}{% endtrans %}</label>
+      <select id="ct-{{ t.team_name }}" class="input w-auto" name="customer_type">{% if t.customer_type and t.customer_type not in customer_types %}<option value="{{ t.customer_type }}" selected>{{ t.customer_type }}</option>{% endif %}{# newer than this console: shown as it is, so Save keeps it #}{% for value, label in customer_types.items() %}<option value="{{ value }}" {{ 'selected' if value == t.customer_type }}>{{ _(label) }}</option>{% endfor %}</select>
+      <button type="submit" class="btn">{{ _('Save') }}</button></form></td>{% endif %}
   </tr>{% endfor %}</tbody></table></div></section>
 {% endblock %}

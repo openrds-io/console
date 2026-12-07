@@ -1,0 +1,11 @@
+{# The Language menu, in every header (the console's and the signed-out pages'): each language named in itself.
+   Choosing one posts to /language, which sets the lang cookie and comes back here (i18n.choose). #}
+<details class="tools lang-menu">
+  <summary class="navlink" aria-label="{{ _('Language') }}"><span aria-hidden="true">🌐</span> <span lang="{{ lang_code|replace('_', '-') }}">{{ languages[lang_code] or lang_code }}</span></summary>
+  <form method="post" action="{{ url_for('language.choose') }}" class="lang-list">
+    <input type="hidden" name="next" value="{{ lang_next }}">
+    {% for code, name in languages.items() %}
+    <button class="linkish" name="lang" value="{{ code }}" lang="{{ code|replace('_', '-') }}"{% if code == lang_code %} aria-current="true"{% endif %}>{{ name }}</button>
+    {% endfor %}
+  </form>
+</details>

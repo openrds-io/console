@@ -9,6 +9,7 @@ point-and-click side of OpenRDS, in your browser, with no cloud account needed.
   change their size, take snapshots and restore them, add read replicas, and watch their metrics. Run SQL right in
   the browser.
 - **Backups.** Back up a database now, or every day, into Object Storage.
+- **Object Storage.** S3-compatible buckets, with a file browser for uploading and downloading.
 - **Compute.** Linux machines you SSH into, or open a terminal on from the browser.
 - **Activity.** Every change, who made it and when.
 - **Users.** Administrators add people by email. They sign in with their Google account, or with a password and a
@@ -17,7 +18,8 @@ point-and-click side of OpenRDS, in your browser, with no cloud account needed.
 
 The console is in English, and in 15 more languages: Czech, German, Spanish, French, Indonesian, Italian, Japanese,
 Korean, Polish, Brazilian Portuguese, Russian, Swedish, Swahili, and Simplified and Traditional Chinese. The
-translations are machine-drafted and still need a review by native speakers; corrections are welcome.
+translations are machine-drafted and still need a review by native speakers; corrections are welcome. The console
+opens in your browser's language, and the 🌐 menu in the header switches it at any time.
 
 ## How it fits together
 

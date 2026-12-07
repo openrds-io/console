@@ -14,10 +14,14 @@ from .i18n import N_, _, ngettext
 
 DEFAULT_MASTER_USER = "postgres"   # the instance's real superuser: openrds lets you own your PostgreSQL
 STORAGE_CHOICES = [10, 50, 100, 500, 1024]   # GiB, trimmed to the location's limits; the first is the default
-# For now the console offers no instance bigger than 2 vCPU and 4 GiB, and only the default storage (the user,
-# 2026-12-03): larger sizes are shown greyed out. Oracle and SQL Server already run only on db.medium.
+                                            # (1 TB back from 2026-12-07)
+# With the larger-instances feature flag off, the console offers no instance bigger than 2 vCPU and 4 GiB, and no
+# storage above 50 GiB: larger ones are shown greyed out. It is on by default from 2026-12-07 (every size).
+# Oracle and SQL Server run only on db.medium either way.
 MAX_VCPU, MAX_MEMORY_GIB = 2, 4
-ONLY_CLASS = "db.micro"   # the one size offered while the larger-instances feature flag is off (private beta 1)
+SMALL_CLASSES = ("db.micro", "db.small", "db.medium")   # the sizes offered while the larger-instances feature flag
+                                                       # is off (private beta 1, db.small and db.medium from 2026-12-07)
+MAX_STORAGE_GIB = 50        # the storage choices that can be picked while larger-instances is off
 RETENTION_CHOICES = [7]                     # days: one choice for now, shown as a fixed box (openrds-api's default)
 DEFAULT_RETENTION = 7
 DEFAULT_CLASS = "db.micro"
@@ -111,11 +115,6 @@ def options(cat, location, engine="postgres"):
            for k, v in cat["engines"].items() if v.get("capability")}
     engines = _engine_tiles(cat, loc, own)
     small_only = not features.on("larger-instances")
-    if small_only:   # an engine that can't run on the one size offered is greyed out, as one still to come
-        from . import rds
-        for e in engines:
-            if e["id"] in own and e["available"] and ONLY_CLASS not in {o["instance_class"] for o in own[e["id"]]}:
-                e.update(available=False, reason=rds.api_text("RDS-1073", {}, "Coming soon"))
     if engine not in {e["id"] for e in engines if e["available"]}:   # not offered here, or greyed out
         engine = "postgres"
     versions = [v for v in cat["versions"] if v.get("engine", "postgres") == engine and name in v.get("locations", [name])]
@@ -127,10 +126,10 @@ def options(cat, location, engine="postgres"):
         lo = max([o.get("min_storage") or 10 for o in own[engine]] or [10])
     else:
         lo = max([c.get("min_storage", 10) for c in classes] or [10])
-    for c in classes:   # bigger than the console offers for now: shown, greyed out
-        if (c.get("vcpu") or 0) > MAX_VCPU or (c.get("memory_gib") or 0) > MAX_MEMORY_GIB:
+    for c in classes:   # bigger than the console offers while larger-instances is off: shown, greyed out
+        if small_only and ((c.get("vcpu") or 0) > MAX_VCPU or (c.get("memory_gib") or 0) > MAX_MEMORY_GIB):
             c["disabled"] = True
-        if small_only and c["instance_class"] != ONLY_CLASS:
+        if small_only and c["instance_class"] not in SMALL_CLASSES:
             c["disabled"] = True
             c["reason"] = _("Coming soon")
     hi = min([c.get("max_storage", 65536) for c in classes] or [65536])
@@ -138,7 +137,7 @@ def options(cat, location, engine="postgres"):
     if lo not in storages:   # an engine's own minimum (Oracle's 25 GiB) is its first choice
         storages.insert(0, lo)
     return {"location": name, "locations": cat["locations"], "versions": versions, "classes": classes,
-            "storages": storages, "storages_open": storages[:1],   # only the default can be picked for now
+            "storages": storages, "storages_open": storages if not small_only else [g for g in storages if g <= MAX_STORAGE_GIB] or storages[:1],
             "multi_az": "multi-az" in (loc.get("capabilities") or []),
             "description": loc.get("description", ""), "engine": engine, "engines": engines}
 

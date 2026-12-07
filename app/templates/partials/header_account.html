@@ -1,6 +1,6 @@
-{# Who is logged in, as user:team and (admin) for an administrator: "denis:denis (admin)". The team is the one
-   chosen in the header, else their own. It opens a menu with Log out. Or a Log in button. In every page header. #}
-{% if current_user %}{% set team = chosen_team or default_team %}{% set who %}{{ current_user }}{% if team %}:{{ team }}{% endif %}{% if is_admin %} ({{ _('admin') }}){% endif %}{% endset %}<details class="tools account">
+{# Who is logged in, as user:team and (admin) for an administrator: "denis:ops (admin)". The team is the one
+   chosen in the header, else their own; a team named as the user (their own) is left out: "denis (admin)". It opens a menu with Log out. Or a Log in button. In every page header. #}
+{% if current_user %}{% set team = chosen_team or default_team %}{% set who %}{{ current_user }}{% if team and team != current_user %}:{{ team }}{% endif %}{% if is_admin %} ({{ _('admin') }}){% endif %}{% endset %}<details class="tools account">
       <summary class="navlink" title="{{ who }}"><span class="account-name">{{ who }}</span><span class="sr-only"> {{ _('Account menu') }}</span></summary>
       <ul class="tools-menu">
         <li class="small muted p-8-12">{% trans %}Logged in as {{ current_user }}{% endtrans %}</li>

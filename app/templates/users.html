@@ -41,10 +41,10 @@
         <input id="e-email" class="input mono w-auto" type="email" name="email" value="{{ u.email or '' }}" placeholder="{{ _('Email') }}">
         {% else %}<input type="hidden" name="email" value="{{ u.email or '' }}">{% endif %}
         {% if u.user_name != me %}<label class="check m-0"><input type="checkbox" name="enabled" value="1" {{ 'checked' if u.enabled }}><span>{{ _('Can log in') }}</span></label>{% endif %}
-        <label for="np" class="sr-only">{% trans name=u.user_name %}New password for {{ name }}{% endtrans %}</label>
+        {% if not feature('email-logins') %}<label for="np" class="sr-only">{% trans name=u.user_name %}New password for {{ name }}{% endtrans %}</label>
         <input id="np" class="input w-auto" type="password" name="new_password" placeholder="{{ _('New password (optional)') }}" autocomplete="new-password" minlength="8">
         <label for="np2" class="sr-only">{{ _('Repeat it') }}</label>
-        <input id="np2" class="input w-auto" type="password" name="new_password2" placeholder="{{ _('Repeat it') }}" autocomplete="new-password" minlength="8">
+        <input id="np2" class="input w-auto" type="password" name="new_password2" placeholder="{{ _('Repeat it') }}" autocomplete="new-password" minlength="8">{% endif %}
         <button type="submit" class="btn btn-primary">{{ _('Save') }}</button>
         <a class="btn" href="{{ url_for('users.index') }}">{{ _('Cancel') }}</a>
       </form>
@@ -66,18 +66,18 @@
   </div>
   {% if feature('email-logins') %}<div class="field maxw-420">
     <label for="u-email">{{ _('Email') }}</label>
-    <input id="u-email" class="input mono" type="email" name="email" value="{{ form.email or '' }}" autocomplete="off" aria-invalid="{{ 'true' if errors.email else 'false' }}">
+    <input id="u-email" class="input mono" type="email" name="email" value="{{ form.email or '' }}" autocomplete="off" required aria-invalid="{{ 'true' if errors.email else 'false' }}">
     <span class="help{{ ' bad' if errors.email }}">{{ errors.email or _('The address they sign in with: with a password they create, or as their Google account.') }}</span>
-  </div>{% endif %}
+  </div>{% else %}
   <div class="field maxw-420">
     <label for="u-pw">{{ _('Password') }}</label>
-    <input id="u-pw" class="input" type="password" name="password" autocomplete="new-password" minlength="8" {{ 'required' if not feature('email-logins') }} aria-invalid="{{ 'true' if errors.password else 'false' }}">
-    <span class="help{{ ' bad' if errors.password }}">{{ errors.password or (_('Optional: leave it empty and they create their own on the sign-in page, confirming their email.') if feature('email-logins') else _('8–128 characters.')) }}</span>
+    <input id="u-pw" class="input" type="password" name="password" autocomplete="new-password" minlength="8" required aria-invalid="{{ 'true' if errors.password else 'false' }}">
+    <span class="help{{ ' bad' if errors.password }}">{{ errors.password or _('8–128 characters.') }}</span>
   </div>
   <div class="field maxw-420">
     <label for="u-pw2">{{ _('Repeat the password') }}</label>
     <input id="u-pw2" class="input" type="password" name="password2" autocomplete="new-password" minlength="8">
-  </div>
+  </div>{% endif %}
   <div><button type="submit" class="btn btn-primary">{{ _('Add user') }}</button></div>
 </form>
 {% endblock %}

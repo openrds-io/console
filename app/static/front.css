@@ -5,7 +5,16 @@
 :root{--bg:#FAF9F6;--ink:#0B132C;--muted:#5B6172;--line:#E3E1DA;--field:#FFFFFF;--accent:#0E62DF;--btn:#0B132C;--btn-hover:#1C2747;--tint:#EEF3FC}
 *{box-sizing:border-box}
 body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;display:flex;flex-direction:column}
-header{padding:18px 24px}
+header{padding:18px 24px;display:flex;align-items:center;justify-content:space-between}
+/* The Language menu (partials/language_menu.html), standing alone: the front pages don't load app.css */
+.lang-menu{position:relative;font:500 14px Inter,"Helvetica Neue",Arial,sans-serif}
+.lang-menu>summary{list-style:none;cursor:pointer;color:var(--ink);padding:8px 4px}
+.lang-menu>summary::-webkit-details-marker{display:none}
+.lang-menu>summary::after{content:" \25BE"}
+.lang-menu .lang-list{position:absolute;right:0;top:calc(100% + 6px);min-width:190px;padding:6px;background:#fff;border:1px solid #E4E1D8;border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.14);z-index:50}
+.lang-menu .lang-list button{display:block;text-decoration:none;width:100%;text-align:left;padding:8px 12px;border:0;border-radius:6px;background:none;color:inherit;font:inherit;cursor:pointer}
+.lang-menu .lang-list button:hover,.lang-menu .lang-list button:focus-visible,.lang-menu .lang-list button[aria-current=true]{background:#F1EFE9}
+.lang-menu button[aria-current=true]{font-weight:700}
 .brand{display:inline-flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font:500 18px/1 Montserrat,"Helvetica Neue",Arial,sans-serif;letter-spacing:.01em}
 .brand img{width:46px;height:36px}
 main{flex:1;display:flex;align-items:flex-start;justify-content:center;padding:6vh 16px 48px}

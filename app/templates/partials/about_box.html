@@ -1,0 +1,23 @@
+{# The About box's insides (about.about): a title bar, OpenRDS's banner, the facts as two columns, the license. Over
+   the page it sits in base.html's #about-dialog; its Close is the dialog's own. #}
+<div class="about-box">
+  <div class="about-bar"><h2 id="about-title" class="m-0">{{ _('About OpenRDS') }}</h2>
+    {% if dialog %}<form method="dialog"><button type="submit" class="about-x" aria-label="{{ _('Close') }}">×</button></form>{% endif %}</div>
+  <div class="about-banner"><img src="{{ url_for('static', filename='front/openrds-hero.png') }}" width="1202" height="281" alt="{{ _('OpenRDS: Managed Relational DBMS Services') }}"></div>
+  <table class="about-facts"><tbody>
+    <tr><th scope="row">{{ _('Version') }}</th><td>{{ facts.version }}</td></tr>
+    <tr><th scope="row">{{ _('Current user') }}</th><td>{{ facts.user }}</td></tr>
+    <tr><th scope="row">{{ _('Role') }}</th><td>{{ facts.role }}</td></tr>
+    <tr><th scope="row">{{ _('Team') }}</th><td>{{ facts.team }}</td></tr>
+    <tr><th scope="row">{{ _('Browser') }}</th><td>{{ facts.browser }}</td></tr>
+    <tr><th scope="row">{{ _('Operating system') }}</th><td>{{ facts.system }}</td></tr>
+    <tr><th scope="row">{{ _('Language') }}</th><td>{{ facts.language }}</td></tr>
+    {% if admin %}
+    <tr><th scope="row">{{ _('openrds-api endpoint') }}</th><td class="mono fs-13">{{ facts.endpoint }}</td></tr>
+    <tr><th scope="row">{{ _('Console server') }}</th><td>{{ facts.server }}, Python {{ facts.python }}</td></tr>
+    <tr><th scope="row">{{ _('Feature flags on') }}</th><td class="mono fs-13">{{ facts.flags }}</td></tr>
+    {% endif %}
+  </tbody></table>
+  <p class="about-legal">{% trans year=2026 %}© {{ year }} OpenRDS IO. Licensed under the Business Source License 1.1.{% endtrans %}</p>
+  {% if dialog %}<form method="dialog" class="about-foot"><button type="submit" class="btn">{{ _('Close') }}</button></form>{% endif %}
+</div>

@@ -1,28 +1,32 @@
 {% extends "base.html" %}
-{% from "macros.html" import empty_row, page_header, polling, status %}
+{% from "macros.html" import created_cells, empty_row, name_cell, page_header, pick_cell, pick_head, polling, row_actions, status %}
 {% block title %}{{ _('Database') }}{% endblock %}
 {% block crumbs %}<span class="here">{{ _('Database') }}</span>{% endblock %}
 {% block content %}
 {% from "macros.html" import service_tabs %}{{ service_tabs('database', 'instances') }}
 {# The count refreshes with the table: both are inside #db-page, which polls while something is changing. #}
 <div id="db-page" {{ polling(url_for('console.databases', sort=sort, dir='desc' if desc else 'asc'), "#db-page", poll) }}>
-{% set sub %}{% if not api_error %}{% trans count=instances|length %}{{ count }} instance, in every location.{% pluralize %}{{ count }} instances, in every location.{% endtrans %}{% endif %}{% endset %}
+{% set sub %}{% if not api_error %}{% trans count=instances|rejectattr('status', 'equalto', 'deleted')|list|length %}{{ count }} instance, in every location.{% pluralize %}{{ count }} instances, in every location.{% endtrans %}{% endif %}{% endset %}
 {% call page_header(_("Databases"), sub) %}
-  <div class="row gap-8"><a class="btn btn-primary" href="{{ url_for('console.wizard_page') }}">{{ _('Create database') }}</a></div>
+  <div class="row gap-8">{{ row_actions('db-actions', url_for('console.row_actions'), sort, desc, backup=true) }}
+    <a class="btn btn-primary" href="{{ url_for('console.wizard_page') }}">{{ _('Create database') }}</a></div>
 {% endcall %}
+{% if action_error %}<p class="alert" role="alert">{{ action_error }}</p>{% endif %}
 <section id="api-list" class="card" aria-label="{{ _('Instances') }}">
   {% if api_error %}<p class="alert m-0" role="alert">{% trans %}Couldn't load instances: {{ api_error }}{% endtrans %}</p>
-  {% else %}<div class="tbl-wrap"><table>
-    <thead><tr>{% for key, label in columns %}{% set on = key == sort %}<th scope="col"{% if on %} aria-sort="{{ 'descending' if desc else 'ascending' }}"{% endif %}><a class="sort{% if on %} on{% endif %}" href="{{ url_for('console.databases', sort=key, dir='asc' if on and desc or not on else 'desc') }}">{{ label }}<span class="arrow" aria-hidden="true">{% if on %}{{ '▼' if desc else '▲' }}{% else %}▲{% endif %}</span></a></th>{% endfor %}</tr></thead>
-    <tbody>{% for i in instances %}<tr>
-      <td><a class="mono fs-13 fw-500" href="{{ url_for('console.detail', name=i.name) }}">{{ i.name }}</a></td>{% if show_team %}<td class="mono fs-13">{{ i.team or '—' }}</td>{% endif %}
+  {% else %}<div class="tbl-wrap"><table>{% set keys = columns|map('first')|list %}
+    <thead><tr>{{ pick_head() }}{% for key, label in columns %}{% set on = key == sort %}<th scope="col"{% if on %} aria-sort="{{ 'descending' if desc else 'ascending' }}"{% endif %}><a class="sort{% if on %} on{% endif %}" href="{{ url_for('console.databases', sort=key, dir='asc' if on and desc or not on else 'desc') }}">{{ label }}<span class="arrow" aria-hidden="true">{% if on %}{{ '▼' if desc else '▲' }}{% else %}▲{% endif %}</span></a></th>{% endfor %}</tr></thead>
+    <tbody>{% for i in instances %}<tr data-can="{{ row_can(i) }}">
+      {{ pick_cell('db-actions', i, selected) }}
+      {{ name_cell(i, url_for('console.detail', name=i.name)) }}
       <td><span class="eng-cell"><span class="eng-ico eng-ico-sm" style="--ico:url({{ url_for('static', filename='icons/engines/outline/' ~ (i.engine or 'postgres') ~ '.svg') }})" aria-hidden="true"></span>{{ i.engine_label }}</span></td>
-      <td>{% if i.replica_of %}{% trans url=url_for('console.detail', name=i.replica_of), name=i.replica_of %}Replica of <a class="mono fs-13" href="{{ url }}">{{ name }}</a>{% endtrans %}{% else %}{{ i.topology }}{% endif %}</td>
+      {% if 'topology' in keys %}<td>{% if i.replica_of %}{% trans url=url_for('console.detail', name=i.replica_of), name=i.replica_of %}Replica of <a class="mono fs-13" href="{{ url }}">{{ name }}</a>{% endtrans %}{% else %}{{ i.topology }}{% endif %}</td>{% endif %}
       <td class="mono fs-13">{{ i.db_instance_class }}</td>
-      <td class="mono fs-13">{{ i.location }}</td>
+      {% if 'location' in keys %}<td class="mono fs-13">{{ i.location }}</td>{% endif %}
       <td class="mono fs-13">{% if i.endpoint.address %}{{ i.endpoint.address }}:{{ i.endpoint.port }}{% else %}<span class="muted">—</span>{% endif %}</td>
+      {{ created_cells(i, 'team' in keys) }}
       <td>{{ status(i.dot, i.status_label) }}</td>
-    </tr>{% else %}{% call empty_row(7 + (1 if show_team else 0)) %}{{ _('No instances yet.') }} <a href="{{ url_for('console.wizard_page') }}">{{ _('Create one') }}</a>.{% endcall %}{% endfor %}</tbody></table></div>
+    </tr>{% else %}{% call empty_row(keys|length + 1) %}{{ _('No instances yet.') }} <a href="{{ url_for('console.wizard_page') }}">{{ _('Create one') }}</a>.{% endcall %}{% endfor %}</tbody></table></div>
   {% endif %}
 </section>
 </div>

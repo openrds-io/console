@@ -176,7 +176,7 @@ details.tools{position:relative}
 details.tools>summary{list-style:none;cursor:pointer}
 details.tools>summary::-webkit-details-marker{display:none}
 details.tools>summary::after{content:" \25BE"}
-.tools-menu{position:absolute;right:0;top:calc(100% + 6px);min-width:210px;margin:0;padding:6px;list-style:none;background:#fff;color:#0B132C;border:1px solid var(--line);border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.14);z-index:50}
+.tools-menu,.lang-list{position:absolute;right:0;top:calc(100% + 6px);min-width:210px;margin:0;padding:6px;list-style:none;background:#fff;color:#0B132C;border:1px solid var(--line);border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.14);z-index:50}
 .tools-menu a{display:block;padding:9px 12px;border-radius:6px;color:inherit;font-size:14px;font-weight:500;text-decoration:none}
 .tools-menu a:hover,.tools-menu a:focus-visible{background:#F1EFE9;filter:none}
 .tools-menu a[aria-current=page]{font-weight:700;background:#F1EFE9}
@@ -306,8 +306,9 @@ th a.sort.on .arrow{opacity:1}
 /* the signed-in user's name, as the Tools menu's link; a long one (user names go up to 20 characters) is cut short */
 details.account>summary{white-space:nowrap}
 .account-name{display:inline-block;max-width:20em;overflow:hidden;text-overflow:ellipsis;vertical-align:bottom}
-.tools-menu button.linkish{display:block;width:100%;text-align:left;padding:9px 12px;border:0;border-radius:6px;background:none;color:inherit;font:500 14px Inter,sans-serif;cursor:pointer}
-.tools-menu button.linkish:hover,.tools-menu button.linkish:focus-visible{background:#F1EFE9}
+.tools-menu button.linkish,.lang-list button.linkish{display:block;width:100%;text-align:left;padding:9px 12px;border:0;border-radius:6px;background:none;color:inherit;font:500 14px Inter,sans-serif;cursor:pointer}
+.tools-menu button.linkish:hover,.tools-menu button.linkish:focus-visible,.lang-list button.linkish:hover,.lang-list button.linkish:focus-visible{background:#F1EFE9}
+.lang-list{min-width:190px}.lang-menu button[aria-current=true]{font-weight:700;background:#F1EFE9}
 .inline{display:inline}
 /* the sign-in parts, for the two pages My account also shows (two_step_setup.html, recovery_codes.html); the
    signed-out pages have the front door's look instead (front.css, which defines these same names) */
@@ -366,7 +367,25 @@ details.account>summary{white-space:nowrap}
 @media (max-width:560px){.home-front .db-cards{grid-template-columns:repeat(2,1fr)}}
 .hdr-light .logo{width:40px;height:31px;display:block}
 /* the team switcher in the header (partials/header_team.html) */
-.team-switch{display:flex;align-items:center;gap:8px}.team-switch .input{min-height:36px;padding:0 10px;font-size:14px}
+th.pick,td.pick{width:32px;padding-right:0}td.pick input{margin:0;cursor:pointer}
+.row-actions>summary.btn::after{content:"\00a0\25BE"}
+.tools-menu button.linkish:disabled{opacity:.4;cursor:default;background:none}
+.team-menu .team-label{opacity:.7;font-weight:400}.team-menu button[aria-current=true]{font-weight:700;background:#F1EFE9}
 .pill .linkish{border:0;background:none;padding:0 0 0 6px;color:var(--muted);font:inherit;cursor:pointer}.pill .linkish:hover{color:var(--ink)}
 /* a table that fits a narrow window instead of scrolling sideways: its cells wrap (teams.html) */
 table.fits{min-width:0}
+
+/* Tools -> About OpenRDS, after pgAdmin's About box: a title bar, the banner, the facts in two columns, the license */
+.about-dialog{padding:0;border:1px solid var(--line);border-radius:12px;width:min(620px,calc(100vw - 32px));box-shadow:0 18px 48px rgba(0,0,0,.24);color:var(--ink)}
+.about-dialog::backdrop{background:rgba(11,19,44,.45)}
+.about-bar{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;background:var(--accent);color:#fff}
+.about-bar h2{font-size:16px;font-weight:600;color:#fff}
+.about-x{background:none;border:0;color:#fff;font-size:22px;line-height:1;cursor:pointer;padding:0 4px}
+.about-banner{background:var(--bg);border-bottom:1px solid var(--line);padding:12px 20px}.about-banner img{display:block;width:100%;height:auto}
+.about-facts{width:100%;border-collapse:collapse;font-size:14px;margin:8px 0}
+.about-facts th{width:38%;text-align:left;font-weight:600;padding:7px 12px 7px 20px;vertical-align:top}
+.about-facts td{padding:7px 20px 7px 0;word-break:break-word}
+.about-facts tr:nth-child(odd){background:var(--bg)}
+.about-legal{font-size:12px;color:var(--muted);padding:4px 20px 0;margin:0}
+.about-foot{display:flex;justify-content:flex-end;padding:12px 16px 16px}
+.about-page{padding:0;overflow:hidden;max-width:620px}.about-page .about-legal{padding-bottom:16px}

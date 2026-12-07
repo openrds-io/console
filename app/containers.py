@@ -8,17 +8,20 @@ never reaches the browser.
 """
 import re
 import time
+from datetime import datetime
 
 from flask import Blueprint, abort, redirect, render_template, request, url_for
 from markupsafe import Markup
 
 from . import apiforms, auth, charts, clock, consoles, rds
+from . import row_actions as row_actions_
 from .catalog import HOURS_PER_MONTH, money
 from .i18n import N_, _
 
 bp = Blueprint("containers", __name__)
 
 STORAGE_CHOICES = [10, 50, 100, 500, 1024]   # GiB, trimmed to the location's limits; the first is the default
+                                            # (1 TB back from 2026-12-07)
 METRICS_REFRESH = 5
 # API field -> form field, so API problems land next to the right input.
 FIELD_MAP = {"system_container_identifier": "name", "location": "location", "image": "image",
@@ -31,6 +34,9 @@ SORT_COLUMNS = {
     "class": (N_("Class"), lambda c: c.get("container_class") or ""),
     "location": (N_("Location"), lambda c: (c.get("location") or "").lower()),
     "ssh": (N_("SSH"), lambda c: (c["endpoint"].get("address") or "", c["endpoint"].get("port") or 0)),
+    "created": (N_("Created"), lambda c: c["created"] or datetime.min),
+    "user": (N_("Username"), lambda c: (c.get("created_by") or "").lower()),
+    "team": (N_("Team"), lambda c: (c.get("team") or "").lower()),
     "status": (N_("Status"), lambda c: (c["status_label"] or "").lower()),
 }
 
@@ -46,18 +52,35 @@ def _prices(opts):
 
 @bp.get("/containers")
 def index():
+    return _list()
+
+
+def _list(action_error=None, status=200):
+    """The list; `action_error`: what the Actions menu couldn't do (shown above the table)."""
     rows, api_error = [], None
     try:
-        rows = rds.list_containers() if auth.logged_in() else []        # logged out: the empty list
+        rows = rds.list_containers(deleted=True) if auth.logged_in() else []    # logged out: the empty list
     except rds.APIError as e:
         api_error = str(e)
+    shown = {k: v for k, v in SORT_COLUMNS.items() if k != "team" or auth.show_team()}   # Team: more than one in view
     sort = request.args.get("sort", "name")
-    sort = sort if sort in SORT_COLUMNS else "name"
+    sort = sort if sort in shown else "name"
     desc = request.args.get("dir") == "desc"
-    rows = sorted(rows, key=lambda c: (SORT_COLUMNS[sort][1](c), c["name"]), reverse=desc)
-    poll = rds.POLL_SECONDS if any(c["transitional"] for c in rows) else None
+    rows = sorted(rows, key=lambda c: (shown[sort][1](c), c["name"]), reverse=desc)
+    poll = row_actions_.list_poll(rows)
     return render_template("containers/list.html", rows=rows, api_error=api_error, poll=poll, sort=sort, desc=desc,
-                           columns=[(k, _(label)) for k, (label, _key) in SORT_COLUMNS.items()])
+                           columns=[(k, _(label)) for k, (label, _key) in shown.items()],
+                           selected=request.values.get("selected"), action_error=action_error), status
+
+
+@bp.post("/containers/actions")
+def row_actions():
+    """The list's Actions menu (app/row_actions.py)."""
+    return row_actions_.handle("containers.index", rds.get_container, rds.container_action,
+                               rds.delete_container,
+                               lambda n, on: rds.modify_container(n, deletion_protection=on),
+                               _list, _("Choose a machine first."),
+                               snapshot=lambda n, sid: rds.create_container_snapshot(sid, n))
 
 
 # ---------------------------------------------------------------- create

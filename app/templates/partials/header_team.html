@@ -1,11 +1,13 @@
-{# The team switcher (teams design, Console): one of the user's teams, or all of them; kept in the session
-   (POST /team, routes.choose_team). Only for a user in more than one team. #}
-{% if my_teams|length > 1 %}<form method="post" action="{{ url_for('console.choose_team') }}" class="team-switch">
-  <input type="hidden" name="next" value="{{ request.full_path.rstrip('?') if request.method == 'GET' else url_for('console.home') }}">{# a page a POST drew: its address may answer only POST #}
-  <label for="h-team" class="sr-only">{{ _('Team') }}</label>
-  <select id="h-team" name="team" class="input w-auto">
-    <option value="" {{ 'selected' if not chosen_team }}>{{ _('All my teams') }}</option>
-    {% for t in my_teams %}<option value="{{ t }}" {{ 'selected' if chosen_team == t }}>{{ t }}</option>{% endfor %}
-  </select>
-  <button type="submit" class="btn">{{ _('Show') }}</button>{# not on change: moving through the options must not leave the page #}
-</form>{% endif %}
+{# The Team menu (teams design, Console): one of the user's teams, or all of them; kept in the session (POST /team,
+   routes.choose_team). Only for a user in more than one team. A menu like Language (partials/language_menu.html): its
+   button names the team in view, and a click on a team switches; no JavaScript. #}
+{% if my_teams|length > 1 %}<details class="tools team-menu">
+  <summary class="navlink"><span class="team-label">{{ _('Team') }}</span> {% if chosen_team %}<span class="mono">{{ chosen_team }}</span>{% else %}{{ _('All my teams') }}{% endif %}</summary>
+  <form method="post" action="{{ url_for('console.choose_team') }}" class="lang-list team-list">
+    <input type="hidden" name="next" value="{{ lang_next }}">
+    <button class="linkish" name="team" value=""{% if not chosen_team %} aria-current="true"{% endif %}>{{ _('All my teams') }}</button>
+    {% for t in my_teams %}
+    <button class="linkish mono" name="team" value="{{ t }}"{% if chosen_team == t %} aria-current="true"{% endif %}>{{ t }}</button>
+    {% endfor %}
+  </form>
+</details>{% endif %}

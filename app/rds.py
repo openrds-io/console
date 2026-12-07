@@ -207,6 +207,7 @@ def clear_cache():
 STATUS = {
     "available": (N_("Available"), "ok", "var(--ok)"),
     "stopped": (N_("Stopped"), "off", "#9CA3AF"),
+    "deleted": (N_("Deleted"), "off", "#9CA3AF"),   # just deleted: the lists show it a few minutes (openrds-api)
     "failed": (N_("Failed"), "bad", "#B91C1C"),
     "inaccessible": (N_("Inaccessible"), "bad", "#B91C1C"),
     "incompatible-parameters": (N_("Incompatible parameters"), "bad", "#B91C1C"),
@@ -218,6 +219,7 @@ STATUS = {
 }
 TRANSITIONAL = {"creating", "backing-up", "modifying", "rebooting", "starting", "stopping", "deleting"}
 POLL_SECONDS = 5
+DELETED_POLL_SECONDS = 30   # a list showing a just-deleted one refreshes this often, so it goes by itself
 
 
 def _ts(value):
@@ -318,9 +320,10 @@ def view(inst):
                 replica_names=inst.get("read_replica_db_instance_identifiers") or [])
 
 
-def list_instances():
-    """Every instance the API knows, newest first. Raises APIError."""
-    rows = [view(i) for i in _call(lambda c: c.describe_db_instances())]
+def list_instances(deleted=False):
+    """Every instance the API knows, newest first; with `deleted`, also those deleted in the last few minutes (status
+    deleted: only the Databases list shows them). Raises APIError."""
+    rows = [view(i) for i in _call(lambda c: c.describe_db_instances()) if deleted or i.get("status") != "deleted"]
     return sorted(rows, key=lambda v: v["created"] or datetime.min, reverse=True)
 
 
@@ -550,8 +553,10 @@ def _or_none(fn):
         raise
 
 
-def list_containers():
-    rows = [container_view(c) for c in _call(lambda c: c.describe_system_containers())]
+def list_containers(deleted=False):
+    """Every machine, newest first; with `deleted`, also those just deleted (only the Machines list shows them)."""
+    rows = [container_view(c) for c in _call(lambda c: c.describe_system_containers())
+            if deleted or c.get("status") != "deleted"]
     return sorted(rows, key=lambda v: v["created"] or datetime.min, reverse=True)
 
 
@@ -739,6 +744,7 @@ def delete_object(bucket, key):
     return _call(lambda c: c.delete_object(bucket, key))
 
 
+
 # ---------------------------------------------------------------- backups (into Object Storage)
 
 DAILY_RETENTION_DAYS = 3   # openrds-api's default; the console offers only this for now
@@ -844,8 +850,14 @@ def email_start(email):
     return _call(lambda c: c.email_start(email))
 
 
-def create_password(email, password):
-    return _call(lambda c: c.create_password(email, password))
+def create_password(email, password, user_name=None, client_ip=None):
+    return _call(lambda c: c.create_password(email, password, user_name, client_ip))
+
+
+def complete_sign_up(token, user_name, client_ip=None):
+    """Signing up: the username chosen for a sign-up token. {"user"} (Google: signed in) or {"user_name", "email"}
+    (a confirmed email: sign in with its password)."""
+    return _call(lambda c: c.complete_sign_up(token, user_name, client_ip))
 
 
 def verify_email(token):
@@ -869,8 +881,8 @@ def device_approve(code, approve=True):
 
 
 def external_login(provider, token, client_ip=None):
-    """Log in with Google (an ID token): openrds-api checks the token and returns the user it belongs to (APIError if
-    none)."""
+    """Log in with Google (an ID token): openrds-api checks the token and answers {"user"} (APIError if none), or,
+    signing up, {"choose_name", "email", "suggested"}."""
     return _call(lambda c: c.google_login(token, client_ip))
 
 
@@ -955,6 +967,19 @@ def add_team_member(name, user):
 
 def remove_team_member(name, user):
     return _call(lambda c: c.remove_team_member(name, user))
+
+
+def set_customer_type(name, customer_type):
+    return _call(lambda c: c.modify_team(name, customer_type=customer_type))
+
+
+# usage (openrds-api's GET /v1/usage): a team's month priced under its plan, beside the same on AWS RDS
+def usage(team=None, month=None, plan=None):
+    return _call(lambda c: c.describe_usage(team=team, month=month, plan=plan))
+
+
+def team_usage(month=None, plan=None):
+    return _call(lambda c: c.describe_team_usage(month=month, plan=plan))
 
 
 def _token(t):

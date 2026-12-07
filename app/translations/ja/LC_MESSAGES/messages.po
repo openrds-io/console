@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: OpenRDS console 0.1\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-05 00:45-0500\n"
+"POT-Creation-Date: 2026-12-07 09:07-0500\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: ja\n"
@@ -19,9 +19,17 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Babel 2.19.0\n"
 
-#, fuzzy
+msgid "unknown (openrds-api can't be reached)"
+msgstr "不明 (openrds-api に接続できません)"
+
+msgid "Administrator"
+msgstr "管理者"
+
+msgid "User"
+msgstr "ユーザー"
+
 msgid "Sign-ins"
-msgstr "サインインするユーザー"
+msgstr "サインイン"
 
 msgid "Databases"
 msgstr "データベース"
@@ -65,11 +73,11 @@ msgid ""
 msgstr "1～63 文字で、先頭は英字、続けて小文字、数字、ハイフンを使えます。末尾のハイフンや連続するハイフンは使えません。"
 
 msgid "SQL Server"
-msgstr ""
+msgstr "SQL Server"
 
 #. RDS-1073
 msgid "Coming soon"
-msgstr ""
+msgstr "近日公開"
 
 #, python-format
 msgid "Compute (%(n)s × %(cls)s)"
@@ -92,60 +100,52 @@ msgid ""
 "unlock your account."
 msgstr "失敗した試行が多すぎます。しばらくしてからやり直すか、管理者にアカウントのロック解除を依頼してください。"
 
-#, fuzzy
 msgid "Wrong email or password."
-msgstr "ユーザー名またはパスワードが正しくありません。"
+msgstr "メールアドレスまたはパスワードが正しくありません。"
 
-#, fuzzy
 msgid "That code isn't right. Try again."
-msgstr "再試行を待機中"
+msgstr "コードが正しくありません。もう一度お試しください。"
 
 msgid "That took too long. Sign in again."
-msgstr ""
+msgstr "時間がかかりすぎました。もう一度サインインしてください。"
 
 msgid "8–128 characters."
 msgstr "8～128 文字。"
 
-#, fuzzy
 msgid "Continue with Google"
-msgstr "Google でログイン"
+msgstr "Google で続行"
 
-#, fuzzy
 msgid ""
 "This Google account can't sign in here. Ask an administrator to add its "
 "email."
-msgstr "この Google アカウントはここにログインできません。管理者にメールアドレスの追加を依頼してください。"
+msgstr "この Google アカウントではここにサインインできません。管理者にメールアドレスの追加を依頼してください。"
 
-#, fuzzy
 msgid "Signing in didn't complete. Try again."
-msgstr "ログインが完了しませんでした。もう一度お試しください。"
+msgstr "サインインが完了しませんでした。もう一度お試しください。"
+
+msgid "This sign-up has expired. Start again."
+msgstr "このサインアップは有効期限が切れています。最初からやり直してください。"
+
+msgid "Your email is confirmed. Sign in with your new password."
+msgstr "メールアドレスを確認しました。新しいパスワードでサインインしてください。"
 
 msgid "Enter your email."
-msgstr ""
+msgstr "メールアドレスを入力してください。"
 
 msgid "Enter your username."
-msgstr ""
+msgstr "ユーザー名を入力してください。"
 
 msgid "The two passwords don't match."
 msgstr "2 つのパスワードが一致しません。"
 
-#, fuzzy
-msgid "Your password is set. Sign in with it."
-msgstr "パスワードが設定されていません。このユーザーは Google でサインインします"
-
 msgid "This link has expired or was already used. Create your password again."
-msgstr ""
-
-#, fuzzy
-msgid "Your email is confirmed. Sign in with your new password."
-msgstr "パスワードでサインイン"
+msgstr "このリンクは有効期限が切れているか、すでに使用されています。パスワードをもう一度作成してください。"
 
 msgid "This link has expired or was already used. Ask for a new one."
-msgstr ""
+msgstr "このリンクは有効期限が切れているか、すでに使用されています。新しいリンクを依頼してください。"
 
-#, fuzzy
 msgid "Your password is changed. Sign in with it."
-msgstr "パスワードを変更しました。"
+msgstr "パスワードを変更しました。新しいパスワードでサインインしてください。"
 
 msgid "Database backups"
 msgstr "データベースのバックアップ"
@@ -153,11 +153,20 @@ msgstr "データベースのバックアップ"
 msgid "Managed Databases"
 msgstr "マネージドデータベース"
 
-msgid "Managed PostgreSQL, MariaDB, Oracle and SQL Server"
-msgstr ""
+msgid "Postgres, MariaDB, Oracle & SQL Svr"
+msgstr "Postgres、MariaDB、Oracle、SQL Server"
 
 msgid "Create database"
 msgstr "データベースを作成"
+
+msgid "Object Storage"
+msgstr "オブジェクトストレージ"
+
+msgid "S3 style buckets"
+msgstr "S3 互換のバケット"
+
+msgid "Create bucket"
+msgstr "バケットを作成"
 
 msgid "Compute"
 msgstr "コンピューティング"
@@ -226,8 +235,20 @@ msgstr "ロケーション"
 msgid "SSH"
 msgstr "SSH"
 
+msgid "Created"
+msgstr "作成日時"
+
+msgid "Username"
+msgstr "ユーザー名"
+
+msgid "Team"
+msgstr "チーム"
+
 msgid "Status"
 msgstr "ステータス"
+
+msgid "Choose a machine first."
+msgstr ""
 
 #, python-format
 msgid "Compute (%(cls)s)"
@@ -352,9 +373,6 @@ msgstr "pgAdmin を削除"
 msgid "Move pgAdmin data to its own volume"
 msgstr "pgAdmin のデータを専用ボリュームに移動"
 
-msgid "Create bucket"
-msgstr "バケットを作成"
-
 msgid "Delete bucket"
 msgstr "バケットを削除"
 
@@ -373,12 +391,12 @@ msgid "Samples the charts on each resource's Monitoring tab."
 msgstr "各リソースの「モニタリング」タブのグラフ用にデータをサンプリングします。"
 
 msgid "Status checks"
-msgstr ""
+msgstr "ステータスチェック"
 
 msgid "Checks each resource's status."
-msgstr ""
+msgstr "各リソースのステータスを確認します。"
 
-msgid "Team"
+msgid "Choose a database first."
 msgstr ""
 
 msgid "Engine"
@@ -408,14 +426,14 @@ msgstr ""
 msgid ""
 "sqlcmd as an administrator login. <span class=\"mono\">exit</span> ends "
 "the session."
-msgstr ""
+msgstr "管理者ログインとして sqlcmd を実行します。<span class=\"mono\">exit</span> でセッションを終了します。"
 
-#, fuzzy, python-format
+#, python-format
 msgid ""
 "mariadb as <span class=\"mono\">%(user)s</span>. <span "
 "class=\"mono\">exit</span> ends the session."
 msgstr ""
-"<span class=\"mono\">%(user)s</span> として mysql を実行します。<span "
+"<span class=\"mono\">%(user)s</span> として mariadb を実行します。<span "
 "class=\"mono\">exit</span> でセッションを終了します。"
 
 #, python-format
@@ -446,6 +464,11 @@ msgstr[0] "%(n)s 個のインスタンス"
 msgid "%(n)s machine"
 msgid_plural "%(n)s machines"
 msgstr[0] "%(n)s 台のマシン"
+
+#, python-format
+msgid "%(n)s bucket"
+msgid_plural "%(n)s buckets"
+msgstr[0] "%(n)s 個のバケット"
 
 #, python-format
 msgid "%(n)s key"
@@ -645,12 +668,12 @@ msgstr "不明なアクティビティ種別 {kind!r}。既知: {known}"
 
 #. RDS-1026
 msgid "since and until must be timestamps like 2026-11-30T17:00:00Z"
-msgstr ""
+msgstr "since と until は 2026-11-30T17:00:00Z の形式のタイムスタンプで指定してください"
 
 #. RDS-1027
 #, python-brace-format
 msgid "unknown sort column {sort!r}; known: {known}"
-msgstr ""
+msgstr "不明なソート列 {sort!r}。既知: {known}"
 
 #. RDS-1030
 #, python-brace-format
@@ -743,27 +766,27 @@ msgid "Database logs are not supported at location {location!r}"
 msgstr "ロケーション {location!r} ではデータベースログはサポートされていません"
 
 #. RDS-1070
-#, fuzzy, python-brace-format
+#, python-brace-format
 msgid "MariaDB is not supported at location {location!r}"
-msgstr "ロケーション {location!r} では Multi-AZ はサポートされていません"
+msgstr "ロケーション {location!r} では MariaDB はサポートされていません"
 
 #. RDS-1072
 msgid "Not supported on ARM platform"
-msgstr ""
+msgstr "ARM プラットフォームではサポートされていません"
 
 #. RDS-1074
 msgid "Needs OCI container support on the host"
-msgstr ""
+msgstr "ホストで OCI コンテナーのサポートが必要です"
 
 #. RDS-1075
 #, python-brace-format
 msgid "SQL Server 2025 Express is not supported at location {location!r}"
-msgstr ""
+msgstr "ロケーション {location!r} では SQL Server 2025 Express はサポートされていません"
 
 #. RDS-1076
 #, python-brace-format
 msgid "the host at location {location!r} can't be reached"
-msgstr ""
+msgstr "ロケーション {location!r} のホストに接続できません"
 
 #. RDS-1063
 #, python-brace-format
@@ -1123,9 +1146,9 @@ msgid "Oracle 26ai Free's database is {name}"
 msgstr "Oracle 26ai Free のデータベースは {name} です"
 
 #. RDS-2084
-#, fuzzy, python-brace-format
+#, python-brace-format
 msgid "{engine} listens on port {port}"
-msgstr "Oracle のリスナーはポート {port} です"
+msgstr "{engine} はポート {port} で待ち受けます"
 
 #. RDS-2085
 #, python-brace-format
@@ -1171,27 +1194,29 @@ msgid ""
 "accept Microsoft's license terms for SQL Server 2025 Express to create a "
 "SQL Server database ({url})"
 msgstr ""
+"SQL Server データベースを作成するには、SQL Server 2025 Express の Microsoft "
+"ライセンス条項に同意してください ({url})"
 
 #. RDS-2105
 #, python-brace-format
 msgid "SQL Server 2025 Express needs at least {min} GiB"
-msgstr ""
+msgstr "SQL Server 2025 Express には少なくとも {min} GiB が必要です"
 
 #. RDS-2106
 #, python-brace-format
 msgid "SQL Server's master user is {user}"
-msgstr ""
+msgstr "SQL Server のマスターユーザーは {user} です"
 
 #. RDS-2107
 msgid ""
 "for SQL Server, use at least 8 characters and three of: uppercase, "
 "lowercase, digits, symbols"
-msgstr ""
+msgstr "SQL Server では、8 文字以上で、大文字、小文字、数字、記号のうち 3 種類を含めてください"
 
 #. RDS-2108
 #, python-brace-format
 msgid "{name!r} is a SQL Server system database"
-msgstr ""
+msgstr "{name!r} は SQL Server のシステムデータベースです"
 
 #. RDS-2102
 #, python-brace-format
@@ -1217,6 +1242,11 @@ msgstr "before と max_bytes は整数である必要があります: before は
 #. RDS-2098
 msgid "lines must be a whole number, 0 or more"
 msgstr "lines は 0 以上の整数である必要があります"
+
+#. RDS-2099
+#, python-brace-format
+msgid "Your account can have {limit} {kind}. Delete one to make another."
+msgstr "アカウントで作成できる {kind} は {limit} 個までです。新しく作成するには、いずれかを削除してください。"
 
 #. RDS-2091
 #, python-brace-format
@@ -1370,6 +1400,8 @@ msgid ""
 "this location's S3 server is off, so buckets have no S3 address: set "
 "core.storage_buckets_address (sudo openrds-setup does)"
 msgstr ""
+"このロケーションの S3 サーバーがオフのため、バケットに S3 アドレスがありません。core.storage_buckets_address "
+"を設定してください (sudo openrds-setup で設定されます)"
 
 #. RDS-4020
 #, python-brace-format
@@ -1472,7 +1504,7 @@ msgstr "ユーザー {name!r} が見つかりません"
 msgid ""
 "not a valid user name: lowercase letters, digits, '_' and '-', starting "
 "with a letter or '_', up to 20"
-msgstr ""
+msgstr "ユーザー名が正しくありません。小文字、数字、「_」、「-」が使え、先頭は英字または「_」で、20 文字までです"
 
 #. RDS-5023
 msgid "password must be 8-128 characters"
@@ -1500,7 +1532,7 @@ msgstr "{name!r} は最後の管理者です。先に別のユーザーを管理
 
 #. RDS-5028
 msgid "only administrators can manage users and teams"
-msgstr ""
+msgstr "ユーザーとチームを管理できるのは管理者のみです"
 
 #. RDS-5029
 msgid "the current password is wrong"
@@ -1614,172 +1646,196 @@ msgstr "トークン {id!r} はありません"
 
 #. RDS-5061
 msgid "this sign-in step has expired; sign in again"
-msgstr ""
+msgstr "このサインインの手順は有効期限が切れています。もう一度サインインしてください"
 
 #. RDS-5062
-#, fuzzy
 msgid "that code isn't right; try again"
-msgstr "再試行を待機中"
+msgstr "コードが正しくありません。もう一度お試しください"
 
 #. RDS-5063
 msgid "this link has expired or was already used; ask for a new one"
-msgstr ""
+msgstr "このリンクは有効期限が切れているか、すでに使用されています。新しいリンクを依頼してください"
 
 #. RDS-5064
 msgid "set up an authenticator app or text messages first"
-msgstr ""
+msgstr "先に認証アプリまたはテキストメッセージを設定してください"
 
 #. RDS-5065
 msgid ""
 "administrators use an authenticator app; text-message codes aren't "
 "available to them"
-msgstr ""
+msgstr "管理者は認証アプリを使用します。テキストメッセージのコードは使用できません"
 
 #. RDS-5066
 #, python-brace-format
 msgid ""
 "{phone!r} isn't a mobile number we can text: start it with + and the "
 "country code"
-msgstr ""
+msgstr "{phone!r} はテキストメッセージを送信できる携帯電話番号ではありません。+ と国番号から始めてください"
 
 #. RDS-5067
 #, python-brace-format
 msgid "wait {seconds} seconds before asking for another code"
-msgstr ""
+msgstr "別のコードを依頼するには、{seconds} 秒お待ちください"
 
 #. RDS-5068
-#, fuzzy
 msgid "too many text messages this hour; try again later or use another way"
-msgstr "失敗回数が多すぎます。しばらくしてからやり直すか、管理者に連絡してください"
+msgstr "この 1 時間のテキストメッセージの送信回数が多すぎます。しばらくしてからやり直すか、別の方法を使用してください"
 
 #. RDS-5069
 msgid ""
 "two-step sign-in needs secret_key set in the configuration, so its "
 "secrets survive a restart"
-msgstr ""
+msgstr "二段階サインインでは、シークレットを再起動後も維持するため、設定で secret_key を指定する必要があります"
 
 #. RDS-5070
 msgid "that password has appeared in a data breach; choose another one"
-msgstr ""
+msgstr "このパスワードはデータ侵害で流出しています。別のパスワードを選択してください"
 
 #. RDS-5071
-#, fuzzy
 msgid "this Google account is linked to another user"
-msgstr "Google アカウントのメールアドレスが確認されていません"
+msgstr "この Google アカウントは別のユーザーにリンクされています"
 
 #. RDS-5072
 msgid "this needs a signed-in user or a sign-in step in progress"
-msgstr ""
+msgstr "サインイン済みのユーザー、または進行中のサインイン手順が必要です"
 
 #. RDS-5073
 #, python-brace-format
 msgid "{name} has no {method} to remove"
-msgstr ""
+msgstr "{name} には削除できる {method} がありません"
 
 #. RDS-5074
 msgid "two-step sign-in is required: set up another way before removing this one"
-msgstr ""
+msgstr "二段階サインインは必須です。この方法を削除する前に、別の方法を設定してください"
 
 #. RDS-5075
 msgid "no mobile number is set up for text-message codes"
-msgstr ""
+msgstr "テキストメッセージのコード用の携帯電話番号が設定されていません"
 
 #. RDS-5076
 #, python-brace-format
 msgid "the email couldn't be sent: {detail}"
-msgstr ""
+msgstr "メールを送信できませんでした: {detail}"
 
 #. RDS-5077
 #, python-brace-format
 msgid "the text message couldn't be sent: {detail}"
-msgstr ""
+msgstr "テキストメッセージを送信できませんでした: {detail}"
 
 #. RDS-5078
 msgid "no setup is in progress; start again"
-msgstr ""
+msgstr "進行中の設定がありません。最初からやり直してください"
 
 #. RDS-5079
 msgid "wrong authenticator code"
-msgstr ""
+msgstr "認証アプリのコードが正しくありません"
 
 #. RDS-5080
 msgid "wrong text-message code"
-msgstr ""
+msgstr "テキストメッセージのコードが正しくありません"
 
 #. RDS-5081
 msgid "wrong recovery code"
-msgstr ""
+msgstr "リカバリーコードが正しくありません"
 
 #. RDS-5082
 msgid "too many wrong codes for this sign-in"
-msgstr ""
+msgstr "このサインインでコードの誤入力が多すぎます"
 
 #. RDS-5084
 msgid "waiting for you to approve this sign-in in the browser"
-msgstr ""
+msgstr "ブラウザーでこのサインインを承認するのをお待ちしています"
 
 #. RDS-5085
 msgid "this sign-in was cancelled in the browser"
-msgstr ""
+msgstr "このサインインはブラウザーでキャンセルされました"
 
 #. RDS-5086
 #, python-brace-format
 msgid "no CLI sign-in is waiting for the code {code}; it may have expired"
-msgstr ""
+msgstr "コード {code} を待っている CLI のサインインはありません。有効期限が切れた可能性があります"
+
+#. RDS-5087
+msgid "signing up isn't open on this server"
+msgstr "このサーバーではサインアップを受け付けていません"
+
+#. RDS-5088
+msgid "choose a username"
+msgstr "ユーザー名を選択してください"
+
+#. RDS-5089
+msgid "too many usernames tried from your address; try again in an hour"
+msgstr "お使いのアドレスから試行されたユーザー名が多すぎます。1 時間後にもう一度お試しください"
 
 #. RDS-5301
 #, python-brace-format
 msgid "no team named {name}"
-msgstr ""
+msgstr "{name} という名前のチームはありません"
 
 #. RDS-5302
 #, python-brace-format
 msgid "the name {name} is already a team's or a user's"
-msgstr ""
+msgstr "名前 {name} はすでにチームまたはユーザーに使用されています"
 
 #. RDS-5303
 #, python-brace-format
 msgid "the team {name} still owns resources; delete or keep them first"
-msgstr ""
+msgstr "チーム {name} はまだリソースを所有しています。先にリソースを削除するか保持してください"
 
 #. RDS-5304
 #, python-brace-format
 msgid "{name} is a personal team: its only member is its user"
-msgstr ""
+msgstr "{name} は個人チームです。メンバーはそのユーザーのみです"
 
 #. RDS-5305
 msgid "the team default cannot be deleted"
-msgstr ""
+msgstr "チーム default は削除できません"
 
 #. RDS-5306
 #, python-brace-format
 msgid "{user} is not a member of {name}"
-msgstr ""
+msgstr "{user} はチーム {name} のメンバーではありません"
 
 #. RDS-5307
 #, python-brace-format
 msgid "{user} can't be deleted while their team owns resources"
-msgstr ""
+msgstr "チームがリソースを所有している間は、{user} を削除できません"
 
 #. RDS-5309
 msgid ""
 "not a valid team name: lowercase letters, digits, '_' and '-', starting "
 "with a letter or '_', up to 32"
-msgstr ""
+msgstr "チーム名が正しくありません。小文字、数字、「_」、「-」が使え、先頭は英字または「_」で、32 文字までです"
 
 #. RDS-5310
 msgid "say which team it goes in: team"
-msgstr ""
+msgstr "追加先のチームを指定してください: team"
 
 #. RDS-5311
 #, python-brace-format
 msgid "the user {old} was renamed {new}: user names now follow Linux's rules"
-msgstr ""
+msgstr "ユーザー {old} は {new} に名前が変更されました。ユーザー名は Linux の規則に従うようになりました"
 
 #. RDS-5312
 #, python-brace-format
 msgid "the name {name} belonged to a deleted user and can't be used again"
-msgstr ""
+msgstr "名前 {name} は削除されたユーザーが使用していたため、再利用できません"
+
+#. RDS-5313
+#, python-brace-format
+msgid "Customer type {type} isn't one of {valid}"
+msgstr "顧客タイプ {type} は次のいずれでもありません: {valid}"
+
+#. RDS-5401
+#, python-brace-format
+msgid "not a month: {month}; give it as YYYY-MM"
+msgstr "月が正しくありません: {month}。YYYY-MM の形式で指定してください"
+
+#. RDS-5402
+#, python-brace-format
+msgid "no price plan named {plan}; plans: {valid}"
+msgstr "料金プラン {plan} はありません。プラン: {valid}"
 
 #. RDS-6001
 #, python-brace-format
@@ -2051,6 +2107,14 @@ msgid ""
 "outlive it)"
 msgstr "マシンとともにスナップショットを削除しました (このロケーションではスナップショットはマシンより長く存続しません)"
 
+#. RDS-7108
+msgid "No final snapshot: the instance's backing resource no longer exists"
+msgstr ""
+
+#. RDS-7109
+msgid "No final snapshot: the machine has failed"
+msgstr ""
+
 #. RDS-7201
 msgid "Machine creation requested"
 msgstr "マシンの作成を要求しました"
@@ -2227,9 +2291,8 @@ msgid "Topic {name} deleted"
 msgstr "トピック {name} を削除しました"
 
 #. RDS-7813
-#, fuzzy
 msgid "Connections refresh requested"
-msgstr "データベースの更新を要求しました"
+msgstr "接続の更新を要求しました"
 
 #. RDS-7701
 msgid "pgAdmin creation requested"
@@ -2922,99 +2985,116 @@ msgstr "個人用トークン {token} を失効させました"
 msgid "Couldn't revoke the personal token {token}"
 msgstr "個人用トークン {token} を失効させられませんでした"
 
+#. RDS-8523
+#, python-brace-format
+msgid "Signed up as {name} with {provider}"
+msgstr "{provider} で {name} としてサインアップしました"
+
 #. RDS-8301
-#, fuzzy
 msgid "Signed in with a password"
-msgstr "パスワードでサインイン"
+msgstr "パスワードでサインインしました"
 
 #. RDS-8302
-#, fuzzy
 msgid "Couldn't sign in with a password"
-msgstr "パスワードでサインイン"
+msgstr "パスワードでサインインできませんでした"
 
 #. RDS-8303
-#, fuzzy
 msgid "Signed in with Google"
-msgstr "Google でログイン"
+msgstr "Google でサインインしました"
 
 #. RDS-8304
-#, fuzzy
 msgid "Couldn't sign in with Google"
-msgstr "Google でログイン"
+msgstr "Google でサインインできませんでした"
 
 #. RDS-8305
-#, fuzzy
 msgid "Signed in with GitHub"
-msgstr "GitHub でログイン"
+msgstr "GitHub でサインインしました"
 
 #. RDS-8306
-#, fuzzy
 msgid "Couldn't sign in with GitHub"
-msgstr "GitHub でログイン"
+msgstr "GitHub でサインインできませんでした"
 
 #. RDS-8307
 msgid "Turned on two-step sign-in with an authenticator app"
-msgstr ""
+msgstr "認証アプリによる二段階サインインを有効にしました"
 
 #. RDS-8308
 #, python-brace-format
 msgid ""
 "Turned on two-step sign-in with text messages to the number ending "
 "{digits}"
-msgstr ""
+msgstr "{digits} で終わる番号へのテキストメッセージによる二段階サインインを有効にしました"
 
 #. RDS-8309
-#, fuzzy, python-brace-format
+#, python-brace-format
 msgid "Removed the authenticator app from {name}"
-msgstr "{name} の証明書を更新しました"
+msgstr "{name} の認証アプリを削除しました"
 
 #. RDS-8310
 #, python-brace-format
 msgid "Removed text-message codes from {name}"
-msgstr ""
+msgstr "{name} のテキストメッセージのコードを削除しました"
 
 #. RDS-8311
 msgid "Made new recovery codes"
-msgstr ""
+msgstr "新しいリカバリーコードを作成しました"
 
 #. RDS-8312
-#, fuzzy
 msgid "Couldn't confirm the second step"
-msgstr "GitHub がトークンを確認しませんでした"
+msgstr "2 番目の手順を確認できませんでした"
 
 #. RDS-8313
 #, python-brace-format
 msgid "Texted a sign-in code to the number ending {digits}"
-msgstr ""
+msgstr "{digits} で終わる番号にサインインコードをテキストメッセージで送信しました"
 
 #. RDS-8314
 #, python-brace-format
 msgid "Set a password and confirmed the email {email}"
-msgstr ""
+msgstr "パスワードを設定し、メールアドレス {email} を確認しました"
 
 #. RDS-8315
-#, fuzzy
 msgid "Reset the password"
-msgstr "パスワードをもう一度入力"
+msgstr "パスワードをリセットしました"
 
 #. RDS-8316
 #, python-brace-format
 msgid "Sent a password reset link to {email}"
-msgstr ""
+msgstr "{email} にパスワードリセットのリンクを送信しました"
 
 #. RDS-8317
 #, python-brace-format
 msgid "Approved a CLI sign-in on {device}"
-msgstr ""
+msgstr "{device} での CLI のサインインを承認しました"
 
 #. RDS-8318
 #, python-brace-format
 msgid "Cancelled a CLI sign-in on {device}"
-msgstr ""
+msgstr "{device} での CLI のサインインをキャンセルしました"
 
 #. RDS-8319
-msgid "Set a password (the email wasn't confirmed: auth.verify_email is off)"
-msgstr ""
+msgid "Set a password (the email wasn't confirmed: auth.verify_email was off)"
+msgstr "パスワードを設定しました (auth.verify_email がオフだったため、メールアドレスは未確認です)"
+
+#. RDS-8320
+#, python-brace-format
+msgid "Started signing up with Google as {email}"
+msgstr "{email} として Google でのサインアップを開始しました"
+
+#. RDS-8321
+#, python-brace-format
+msgid "Sent a sign-up link to {email}"
+msgstr "{email} にサインアップのリンクを送信しました"
+
+#. RDS-8322
+#, python-brace-format
+msgid "Told {email} it already has an account"
+msgstr "{email} にすでにアカウントがあることを通知しました"
+
+#. RDS-8324
+#, python-brace-format
+msgid "Username {name} refused for {email}"
+msgstr "{email} に対するユーザー名 {name} を拒否しました"
 
 #. RDS-8601
 #, python-brace-format
@@ -3092,54 +3172,54 @@ msgid "Couldn't delete topic {topic} on {name}"
 msgstr "{name} のトピック {topic} を削除できませんでした"
 
 #. RDS-9103
-#, fuzzy, python-brace-format
+#, python-brace-format
 msgid "Refreshed the connections of {name}"
-msgstr "{name} のデータベースを更新しました"
+msgstr "{name} の接続を更新しました"
 
 #. RDS-9104
-#, fuzzy, python-brace-format
+#, python-brace-format
 msgid "Couldn't refresh the connections of {name}"
-msgstr "{name} のデータベースを更新できませんでした"
+msgstr "{name} の接続を更新できませんでした"
 
 #. RDS-9201
 #, python-brace-format
 msgid "Created team {name}"
-msgstr ""
+msgstr "チーム {name} を作成しました"
 
 #. RDS-9202
 #, python-brace-format
 msgid "Couldn't create team {name}"
-msgstr ""
+msgstr "チーム {name} を作成できませんでした"
 
 #. RDS-9203
 #, python-brace-format
 msgid "Deleted team {name}"
-msgstr ""
+msgstr "チーム {name} を削除しました"
 
 #. RDS-9204
 #, python-brace-format
 msgid "Couldn't delete team {name}"
-msgstr ""
+msgstr "チーム {name} を削除できませんでした"
 
 #. RDS-9205
 #, python-brace-format
 msgid "Added {user} to team {name}"
-msgstr ""
+msgstr "{user} をチーム {name} に追加しました"
 
 #. RDS-9206
 #, python-brace-format
 msgid "Removed {user} from team {name}"
-msgstr ""
+msgstr "{user} をチーム {name} から削除しました"
 
 #. RDS-9207
 #, python-brace-format
 msgid "Couldn't add {user} to team {name}"
-msgstr ""
+msgstr "{user} をチーム {name} に追加できませんでした"
 
 #. RDS-9208
 #, python-brace-format
 msgid "Couldn't remove {user} from team {name}"
-msgstr ""
+msgstr "{user} をチーム {name} から削除できませんでした"
 
 #. RDS-8801
 #, python-brace-format
@@ -3312,11 +3392,11 @@ msgstr "コピー先のデータベースには既にレコードがあります
 
 #. RDS-9006
 msgid "no caller is set for this operation"
-msgstr ""
+msgstr "この操作には呼び出し元が設定されていません"
 
 #. RDS-9007
 msgid "a new resource wasn't given a team"
-msgstr ""
+msgstr "新しいリソースにチームが指定されていません"
 
 msgid "Nothing changed."
 msgstr "変更はありません。"
@@ -3343,6 +3423,9 @@ msgstr "利用可能"
 
 msgid "Stopped"
 msgstr "停止中"
+
+msgid "Deleted"
+msgstr "削除済み"
 
 msgid "Failed"
 msgstr "失敗"
@@ -3437,16 +3520,98 @@ msgstr "種類"
 msgid "Size"
 msgstr "サイズ"
 
-msgid "Created"
-msgstr "作成日時"
-
 msgid "1–63 characters: letters, numbers, dots, hyphens or underscores."
 msgstr "1～63 文字: 英字、数字、ピリオド、ハイフン、アンダースコア。"
 
 msgid ""
+"3–63 characters: lowercase letters, numbers, dots or hyphens; start and "
+"end with a letter or number."
+msgstr "3～63 文字: 小文字の英字、数字、ピリオド、ハイフン。先頭と末尾は英字または数字にしてください。"
+
+msgid "Bucket names starting with “openrds” are reserved."
+msgstr "「openrds」で始まるバケット名は予約されています。"
+
+msgid "Choose a file to upload."
+msgstr "アップロードするファイルを選択してください。"
+
+#, python-format
+msgid "Files up to %(mb)s MB can be uploaded here."
+msgstr "ここでは最大 %(mb)s MB のファイルをアップロードできます。"
+
+msgid "Public IP address"
+msgstr "パブリック IP アドレス"
+
+msgid "Data out"
+msgstr "データ転送 (送信)"
+
+msgid "Snapshot storage"
+msgstr "スナップショットストレージ"
+
+msgid "Backup storage"
+msgstr "バックアップストレージ"
+
+msgid "Object storage"
+msgstr "オブジェクトストレージ"
+
+msgid "Snapshots stored incrementally"
+msgstr "スナップショットは差分で保存されます"
+
+msgid "Free backup storage"
+msgstr "無料のバックアップストレージ"
+
+msgid "Free data out and volume tiers"
+msgstr "無料のデータ転送 (送信) とボリューム階層"
+
+msgid "Machine"
+msgstr "マシン"
+
+msgid "Bucket"
+msgstr "バケット"
+
+msgid "Automated snapshot"
+msgstr "自動スナップショット"
+
+msgid "Machine snapshot"
+msgstr "マシンのスナップショット"
+
+msgid "Backup"
+msgstr "バックアップ"
+
+msgid "Early adopter"
+msgstr "アーリーアダプター"
+
+msgid "Reference"
+msgstr "リファレンス"
+
+msgid "Standard"
+msgstr "スタンダード"
+
+#, python-format
+msgid "You save %(pct)d%%"
+msgstr "%(pct)d%% お得"
+
+#, python-format
+msgid "%(num)d hour"
+msgid_plural "%(num)d hours"
+msgstr[0] "%(num)d 時間"
+
+#, python-format
+msgid "%(q)s GB"
+msgstr "%(q)s GB"
+
+#, python-format
+msgid "%(q)s GiB-months"
+msgstr "%(q)s GiB・月"
+
+msgid ""
 "Up to 20 characters: lowercase letters, numbers, _ or -, starting with a "
 "letter or _."
-msgstr ""
+msgstr "20 文字まで: 小文字の英字、数字、「_」、「-」。先頭は英字または「_」にしてください。"
+
+msgid ""
+"Enter their email: they sign in with it, by Google or a password they "
+"create."
+msgstr "メールアドレスを入力してください。Google または自分で作成したパスワードでサインインします。"
 
 msgid "You can't delete the user you're logged in as."
 msgstr "ログイン中のユーザーは削除できません。"
@@ -3458,7 +3623,7 @@ msgid "Time"
 msgstr "時刻"
 
 msgid "Who"
-msgstr ""
+msgstr "ユーザー"
 
 msgid "What"
 msgstr "対象"
@@ -3478,14 +3643,17 @@ msgstr "1～64 文字。"
 msgid "You already have a token with this name."
 msgstr "この名前のトークンはすでに存在します。"
 
-msgid "That isn't your current password."
-msgstr "現在のパスワードではありません。"
-
 msgid "Your authenticator app is set up."
-msgstr ""
+msgstr "認証アプリを設定済みです。"
 
 msgid "Text-message codes are set up."
-msgstr ""
+msgstr "テキストメッセージのコードを設定済みです。"
+
+msgid "Choose a customer type."
+msgstr "顧客タイプを選択してください。"
+
+msgid "About OpenRDS"
+msgstr "OpenRDS について"
 
 msgid "My account"
 msgstr "マイアカウント"
@@ -3494,38 +3662,36 @@ msgstr "マイアカウント"
 msgid "Logged in as %(me)s."
 msgstr "%(me)s としてログイン中です。"
 
-#, fuzzy, python-format
+#, python-format
 msgid "You sign in as %(email)s."
-msgstr "%(me)s としてログイン中です。"
+msgstr "%(email)s でサインインしています。"
 
 msgid "Your teams"
-msgstr ""
+msgstr "所属チーム"
 
 msgid "You see and manage what these teams own. Your own team has just you in it."
-msgstr ""
+msgstr "所属チームが所有するリソースを表示、管理できます。個人チームのメンバーはあなただけです。"
 
 msgid "Two-factor authentication"
-msgstr ""
+msgstr "二要素認証"
 
 msgid ""
 "A password sign-in asks for a code too: from an authenticator app, a text"
 " message, or one of your recovery codes."
-msgstr ""
+msgstr "パスワードでのサインインでは、認証アプリ、テキストメッセージ、またはリカバリーコードのコードも求められます。"
 
 msgid "Authenticator app"
-msgstr ""
+msgstr "認証アプリ"
 
 msgid "On"
 msgstr "オン"
 
 msgid "Not set up"
-msgstr ""
+msgstr "未設定"
 
-#, fuzzy
 msgid "Replace"
-msgstr "場所"
+msgstr "置き換える"
 
-#, fuzzy
 msgid "Set up"
 msgstr "設定"
 
@@ -3533,38 +3699,34 @@ msgid "Remove"
 msgstr "削除"
 
 msgid "Text message"
-msgstr ""
+msgstr "テキストメッセージ"
 
 #, python-format
 msgid "number ending %(digits)s"
-msgstr ""
+msgstr "%(digits)s で終わる番号"
 
-#, fuzzy
 msgid "Change number"
-msgstr "{name} を変更しました"
+msgstr "番号を変更"
 
 msgid "Recovery codes"
-msgstr ""
+msgstr "リカバリーコード"
 
 msgid "Each works once, for a lost phone."
-msgstr ""
+msgstr "各コードは 1 回のみ使用でき、電話を紛失したときに使います。"
 
 msgid "Make new codes"
-msgstr ""
+msgstr "新しいコードを作成"
 
 msgid ""
 "Administrators use an authenticator app. Set one up to keep your "
 "administrator rights."
-msgstr ""
+msgstr "管理者は認証アプリを使用します。管理者権限を維持するには、認証アプリを設定してください。"
 
 msgid "Change your password"
 msgstr "パスワードを変更"
 
 msgid "Your password is changed."
 msgstr "パスワードを変更しました。"
-
-msgid "Current password"
-msgstr "現在のパスワード"
 
 msgid "New password"
 msgstr "新しいパスワード"
@@ -3664,26 +3826,23 @@ msgid "Couldn't load your logins: %(api_error)s"
 msgstr "ログイン履歴を読み込めませんでした: %(api_error)s"
 
 msgid "If a sign-in here wasn't you, change your password and tell an admin."
-msgstr ""
+msgstr "身に覚えのないサインインがある場合は、パスワードを変更し、管理者に連絡してください。"
 
-#, fuzzy
 msgid "Action log"
-msgstr "アクション"
+msgstr "操作ログ"
 
 msgid ""
 "Every sign-in and every change made through the console, the API or the "
 "CLI: who, whether it worked and why not. Kept for 90 days."
 msgstr ""
+"コンソール、API、CLI から行われたすべてのサインインと変更を記録します。操作したユーザー、成否、失敗の理由を確認できます。90 "
+"日間保持されます。"
 
 msgid "Kind"
 msgstr "種類"
 
-#, fuzzy
 msgid "Everything"
-msgstr "削除中"
-
-msgid "User"
-msgstr "ユーザー"
+msgstr "すべて"
 
 msgid "Any user"
 msgstr "すべてのユーザー"
@@ -3699,20 +3858,18 @@ msgid "%(count)s entry"
 msgid_plural "%(count)s entries"
 msgstr[0] "%(count)s 件"
 
-#, fuzzy, python-format
+#, python-format
 msgid "Couldn't load the action log: %(api_error)s"
-msgstr "マシンを読み込めませんでした: %(api_error)s"
+msgstr "操作ログを読み込めませんでした: %(api_error)s"
 
-#, fuzzy
 msgid "Done"
-msgstr "なし"
+msgstr "完了"
 
 msgid "Refused"
 msgstr "拒否"
 
-#, fuzzy
 msgid "Nothing yet."
-msgstr "変更はありません。"
+msgstr "まだありません。"
 
 msgid "Pages"
 msgstr "ページ"
@@ -3770,62 +3927,56 @@ msgid "Services"
 msgstr "サービス"
 
 msgid "Approve CLI sign-in"
-msgstr ""
+msgstr "CLI のサインインを承認"
 
-#, fuzzy
 msgid "CLI signed in"
-msgstr "ログイン済み"
+msgstr "CLI にサインインしました"
 
 msgid "Go back to your terminal. You can revoke its token any time on My account."
-msgstr ""
+msgstr "ターミナルに戻ってください。トークンは「マイアカウント」でいつでも失効させられます。"
 
 msgid "Go to the console"
-msgstr ""
+msgstr "コンソールに移動"
 
 msgid "Sign-in cancelled"
-msgstr ""
+msgstr "サインインをキャンセルしました"
 
 msgid "The CLI won't get a token."
-msgstr ""
+msgstr "CLI にトークンは発行されません。"
 
 #, python-format
 msgid "Sign in to the %(product)s CLI?"
-msgstr ""
+msgstr "%(product)s CLI にサインインしますか?"
 
 #, python-format
 msgid ""
 "Signed in as %(current_user)s. Check that this code matches the one in "
 "your terminal."
-msgstr ""
+msgstr "%(current_user)s としてサインインしています。このコードがターミナルに表示されたコードと一致することを確認してください。"
 
-#, fuzzy
 msgid "Device"
-msgstr "サービス"
+msgstr "デバイス"
 
-#, fuzzy
 msgid "Requested"
-msgstr "拒否"
+msgstr "要求日時"
 
 msgid "Token lifetime"
-msgstr ""
+msgstr "トークンの有効期間"
 
-#, fuzzy
 msgid "Approve"
-msgstr "削除"
+msgstr "承認"
 
 msgid "Only approve if you just ran <code class=\"mono\">openrds login</code>."
-msgstr ""
+msgstr "<code class=\"mono\">openrds login</code> を実行した直後の場合のみ承認してください。"
 
 msgid "Enter the code your terminal shows."
-msgstr ""
+msgstr "ターミナルに表示されたコードを入力してください。"
 
-#, fuzzy
 msgid "Code"
-msgstr "古い"
+msgstr "コード"
 
-#, fuzzy
 msgid "Continue"
-msgstr "接続"
+msgstr "続行"
 
 #, python-format
 msgid "Back to %(name)s"
@@ -3854,6 +4005,8 @@ msgid ""
 " also runs the scheduled work: status checks and metrics. Open a worker "
 "to see what it is running and what is waiting to run."
 msgstr ""
+"ワーカーは、データベース、マシン、バケットへの変更を実行します。そのうち 1 "
+"つは、ステータスチェックやメトリクスといったスケジュール作業も実行します。ワーカーを開くと、実行中の作業と実行待ちの作業を確認できます。"
 
 msgid ""
 "Each workstation that backs up to the LAN pool sends a copy of all its "
@@ -3923,7 +4076,7 @@ msgid "Create one"
 msgstr "作成する"
 
 msgid "OpenRDS: Managed Relational DBMS Services"
-msgstr ""
+msgstr "OpenRDS: マネージド リレーショナル DBMS サービス"
 
 #, python-format
 msgid "%(name)s created"
@@ -3981,112 +4134,113 @@ msgstr "%(name)s のログ %(file)s"
 msgid "Follow adds lines as they are written, and keeps the last 5,000 of them."
 msgstr "「追跡」は、書き込まれた行を順に追加し、直近の 5,000 行を保持します。"
 
-#, fuzzy
 msgid "Sign in"
-msgstr "サインインするユーザー"
+msgstr "サインイン"
 
 msgid "Your databases, managed."
-msgstr ""
+msgstr "データベースを、手軽に管理。"
 
 #, python-format
 msgid "Log in to your %(product)s account."
-msgstr ""
+msgstr "%(product)s アカウントにログインします。"
 
 #, python-format
 msgid "Create your secure %(product)s account."
-msgstr ""
+msgstr "安全な %(product)s アカウントを作成します。"
 
-#, fuzzy
 msgid "OR"
-msgstr "作業"
+msgstr "または"
 
 msgid "Work email"
-msgstr ""
-
-msgid "Username"
-msgstr "ユーザー名"
+msgstr "勤務先メールアドレス"
 
 msgid "you@company.com"
-msgstr ""
+msgstr "you@company.com"
 
 msgid "Continue with email"
-msgstr ""
+msgstr "メールアドレスで続行"
 
-#, fuzzy
 msgid "Welcome back"
-msgstr "バックアップを削除"
+msgstr "おかえりなさい"
 
-#, fuzzy, python-format
+#, python-format
 msgid "Enter your %(product)s password."
-msgstr "パスワードを変更"
+msgstr "%(product)s のパスワードを入力してください。"
 
 msgid "Password"
 msgstr "パスワード"
 
-#, fuzzy
 msgid "Forgot password?"
-msgstr "パスワードが違います"
+msgstr "パスワードをお忘れですか?"
 
-#, fuzzy
 msgid "Signed up with Google?"
-msgstr "Google でログイン"
+msgstr "Google でサインアップしましたか?"
 
-#, fuzzy
 msgid "Create your account"
-msgstr "マシンを作成"
+msgstr "アカウントを作成"
 
 #, python-format
 msgid "Choose a password just for %(product)s."
-msgstr ""
+msgstr "%(product)s 専用のパスワードを選択してください。"
 
-#, fuzzy
+msgid "Lowercase letters, digits, _ and -, up to 20."
+msgstr "小文字、数字、「_」、「-」が使え、20 文字までです。"
+
 msgid "Create account"
-msgstr "作成する"
+msgstr "アカウントを作成"
 
 msgid ""
 "We'll email you a link to confirm this address. Then sign in, and set up "
 "your second step: an authenticator app or text messages."
 msgstr ""
+"このアドレスを確認するためのリンクをメールでお送りします。その後サインインし、2 番目の手順 (認証アプリまたはテキストメッセージ) "
+"を設定してください。"
+
+msgid "Choose your username"
+msgstr "ユーザー名を選択"
+
+#, python-format
+msgid "You'll sign in as %(email)s. Others see your username."
+msgstr "サインインには %(email)s を使用します。他のユーザーにはユーザー名が表示されます。"
 
 msgid "Check your email"
-msgstr ""
+msgstr "メールを確認してください"
 
 #, python-format
 msgid ""
 "If %(email)s can have an account here, we sent it a link to confirm the "
 "address. Open it to finish creating your account."
 msgstr ""
+"%(email)s "
+"でここにアカウントを作成できる場合は、アドレスを確認するためのリンクを送信しました。リンクを開いてアカウントの作成を完了してください。"
 
-#, fuzzy
 msgid "Back to sign in"
-msgstr "コントロールプレーンに戻る"
+msgstr "サインインに戻る"
 
-#, fuzzy
 msgid "Reset your password"
-msgstr "パスワードを変更"
+msgstr "パスワードをリセット"
 
 msgid "We'll email you a link to choose a new one."
-msgstr ""
+msgstr "新しいパスワードを選択するためのリンクをメールでお送りします。"
 
 msgid "Email"
 msgstr "メールアドレス"
 
 msgid "Enter your email"
-msgstr ""
+msgstr "メールアドレスを入力"
 
 msgid "Email me a link"
-msgstr ""
+msgstr "リンクをメールで送信"
 
 #, python-format
 msgid "If %(email)s has an account here, we sent it a link to reset the password."
-msgstr ""
+msgstr "%(email)s のアカウントがここにある場合は、パスワードをリセットするためのリンクを送信しました。"
 
-#, fuzzy
 msgid "Choose a new password"
-msgstr "パスワードを変更"
+msgstr "新しいパスワードを選択"
 
 msgid "Your second sign-in step stays as it is."
-msgstr ""
+msgstr "2 番目のサインイン手順は変わりません。"
 
 msgid "Backups"
 msgstr "バックアップ"
@@ -4098,6 +4252,28 @@ msgstr[0] "%(count)s 日間保持"
 
 msgid "Hour"
 msgstr "時"
+
+msgid "Stop"
+msgstr "停止"
+
+msgid "Start"
+msgstr "起動"
+
+msgid "Back up now"
+msgstr "今すぐバックアップ"
+
+msgid "Terminate"
+msgstr ""
+
+msgid "Toggle termination protection"
+msgstr ""
+
+msgid "Select"
+msgstr ""
+
+#, python-format
+msgid "Select %(name)s"
+msgstr ""
 
 msgid "Default"
 msgstr "デフォルト"
@@ -4212,23 +4388,20 @@ msgstr "パラメータグループを作成"
 msgid "It starts with the default values; change them on its page."
 msgstr "最初はデフォルト値で作成されます。値はグループのページで変更できます。"
 
-#, fuzzy
 msgid "Your recovery codes"
-msgstr "最近のログイン"
+msgstr "リカバリーコード"
 
-#, fuzzy
 msgid "Save your recovery codes"
-msgstr "秘密鍵を保存してください"
+msgstr "リカバリーコードを保存"
 
 msgid ""
 "If you lose your phone, each of these signs you in once. This is the only"
 " time they're shown."
-msgstr ""
+msgstr "電話を紛失した場合、これらのコードで 1 回ずつサインインできます。表示されるのは今回のみです。"
 
 msgid "Download"
 msgstr "ダウンロード"
 
-#, fuzzy
 msgid "I've saved them: continue"
 msgstr "保存しました。続行"
 
@@ -4286,9 +4459,11 @@ msgid ""
 "address. In most installs that's your LAN; it's the internet only if the "
 "host's address is public."
 msgstr ""
+"プライベートデータベースネットワークの外部のクライアントも、ホストのアドレスから接続できます。ほとんどの環境では LAN "
+"ですが、ホストのアドレスがパブリックな場合のみインターネットになります。"
 
 msgid "LAN access"
-msgstr ""
+msgstr "LAN アクセス"
 
 msgid "Restore"
 msgstr "復元"
@@ -4305,125 +4480,129 @@ msgid "Couldn't load snapshots: %(error)s"
 msgstr "スナップショットを読み込めませんでした: %(error)s"
 
 msgid "Teams"
-msgstr ""
+msgstr "チーム"
 
 msgid ""
 "Everything belongs to a team, and people see only what their teams own. "
 "Each user also has a team of their own."
-msgstr ""
+msgstr "すべてのリソースはチームに属し、ユーザーには所属チームが所有するものだけが表示されます。各ユーザーには個人チームもあります。"
 
 msgid "New team"
-msgstr ""
+msgstr "新しいチーム"
 
 msgid "Team name"
-msgstr ""
+msgstr "チーム名"
 
 msgid "Lowercase letters, digits, _ and -, starting with a letter or _; up to 32."
-msgstr ""
+msgstr "小文字、数字、「_」、「-」が使え、先頭は英字または「_」で、32 文字までです。"
 
 msgid "Create team"
-msgstr ""
+msgstr "チームを作成"
 
 msgid "Members"
-msgstr ""
+msgstr "メンバー"
+
+msgid "Customer type"
+msgstr "顧客タイプ"
 
 msgid "Personal"
-msgstr ""
+msgstr "個人"
 
 #, python-format
 msgid "Take %(user)s out of %(team)s"
-msgstr ""
+msgstr "%(user)s を %(team)s から外す"
 
 msgid "Nobody yet"
-msgstr ""
+msgstr "まだいません"
 
 msgid "Add member"
-msgstr ""
+msgstr "メンバーを追加"
 
 msgid "Add"
-msgstr ""
+msgstr "追加"
 
 msgid "Delete team"
-msgstr ""
+msgstr "チームを削除"
+
+#, python-format
+msgid "Customer type of %(team)s"
+msgstr "%(team)s の顧客タイプ"
 
 msgid "Enter the 6-digit code from your authenticator app."
-msgstr ""
+msgstr "認証アプリに表示された 6 桁のコードを入力してください。"
 
 #, python-format
 msgid ""
 "We texted a 6-digit code to the number ending %(digits)s. It expires in 5"
 " minutes."
-msgstr ""
+msgstr "%(digits)s で終わる番号に 6 桁のコードをテキストメッセージで送信しました。有効期限は 5 分です。"
 
 #, python-format
 msgid "We'll text a 6-digit code to the number ending %(digits)s."
-msgstr ""
+msgstr "%(digits)s で終わる番号に 6 桁のコードをテキストメッセージで送信します。"
 
 msgid "Enter one of your recovery codes. Each works once."
-msgstr ""
+msgstr "リカバリーコードのいずれかを入力してください。各コードは 1 回のみ使用できます。"
 
 msgid "Text me a code"
-msgstr ""
+msgstr "コードをテキストメッセージで送信"
 
 msgid "Recovery code"
-msgstr ""
+msgstr "リカバリーコード"
 
-#, fuzzy
 msgid "Authentication code"
-msgstr "ロケーションのプロバイダー"
+msgstr "認証コード"
 
 msgid "Trust this browser for 30 days"
-msgstr ""
+msgstr "このブラウザーを 30 日間信頼する"
 
-#, fuzzy
 msgid "Verify"
-msgstr "バージョン"
+msgstr "確認"
 
 msgid "Didn't get it?"
-msgstr ""
+msgstr "届きませんか?"
 
-#, fuzzy
 msgid "Text it again"
-msgstr "再読み込み"
+msgstr "もう一度送信"
 
 msgid "Use your authenticator app"
-msgstr ""
+msgstr "認証アプリを使用"
 
 #, python-format
 msgid "Text a code to the number ending %(digits)s instead"
-msgstr ""
+msgstr "代わりに %(digits)s で終わる番号にコードを送信"
 
 msgid "Lost your device?"
-msgstr ""
+msgstr "デバイスを紛失しましたか?"
 
 msgid "Use a recovery code"
-msgstr ""
+msgstr "リカバリーコードを使用"
 
 msgid "Set up two-factor authentication"
-msgstr ""
+msgstr "二要素認証を設定"
 
 msgid ""
 "Administrators use an authenticator app. Add one to keep your "
 "administrator rights."
-msgstr ""
+msgstr "管理者は認証アプリを使用します。管理者権限を維持するには、認証アプリを追加してください。"
 
 msgid "Administrators use an authenticator app."
-msgstr ""
+msgstr "管理者は認証アプリを使用します。"
 
 msgid "Required for password sign-in. Choose how you get your codes."
-msgstr ""
+msgstr "パスワードでのサインインに必要です。コードの受け取り方法を選択してください。"
 
 msgid "Second step"
-msgstr ""
+msgstr "2 番目の手順"
 
 msgid "Codes from an app"
-msgstr ""
+msgstr "アプリのコード"
 
 msgid "SMS to your phone"
-msgstr ""
+msgstr "スマートフォンへの SMS"
 
 msgid "Scan this with your phone's authenticator app."
-msgstr ""
+msgstr "スマートフォンの認証アプリでこのコードをスキャンしてください。"
 
 msgid ""
 "New to this? Get <a "
@@ -4433,9 +4612,14 @@ msgid ""
 "target=\"_blank\" rel=\"noopener\">Microsoft Authenticator</a>. Both are "
 "free. On an iPhone or Mac, the built-in Passwords app works too."
 msgstr ""
+"初めての方は、<a href=\"https://support.google.com/accounts/answer/1066447\" "
+"target=\"_blank\" rel=\"noopener\">Google Authenticator</a> または <a "
+"href=\"https://www.microsoft.com/security/mobile-authenticator-app\" "
+"target=\"_blank\" rel=\"noopener\">Microsoft Authenticator</a> "
+"を入手してください。どちらも無料です。iPhone や Mac では、標準の「パスワード」アプリも使えます。"
 
 msgid "Can't scan? Enter this key:"
-msgstr ""
+msgstr "スキャンできませんか? このキーを入力してください:"
 
 #, python-format
 msgid ""
@@ -4443,36 +4627,140 @@ msgid ""
 "your %(product)s login, then ⋯ › Scan 2FA QR code. It fills the code "
 "below, and at every sign-in after this."
 msgstr ""
+"<b>1Password をお使いですか?</b> ブラウザーのツールバーで 1Password をクリックし、%(product)s "
+"のログインを選んで、⋯ › 2FA QR コードをスキャン の順に選択します。下のコードが入力され、以降のサインインでも自動入力されます。"
 
 msgid "Enter the 6-digit code it shows"
-msgstr ""
+msgstr "表示された 6 桁のコードを入力してください"
 
 msgid "Turn on two-factor authentication"
-msgstr ""
+msgstr "二要素認証を有効にする"
 
 msgid "Mobile number, with + and the country code"
-msgstr ""
+msgstr "携帯電話番号 (+ と国番号を含める)"
 
 msgid "Send code"
-msgstr ""
+msgstr "コードを送信"
 
 #, python-format
 msgid "Enter the 6-digit code we texted to the number ending %(digits)s"
-msgstr ""
+msgstr "%(digits)s で終わる番号にテキストメッセージで送信した 6 桁のコードを入力してください"
 
 msgid "Enter the 6-digit code we texted you"
-msgstr ""
+msgstr "テキストメッセージで送信した 6 桁のコードを入力してください"
 
 msgid ""
 "Next you'll get recovery codes: each works once, for when you lose your "
 "phone."
+msgstr "次にリカバリーコードが表示されます。各コードは 1 回のみ使用でき、電話を紛失したときに使います。"
+
+msgid "Usage"
+msgstr "使用状況"
+
+#, python-format
+msgid "Usage: <span class=\"mono\">%(team)s</span>"
+msgstr "使用状況: <span class=\"mono\">%(team)s</span>"
+
+msgid "(so far)"
+msgstr "(現時点)"
+
+#, python-format
+msgid ""
+"This page shows %(team)s; the other pages show %(top)s, the team at the "
+"top."
+msgstr "このページには %(team)s が表示されます。他のページには最上位のチームである %(top)s が表示されます。"
+
+msgid "Month"
+msgstr "月"
+
+msgid "Show"
+msgstr "表示"
+
+#, python-format
+msgid "%(count)s hour this month has no usage recorded: the totals leave it out."
+msgid_plural ""
+"%(count)s hours this month have no usage recorded: the totals leave them "
+"out."
+msgstr[0] "今月は使用状況が記録されていない時間が %(count)s 時間あります。合計には含まれません。"
+
+#, python-format
+msgid "and %(more)s more"
+msgstr "ほか %(more)s 件"
+
+msgid "No usage recorded for this month."
+msgstr "今月は使用状況が記録されていません。"
+
+msgid "Amount"
+msgstr "金額"
+
+msgid "OpenRDS"
+msgstr "OpenRDS"
+
+msgid "Same on AWS RDS"
+msgstr "AWS RDS での同等額"
+
+msgid "Across the team"
+msgstr "チーム全体"
+
+msgid "Not priced yet"
+msgstr "料金は未設定"
+
+msgid "Included: $0"
+msgstr "含まれています: $0"
+
+#, python-format
+msgid "(would be %(aws)s on AWS)"
+msgstr "(AWS では %(aws)s)"
+
+msgid "Total so far"
+msgstr "現時点の合計"
+
+msgid "Total"
+msgstr "合計"
+
+msgid "Compared with AWS RDS"
+msgstr "AWS RDS との比較"
+
+msgid "Lines not priced yet are left out of the totals."
+msgstr "料金が未設定の行は合計に含まれません。"
+
+#, python-format
+msgid ""
+"The comparison covers only the lines with an AWS price: %(compared)s here"
+" against %(aws)s on AWS RDS."
+msgstr "比較の対象は AWS の料金がある行のみです: ここでは %(compared)s、AWS RDS では %(aws)s。"
+
+#, python-format
+msgid "%(region)s on-demand, Single-AZ, prices checked %(checked)s."
+msgstr "%(region)s、オンデマンド、シングル AZ、料金の確認日 %(checked)s。"
+
+msgid "Usage, all teams"
+msgstr "使用状況 (全チーム)"
+
+msgid "Price plan"
+msgstr "料金プラン"
+
+msgid "Each team's own plan"
+msgstr "各チームのプラン"
+
+msgid "AWS RDS"
+msgstr "AWS RDS"
+
+msgid "Saving"
+msgstr "節約額"
+
+msgid "Missing hours"
+msgstr "欠落している時間"
+
+msgid ""
+"The saving compares only the lines with an AWS price: machines and "
+"buckets have none yet."
 msgstr ""
 
-#, fuzzy
 msgid ""
 "People who can sign in to this console. Administrators manage users and "
 "see the whole action log."
-msgstr "このコンソールにログインできるユーザーです。管理者はユーザーを管理し、ログイン履歴を確認できます。"
+msgstr "このコンソールにサインインできるユーザーです。管理者はユーザーを管理し、操作ログ全体を確認できます。"
 
 #, python-format
 msgid "Couldn't load users: %(api_error)s"
@@ -4497,9 +4785,6 @@ msgstr "最終ログイン"
 msgid "You"
 msgstr "あなた"
 
-msgid "Administrator"
-msgstr "管理者"
-
 msgid "Disabled"
 msgstr "無効"
 
@@ -4510,16 +4795,16 @@ msgid "Active"
 msgstr "有効"
 
 msgid "App and text"
-msgstr ""
+msgstr "アプリとテキスト"
 
 msgid "Unlock"
 msgstr "ロック解除"
 
 msgid "For a lost phone: they set up a second step again at their next sign-in."
-msgstr ""
+msgstr "電話を紛失した場合: 次回のサインイン時に 2 番目の手順をもう一度設定してもらいます。"
 
 msgid "Reset second step"
-msgstr ""
+msgstr "2 番目の手順をリセット"
 
 msgid "Edit"
 msgstr "編集"
@@ -4543,12 +4828,7 @@ msgstr "ユーザーを追加"
 msgid ""
 "The address they sign in with: with a password they create, or as their "
 "Google account."
-msgstr ""
-
-msgid ""
-"Optional: leave it empty and they create their own on the sign-in page, "
-"confirming their email."
-msgstr ""
+msgstr "サインインに使用するアドレスです。自分で作成したパスワード、または Google アカウントでサインインします。"
 
 msgid "Repeat the password"
 msgstr "パスワードをもう一度入力"
@@ -4577,7 +4857,7 @@ msgstr[0] "インスタンスを作成するには、次の点を修正してく
 msgid ""
 "Created in the location you pick. You can change its class and storage, "
 "and stop or delete it."
-msgstr ""
+msgstr "選択したロケーションに作成されます。クラスやストレージの変更、停止、削除が可能です。"
 
 msgid "Creating…"
 msgstr "作成中…"
@@ -4586,19 +4866,19 @@ msgid "Asking openrds-api to create your instance."
 msgstr "openrds-api にインスタンスの作成を依頼しています。"
 
 msgid "1. Engine"
-msgstr ""
+msgstr "1. エンジン"
 
 msgid "Can't break it, can't break-in"
-msgstr ""
+msgstr "破られない、侵入されない"
 
 msgid "The world's most popular open source database"
-msgstr ""
+msgstr "世界で最も人気のあるオープンソースデータベース"
 
 msgid "Enterprise data, built for speed and scale"
-msgstr ""
+msgstr "スピードと拡張性を追求したエンタープライズデータ"
 
 msgid "The world's most advanced open source relational database"
-msgstr ""
+msgstr "世界で最も高度なオープンソースのリレーショナルデータベース"
 
 msgid "Version"
 msgstr "バージョン"
@@ -4608,18 +4888,23 @@ msgid ""
 "class=\"mono\">FREEPDB1</span> database on port 1521, snapshots and "
 "metrics. No read replicas or parameter groups."
 msgstr ""
+"Oracle 26ai: 専用の <span class=\"mono\">SYSTEM</span> ユーザー、ポート 1521 の <span"
+" class=\"mono\">FREEPDB1</span> "
+"データベース、スナップショット、メトリクス。リードレプリカとパラメータグループはありません。"
 
 #, python-format
 msgid ""
 "SQL Server 2025: its own <span class=\"mono\">sa</span> login on port "
 "%(port)s, snapshots and metrics. No read replicas or parameter groups."
 msgstr ""
+"SQL Server 2025: ポート %(port)s の専用の <span class=\"mono\">sa</span> "
+"ログイン、スナップショット、メトリクス。リードレプリカとパラメータグループはありません。"
 
 msgid "2. Instance class"
-msgstr ""
+msgstr "2. インスタンスクラス"
 
 msgid "CPU and memory."
-msgstr ""
+msgstr "CPU とメモリ。"
 
 #, python-format
 msgid ""
@@ -4634,6 +4919,8 @@ msgid ""
 "SQL Server runs on db.medium: Express uses at most %(mb)s MB of memory "
 "for its buffer pool, and the rest is room for the system."
 msgstr ""
+"SQL Server は db.medium で動作します。Express はバッファープールに最大 %(mb)s MB "
+"のメモリを使用し、残りはシステム用です。"
 
 msgid "3. Storage"
 msgstr "3. ストレージ"
@@ -4651,7 +4938,7 @@ msgstr ""
 
 #, python-format
 msgid "Express holds up to %(gb)s GB in each database."
-msgstr ""
+msgstr "Express は各データベースに最大 %(gb)s GB を保持できます。"
 
 msgid "Backup retention"
 msgstr "バックアップの保持期間"
@@ -4672,7 +4959,7 @@ msgid "Admin password"
 msgstr "管理者パスワード"
 
 msgid "Generated if empty"
-msgstr ""
+msgstr "空欄の場合は自動生成"
 
 msgid ""
 "For SYS, SYSTEM and PDBADMIN: upper- and lowercase letters and a digit. "
@@ -4687,11 +4974,10 @@ msgid "The Free edition’s database; clients connect to it on port %(port)s."
 msgstr "Free エディションのデータベースです。クライアントはポート %(port)s で接続します。"
 
 msgid "SQL Server’s own administrator login; fixed."
-msgstr ""
+msgstr "SQL Server 自身の管理者ログインです。変更できません。"
 
-#, fuzzy
 msgid "The instance’s MariaDB root: it’s your server."
-msgstr "インスタンスの MySQL root です。あなた自身のサーバーです。"
+msgstr "インスタンスの MariaDB root です。あなた自身のサーバーです。"
 
 msgid "A user with every privilege, and GRANT OPTION."
 msgstr "すべての権限と GRANT OPTION を持つユーザーです。"
@@ -4710,6 +4996,8 @@ msgid ""
 "and symbols; no / \" @ or spaces. Leave empty and one is generated and "
 "shown once."
 msgstr ""
+"sa 用: 8 文字以上で、大文字、小文字、数字、記号のうち 3 種類を含めてください。/ \" @ "
+"とスペースは使えません。空欄の場合は自動生成され、一度だけ表示されます。"
 
 msgid ""
 "Leave empty and one is generated and shown once. 8–128 characters; no / "
@@ -4720,7 +5008,7 @@ msgid "Database name"
 msgstr "データベース名"
 
 msgid "Created for you."
-msgstr ""
+msgstr "自動で作成されます。"
 
 msgid "Created for you. Leave empty to use the postgres database."
 msgstr "自動的に作成されます。空欄にすると postgres データベースを使用します。"
@@ -4742,30 +5030,34 @@ msgid ""
 "rel=\"noopener\">Microsoft’s license terms for SQL Server 2025 "
 "Express</a>"
 msgstr ""
+"<a href=\"%(url)s\" target=\"_blank\" rel=\"noopener\">SQL Server 2025 "
+"Express の Microsoft ライセンス条項</a>に同意します"
 
 msgid "— you bring the license"
-msgstr ""
+msgstr "— ライセンスはお客様でご用意ください"
 
 msgid ""
 "Clients outside the private database network can connect, at the host's "
 "address. In most installs that's your LAN; it's the internet only if the "
 "host's address is public. Always on for now."
 msgstr ""
+"プライベートデータベースネットワークの外部のクライアントも、ホストのアドレスから接続できます。ほとんどの環境では LAN "
+"ですが、ホストのアドレスがパブリックな場合のみインターネットになります。現在は常にオンです。"
 
 msgid "The instance can't be deleted until you turn this off"
-msgstr ""
+msgstr "— これをオフにするまでインスタンスは削除できません"
 
 msgid "Deletion protection"
 msgstr "削除保護"
 
 msgid "Into Object Storage, every day at the hour you pick"
-msgstr ""
+msgstr "— オブジェクトストレージへ、毎日指定した時刻に保存"
 
 msgid "Daily backup"
 msgstr "日次バックアップ"
 
 msgid "Hour (UTC)"
-msgstr ""
+msgstr "時刻 (UTC)"
 
 #, python-format
 msgid "Backing up %(name)s. This page updates by itself."
@@ -4773,9 +5065,6 @@ msgstr "%(name)s をバックアップしています。このページは自動
 
 msgid "This backup failed."
 msgstr "このバックアップは失敗しました。"
-
-msgid "Backup"
-msgstr "バックアップ"
 
 #, python-format
 msgid "Database %(db)s and its roles (pg_dump)"
@@ -4838,7 +5127,7 @@ msgstr ""
 msgid ""
 "Kept in Object Storage until you delete them. Open one to restore it into"
 " a new database."
-msgstr ""
+msgstr "削除するまでオブジェクトストレージに保持されます。開くと、新しいデータベースに復元できます。"
 
 #, python-format
 msgid "Couldn't load backups: %(api_error)s"
@@ -4850,7 +5139,7 @@ msgid ""
 msgstr "バックアップはまだありません。PostgreSQL データベースのページで「今すぐバックアップ」を使用するか、日次バックアップを有効にしてください。"
 
 msgid "No backups yet. Use Back up now on a PostgreSQL database's page."
-msgstr ""
+msgstr "バックアップはまだありません。PostgreSQL データベースのページで「今すぐバックアップ」を使用してください。"
 
 #, python-format
 msgid "%(count)s machine, in every location. Linux machines you reach over SSH."
@@ -4959,12 +5248,6 @@ msgstr "このマシンには現在 SSH エンドポイントがありません�
 msgid "Changes are available again once it settles."
 msgstr "状態が落ち着くと、再び変更できるようになります。"
 
-msgid "Start"
-msgstr "起動"
-
-msgid "Stop"
-msgstr "停止"
-
 msgid "Turn off deletion protection first"
 msgstr "先に削除保護をオフにしてください"
 
@@ -5012,7 +5295,7 @@ msgid "Asking openrds-api to create your container."
 msgstr "openrds-api にコンテナーの作成を依頼しています。"
 
 msgid "1. Operating system"
-msgstr ""
+msgstr "1. オペレーティングシステム"
 
 msgid "You log in as the image's own user, with passwordless sudo."
 msgstr "イメージ自体のユーザーとしてログインし、パスワードなしで sudo を使用できます。"
@@ -5028,10 +5311,10 @@ msgid "CPU and memory. You can change it later, even while it runs."
 msgstr "CPU とメモリです。後から、実行中でも変更できます。"
 
 msgid "3. NVMe storage"
-msgstr ""
+msgstr "3. NVMe ストレージ"
 
 msgid "It can grow later but not shrink."
-msgstr ""
+msgstr "後から拡張できますが、縮小はできません。"
 
 msgid "Monthly total"
 msgstr "月額合計"
@@ -5057,7 +5340,7 @@ msgstr ""
 "で接続できません。"
 
 msgid "The machine can't be deleted until you turn this off"
-msgstr ""
+msgstr "— これをオフにするまで、マシンは削除できません"
 
 #, python-format
 msgid "Snapshot of <span class=\"mono\">%(source)s</span>"
@@ -5103,17 +5386,42 @@ msgstr "スナップショットはまだありません。"
 msgid "Snapshots outlive their machine. Open one to restore it to a new machine."
 msgstr "スナップショットは元のマシンが削除されても残ります。開いて新しいマシンに復元できます。"
 
-msgid "Machine"
-msgstr "マシン"
-
 msgid "© 2026 OpenRDS IO"
-msgstr ""
+msgstr "© 2026 OpenRDS IO"
 
 msgid "Terms"
-msgstr ""
+msgstr "利用規約"
 
 msgid "Privacy"
-msgstr ""
+msgstr "プライバシー"
+
+msgid "Close"
+msgstr "閉じる"
+
+msgid "Current user"
+msgstr "現在のユーザー"
+
+msgid "Browser"
+msgstr "ブラウザー"
+
+msgid "Operating system"
+msgstr "オペレーティングシステム"
+
+msgid "Language"
+msgstr "言語"
+
+msgid "openrds-api endpoint"
+msgstr "openrds-api エンドポイント"
+
+msgid "Console server"
+msgstr "コンソールサーバー"
+
+msgid "Feature flags on"
+msgstr "有効な機能フラグ"
+
+#, python-format
+msgid "© %(year)s OpenRDS IO. Licensed under the Business Source License 1.1."
+msgstr "© %(year)s OpenRDS IO. Business Source License 1.1 に基づいてライセンスされています。"
 
 msgid ""
 "Nothing yet. Changes you make, like creating a machine, show up in this "
@@ -5135,14 +5443,11 @@ msgstr "すべてのバックアップ"
 msgid "No backups yet."
 msgstr "バックアップはまだありません。"
 
-msgid "Back up now"
-msgstr "今すぐバックアップ"
-
 msgid "Daily backup at"
 msgstr "日次バックアップ時刻"
 
 msgid "Backups made with Back up now are kept until you delete them."
-msgstr ""
+msgstr "「今すぐバックアップ」で作成したバックアップは、削除するまで保持されます。"
 
 #, python-format
 msgid ""
@@ -5168,7 +5473,7 @@ msgid "Change"
 msgstr "変更"
 
 msgid "admin"
-msgstr ""
+msgstr "admin"
 
 msgid "Account menu"
 msgstr "アカウントメニュー"
@@ -5184,10 +5489,7 @@ msgid "Log in"
 msgstr "ログイン"
 
 msgid "All my teams"
-msgstr ""
-
-msgid "Show"
-msgstr ""
+msgstr "すべての自分のチーム"
 
 msgid "Tools"
 msgstr "ツール"
@@ -5234,13 +5536,15 @@ msgstr "昇格"
 
 msgid ""
 "The instance and its data are deleted, with its daily and failed backups."
-" Backups you made yourself are kept. Keep a final snapshot to restore it "
-"later."
-msgstr "インスタンスとそのデータ、および日次バックアップと失敗したバックアップが削除されます。手動で作成したバックアップは保持されます。後で復元できるよう、最終スナップショットを保持してください。"
+" Backups you made yourself are kept."
+msgstr ""
 
 msgid ""
 "The instance and its data are deleted, with its failed backups. Backups "
-"you made yourself are kept. Keep a final snapshot to restore it later."
+"you made yourself are kept."
+msgstr ""
+
+msgid "Keep a final snapshot to restore it later."
 msgstr ""
 
 msgid "Delete instance"
@@ -5309,7 +5613,7 @@ msgid "Oracle runs on db.medium."
 msgstr "Oracle は db.medium で動作します。"
 
 msgid "SQL Server runs on db.medium."
-msgstr ""
+msgstr "SQL Server は db.medium で動作します。"
 
 #, python-format
 msgid "%(c)s (current)"
@@ -5333,7 +5637,7 @@ msgid ""
 msgstr "パラメータグループまたは論理レプリケーションの変更で必要になったときに、データベースを再起動します。"
 
 msgid "Reboots the database when a parameter group change needs it."
-msgstr ""
+msgstr "パラメータグループの変更で必要になったときに、データベースを再起動します。"
 
 msgid "Connection"
 msgstr "接続"
@@ -5369,17 +5673,16 @@ msgid "App user"
 msgstr "アプリユーザー"
 
 msgid "Copy the sqlcmd command"
-msgstr ""
+msgstr "sqlcmd コマンドをコピー"
 
 msgid "Copy the ADO.NET connection string"
-msgstr ""
+msgstr "ADO.NET 接続文字列をコピー"
 
 msgid "Copy endpoint"
 msgstr "エンドポイントをコピー"
 
-#, fuzzy
 msgid "Copy the mariadb command"
-msgstr "mysql コマンドをコピー"
+msgstr "mariadb コマンドをコピー"
 
 msgid "Connection URI"
 msgstr "接続 URI"
@@ -5388,7 +5691,7 @@ msgid "Copy connection URI"
 msgstr "接続 URI をコピー"
 
 msgid "Open PSQL console"
-msgstr ""
+msgstr "PSQL コンソールを開く"
 
 msgid "No password in it: use the master password you set at creation."
 msgstr "パスワードは含まれていません。作成時に設定したマスターパスワードを使用してください。"
@@ -5486,26 +5789,26 @@ msgid "View all"
 msgstr "すべて表示"
 
 msgid "authenticator app"
-msgstr ""
+msgstr "認証アプリ"
 
 msgid "text message"
-msgstr ""
+msgstr "テキストメッセージ"
 
 msgid "recovery code"
-msgstr ""
+msgstr "リカバリーコード"
 
 msgid "trusted browser"
-msgstr ""
+msgstr "信頼済みブラウザー"
 
 #, python-format
 msgid ""
 "By continuing you agree to the %(product)s <a href=\"%(url)s\">terms of "
 "use</a>."
-msgstr ""
+msgstr "続行すると、%(product)s の<a href=\"%(url)s\">利用規約</a>に同意したものとみなされます。"
 
 #, python-format
 msgid "By continuing you agree to the %(product)s terms of use."
-msgstr ""
+msgstr "続行すると、%(product)s の利用規約に同意したものとみなされます。"
 
 #, python-format
 msgid "Every %(n)s min"
@@ -5758,4 +6061,200 @@ msgid ""
 "Paste the contents of your .pub file. Supported: ED25519, RSA (2048+ "
 "bits), ECDSA."
 msgstr "お持ちの .pub ファイルの内容を貼り付けてください。対応: ED25519、RSA (2048 ビット以上)、ECDSA。"
+
+msgid "Managed"
+msgstr "マネージド"
+
+msgid ""
+"openrds keeps database backups here. Back up, restore and delete backups "
+"from each database's Backups tab."
+msgstr "openrds はデータベースのバックアップをここに保管します。バックアップの作成、復元、削除は、各データベースの「バックアップ」タブから行います。"
+
+msgid "Creating the bucket. This page updates by itself."
+msgstr "バケットを作成しています。このページは自動的に更新されます。"
+
+msgid "Deleting the bucket."
+msgstr "バケットを削除しています。"
+
+msgid "Something went wrong with this bucket."
+msgstr "このバケットで問題が発生しました。"
+
+msgid "Objects"
+msgstr "オブジェクト"
+
+msgid "Folder"
+msgstr "フォルダー"
+
+#, python-format
+msgid "Delete “%(confirm_object)s”?"
+msgstr "「%(confirm_object)s」を削除しますか?"
+
+msgid "The object is removed from the bucket. This can't be undone."
+msgstr "オブジェクトはバケットから削除されます。この操作は元に戻せません。"
+
+msgid "Delete object"
+msgstr "オブジェクトを削除"
+
+msgid "Modified"
+msgstr "更新日時"
+
+#, python-format
+msgid "Download %(fname)s"
+msgstr "%(fname)s をダウンロード"
+
+#, python-format
+msgid "Delete %(fname)s"
+msgstr ""
+
+msgid "This folder is empty."
+msgstr "このフォルダーは空です。"
+
+msgid "No objects yet."
+msgstr "オブジェクトはまだありません。"
+
+msgid "Show more"
+msgstr "さらに表示"
+
+msgid "File to upload"
+msgstr "アップロードするファイル"
+
+#, python-format
+msgid "Upload to %(prefix)s"
+msgstr "%(prefix)s にアップロード"
+
+msgid "Upload"
+msgstr "アップロード"
+
+#, python-format
+msgid "One file at a time, up to %(mb)s MB."
+msgstr "一度に 1 ファイル、最大 %(mb)s MB。"
+
+#, python-format
+msgid ""
+"This bucket holds %(count)s%(more)s object. Delete them first; only an "
+"empty bucket can be deleted."
+msgid_plural ""
+"This bucket holds %(count)s%(more)s objects. Delete them first; only an "
+"empty bucket can be deleted."
+msgstr[0] "このバケットには %(count)s%(more)s 個のオブジェクトがあります。先にそれらを削除してください。削除できるのは空のバケットだけです。"
+
+msgid "The bucket is removed. This can't be undone."
+msgstr "バケットは削除されます。この操作は元に戻せません。"
+
+msgid "Delete bucket…"
+msgstr "バケットを削除…"
+
+#, python-format
+msgid "%(count)s bucket."
+msgid_plural "%(count)s buckets."
+msgstr[0] "%(count)s 個のバケット。"
+
+#, python-format
+msgid "Couldn't load buckets: %(api_error)s"
+msgstr "バケットを読み込めませんでした: %(api_error)s"
+
+msgid "No buckets yet."
+msgstr "バケットはまだありません。"
+
+msgid "New bucket"
+msgstr "新しいバケット"
+
+msgid "Create a bucket"
+msgstr "バケットを作成"
+
+msgid "S3 compatible storage for files"
+msgstr "ファイル用の S3 互換ストレージ"
+
+msgid "Bucket name"
+msgstr "バケット名"
+
+msgid "3–63 characters: lowercase letters, numbers, dots or hyphens."
+msgstr "3～63 文字: 小文字の英字、数字、ピリオド、ハイフン。"
+
+msgid "Oracle Database Free terms"
+msgstr "Oracle Database Free の条項"
+
+msgid "Oracle Database Free: the terms you accept"
+msgstr "Oracle Database Free: 同意する条項"
+
+msgid ""
+"Oracle Database 26ai Free is Oracle’s free edition of its database. "
+"Oracle licenses it, under the Oracle Free Use Terms and Conditions; "
+"OpenRDS doesn’t."
+msgstr ""
+"Oracle Database 26ai Free は、Oracle が提供する Oracle Database "
+"の無料エディションです。ライセンスは Oracle が Oracle Free Use Terms and Conditions "
+"に基づいて提供するものであり、OpenRDS が提供するものではありません。"
+
+msgid ""
+"When you tick “I accept” on New database, you agree to those terms with "
+"Oracle. OpenRDS then gets Oracle’s own container image from Oracle’s "
+"container registry and runs it for you, unchanged. It doesn’t sell you "
+"Oracle software or a license for it."
+msgstr ""
+"「新しいデータベース」で「同意します」にチェックを入れると、これらの条項に Oracle との間で同意したことになります。その後、OpenRDS "
+"は Oracle のコンテナーレジストリから Oracle 公式のコンテナーイメージを取得し、変更せずに実行します。Oracle "
+"のソフトウェアやそのライセンスを OpenRDS が販売することはありません。"
+
+msgid ""
+"Oracle limits what the Free edition may use (processors, memory and the "
+"size of your data). Oracle’s page, linked below, has the figures."
+msgstr ""
+"Oracle は、Free エディションで使用できる範囲 (プロセッサー、メモリ、データサイズ) を制限しています。具体的な数値は、下記リンク先の"
+" Oracle のページをご覧ください。"
+
+#, python-format
+msgid ""
+"More on Oracle Database Free, and its terms, on <a href=\"%(url)s\" "
+"target=\"_blank\" rel=\"noopener\">Oracle’s own page</a>. Oracle’s terms "
+"are what count; this page is a summary, not legal advice."
+msgstr ""
+"Oracle Database Free とその条項の詳細は、<a href=\"%(url)s\" target=\"_blank\" "
+"rel=\"noopener\">Oracle 公式ページ</a>をご覧ください。有効なのは Oracle "
+"の条項です。このページは要約であり、法的助言ではありません。"
+
+msgid "SQL Server 2025 Express terms"
+msgstr "SQL Server 2025 Express の条項"
+
+msgid "SQL Server 2025 Express: the terms you accept"
+msgstr "SQL Server 2025 Express: 同意する条項"
+
+msgid ""
+"SQL Server 2025 Express is Microsoft’s free edition of SQL Server. "
+"Microsoft licenses it, under its license terms for SQL Server 2025 "
+"Express; OpenRDS doesn’t."
+msgstr ""
+"SQL Server 2025 Express は、Microsoft が提供する SQL Server の無料エディションです。ライセンスは "
+"Microsoft が SQL Server 2025 Express のライセンス条項に基づいて提供するものであり、OpenRDS "
+"が提供するものではありません。"
+
+msgid ""
+"When you tick “I accept” on New database, you agree to those terms with "
+"Microsoft: the license is between you and Microsoft. OpenRDS then gets "
+"Microsoft’s own container image from Microsoft’s container registry and "
+"runs it for you, unchanged. It doesn’t sell you Microsoft software or a "
+"license for it."
+msgstr ""
+"「新しいデータベース」で「同意します」にチェックを入れると、これらの条項に Microsoft "
+"との間で同意したことになります。ライセンスはお客様と Microsoft の間の契約です。その後、OpenRDS は Microsoft "
+"のコンテナーレジストリから Microsoft 公式のコンテナーイメージを取得し、変更せずに実行します。Microsoft "
+"のソフトウェアやそのライセンスを OpenRDS が販売することはありません。"
+
+msgid ""
+"Microsoft limits what Express may use (processors, memory and the size of"
+" each database). Wikipedia’s page, linked below, lists them."
+msgstr ""
+"Microsoft は、Express で使用できる範囲 (プロセッサー、メモリ、各データベースのサイズ) "
+"を制限しています。詳細は、下記リンク先の Wikipedia のページに記載されています。"
+
+#, python-format
+msgid ""
+"More on SQL Server Express, its editions and its limits: <a "
+"href=\"%(url)s\" target=\"_blank\" rel=\"noopener\">SQL Server Express on"
+" Wikipedia</a>. Microsoft’s license terms are what count; this page is a "
+"summary, not legal advice."
+msgstr ""
+"SQL Server Express、そのエディション、制限の詳細: <a href=\"%(url)s\" target=\"_blank\" "
+"rel=\"noopener\">Wikipedia の SQL Server Express</a>。有効なのは Microsoft "
+"のライセンス条項です。このページは要約であり、法的助言ではありません。"
 

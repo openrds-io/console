@@ -15,10 +15,9 @@ api:
 
 auth:
   console_url: https://__ADDRESS__/     # where email links point
-  # Early testing by trusted users: a password alone signs in, and a password chosen on the sign-in page
-  # works at once, without an emailed link. Turn both back on (true) before anyone else gets an account.
-  require_2fa: false
-  verify_email: false
+  # A password sign-in needs a second step (an authenticator app, a text, or a recovery code), set up at the
+  # first sign-in; Google sign-ins don't. A password chosen on the sign-in page always needs the emailed link.
+  require_2fa: true
 
 # email and sms: sender "log" writes confirmation links and codes to the log
 # (journalctl -u openrds-api) instead of sending them. Set up smtp / twilio here to send.

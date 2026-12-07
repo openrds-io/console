@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}{{ _('Oracle Database Free terms') }}{% endblock %}
+{% block crumbs %}<span class="here">{{ _('Oracle Database Free terms') }}</span>{% endblock %}
+{% block content %}
+<div class="mb-24"><h1 class="page-title">{{ _('Oracle Database Free: the terms you accept') }}</h1></div>
+<section class="card stack gap-12">
+  <p>{{ _('Oracle Database 26ai Free is Oracle’s free edition of its database. Oracle licenses it, under the Oracle Free Use Terms and Conditions; OpenRDS doesn’t.') }}</p>
+  <p>{{ _('When you tick “I accept” on New database, you agree to those terms with Oracle. OpenRDS then gets Oracle’s own container image from Oracle’s container registry and runs it for you, unchanged. It doesn’t sell you Oracle software or a license for it.') }}</p>
+  <p>{{ _('Oracle limits what the Free edition may use (processors, memory and the size of your data). Oracle’s page, linked below, has the figures.') }}</p>
+  <p>{% trans url=official %}More on Oracle Database Free, and its terms, on <a href="{{ url }}" target="_blank" rel="noopener">Oracle’s own page</a>. Oracle’s terms are what count; this page is a summary, not legal advice.{% endtrans %}</p>
+</section>
+{% endblock %}

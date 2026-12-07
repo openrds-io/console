@@ -3,6 +3,7 @@
 {% block crumbs %}{% if service %}
 {% if service == 'database' %}{% set home = ('console.databases', _('Database')) %}
 {% elif service == 'compute' %}{% set home = ('containers.index', _('Compute')) %}
+{% elif service == 'storage' %}{% set home = ('storage.index', _('Object Storage')) %}
 {% endif %}<a href="{{ url_for(home[0]) }}">{{ home[1] }}</a><span aria-hidden="true">/</span>{% endif %}<span class="here">{{ _('Activity') }}</span>{% endblock %}
 {% block content %}
 {% from "macros.html" import service_tabs %}{% if service %}{{ service_tabs(service, 'activity') }}{% endif %}

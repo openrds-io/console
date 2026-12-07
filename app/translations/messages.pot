@@ -1,3 +1,12 @@
+msgid "unknown (openrds-api can't be reached)"
+msgstr ""
+
+msgid "Administrator"
+msgstr ""
+
+msgid "User"
+msgstr ""
+
 msgid "Sign-ins"
 msgstr ""
 
@@ -94,6 +103,12 @@ msgstr ""
 msgid "Signing in didn't complete. Try again."
 msgstr ""
 
+msgid "This sign-up has expired. Start again."
+msgstr ""
+
+msgid "Your email is confirmed. Sign in with your new password."
+msgstr ""
+
 msgid "Enter your email."
 msgstr ""
 
@@ -103,13 +118,7 @@ msgstr ""
 msgid "The two passwords don't match."
 msgstr ""
 
-msgid "Your password is set. Sign in with it."
-msgstr ""
-
 msgid "This link has expired or was already used. Create your password again."
-msgstr ""
-
-msgid "Your email is confirmed. Sign in with your new password."
 msgstr ""
 
 msgid "This link has expired or was already used. Ask for a new one."
@@ -124,10 +133,19 @@ msgstr ""
 msgid "Managed Databases"
 msgstr ""
 
-msgid "Managed PostgreSQL, MariaDB, Oracle and SQL Server"
+msgid "Postgres, MariaDB, Oracle & SQL Svr"
 msgstr ""
 
 msgid "Create database"
+msgstr ""
+
+msgid "Object Storage"
+msgstr ""
+
+msgid "S3 style buckets"
+msgstr ""
+
+msgid "Create bucket"
 msgstr ""
 
 msgid "Compute"
@@ -197,7 +215,19 @@ msgstr ""
 msgid "SSH"
 msgstr ""
 
+msgid "Created"
+msgstr ""
+
+msgid "Username"
+msgstr ""
+
+msgid "Team"
+msgstr ""
+
 msgid "Status"
+msgstr ""
+
+msgid "Choose a machine first."
 msgstr ""
 
 #, python-format
@@ -321,9 +351,6 @@ msgstr ""
 msgid "Move pgAdmin data to its own volume"
 msgstr ""
 
-msgid "Create bucket"
-msgstr ""
-
 msgid "Delete bucket"
 msgstr ""
 
@@ -347,7 +374,7 @@ msgstr ""
 msgid "Checks each resource's status."
 msgstr ""
 
-msgid "Team"
+msgid "Choose a database first."
 msgstr ""
 
 msgid "Engine"
@@ -409,6 +436,12 @@ msgstr[1] ""
 #, python-format
 msgid "%(n)s machine"
 msgid_plural "%(n)s machines"
+msgstr[0] ""
+msgstr[1] ""
+
+#, python-format
+msgid "%(n)s bucket"
+msgid_plural "%(n)s buckets"
 msgstr[0] ""
 msgstr[1] ""
 
@@ -1176,6 +1209,11 @@ msgstr ""
 msgid "lines must be a whole number, 0 or more"
 msgstr ""
 
+#. RDS-2099
+#, python-brace-format
+msgid "Your account can have {limit} {kind}. Delete one to make another."
+msgstr ""
+
 #. RDS-2091
 #, python-brace-format
 msgid ""
@@ -1676,6 +1714,18 @@ msgstr ""
 msgid "no CLI sign-in is waiting for the code {code}; it may have expired"
 msgstr ""
 
+#. RDS-5087
+msgid "signing up isn't open on this server"
+msgstr ""
+
+#. RDS-5088
+msgid "choose a username"
+msgstr ""
+
+#. RDS-5089
+msgid "too many usernames tried from your address; try again in an hour"
+msgstr ""
+
 #. RDS-5301
 #, python-brace-format
 msgid "no team named {name}"
@@ -1728,6 +1778,21 @@ msgstr ""
 #. RDS-5312
 #, python-brace-format
 msgid "the name {name} belonged to a deleted user and can't be used again"
+msgstr ""
+
+#. RDS-5313
+#, python-brace-format
+msgid "Customer type {type} isn't one of {valid}"
+msgstr ""
+
+#. RDS-5401
+#, python-brace-format
+msgid "not a month: {month}; give it as YYYY-MM"
+msgstr ""
+
+#. RDS-5402
+#, python-brace-format
+msgid "no price plan named {plan}; plans: {valid}"
 msgstr ""
 
 #. RDS-6001
@@ -1998,6 +2063,14 @@ msgstr ""
 msgid ""
 "Snapshot removed with its machine (snapshots at this location do not "
 "outlive it)"
+msgstr ""
+
+#. RDS-7108
+msgid "No final snapshot: the instance's backing resource no longer exists"
+msgstr ""
+
+#. RDS-7109
+msgid "No final snapshot: the machine has failed"
 msgstr ""
 
 #. RDS-7201
@@ -2870,6 +2943,11 @@ msgstr ""
 msgid "Couldn't revoke the personal token {token}"
 msgstr ""
 
+#. RDS-8523
+#, python-brace-format
+msgid "Signed up as {name} with {provider}"
+msgstr ""
+
 #. RDS-8301
 msgid "Signed in with a password"
 msgstr ""
@@ -2953,7 +3031,27 @@ msgid "Cancelled a CLI sign-in on {device}"
 msgstr ""
 
 #. RDS-8319
-msgid "Set a password (the email wasn't confirmed: auth.verify_email is off)"
+msgid "Set a password (the email wasn't confirmed: auth.verify_email was off)"
+msgstr ""
+
+#. RDS-8320
+#, python-brace-format
+msgid "Started signing up with Google as {email}"
+msgstr ""
+
+#. RDS-8321
+#, python-brace-format
+msgid "Sent a sign-up link to {email}"
+msgstr ""
+
+#. RDS-8322
+#, python-brace-format
+msgid "Told {email} it already has an account"
+msgstr ""
+
+#. RDS-8324
+#, python-brace-format
+msgid "Username {name} refused for {email}"
 msgstr ""
 
 #. RDS-8601
@@ -3280,6 +3378,9 @@ msgstr ""
 msgid "Stopped"
 msgstr ""
 
+msgid "Deleted"
+msgstr ""
+
 msgid "Failed"
 msgstr ""
 
@@ -3373,15 +3474,98 @@ msgstr ""
 msgid "Size"
 msgstr ""
 
-msgid "Created"
+msgid "1–63 characters: letters, numbers, dots, hyphens or underscores."
 msgstr ""
 
-msgid "1–63 characters: letters, numbers, dots, hyphens or underscores."
+msgid ""
+"3–63 characters: lowercase letters, numbers, dots or hyphens; start and "
+"end with a letter or number."
+msgstr ""
+
+msgid "Bucket names starting with “openrds” are reserved."
+msgstr ""
+
+msgid "Choose a file to upload."
+msgstr ""
+
+#, python-format
+msgid "Files up to %(mb)s MB can be uploaded here."
+msgstr ""
+
+msgid "Public IP address"
+msgstr ""
+
+msgid "Data out"
+msgstr ""
+
+msgid "Snapshot storage"
+msgstr ""
+
+msgid "Backup storage"
+msgstr ""
+
+msgid "Object storage"
+msgstr ""
+
+msgid "Snapshots stored incrementally"
+msgstr ""
+
+msgid "Free backup storage"
+msgstr ""
+
+msgid "Free data out and volume tiers"
+msgstr ""
+
+msgid "Machine"
+msgstr ""
+
+msgid "Bucket"
+msgstr ""
+
+msgid "Automated snapshot"
+msgstr ""
+
+msgid "Machine snapshot"
+msgstr ""
+
+msgid "Backup"
+msgstr ""
+
+msgid "Early adopter"
+msgstr ""
+
+msgid "Reference"
+msgstr ""
+
+msgid "Standard"
+msgstr ""
+
+#, python-format
+msgid "You save %(pct)d%%"
+msgstr ""
+
+#, python-format
+msgid "%(num)d hour"
+msgid_plural "%(num)d hours"
+msgstr[0] ""
+msgstr[1] ""
+
+#, python-format
+msgid "%(q)s GB"
+msgstr ""
+
+#, python-format
+msgid "%(q)s GiB-months"
 msgstr ""
 
 msgid ""
 "Up to 20 characters: lowercase letters, numbers, _ or -, starting with a "
 "letter or _."
+msgstr ""
+
+msgid ""
+"Enter their email: they sign in with it, by Google or a password they "
+"create."
 msgstr ""
 
 msgid "You can't delete the user you're logged in as."
@@ -3414,13 +3598,16 @@ msgstr ""
 msgid "You already have a token with this name."
 msgstr ""
 
-msgid "That isn't your current password."
-msgstr ""
-
 msgid "Your authenticator app is set up."
 msgstr ""
 
 msgid "Text-message codes are set up."
+msgstr ""
+
+msgid "Choose a customer type."
+msgstr ""
+
+msgid "About OpenRDS"
 msgstr ""
 
 msgid "My account"
@@ -3494,9 +3681,6 @@ msgid "Change your password"
 msgstr ""
 
 msgid "Your password is changed."
-msgstr ""
-
-msgid "Current password"
 msgstr ""
 
 msgid "New password"
@@ -3610,9 +3794,6 @@ msgid "Kind"
 msgstr ""
 
 msgid "Everything"
-msgstr ""
-
-msgid "User"
 msgstr ""
 
 msgid "Any user"
@@ -3919,9 +4100,6 @@ msgstr ""
 msgid "Work email"
 msgstr ""
 
-msgid "Username"
-msgstr ""
-
 msgid "you@company.com"
 msgstr ""
 
@@ -3951,12 +4129,22 @@ msgstr ""
 msgid "Choose a password just for %(product)s."
 msgstr ""
 
+msgid "Lowercase letters, digits, _ and -, up to 20."
+msgstr ""
+
 msgid "Create account"
 msgstr ""
 
 msgid ""
 "We'll email you a link to confirm this address. Then sign in, and set up "
 "your second step: an authenticator app or text messages."
+msgstr ""
+
+msgid "Choose your username"
+msgstr ""
+
+#, python-format
+msgid "You'll sign in as %(email)s. Others see your username."
 msgstr ""
 
 msgid "Check your email"
@@ -4006,6 +4194,28 @@ msgstr[0] ""
 msgstr[1] ""
 
 msgid "Hour"
+msgstr ""
+
+msgid "Stop"
+msgstr ""
+
+msgid "Start"
+msgstr ""
+
+msgid "Back up now"
+msgstr ""
+
+msgid "Terminate"
+msgstr ""
+
+msgid "Toggle termination protection"
+msgstr ""
+
+msgid "Select"
+msgstr ""
+
+#, python-format
+msgid "Select %(name)s"
 msgstr ""
 
 msgid "Default"
@@ -4231,6 +4441,9 @@ msgstr ""
 msgid "Members"
 msgstr ""
 
+msgid "Customer type"
+msgstr ""
+
 msgid "Personal"
 msgstr ""
 
@@ -4248,6 +4461,10 @@ msgid "Add"
 msgstr ""
 
 msgid "Delete team"
+msgstr ""
+
+#, python-format
+msgid "Customer type of %(team)s"
 msgstr ""
 
 msgid "Enter the 6-digit code from your authenticator app."
@@ -4369,6 +4586,110 @@ msgid ""
 "phone."
 msgstr ""
 
+msgid "Usage"
+msgstr ""
+
+#, python-format
+msgid "Usage: <span class=\"mono\">%(team)s</span>"
+msgstr ""
+
+msgid "(so far)"
+msgstr ""
+
+#, python-format
+msgid ""
+"This page shows %(team)s; the other pages show %(top)s, the team at the "
+"top."
+msgstr ""
+
+msgid "Month"
+msgstr ""
+
+msgid "Show"
+msgstr ""
+
+#, python-format
+msgid "%(count)s hour this month has no usage recorded: the totals leave it out."
+msgid_plural ""
+"%(count)s hours this month have no usage recorded: the totals leave them "
+"out."
+msgstr[0] ""
+msgstr[1] ""
+
+#, python-format
+msgid "and %(more)s more"
+msgstr ""
+
+msgid "No usage recorded for this month."
+msgstr ""
+
+msgid "Amount"
+msgstr ""
+
+msgid "OpenRDS"
+msgstr ""
+
+msgid "Same on AWS RDS"
+msgstr ""
+
+msgid "Across the team"
+msgstr ""
+
+msgid "Not priced yet"
+msgstr ""
+
+msgid "Included: $0"
+msgstr ""
+
+#, python-format
+msgid "(would be %(aws)s on AWS)"
+msgstr ""
+
+msgid "Total so far"
+msgstr ""
+
+msgid "Total"
+msgstr ""
+
+msgid "Compared with AWS RDS"
+msgstr ""
+
+msgid "Lines not priced yet are left out of the totals."
+msgstr ""
+
+#, python-format
+msgid ""
+"The comparison covers only the lines with an AWS price: %(compared)s here"
+" against %(aws)s on AWS RDS."
+msgstr ""
+
+#, python-format
+msgid "%(region)s on-demand, Single-AZ, prices checked %(checked)s."
+msgstr ""
+
+msgid "Usage, all teams"
+msgstr ""
+
+msgid "Price plan"
+msgstr ""
+
+msgid "Each team's own plan"
+msgstr ""
+
+msgid "AWS RDS"
+msgstr ""
+
+msgid "Saving"
+msgstr ""
+
+msgid "Missing hours"
+msgstr ""
+
+msgid ""
+"The saving compares only the lines with an AWS price: machines and "
+"buckets have none yet."
+msgstr ""
+
 msgid ""
 "People who can sign in to this console. Administrators manage users and "
 "see the whole action log."
@@ -4395,9 +4716,6 @@ msgid "Last login"
 msgstr ""
 
 msgid "You"
-msgstr ""
-
-msgid "Administrator"
 msgstr ""
 
 msgid "Disabled"
@@ -4443,11 +4761,6 @@ msgstr ""
 msgid ""
 "The address they sign in with: with a password they create, or as their "
 "Google account."
-msgstr ""
-
-msgid ""
-"Optional: leave it empty and they create their own on the sign-in page, "
-"confirming their email."
 msgstr ""
 
 msgid "Repeat the password"
@@ -4668,9 +4981,6 @@ msgstr ""
 msgid "This backup failed."
 msgstr ""
 
-msgid "Backup"
-msgstr ""
-
 #, python-format
 msgid "Database %(db)s and its roles (pg_dump)"
 msgstr ""
@@ -4846,12 +5156,6 @@ msgstr ""
 msgid "Changes are available again once it settles."
 msgstr ""
 
-msgid "Start"
-msgstr ""
-
-msgid "Stop"
-msgstr ""
-
 msgid "Turn off deletion protection first"
 msgstr ""
 
@@ -4989,9 +5293,6 @@ msgstr ""
 msgid "Snapshots outlive their machine. Open one to restore it to a new machine."
 msgstr ""
 
-msgid "Machine"
-msgstr ""
-
 msgid "© 2026 OpenRDS IO"
 msgstr ""
 
@@ -4999,6 +5300,34 @@ msgid "Terms"
 msgstr ""
 
 msgid "Privacy"
+msgstr ""
+
+msgid "Close"
+msgstr ""
+
+msgid "Current user"
+msgstr ""
+
+msgid "Browser"
+msgstr ""
+
+msgid "Operating system"
+msgstr ""
+
+msgid "Language"
+msgstr ""
+
+msgid "openrds-api endpoint"
+msgstr ""
+
+msgid "Console server"
+msgstr ""
+
+msgid "Feature flags on"
+msgstr ""
+
+#, python-format
+msgid "© %(year)s OpenRDS IO. Licensed under the Business Source License 1.1."
 msgstr ""
 
 msgid ""
@@ -5019,9 +5348,6 @@ msgid "All backups"
 msgstr ""
 
 msgid "No backups yet."
-msgstr ""
-
-msgid "Back up now"
 msgstr ""
 
 msgid "Daily backup at"
@@ -5071,9 +5397,6 @@ msgstr ""
 msgid "All my teams"
 msgstr ""
 
-msgid "Show"
-msgstr ""
-
 msgid "Tools"
 msgstr ""
 
@@ -5115,13 +5438,15 @@ msgstr ""
 
 msgid ""
 "The instance and its data are deleted, with its daily and failed backups."
-" Backups you made yourself are kept. Keep a final snapshot to restore it "
-"later."
+" Backups you made yourself are kept."
 msgstr ""
 
 msgid ""
 "The instance and its data are deleted, with its failed backups. Backups "
-"you made yourself are kept. Keep a final snapshot to restore it later."
+"you made yourself are kept."
+msgstr ""
+
+msgid "Keep a final snapshot to restore it later."
 msgstr ""
 
 msgid "Delete instance"
@@ -5635,5 +5960,180 @@ msgstr ""
 msgid ""
 "Paste the contents of your .pub file. Supported: ED25519, RSA (2048+ "
 "bits), ECDSA."
+msgstr ""
+
+msgid "Managed"
+msgstr ""
+
+msgid ""
+"openrds keeps database backups here. Back up, restore and delete backups "
+"from each database's Backups tab."
+msgstr ""
+
+msgid "Creating the bucket. This page updates by itself."
+msgstr ""
+
+msgid "Deleting the bucket."
+msgstr ""
+
+msgid "Something went wrong with this bucket."
+msgstr ""
+
+msgid "Objects"
+msgstr ""
+
+msgid "Folder"
+msgstr ""
+
+#, python-format
+msgid "Delete “%(confirm_object)s”?"
+msgstr ""
+
+msgid "The object is removed from the bucket. This can't be undone."
+msgstr ""
+
+msgid "Delete object"
+msgstr ""
+
+msgid "Modified"
+msgstr ""
+
+#, python-format
+msgid "Download %(fname)s"
+msgstr ""
+
+#, python-format
+msgid "Delete %(fname)s"
+msgstr ""
+
+msgid "This folder is empty."
+msgstr ""
+
+msgid "No objects yet."
+msgstr ""
+
+msgid "Show more"
+msgstr ""
+
+msgid "File to upload"
+msgstr ""
+
+#, python-format
+msgid "Upload to %(prefix)s"
+msgstr ""
+
+msgid "Upload"
+msgstr ""
+
+#, python-format
+msgid "One file at a time, up to %(mb)s MB."
+msgstr ""
+
+#, python-format
+msgid ""
+"This bucket holds %(count)s%(more)s object. Delete them first; only an "
+"empty bucket can be deleted."
+msgid_plural ""
+"This bucket holds %(count)s%(more)s objects. Delete them first; only an "
+"empty bucket can be deleted."
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "The bucket is removed. This can't be undone."
+msgstr ""
+
+msgid "Delete bucket…"
+msgstr ""
+
+#, python-format
+msgid "%(count)s bucket."
+msgid_plural "%(count)s buckets."
+msgstr[0] ""
+msgstr[1] ""
+
+#, python-format
+msgid "Couldn't load buckets: %(api_error)s"
+msgstr ""
+
+msgid "No buckets yet."
+msgstr ""
+
+msgid "New bucket"
+msgstr ""
+
+msgid "Create a bucket"
+msgstr ""
+
+msgid "S3 compatible storage for files"
+msgstr ""
+
+msgid "Bucket name"
+msgstr ""
+
+msgid "3–63 characters: lowercase letters, numbers, dots or hyphens."
+msgstr ""
+
+msgid "Oracle Database Free terms"
+msgstr ""
+
+msgid "Oracle Database Free: the terms you accept"
+msgstr ""
+
+msgid ""
+"Oracle Database 26ai Free is Oracle’s free edition of its database. "
+"Oracle licenses it, under the Oracle Free Use Terms and Conditions; "
+"OpenRDS doesn’t."
+msgstr ""
+
+msgid ""
+"When you tick “I accept” on New database, you agree to those terms with "
+"Oracle. OpenRDS then gets Oracle’s own container image from Oracle’s "
+"container registry and runs it for you, unchanged. It doesn’t sell you "
+"Oracle software or a license for it."
+msgstr ""
+
+msgid ""
+"Oracle limits what the Free edition may use (processors, memory and the "
+"size of your data). Oracle’s page, linked below, has the figures."
+msgstr ""
+
+#, python-format
+msgid ""
+"More on Oracle Database Free, and its terms, on <a href=\"%(url)s\" "
+"target=\"_blank\" rel=\"noopener\">Oracle’s own page</a>. Oracle’s terms "
+"are what count; this page is a summary, not legal advice."
+msgstr ""
+
+msgid "SQL Server 2025 Express terms"
+msgstr ""
+
+msgid "SQL Server 2025 Express: the terms you accept"
+msgstr ""
+
+msgid ""
+"SQL Server 2025 Express is Microsoft’s free edition of SQL Server. "
+"Microsoft licenses it, under its license terms for SQL Server 2025 "
+"Express; OpenRDS doesn’t."
+msgstr ""
+
+msgid ""
+"When you tick “I accept” on New database, you agree to those terms with "
+"Microsoft: the license is between you and Microsoft. OpenRDS then gets "
+"Microsoft’s own container image from Microsoft’s container registry and "
+"runs it for you, unchanged. It doesn’t sell you Microsoft software or a "
+"license for it."
+msgstr ""
+
+msgid ""
+"Microsoft limits what Express may use (processors, memory and the size of"
+" each database). Wikipedia’s page, linked below, lists them."
+msgstr ""
+
+#, python-format
+msgid ""
+"More on SQL Server Express, its editions and its limits: <a "
+"href=\"%(url)s\" target=\"_blank\" rel=\"noopener\">SQL Server Express on"
+" Wikipedia</a>. Microsoft’s license terms are what count; this page is a "
+"summary, not legal advice."
 msgstr ""
 

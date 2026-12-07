@@ -11,6 +11,7 @@
   </a>
   <div class="row ml-auto">
     {% include "partials/header_team.html" %}
+    {% include "partials/language_menu.html" %}
     {% with dark = false %}{% include "partials/header_tools.html" %}{% endwith %}
     {% include "partials/header_account.html" %}
   </div>
@@ -19,11 +20,10 @@
 {% block content %}
 <div class="stack gap-20">
   {# The banner's top (the mark and the name), then the four databases as cards: each opens New database with it
-     picked; one the beta doesn't offer yet (Oracle and SQL Server need a bigger size) is greyed out, as there. #}
+     picked. #}
   <div class="hero"><img class="top" src="{{ url_for('static', filename='front/openrds-hero.png') }}" width="1202" height="281" alt="{{ _('OpenRDS: Managed Relational DBMS Services') }}">
     <div class="db-cards">{% for key, name, w, h in [('postgres', 'PostgreSQL', 288, 105), ('mariadb', 'MariaDB', 242, 84), ('oracle', 'Oracle', 220, 35), ('sqlserver', 'SQL Server', 285, 98)] %}
-      {% set soon = key in ('oracle', 'sqlserver') and not feature('larger-instances') %}
-      {% if soon %}<span class="db-card soon" tabindex="0" aria-disabled="true" aria-describedby="tip-db-{{ key }}"><span class="tip" id="tip-db-{{ key }}" role="tooltip">{{ _('Coming soon') }}</span>{% else %}<a class="db-card" href="{{ url_for('console.wizard_page', engine=key) }}" title="{{ _('Create database') }}">{% endif %}<img src="{{ url_for('static', filename='front/db-' ~ key ~ '.png') }}" width="{{ w }}" height="{{ h }}" alt="{{ name }}">{% if soon %}</span>{% else %}</a>{% endif %}{% endfor %}
+      <a class="db-card" href="{{ url_for('console.wizard_page', engine=key) }}" title="{{ _('Create database') }}"><img src="{{ url_for('static', filename='front/db-' ~ key ~ '.png') }}" width="{{ w }}" height="{{ h }}" alt="{{ name }}"></a>{% endfor %}
     </div>
     <img class="sw" src="{{ url_for('static', filename='front/openrds-swoosh.png') }}" width="1237" height="60" alt=""></div>
   <h1 class="page-title m-0">{{ _('Services') }}</h1>

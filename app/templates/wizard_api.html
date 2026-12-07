@@ -128,9 +128,9 @@
         </div>
       {% endif %}
       </div>
-      {% if cfg.engine == 'oracle' %}<label class="check mt-12"><input type="checkbox" name="accept_license" value="1" required {{ 'checked' if cfg.accept_license }}><span><b class="fw-600">{% trans url=engines.oracle.license_url %}I accept the <a href="{{ url }}" target="_blank" rel="noopener">Oracle Free Use Terms</a>{% endtrans %}</b> <span class="muted">{{ _('— needed for Oracle 26ai Free') }}</span></span></label>
+      {% if cfg.engine == 'oracle' %}<label class="check mt-12"><input type="checkbox" name="accept_license" value="1" required {{ 'checked' if cfg.accept_license }}><span><b class="fw-600">{% trans url=url_for('terms.oracle') %}I accept the <a href="{{ url }}" target="_blank" rel="noopener">Oracle Free Use Terms</a>{% endtrans %}</b> <span class="muted">{{ _('— needed for Oracle 26ai Free') }}</span></span></label>
       {% if errors.accept_license %}<span class="help bad" role="alert">{{ errors.accept_license }}</span>{% endif %}{% endif %}
-      {% if cfg.engine == 'sqlserver' %}<label class="check mt-12"><input type="checkbox" name="accept_license" value="1" required {{ 'checked' if cfg.accept_license }}><span><b class="fw-600">{% trans url=engines.sqlserver.license_url %}I accept <a href="{{ url }}" target="_blank" rel="noopener">Microsoft’s license terms for SQL Server 2025 Express</a>{% endtrans %}</b> <span class="muted">{{ _('— you bring the license') }}</span></span></label>
+      {% if cfg.engine == 'sqlserver' %}<label class="check mt-12"><input type="checkbox" name="accept_license" value="1" required {{ 'checked' if cfg.accept_license }}><span><b class="fw-600">{% trans url=url_for('terms.sqlserver') %}I accept <a href="{{ url }}" target="_blank" rel="noopener">Microsoft’s license terms for SQL Server 2025 Express</a>{% endtrans %}</b> <span class="muted">{{ _('— you bring the license') }}</span></span></label>
       {% if errors.accept_license %}<span class="help bad" role="alert">{{ errors.accept_license }}</span>{% endif %}{% endif %}
       <div class="chips mt-12">
         {# private-databases off: LAN access (publicly_accessible) is on and stays on (a disabled box posts nothing, so a hidden field does) #}

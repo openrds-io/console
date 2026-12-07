@@ -30,6 +30,7 @@ JOB_LABELS = {
 }
 # A job's resource ("db:dev1") and the page it links to.
 RESOURCE_LINKS = {"db": ("console.detail", "name"), "sc": ("containers.detail", "name"),
+                  "bk": ("storage.detail", "name"),
                   "bak": ("backups.detail", "bid"), "snap": ("console.snapshot_detail", "sid"),
                   "csnap": ("containers.snapshot_detail", "sid")}
 # The periodic loops of the worker with the scheduled work: name, what it does.

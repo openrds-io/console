@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: OpenRDS console 0.1\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-05 00:45-0500\n"
+"POT-Creation-Date: 2026-12-07 09:07-0500\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: ru\n"
@@ -20,9 +20,17 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Babel 2.19.0\n"
 
-#, fuzzy
+msgid "unknown (openrds-api can't be reached)"
+msgstr "неизвестно (openrds-api недоступен)"
+
+msgid "Administrator"
+msgstr "Администратор"
+
+msgid "User"
+msgstr "Пользователь"
+
 msgid "Sign-ins"
-msgstr "Войти как"
+msgstr "Входы"
 
 msgid "Databases"
 msgstr "Базы данных"
@@ -68,11 +76,11 @@ msgstr ""
 "цифры или дефисы. Без дефиса в конце и без двух дефисов подряд."
 
 msgid "SQL Server"
-msgstr ""
+msgstr "SQL Server"
 
 #. RDS-1073
 msgid "Coming soon"
-msgstr ""
+msgstr "Скоро"
 
 #, python-format
 msgid "Compute (%(n)s × %(cls)s)"
@@ -99,62 +107,58 @@ msgstr ""
 "Слишком много неудачных попыток. Повторите позже или попросите "
 "администратора разблокировать вашу учётную запись."
 
-#, fuzzy
 msgid "Wrong email or password."
-msgstr "Неверное имя пользователя или пароль."
+msgstr "Неверный адрес электронной почты или пароль."
 
-#, fuzzy
 msgid "That code isn't right. Try again."
-msgstr "Ожидает повторной попытки"
+msgstr "Неверный код. Повторите попытку."
 
 msgid "That took too long. Sign in again."
-msgstr ""
+msgstr "Слишком много времени прошло. Войдите снова."
 
 msgid "8–128 characters."
 msgstr "8–128 символов."
 
-#, fuzzy
 msgid "Continue with Google"
-msgstr "Войти через Google"
+msgstr "Продолжить через Google"
 
-#, fuzzy
 msgid ""
 "This Google account can't sign in here. Ask an administrator to add its "
 "email."
 msgstr ""
 "Эта учётная запись Google не может войти сюда. Попросите администратора "
-"добавить её e-mail."
+"добавить её адрес электронной почты."
 
-#, fuzzy
 msgid "Signing in didn't complete. Try again."
 msgstr "Вход не завершён. Повторите попытку."
 
+msgid "This sign-up has expired. Start again."
+msgstr "Срок действия этой регистрации истёк. Начните заново."
+
+msgid "Your email is confirmed. Sign in with your new password."
+msgstr "Адрес электронной почты подтверждён. Войдите с новым паролем."
+
 msgid "Enter your email."
-msgstr ""
+msgstr "Введите адрес электронной почты."
 
 msgid "Enter your username."
-msgstr ""
+msgstr "Введите имя пользователя."
 
 msgid "The two passwords don't match."
 msgstr "Пароли не совпадают."
 
-#, fuzzy
-msgid "Your password is set. Sign in with it."
-msgstr "пароль не задан: этот пользователь входит через Google"
-
 msgid "This link has expired or was already used. Create your password again."
 msgstr ""
-
-#, fuzzy
-msgid "Your email is confirmed. Sign in with your new password."
-msgstr "Войдите со своим паролем"
+"Срок действия этой ссылки истёк, или она уже использована. Создайте "
+"пароль заново."
 
 msgid "This link has expired or was already used. Ask for a new one."
 msgstr ""
+"Срок действия этой ссылки истёк, или она уже использована. Запросите "
+"новую."
 
-#, fuzzy
 msgid "Your password is changed. Sign in with it."
-msgstr "Пароль изменён."
+msgstr "Пароль изменён. Войдите с новым паролем."
 
 msgid "Database backups"
 msgstr "Резервные копии баз данных"
@@ -162,11 +166,20 @@ msgstr "Резервные копии баз данных"
 msgid "Managed Databases"
 msgstr "Управляемые базы данных"
 
-msgid "Managed PostgreSQL, MariaDB, Oracle and SQL Server"
-msgstr ""
+msgid "Postgres, MariaDB, Oracle & SQL Svr"
+msgstr "Postgres, MariaDB, Oracle и SQL Server"
 
 msgid "Create database"
 msgstr "Создать базу данных"
+
+msgid "Object Storage"
+msgstr "Объектное хранилище"
+
+msgid "S3 style buckets"
+msgstr "Бакеты в стиле S3"
+
+msgid "Create bucket"
+msgstr "Создать бакет"
 
 msgid "Compute"
 msgstr "Вычисления"
@@ -235,8 +248,20 @@ msgstr "Расположение"
 msgid "SSH"
 msgstr "SSH"
 
+msgid "Created"
+msgstr "Создан"
+
+msgid "Username"
+msgstr "Имя пользователя"
+
+msgid "Team"
+msgstr "Команда"
+
 msgid "Status"
 msgstr "Состояние"
+
+msgid "Choose a machine first."
+msgstr ""
 
 #, python-format
 msgid "Compute (%(cls)s)"
@@ -361,9 +386,6 @@ msgstr "Удалить pgAdmin"
 msgid "Move pgAdmin data to its own volume"
 msgstr "Перенести данные pgAdmin на отдельный том"
 
-msgid "Create bucket"
-msgstr "Создать бакет"
-
 msgid "Delete bucket"
 msgstr "Удалить бакет"
 
@@ -384,12 +406,12 @@ msgid "Samples the charts on each resource's Monitoring tab."
 msgstr "Собирает данные для графиков на вкладке «Мониторинг» каждого ресурса."
 
 msgid "Status checks"
-msgstr ""
+msgstr "Проверки состояния"
 
 msgid "Checks each resource's status."
-msgstr ""
+msgstr "Проверяет состояние каждого ресурса."
 
-msgid "Team"
+msgid "Choose a database first."
 msgstr ""
 
 msgid "Engine"
@@ -421,13 +443,15 @@ msgid ""
 "sqlcmd as an administrator login. <span class=\"mono\">exit</span> ends "
 "the session."
 msgstr ""
+"sqlcmd от имени администратора. <span class=\"mono\">exit</span> "
+"завершает сеанс."
 
-#, fuzzy, python-format
+#, python-format
 msgid ""
 "mariadb as <span class=\"mono\">%(user)s</span>. <span "
 "class=\"mono\">exit</span> ends the session."
 msgstr ""
-"mysql от имени <span class=\"mono\">%(user)s</span>. <span "
+"mariadb от имени <span class=\"mono\">%(user)s</span>. <span "
 "class=\"mono\">exit</span> завершает сеанс."
 
 #, python-format
@@ -463,6 +487,13 @@ msgid_plural "%(n)s machines"
 msgstr[0] "%(n)s машина"
 msgstr[1] "%(n)s машины"
 msgstr[2] "%(n)s машин"
+
+#, python-format
+msgid "%(n)s bucket"
+msgid_plural "%(n)s buckets"
+msgstr[0] "%(n)s бакет"
+msgstr[1] "%(n)s бакета"
+msgstr[2] "%(n)s бакетов"
 
 #, python-format
 msgid "%(n)s key"
@@ -666,12 +697,12 @@ msgstr "неизвестный вид активности {kind!r}; извес�
 
 #. RDS-1026
 msgid "since and until must be timestamps like 2026-11-30T17:00:00Z"
-msgstr ""
+msgstr "since и until должны быть метками времени вида 2026-11-30T17:00:00Z"
 
 #. RDS-1027
 #, python-brace-format
 msgid "unknown sort column {sort!r}; known: {known}"
-msgstr ""
+msgstr "неизвестный столбец сортировки {sort!r}; известные: {known}"
 
 #. RDS-1030
 #, python-brace-format
@@ -768,27 +799,27 @@ msgid "Database logs are not supported at location {location!r}"
 msgstr "Журналы баз данных не поддерживаются в расположении {location!r}"
 
 #. RDS-1070
-#, fuzzy, python-brace-format
+#, python-brace-format
 msgid "MariaDB is not supported at location {location!r}"
-msgstr "Multi-AZ не поддерживается в расположении {location!r}"
+msgstr "MariaDB не поддерживается в расположении {location!r}"
 
 #. RDS-1072
 msgid "Not supported on ARM platform"
-msgstr ""
+msgstr "Не поддерживается на платформе ARM"
 
 #. RDS-1074
 msgid "Needs OCI container support on the host"
-msgstr ""
+msgstr "Требуется поддержка OCI-контейнеров на хосте"
 
 #. RDS-1075
 #, python-brace-format
 msgid "SQL Server 2025 Express is not supported at location {location!r}"
-msgstr ""
+msgstr "SQL Server 2025 Express не поддерживается в расположении {location!r}"
 
 #. RDS-1076
 #, python-brace-format
 msgid "the host at location {location!r} can't be reached"
-msgstr ""
+msgstr "хост в расположении {location!r} недоступен"
 
 #. RDS-1063
 #, python-brace-format
@@ -1177,9 +1208,9 @@ msgid "Oracle 26ai Free's database is {name}"
 msgstr "База данных Oracle 26ai Free — {name}"
 
 #. RDS-2084
-#, fuzzy, python-brace-format
+#, python-brace-format
 msgid "{engine} listens on port {port}"
-msgstr "Listener Oracle работает на порту {port}"
+msgstr "{engine} слушает порт {port}"
 
 #. RDS-2085
 #, python-brace-format
@@ -1227,27 +1258,31 @@ msgid ""
 "accept Microsoft's license terms for SQL Server 2025 Express to create a "
 "SQL Server database ({url})"
 msgstr ""
+"примите условия лицензии Microsoft для SQL Server 2025 Express, чтобы "
+"создать базу данных SQL Server ({url})"
 
 #. RDS-2105
 #, python-brace-format
 msgid "SQL Server 2025 Express needs at least {min} GiB"
-msgstr ""
+msgstr "SQL Server 2025 Express требует не менее {min} GiB"
 
 #. RDS-2106
 #, python-brace-format
 msgid "SQL Server's master user is {user}"
-msgstr ""
+msgstr "Главный пользователь SQL Server — {user}"
 
 #. RDS-2107
 msgid ""
 "for SQL Server, use at least 8 characters and three of: uppercase, "
 "lowercase, digits, symbols"
 msgstr ""
+"для SQL Server используйте не менее 8 символов и три из: заглавные буквы,"
+" строчные буквы, цифры, символы"
 
 #. RDS-2108
 #, python-brace-format
 msgid "{name!r} is a SQL Server system database"
-msgstr ""
+msgstr "{name!r} — системная база данных SQL Server"
 
 #. RDS-2102
 #, python-brace-format
@@ -1277,6 +1312,13 @@ msgstr ""
 #. RDS-2098
 msgid "lines must be a whole number, 0 or more"
 msgstr "lines должно быть целым числом, 0 или больше"
+
+#. RDS-2099
+#, python-brace-format
+msgid "Your account can have {limit} {kind}. Delete one to make another."
+msgstr ""
+"Ваша учётная запись может иметь не более {limit} ({kind}). Удалите один, "
+"чтобы создать другой."
 
 #. RDS-2091
 #, python-brace-format
@@ -1444,6 +1486,8 @@ msgid ""
 "this location's S3 server is off, so buckets have no S3 address: set "
 "core.storage_buckets_address (sudo openrds-setup does)"
 msgstr ""
+"S3-сервер в этом расположении выключен, поэтому у бакетов нет S3-адреса: "
+"задайте core.storage_buckets_address (это делает sudo openrds-setup)"
 
 #. RDS-4020
 #, python-brace-format
@@ -1553,6 +1597,8 @@ msgid ""
 "not a valid user name: lowercase letters, digits, '_' and '-', starting "
 "with a letter or '_', up to 20"
 msgstr ""
+"недопустимое имя пользователя: строчные буквы, цифры, «_» и «-», "
+"начинается с буквы или «_», до 20 символов"
 
 #. RDS-5023
 msgid "password must be 8-128 characters"
@@ -1584,7 +1630,7 @@ msgstr ""
 
 #. RDS-5028
 msgid "only administrators can manage users and teams"
-msgstr ""
+msgstr "управлять пользователями и командами могут только администраторы"
 
 #. RDS-5029
 msgid "the current password is wrong"
@@ -1712,26 +1758,27 @@ msgstr "нет токена {id!r}"
 
 #. RDS-5061
 msgid "this sign-in step has expired; sign in again"
-msgstr ""
+msgstr "этот шаг входа истёк; войдите снова"
 
 #. RDS-5062
-#, fuzzy
 msgid "that code isn't right; try again"
-msgstr "Ожидает повторной попытки"
+msgstr "неверный код; повторите попытку"
 
 #. RDS-5063
 msgid "this link has expired or was already used; ask for a new one"
-msgstr ""
+msgstr "срок действия этой ссылки истёк, или она уже использована; запросите новую"
 
 #. RDS-5064
 msgid "set up an authenticator app or text messages first"
-msgstr ""
+msgstr "сначала настройте приложение-аутентификатор или текстовые сообщения"
 
 #. RDS-5065
 msgid ""
 "administrators use an authenticator app; text-message codes aren't "
 "available to them"
 msgstr ""
+"администраторы используют приложение-аутентификатор; коды в текстовых "
+"сообщениях им недоступны"
 
 #. RDS-5066
 #, python-brace-format
@@ -1739,147 +1786,188 @@ msgid ""
 "{phone!r} isn't a mobile number we can text: start it with + and the "
 "country code"
 msgstr ""
+"{phone!r} — не мобильный номер, на который мы можем отправить сообщение: "
+"начните с «+» и кода страны"
 
 #. RDS-5067
 #, python-brace-format
 msgid "wait {seconds} seconds before asking for another code"
-msgstr ""
+msgstr "подождите {seconds} с перед запросом нового кода"
 
 #. RDS-5068
-#, fuzzy
 msgid "too many text messages this hour; try again later or use another way"
 msgstr ""
-"слишком много неудачных попыток; повторите позже или обратитесь к "
-"администратору"
+"слишком много текстовых сообщений за этот час; повторите позже или "
+"используйте другой способ"
 
 #. RDS-5069
 msgid ""
 "two-step sign-in needs secret_key set in the configuration, so its "
 "secrets survive a restart"
 msgstr ""
+"для двухэтапного входа в конфигурации должен быть задан secret_key, чтобы"
+" секреты сохранялись после перезапуска"
 
 #. RDS-5070
 msgid "that password has appeared in a data breach; choose another one"
-msgstr ""
+msgstr "этот пароль встречался в утечке данных; выберите другой"
 
 #. RDS-5071
-#, fuzzy
 msgid "this Google account is linked to another user"
-msgstr "адрес электронной почты учётной записи Google не подтверждён"
+msgstr "эта учётная запись Google привязана к другому пользователю"
 
 #. RDS-5072
 msgid "this needs a signed-in user or a sign-in step in progress"
-msgstr ""
+msgstr "требуется вошедший пользователь или незавершённый шаг входа"
 
 #. RDS-5073
 #, python-brace-format
 msgid "{name} has no {method} to remove"
-msgstr ""
+msgstr "у {name} нет способа «{method}» для удаления"
 
 #. RDS-5074
 msgid "two-step sign-in is required: set up another way before removing this one"
 msgstr ""
+"требуется двухэтапный вход: настройте другой способ, прежде чем удалять "
+"этот"
 
 #. RDS-5075
 msgid "no mobile number is set up for text-message codes"
-msgstr ""
+msgstr "для кодов в текстовых сообщениях не задан мобильный номер"
 
 #. RDS-5076
 #, python-brace-format
 msgid "the email couldn't be sent: {detail}"
-msgstr ""
+msgstr "не удалось отправить письмо: {detail}"
 
 #. RDS-5077
 #, python-brace-format
 msgid "the text message couldn't be sent: {detail}"
-msgstr ""
+msgstr "не удалось отправить текстовое сообщение: {detail}"
 
 #. RDS-5078
 msgid "no setup is in progress; start again"
-msgstr ""
+msgstr "настройка не выполняется; начните заново"
 
 #. RDS-5079
 msgid "wrong authenticator code"
-msgstr ""
+msgstr "неверный код аутентификатора"
 
 #. RDS-5080
 msgid "wrong text-message code"
-msgstr ""
+msgstr "неверный код из текстового сообщения"
 
 #. RDS-5081
 msgid "wrong recovery code"
-msgstr ""
+msgstr "неверный код восстановления"
 
 #. RDS-5082
 msgid "too many wrong codes for this sign-in"
-msgstr ""
+msgstr "слишком много неверных кодов для этого входа"
 
 #. RDS-5084
 msgid "waiting for you to approve this sign-in in the browser"
-msgstr ""
+msgstr "ожидается ваше подтверждение этого входа в браузере"
 
 #. RDS-5085
 msgid "this sign-in was cancelled in the browser"
-msgstr ""
+msgstr "этот вход отменён в браузере"
 
 #. RDS-5086
 #, python-brace-format
 msgid "no CLI sign-in is waiting for the code {code}; it may have expired"
 msgstr ""
+"вход через CLI с кодом {code} не ожидается; возможно, срок его действия "
+"истёк"
+
+#. RDS-5087
+msgid "signing up isn't open on this server"
+msgstr "регистрация на этом сервере закрыта"
+
+#. RDS-5088
+msgid "choose a username"
+msgstr "выберите имя пользователя"
+
+#. RDS-5089
+msgid "too many usernames tried from your address; try again in an hour"
+msgstr ""
+"слишком много попыток подобрать имя пользователя с вашего адреса; "
+"повторите через час"
 
 #. RDS-5301
 #, python-brace-format
 msgid "no team named {name}"
-msgstr ""
+msgstr "нет команды с именем {name}"
 
 #. RDS-5302
 #, python-brace-format
 msgid "the name {name} is already a team's or a user's"
-msgstr ""
+msgstr "имя {name} уже занято командой или пользователем"
 
 #. RDS-5303
 #, python-brace-format
 msgid "the team {name} still owns resources; delete or keep them first"
-msgstr ""
+msgstr "команда {name} всё ещё владеет ресурсами; сначала удалите их или оставьте"
 
 #. RDS-5304
 #, python-brace-format
 msgid "{name} is a personal team: its only member is its user"
-msgstr ""
+msgstr "{name} — личная команда: её единственный участник — её пользователь"
 
 #. RDS-5305
 msgid "the team default cannot be deleted"
-msgstr ""
+msgstr "команду default нельзя удалить"
 
 #. RDS-5306
 #, python-brace-format
 msgid "{user} is not a member of {name}"
-msgstr ""
+msgstr "{user} не входит в {name}"
 
 #. RDS-5307
 #, python-brace-format
 msgid "{user} can't be deleted while their team owns resources"
-msgstr ""
+msgstr "{user} нельзя удалить, пока его команда владеет ресурсами"
 
 #. RDS-5309
 msgid ""
 "not a valid team name: lowercase letters, digits, '_' and '-', starting "
 "with a letter or '_', up to 32"
 msgstr ""
+"недопустимое имя команды: строчные буквы, цифры, «_» и «-», начинается с "
+"буквы или «_», до 32 символов"
 
 #. RDS-5310
 msgid "say which team it goes in: team"
-msgstr ""
+msgstr "укажите команду, в которую это входит: team"
 
 #. RDS-5311
 #, python-brace-format
 msgid "the user {old} was renamed {new}: user names now follow Linux's rules"
 msgstr ""
+"пользователь {old} переименован в {new}: имена пользователей теперь "
+"следуют правилам Linux"
 
 #. RDS-5312
 #, python-brace-format
 msgid "the name {name} belonged to a deleted user and can't be used again"
 msgstr ""
+"имя {name} принадлежало удалённому пользователю и не может быть "
+"использовано снова"
+
+#. RDS-5313
+#, python-brace-format
+msgid "Customer type {type} isn't one of {valid}"
+msgstr "Тип клиента {type} не входит в: {valid}"
+
+#. RDS-5401
+#, python-brace-format
+msgid "not a month: {month}; give it as YYYY-MM"
+msgstr "неверный месяц: {month}; укажите в формате ГГГГ-ММ"
+
+#. RDS-5402
+#, python-brace-format
+msgid "no price plan named {plan}; plans: {valid}"
+msgstr "нет тарифного плана {plan}; планы: {valid}"
 
 #. RDS-6001
 #, python-brace-format
@@ -2165,6 +2253,14 @@ msgstr ""
 "Снимок удалён вместе с машиной (в этом расположении снимки не переживают "
 "машину)"
 
+#. RDS-7108
+msgid "No final snapshot: the instance's backing resource no longer exists"
+msgstr ""
+
+#. RDS-7109
+msgid "No final snapshot: the machine has failed"
+msgstr ""
+
 #. RDS-7201
 msgid "Machine creation requested"
 msgstr "Запрошено создание машины"
@@ -2341,9 +2437,8 @@ msgid "Topic {name} deleted"
 msgstr "Топик {name} удалён"
 
 #. RDS-7813
-#, fuzzy
 msgid "Connections refresh requested"
-msgstr "Запрошено обновление списка баз данных"
+msgstr "Запрошено обновление подключений"
 
 #. RDS-7701
 msgid "pgAdmin creation requested"
@@ -3036,39 +3131,38 @@ msgstr "Личный токен {token} отозван"
 msgid "Couldn't revoke the personal token {token}"
 msgstr "Не удалось отозвать личный токен {token}"
 
+#. RDS-8523
+#, python-brace-format
+msgid "Signed up as {name} with {provider}"
+msgstr "Регистрация как {name} через {provider}"
+
 #. RDS-8301
-#, fuzzy
 msgid "Signed in with a password"
-msgstr "Войдите со своим паролем"
+msgstr "Вход с паролем"
 
 #. RDS-8302
-#, fuzzy
 msgid "Couldn't sign in with a password"
-msgstr "Войдите со своим паролем"
+msgstr "Не удалось войти с паролем"
 
 #. RDS-8303
-#, fuzzy
 msgid "Signed in with Google"
-msgstr "Войти через Google"
+msgstr "Вход через Google"
 
 #. RDS-8304
-#, fuzzy
 msgid "Couldn't sign in with Google"
-msgstr "Войти через Google"
+msgstr "Не удалось войти через Google"
 
 #. RDS-8305
-#, fuzzy
 msgid "Signed in with GitHub"
-msgstr "Войти через GitHub"
+msgstr "Вход через GitHub"
 
 #. RDS-8306
-#, fuzzy
 msgid "Couldn't sign in with GitHub"
-msgstr "Войти через GitHub"
+msgstr "Не удалось войти через GitHub"
 
 #. RDS-8307
 msgid "Turned on two-step sign-in with an authenticator app"
-msgstr ""
+msgstr "Включён двухэтапный вход с приложением-аутентификатором"
 
 #. RDS-8308
 #, python-brace-format
@@ -3076,59 +3170,81 @@ msgid ""
 "Turned on two-step sign-in with text messages to the number ending "
 "{digits}"
 msgstr ""
+"Включён двухэтапный вход с текстовыми сообщениями на номер, "
+"оканчивающийся на {digits}"
 
 #. RDS-8309
-#, fuzzy, python-brace-format
+#, python-brace-format
 msgid "Removed the authenticator app from {name}"
-msgstr "Сертификат {name} обновлён"
+msgstr "Приложение-аутентификатор удалено у {name}"
 
 #. RDS-8310
 #, python-brace-format
 msgid "Removed text-message codes from {name}"
-msgstr ""
+msgstr "Коды в текстовых сообщениях удалены у {name}"
 
 #. RDS-8311
 msgid "Made new recovery codes"
-msgstr ""
+msgstr "Созданы новые коды восстановления"
 
 #. RDS-8312
-#, fuzzy
 msgid "Couldn't confirm the second step"
-msgstr "GitHub не подтвердил токен"
+msgstr "Не удалось подтвердить второй шаг"
 
 #. RDS-8313
 #, python-brace-format
 msgid "Texted a sign-in code to the number ending {digits}"
-msgstr ""
+msgstr "Код для входа отправлен сообщением на номер, оканчивающийся на {digits}"
 
 #. RDS-8314
 #, python-brace-format
 msgid "Set a password and confirmed the email {email}"
-msgstr ""
+msgstr "Задан пароль и подтверждён адрес электронной почты {email}"
 
 #. RDS-8315
-#, fuzzy
 msgid "Reset the password"
-msgstr "Повторите пароль"
+msgstr "Пароль сброшен"
 
 #. RDS-8316
 #, python-brace-format
 msgid "Sent a password reset link to {email}"
-msgstr ""
+msgstr "Ссылка для сброса пароля отправлена на {email}"
 
 #. RDS-8317
 #, python-brace-format
 msgid "Approved a CLI sign-in on {device}"
-msgstr ""
+msgstr "Подтверждён вход через CLI на {device}"
 
 #. RDS-8318
 #, python-brace-format
 msgid "Cancelled a CLI sign-in on {device}"
-msgstr ""
+msgstr "Отменён вход через CLI на {device}"
 
 #. RDS-8319
-msgid "Set a password (the email wasn't confirmed: auth.verify_email is off)"
+msgid "Set a password (the email wasn't confirmed: auth.verify_email was off)"
 msgstr ""
+"Задан пароль (адрес электронной почты не подтверждён: auth.verify_email "
+"был выключен)"
+
+#. RDS-8320
+#, python-brace-format
+msgid "Started signing up with Google as {email}"
+msgstr "Начата регистрация через Google как {email}"
+
+#. RDS-8321
+#, python-brace-format
+msgid "Sent a sign-up link to {email}"
+msgstr "Ссылка для регистрации отправлена на {email}"
+
+#. RDS-8322
+#, python-brace-format
+msgid "Told {email} it already has an account"
+msgstr "Сообщено {email}, что учётная запись уже существует"
+
+#. RDS-8324
+#, python-brace-format
+msgid "Username {name} refused for {email}"
+msgstr "Имя пользователя {name} отклонено для {email}"
 
 #. RDS-8601
 #, python-brace-format
@@ -3206,54 +3322,54 @@ msgid "Couldn't delete topic {topic} on {name}"
 msgstr "Не удалось удалить топик {topic} в {name}"
 
 #. RDS-9103
-#, fuzzy, python-brace-format
+#, python-brace-format
 msgid "Refreshed the connections of {name}"
-msgstr "Обновлён список баз данных {name}"
+msgstr "Обновлены подключения {name}"
 
 #. RDS-9104
-#, fuzzy, python-brace-format
+#, python-brace-format
 msgid "Couldn't refresh the connections of {name}"
-msgstr "Не удалось обновить список баз данных {name}"
+msgstr "Не удалось обновить подключения {name}"
 
 #. RDS-9201
 #, python-brace-format
 msgid "Created team {name}"
-msgstr ""
+msgstr "Создана команда {name}"
 
 #. RDS-9202
 #, python-brace-format
 msgid "Couldn't create team {name}"
-msgstr ""
+msgstr "Не удалось создать команду {name}"
 
 #. RDS-9203
 #, python-brace-format
 msgid "Deleted team {name}"
-msgstr ""
+msgstr "Удалена команда {name}"
 
 #. RDS-9204
 #, python-brace-format
 msgid "Couldn't delete team {name}"
-msgstr ""
+msgstr "Не удалось удалить команду {name}"
 
 #. RDS-9205
 #, python-brace-format
 msgid "Added {user} to team {name}"
-msgstr ""
+msgstr "{user} добавлен в команду {name}"
 
 #. RDS-9206
 #, python-brace-format
 msgid "Removed {user} from team {name}"
-msgstr ""
+msgstr "{user} удалён из команды {name}"
 
 #. RDS-9207
 #, python-brace-format
 msgid "Couldn't add {user} to team {name}"
-msgstr ""
+msgstr "Не удалось добавить {user} в команду {name}"
 
 #. RDS-9208
 #, python-brace-format
 msgid "Couldn't remove {user} from team {name}"
-msgstr ""
+msgstr "Не удалось удалить {user} из команды {name}"
 
 #. RDS-8801
 #, python-brace-format
@@ -3428,11 +3544,11 @@ msgstr ""
 
 #. RDS-9006
 msgid "no caller is set for this operation"
-msgstr ""
+msgstr "для этой операции не задан вызывающий"
 
 #. RDS-9007
 msgid "a new resource wasn't given a team"
-msgstr ""
+msgstr "новому ресурсу не назначена команда"
 
 msgid "Nothing changed."
 msgstr "Ничего не изменилось."
@@ -3461,6 +3577,9 @@ msgstr "Доступен"
 
 msgid "Stopped"
 msgstr "Остановлен"
+
+msgid "Deleted"
+msgstr "Удалена"
 
 msgid "Failed"
 msgstr "Неудачно"
@@ -3555,16 +3674,104 @@ msgstr "Тип"
 msgid "Size"
 msgstr "Размер"
 
-msgid "Created"
-msgstr "Создан"
-
 msgid "1–63 characters: letters, numbers, dots, hyphens or underscores."
 msgstr "1–63 символа: буквы, цифры, точки, дефисы или подчёркивания."
 
 msgid ""
+"3–63 characters: lowercase letters, numbers, dots or hyphens; start and "
+"end with a letter or number."
+msgstr ""
+"3–63 символа: строчные буквы, цифры, точки или дефисы; начинается и "
+"заканчивается буквой или цифрой."
+
+msgid "Bucket names starting with “openrds” are reserved."
+msgstr "Имена бакетов, начинающиеся с «openrds», зарезервированы."
+
+msgid "Choose a file to upload."
+msgstr "Выберите файл для загрузки."
+
+#, python-format
+msgid "Files up to %(mb)s MB can be uploaded here."
+msgstr "Здесь можно загружать файлы до %(mb)s MB."
+
+msgid "Public IP address"
+msgstr "Публичный IP-адрес"
+
+msgid "Data out"
+msgstr "Исходящие данные"
+
+msgid "Snapshot storage"
+msgstr "Хранилище снимков"
+
+msgid "Backup storage"
+msgstr "Хранилище резервных копий"
+
+msgid "Object storage"
+msgstr "Объектное хранилище"
+
+msgid "Snapshots stored incrementally"
+msgstr "Снимки хранятся инкрементально"
+
+msgid "Free backup storage"
+msgstr "Бесплатное хранилище резервных копий"
+
+msgid "Free data out and volume tiers"
+msgstr "Бесплатные исходящие данные и уровни томов"
+
+msgid "Machine"
+msgstr "Машина"
+
+msgid "Bucket"
+msgstr "Бакет"
+
+msgid "Automated snapshot"
+msgstr "Автоматический снимок"
+
+msgid "Machine snapshot"
+msgstr "Снимок машины"
+
+msgid "Backup"
+msgstr "Резервная копия"
+
+msgid "Early adopter"
+msgstr "Ранний доступ"
+
+msgid "Reference"
+msgstr "Справочная цена"
+
+msgid "Standard"
+msgstr "Стандартный"
+
+#, python-format
+msgid "You save %(pct)d%%"
+msgstr "Вы экономите %(pct)d%%"
+
+#, python-format
+msgid "%(num)d hour"
+msgid_plural "%(num)d hours"
+msgstr[0] "%(num)d час"
+msgstr[1] "%(num)d часа"
+msgstr[2] "%(num)d часов"
+
+#, python-format
+msgid "%(q)s GB"
+msgstr "%(q)s GB"
+
+#, python-format
+msgid "%(q)s GiB-months"
+msgstr "%(q)s GiB·мес."
+
+msgid ""
 "Up to 20 characters: lowercase letters, numbers, _ or -, starting with a "
 "letter or _."
+msgstr "До 20 символов: строчные буквы, цифры, _ или -, начинается с буквы или _."
+
+msgid ""
+"Enter their email: they sign in with it, by Google or a password they "
+"create."
 msgstr ""
+"Введите адрес их электронной почты: они входят с ним через Google или с "
+"паролем, который создадут сами."
 
 msgid "You can't delete the user you're logged in as."
 msgstr "Нельзя удалить пользователя, под которым вы вошли."
@@ -3576,7 +3783,7 @@ msgid "Time"
 msgstr "Время"
 
 msgid "Who"
-msgstr ""
+msgstr "Кто"
 
 msgid "What"
 msgstr "Что"
@@ -3596,14 +3803,17 @@ msgstr "1–64 символа."
 msgid "You already have a token with this name."
 msgstr "У вас уже есть токен с таким именем."
 
-msgid "That isn't your current password."
-msgstr "Это не ваш текущий пароль."
-
 msgid "Your authenticator app is set up."
-msgstr ""
+msgstr "Приложение-аутентификатор настроено."
 
 msgid "Text-message codes are set up."
-msgstr ""
+msgstr "Коды в текстовых сообщениях настроены."
+
+msgid "Choose a customer type."
+msgstr "Выберите тип клиента."
+
+msgid "About OpenRDS"
+msgstr "Об OpenRDS"
 
 msgid "My account"
 msgstr "Моя учётная запись"
@@ -3612,77 +3822,78 @@ msgstr "Моя учётная запись"
 msgid "Logged in as %(me)s."
 msgstr "Вы вошли как %(me)s."
 
-#, fuzzy, python-format
+#, python-format
 msgid "You sign in as %(email)s."
-msgstr "Вы вошли как %(me)s."
+msgstr "Вы входите как %(email)s."
 
 msgid "Your teams"
-msgstr ""
+msgstr "Ваши команды"
 
 msgid "You see and manage what these teams own. Your own team has just you in it."
 msgstr ""
+"Вы видите ресурсы этих команд и управляете ими. В вашей личной команде "
+"только вы."
 
 msgid "Two-factor authentication"
-msgstr ""
+msgstr "Двухфакторная аутентификация"
 
 msgid ""
 "A password sign-in asks for a code too: from an authenticator app, a text"
 " message, or one of your recovery codes."
 msgstr ""
+"При входе с паролем также запрашивается код: из "
+"приложения-аутентификатора, текстового сообщения или один из кодов "
+"восстановления."
 
 msgid "Authenticator app"
-msgstr ""
+msgstr "Приложение-аутентификатор"
 
 msgid "On"
 msgstr "Включена"
 
 msgid "Not set up"
-msgstr ""
+msgstr "Не настроено"
 
-#, fuzzy
 msgid "Replace"
-msgstr "Место"
+msgstr "Заменить"
 
-#, fuzzy
 msgid "Set up"
-msgstr "Задать"
+msgstr "Настроить"
 
 msgid "Remove"
 msgstr "Удалить"
 
 msgid "Text message"
-msgstr ""
+msgstr "Текстовое сообщение"
 
 #, python-format
 msgid "number ending %(digits)s"
-msgstr ""
+msgstr "номер, оканчивающийся на %(digits)s"
 
-#, fuzzy
 msgid "Change number"
-msgstr "{name} изменён"
+msgstr "Изменить номер"
 
 msgid "Recovery codes"
-msgstr ""
+msgstr "Коды восстановления"
 
 msgid "Each works once, for a lost phone."
-msgstr ""
+msgstr "Каждый действует один раз, на случай потери телефона."
 
 msgid "Make new codes"
-msgstr ""
+msgstr "Создать новые коды"
 
 msgid ""
 "Administrators use an authenticator app. Set one up to keep your "
 "administrator rights."
 msgstr ""
+"Администраторы используют приложение-аутентификатор. Настройте его, чтобы"
+" сохранить права администратора."
 
 msgid "Change your password"
 msgstr "Смена пароля"
 
 msgid "Your password is changed."
 msgstr "Пароль изменён."
-
-msgid "Current password"
-msgstr "Текущий пароль"
 
 msgid "New password"
 msgstr "Новый пароль"
@@ -3790,25 +4001,24 @@ msgstr "Не удалось загрузить ваши входы: %(api_error)
 
 msgid "If a sign-in here wasn't you, change your password and tell an admin."
 msgstr ""
+"Если какой-то из этих входов совершили не вы, смените пароль и сообщите "
+"администратору."
 
-#, fuzzy
 msgid "Action log"
-msgstr "Действие"
+msgstr "Журнал действий"
 
 msgid ""
 "Every sign-in and every change made through the console, the API or the "
 "CLI: who, whether it worked and why not. Kept for 90 days."
 msgstr ""
+"Все входы и все изменения, сделанные через консоль, API или CLI: кто, "
+"удалось ли и почему нет. Хранится 90 дней."
 
 msgid "Kind"
 msgstr "Тип"
 
-#, fuzzy
 msgid "Everything"
-msgstr "Удаляется"
-
-msgid "User"
-msgstr "Пользователь"
+msgstr "Всё"
 
 msgid "Any user"
 msgstr "Любой пользователь"
@@ -3826,20 +4036,18 @@ msgstr[0] "%(count)s запись"
 msgstr[1] "%(count)s записи"
 msgstr[2] "%(count)s записей"
 
-#, fuzzy, python-format
+#, python-format
 msgid "Couldn't load the action log: %(api_error)s"
-msgstr "Не удалось загрузить машины: %(api_error)s"
+msgstr "Не удалось загрузить журнал действий: %(api_error)s"
 
-#, fuzzy
 msgid "Done"
-msgstr "Нет"
+msgstr "Готово"
 
 msgid "Refused"
 msgstr "Отклонено"
 
-#, fuzzy
 msgid "Nothing yet."
-msgstr "Ничего не изменилось."
+msgstr "Пока ничего нет."
 
 msgid "Pages"
 msgstr "Страницы"
@@ -3898,62 +4106,62 @@ msgid "Services"
 msgstr "Сервисы"
 
 msgid "Approve CLI sign-in"
-msgstr ""
+msgstr "Подтвердить вход через CLI"
 
-#, fuzzy
 msgid "CLI signed in"
-msgstr "Вход выполнен"
+msgstr "Вход через CLI выполнен"
 
 msgid "Go back to your terminal. You can revoke its token any time on My account."
 msgstr ""
+"Вернитесь в терминал. Вы можете отозвать его токен в любое время в "
+"разделе «Моя учётная запись»."
 
 msgid "Go to the console"
-msgstr ""
+msgstr "Перейти в консоль"
 
 msgid "Sign-in cancelled"
-msgstr ""
+msgstr "Вход отменён"
 
 msgid "The CLI won't get a token."
-msgstr ""
+msgstr "CLI не получит токен."
 
 #, python-format
 msgid "Sign in to the %(product)s CLI?"
-msgstr ""
+msgstr "Войти в CLI %(product)s?"
 
 #, python-format
 msgid ""
 "Signed in as %(current_user)s. Check that this code matches the one in "
 "your terminal."
 msgstr ""
+"Вы вошли как %(current_user)s. Убедитесь, что этот код совпадает с кодом "
+"в вашем терминале."
 
-#, fuzzy
 msgid "Device"
-msgstr "Служба"
+msgstr "Устройство"
 
-#, fuzzy
 msgid "Requested"
-msgstr "Отклонено"
+msgstr "Запрошено"
 
 msgid "Token lifetime"
-msgstr ""
+msgstr "Срок действия токена"
 
-#, fuzzy
 msgid "Approve"
-msgstr "Удалить"
+msgstr "Подтвердить"
 
 msgid "Only approve if you just ran <code class=\"mono\">openrds login</code>."
 msgstr ""
+"Подтверждайте, только если вы только что выполнили <code "
+"class=\"mono\">openrds login</code>."
 
 msgid "Enter the code your terminal shows."
-msgstr ""
+msgstr "Введите код, который показывает ваш терминал."
 
-#, fuzzy
 msgid "Code"
-msgstr "Старее"
+msgstr "Код"
 
-#, fuzzy
 msgid "Continue"
-msgstr "Подключение"
+msgstr "Продолжить"
 
 #, python-format
 msgid "Back to %(name)s"
@@ -3984,6 +4192,9 @@ msgid ""
 " also runs the scheduled work: status checks and metrics. Open a worker "
 "to see what it is running and what is waiting to run."
 msgstr ""
+"Воркеры выполняют изменения баз данных, машин и бакетов. Один из них "
+"также выполняет плановые задачи: проверки состояния и метрики. Откройте "
+"воркер, чтобы увидеть, что он выполняет и что ожидает выполнения."
 
 msgid ""
 "Each workstation that backs up to the LAN pool sends a copy of all its "
@@ -4060,7 +4271,7 @@ msgid "Create one"
 msgstr "Создать"
 
 msgid "OpenRDS: Managed Relational DBMS Services"
-msgstr ""
+msgstr "OpenRDS: управляемые реляционные СУБД"
 
 #, python-format
 msgid "%(name)s created"
@@ -4124,112 +4335,116 @@ msgstr "Журнал %(file)s для %(name)s"
 msgid "Follow adds lines as they are written, and keeps the last 5,000 of them."
 msgstr "Режим «Следить» добавляет строки по мере записи и хранит последние 5 000."
 
-#, fuzzy
 msgid "Sign in"
-msgstr "Войти как"
+msgstr "Вход"
 
 msgid "Your databases, managed."
-msgstr ""
+msgstr "Ваши базы данных под управлением."
 
 #, python-format
 msgid "Log in to your %(product)s account."
-msgstr ""
+msgstr "Войдите в свою учётную запись %(product)s."
 
 #, python-format
 msgid "Create your secure %(product)s account."
-msgstr ""
+msgstr "Создайте защищённую учётную запись %(product)s."
 
-#, fuzzy
 msgid "OR"
-msgstr "Задача"
+msgstr "ИЛИ"
 
 msgid "Work email"
-msgstr ""
-
-msgid "Username"
-msgstr "Имя пользователя"
+msgstr "Рабочий адрес электронной почты"
 
 msgid "you@company.com"
-msgstr ""
+msgstr "you@company.com"
 
 msgid "Continue with email"
-msgstr ""
+msgstr "Продолжить с электронной почтой"
 
-#, fuzzy
 msgid "Welcome back"
-msgstr "Удалить резервную копию"
+msgstr "С возвращением"
 
-#, fuzzy, python-format
+#, python-format
 msgid "Enter your %(product)s password."
-msgstr "Смена пароля"
+msgstr "Введите пароль %(product)s."
 
 msgid "Password"
 msgstr "Пароль"
 
-#, fuzzy
 msgid "Forgot password?"
-msgstr "неверный пароль"
+msgstr "Забыли пароль?"
 
-#, fuzzy
 msgid "Signed up with Google?"
-msgstr "Войти через Google"
+msgstr "Регистрировались через Google?"
 
-#, fuzzy
 msgid "Create your account"
-msgstr "Создать машину"
+msgstr "Создайте учётную запись"
 
 #, python-format
 msgid "Choose a password just for %(product)s."
-msgstr ""
+msgstr "Выберите пароль только для %(product)s."
 
-#, fuzzy
+msgid "Lowercase letters, digits, _ and -, up to 20."
+msgstr "Строчные буквы, цифры, _ и -, до 20 символов."
+
 msgid "Create account"
-msgstr "Создать"
+msgstr "Создать учётную запись"
 
 msgid ""
 "We'll email you a link to confirm this address. Then sign in, and set up "
 "your second step: an authenticator app or text messages."
 msgstr ""
+"Мы отправим вам ссылку для подтверждения этого адреса. Затем войдите и "
+"настройте второй шаг: приложение-аутентификатор или текстовые сообщения."
+
+msgid "Choose your username"
+msgstr "Выберите имя пользователя"
+
+#, python-format
+msgid "You'll sign in as %(email)s. Others see your username."
+msgstr "Вы будете входить как %(email)s. Другие видят ваше имя пользователя."
 
 msgid "Check your email"
-msgstr ""
+msgstr "Проверьте почту"
 
 #, python-format
 msgid ""
 "If %(email)s can have an account here, we sent it a link to confirm the "
 "address. Open it to finish creating your account."
 msgstr ""
+"Если с адресом %(email)s здесь можно создать учётную запись, мы отправили"
+" на него ссылку для подтверждения адреса. Откройте её, чтобы завершить "
+"создание учётной записи."
 
-#, fuzzy
 msgid "Back to sign in"
-msgstr "Назад к плоскости управления"
+msgstr "Назад ко входу"
 
-#, fuzzy
 msgid "Reset your password"
-msgstr "Смена пароля"
+msgstr "Сброс пароля"
 
 msgid "We'll email you a link to choose a new one."
-msgstr ""
+msgstr "Мы отправим вам ссылку для выбора нового пароля."
 
 msgid "Email"
 msgstr "E-mail"
 
 msgid "Enter your email"
-msgstr ""
+msgstr "Введите адрес электронной почты"
 
 msgid "Email me a link"
-msgstr ""
+msgstr "Отправить ссылку на почту"
 
 #, python-format
 msgid "If %(email)s has an account here, we sent it a link to reset the password."
 msgstr ""
+"Если у адреса %(email)s есть здесь учётная запись, мы отправили на него "
+"ссылку для сброса пароля."
 
-#, fuzzy
 msgid "Choose a new password"
-msgstr "Сменить пароль"
+msgstr "Выберите новый пароль"
 
 msgid "Your second sign-in step stays as it is."
-msgstr ""
+msgstr "Ваш второй шаг входа остаётся прежним."
 
 msgid "Backups"
 msgstr "Резервные копии"
@@ -4243,6 +4458,28 @@ msgstr[2] "хранится %(count)s дней"
 
 msgid "Hour"
 msgstr "Час"
+
+msgid "Stop"
+msgstr "Остановить"
+
+msgid "Start"
+msgstr "Запустить"
+
+msgid "Back up now"
+msgstr "Создать копию сейчас"
+
+msgid "Terminate"
+msgstr ""
+
+msgid "Toggle termination protection"
+msgstr ""
+
+msgid "Select"
+msgstr ""
+
+#, python-format
+msgid "Select %(name)s"
+msgstr ""
 
 msgid "Default"
 msgstr "По умолчанию"
@@ -4376,25 +4613,24 @@ msgstr ""
 "Она создаётся со значениями по умолчанию; изменить их можно на её "
 "странице."
 
-#, fuzzy
 msgid "Your recovery codes"
-msgstr "Ваши последние входы"
+msgstr "Ваши коды восстановления"
 
-#, fuzzy
 msgid "Save your recovery codes"
-msgstr "Сохраните свой закрытый ключ"
+msgstr "Сохраните коды восстановления"
 
 msgid ""
 "If you lose your phone, each of these signs you in once. This is the only"
 " time they're shown."
 msgstr ""
+"Если вы потеряете телефон, каждый из этих кодов позволит войти один раз. "
+"Они показываются только сейчас."
 
 msgid "Download"
 msgstr "Скачать"
 
-#, fuzzy
 msgid "I've saved them: continue"
-msgstr "Я сохранил его, продолжить"
+msgstr "Я их сохранил(а): продолжить"
 
 #, python-format
 msgid "Automated snapshot of <span class=\"mono\">%(source)s</span>"
@@ -4454,9 +4690,12 @@ msgid ""
 "address. In most installs that's your LAN; it's the internet only if the "
 "host's address is public."
 msgstr ""
+"Клиенты вне закрытой сети баз данных могут подключаться по адресу хоста. "
+"В большинстве установок это ваша локальная сеть; интернет — только если "
+"адрес хоста публичный."
 
 msgid "LAN access"
-msgstr ""
+msgstr "Доступ из локальной сети"
 
 msgid "Restore"
 msgstr "Восстановить"
@@ -4473,125 +4712,135 @@ msgid "Couldn't load snapshots: %(error)s"
 msgstr "Не удалось загрузить снимки: %(error)s"
 
 msgid "Teams"
-msgstr ""
+msgstr "Команды"
 
 msgid ""
 "Everything belongs to a team, and people see only what their teams own. "
 "Each user also has a team of their own."
 msgstr ""
+"Всё принадлежит какой-либо команде, а люди видят только ресурсы своих "
+"команд. У каждого пользователя также есть собственная команда."
 
 msgid "New team"
-msgstr ""
+msgstr "Новая команда"
 
 msgid "Team name"
-msgstr ""
+msgstr "Имя команды"
 
 msgid "Lowercase letters, digits, _ and -, starting with a letter or _; up to 32."
-msgstr ""
+msgstr "Строчные буквы, цифры, _ и -, начинается с буквы или _; до 32 символов."
 
 msgid "Create team"
-msgstr ""
+msgstr "Создать команду"
 
 msgid "Members"
-msgstr ""
+msgstr "Участники"
+
+msgid "Customer type"
+msgstr "Тип клиента"
 
 msgid "Personal"
-msgstr ""
+msgstr "Личная"
 
 #, python-format
 msgid "Take %(user)s out of %(team)s"
-msgstr ""
+msgstr "Исключить %(user)s из %(team)s"
 
 msgid "Nobody yet"
-msgstr ""
+msgstr "Пока никого"
 
 msgid "Add member"
-msgstr ""
+msgstr "Добавить участника"
 
 msgid "Add"
-msgstr ""
+msgstr "Добавить"
 
 msgid "Delete team"
-msgstr ""
+msgstr "Удалить команду"
+
+#, python-format
+msgid "Customer type of %(team)s"
+msgstr "Тип клиента команды %(team)s"
 
 msgid "Enter the 6-digit code from your authenticator app."
-msgstr ""
+msgstr "Введите 6-значный код из приложения-аутентификатора."
 
 #, python-format
 msgid ""
 "We texted a 6-digit code to the number ending %(digits)s. It expires in 5"
 " minutes."
 msgstr ""
+"Мы отправили 6-значный код на номер, оканчивающийся на %(digits)s. Он "
+"действует 5 минут."
 
 #, python-format
 msgid "We'll text a 6-digit code to the number ending %(digits)s."
-msgstr ""
+msgstr "Мы отправим 6-значный код на номер, оканчивающийся на %(digits)s."
 
 msgid "Enter one of your recovery codes. Each works once."
-msgstr ""
+msgstr "Введите один из кодов восстановления. Каждый действует один раз."
 
 msgid "Text me a code"
-msgstr ""
+msgstr "Отправить мне код"
 
 msgid "Recovery code"
-msgstr ""
+msgstr "Код восстановления"
 
-#, fuzzy
 msgid "Authentication code"
-msgstr "Поставщик расположения"
+msgstr "Код аутентификации"
 
 msgid "Trust this browser for 30 days"
-msgstr ""
+msgstr "Доверять этому браузеру 30 дней"
 
-#, fuzzy
 msgid "Verify"
-msgstr "Версия"
+msgstr "Подтвердить"
 
 msgid "Didn't get it?"
-msgstr ""
+msgstr "Не получили?"
 
-#, fuzzy
 msgid "Text it again"
-msgstr "Прочитать снова"
+msgstr "Отправить ещё раз"
 
 msgid "Use your authenticator app"
-msgstr ""
+msgstr "Использовать приложение-аутентификатор"
 
 #, python-format
 msgid "Text a code to the number ending %(digits)s instead"
-msgstr ""
+msgstr "Отправить код на номер, оканчивающийся на %(digits)s"
 
 msgid "Lost your device?"
-msgstr ""
+msgstr "Потеряли устройство?"
 
 msgid "Use a recovery code"
-msgstr ""
+msgstr "Использовать код восстановления"
 
 msgid "Set up two-factor authentication"
-msgstr ""
+msgstr "Настройка двухфакторной аутентификации"
 
 msgid ""
 "Administrators use an authenticator app. Add one to keep your "
 "administrator rights."
 msgstr ""
+"Администраторы используют приложение-аутентификатор. Добавьте его, чтобы "
+"сохранить права администратора."
 
 msgid "Administrators use an authenticator app."
-msgstr ""
+msgstr "Администраторы используют приложение-аутентификатор."
 
 msgid "Required for password sign-in. Choose how you get your codes."
-msgstr ""
+msgstr "Требуется для входа с паролем. Выберите, как получать коды."
 
 msgid "Second step"
-msgstr ""
+msgstr "Второй шаг"
 
 msgid "Codes from an app"
-msgstr ""
+msgstr "Коды из приложения"
 
 msgid "SMS to your phone"
-msgstr ""
+msgstr "SMS на ваш телефон"
 
 msgid "Scan this with your phone's authenticator app."
-msgstr ""
+msgstr "Отсканируйте это в приложении-аутентификаторе на телефоне."
 
 msgid ""
 "New to this? Get <a "
@@ -4601,9 +4850,15 @@ msgid ""
 "target=\"_blank\" rel=\"noopener\">Microsoft Authenticator</a>. Both are "
 "free. On an iPhone or Mac, the built-in Passwords app works too."
 msgstr ""
+"Впервые? Установите <a "
+"href=\"https://support.google.com/accounts/answer/1066447\" "
+"target=\"_blank\" rel=\"noopener\">Google Authenticator</a> или <a "
+"href=\"https://www.microsoft.com/security/mobile-authenticator-app\" "
+"target=\"_blank\" rel=\"noopener\">Microsoft Authenticator</a>. Оба "
+"бесплатны. На iPhone или Mac подойдёт и встроенное приложение «Пароли»."
 
 msgid "Can't scan? Enter this key:"
-msgstr ""
+msgstr "Не получается отсканировать? Введите этот ключ:"
 
 #, python-format
 msgid ""
@@ -4611,38 +4866,157 @@ msgid ""
 "your %(product)s login, then ⋯ › Scan 2FA QR code. It fills the code "
 "below, and at every sign-in after this."
 msgstr ""
+"<b>Используете 1Password?</b> Нажмите 1Password на панели инструментов "
+"браузера, выберите свой вход %(product)s, затем ⋯ › Scan 2FA QR code. Он "
+"заполнит код ниже, а также при каждом последующем входе."
 
 msgid "Enter the 6-digit code it shows"
-msgstr ""
+msgstr "Введите 6-значный код, который он показывает"
 
 msgid "Turn on two-factor authentication"
-msgstr ""
+msgstr "Включить двухфакторную аутентификацию"
 
 msgid "Mobile number, with + and the country code"
-msgstr ""
+msgstr "Мобильный номер с «+» и кодом страны"
 
 msgid "Send code"
-msgstr ""
+msgstr "Отправить код"
 
 #, python-format
 msgid "Enter the 6-digit code we texted to the number ending %(digits)s"
-msgstr ""
+msgstr "Введите 6-значный код, отправленный на номер, оканчивающийся на %(digits)s"
 
 msgid "Enter the 6-digit code we texted you"
-msgstr ""
+msgstr "Введите 6-значный код из сообщения"
 
 msgid ""
 "Next you'll get recovery codes: each works once, for when you lose your "
 "phone."
 msgstr ""
+"Затем вы получите коды восстановления: каждый действует один раз, на "
+"случай потери телефона."
 
-#, fuzzy
+msgid "Usage"
+msgstr "Использование"
+
+#, python-format
+msgid "Usage: <span class=\"mono\">%(team)s</span>"
+msgstr "Использование: <span class=\"mono\">%(team)s</span>"
+
+msgid "(so far)"
+msgstr "(на данный момент)"
+
+#, python-format
+msgid ""
+"This page shows %(team)s; the other pages show %(top)s, the team at the "
+"top."
+msgstr ""
+"На этой странице показана команда %(team)s; на других страницах — "
+"%(top)s, команда верхнего уровня."
+
+msgid "Month"
+msgstr "Месяц"
+
+msgid "Show"
+msgstr "Показать"
+
+#, python-format
+msgid "%(count)s hour this month has no usage recorded: the totals leave it out."
+msgid_plural ""
+"%(count)s hours this month have no usage recorded: the totals leave them "
+"out."
+msgstr[0] ""
+"За %(count)s час в этом месяце нет учтённого использования: итоги его не "
+"включают."
+msgstr[1] ""
+"За %(count)s часа в этом месяце нет учтённого использования: итоги их не "
+"включают."
+msgstr[2] ""
+"За %(count)s часов в этом месяце нет учтённого использования: итоги их не"
+" включают."
+
+#, python-format
+msgid "and %(more)s more"
+msgstr "и ещё %(more)s"
+
+msgid "No usage recorded for this month."
+msgstr "За этот месяц использование не зафиксировано."
+
+msgid "Amount"
+msgstr "Сумма"
+
+msgid "OpenRDS"
+msgstr "OpenRDS"
+
+msgid "Same on AWS RDS"
+msgstr "То же в AWS RDS"
+
+msgid "Across the team"
+msgstr "За команду целиком"
+
+msgid "Not priced yet"
+msgstr "Цена пока не задана"
+
+msgid "Included: $0"
+msgstr "Включено: $0"
+
+#, python-format
+msgid "(would be %(aws)s on AWS)"
+msgstr "(в AWS было бы %(aws)s)"
+
+msgid "Total so far"
+msgstr "Итого на данный момент"
+
+msgid "Total"
+msgstr "Итого"
+
+msgid "Compared with AWS RDS"
+msgstr "Сравнение с AWS RDS"
+
+msgid "Lines not priced yet are left out of the totals."
+msgstr "Позиции без цены пока не входят в итоги."
+
+#, python-format
+msgid ""
+"The comparison covers only the lines with an AWS price: %(compared)s here"
+" against %(aws)s on AWS RDS."
+msgstr ""
+"Сравнение охватывает только позиции с ценой в AWS: здесь %(compared)s "
+"против %(aws)s в AWS RDS."
+
+#, python-format
+msgid "%(region)s on-demand, Single-AZ, prices checked %(checked)s."
+msgstr "%(region)s, по требованию, Single-AZ, цены проверены %(checked)s."
+
+msgid "Usage, all teams"
+msgstr "Использование, все команды"
+
+msgid "Price plan"
+msgstr "Тарифный план"
+
+msgid "Each team's own plan"
+msgstr "Собственный план каждой команды"
+
+msgid "AWS RDS"
+msgstr "AWS RDS"
+
+msgid "Saving"
+msgstr "Экономия"
+
+msgid "Missing hours"
+msgstr "Часы без данных"
+
+msgid ""
+"The saving compares only the lines with an AWS price: machines and "
+"buckets have none yet."
+msgstr ""
+
 msgid ""
 "People who can sign in to this console. Administrators manage users and "
 "see the whole action log."
 msgstr ""
 "Люди, которые могут входить в эту консоль. Администраторы управляют "
-"пользователями и видят историю входов."
+"пользователями и видят весь журнал действий."
 
 #, python-format
 msgid "Couldn't load users: %(api_error)s"
@@ -4667,9 +5041,6 @@ msgstr "Последний вход"
 msgid "You"
 msgstr "Вы"
 
-msgid "Administrator"
-msgstr "Администратор"
-
 msgid "Disabled"
 msgstr "Отключён"
 
@@ -4680,16 +5051,18 @@ msgid "Active"
 msgstr "Активен"
 
 msgid "App and text"
-msgstr ""
+msgstr "Приложение и SMS"
 
 msgid "Unlock"
 msgstr "Разблокировать"
 
 msgid "For a lost phone: they set up a second step again at their next sign-in."
 msgstr ""
+"На случай потери телефона: при следующем входе они снова настроят второй "
+"шаг."
 
 msgid "Reset second step"
-msgstr ""
+msgstr "Сбросить второй шаг"
 
 msgid "Edit"
 msgstr "Изменить"
@@ -4714,11 +5087,8 @@ msgid ""
 "The address they sign in with: with a password they create, or as their "
 "Google account."
 msgstr ""
-
-msgid ""
-"Optional: leave it empty and they create their own on the sign-in page, "
-"confirming their email."
-msgstr ""
+"Адрес, с которым они входят: с паролем, который они создадут, или через "
+"свою учётную запись Google."
 
 msgid "Repeat the password"
 msgstr "Повторите пароль"
@@ -4752,6 +5122,8 @@ msgid ""
 "Created in the location you pick. You can change its class and storage, "
 "and stop or delete it."
 msgstr ""
+"Создаётся в выбранном расположении. Можно изменить его класс и хранилище,"
+" а также остановить или удалить его."
 
 msgid "Creating…"
 msgstr "Создание…"
@@ -4760,19 +5132,19 @@ msgid "Asking openrds-api to create your instance."
 msgstr "Запрос на создание экземпляра отправлен в openrds-api."
 
 msgid "1. Engine"
-msgstr ""
+msgstr "1. Движок"
 
 msgid "Can't break it, can't break-in"
-msgstr ""
+msgstr "Не взломать и не сломать"
 
 msgid "The world's most popular open source database"
-msgstr ""
+msgstr "Самая популярная в мире база данных с открытым исходным кодом"
 
 msgid "Enterprise data, built for speed and scale"
-msgstr ""
+msgstr "Корпоративные данные: скорость и масштаб"
 
 msgid "The world's most advanced open source relational database"
-msgstr ""
+msgstr "Самая продвинутая в мире реляционная база данных с открытым исходным кодом"
 
 msgid "Version"
 msgstr "Версия"
@@ -4782,18 +5154,24 @@ msgid ""
 "class=\"mono\">FREEPDB1</span> database on port 1521, snapshots and "
 "metrics. No read replicas or parameter groups."
 msgstr ""
+"Oracle 26ai: собственный пользователь <span class=\"mono\">SYSTEM</span>,"
+" база данных <span class=\"mono\">FREEPDB1</span> на порту 1521, снимки и"
+" метрики. Без реплик для чтения и групп параметров."
 
 #, python-format
 msgid ""
 "SQL Server 2025: its own <span class=\"mono\">sa</span> login on port "
 "%(port)s, snapshots and metrics. No read replicas or parameter groups."
 msgstr ""
+"SQL Server 2025: собственный логин <span class=\"mono\">sa</span> на "
+"порту %(port)s, снимки и метрики. Без реплик для чтения и групп "
+"параметров."
 
 msgid "2. Instance class"
-msgstr ""
+msgstr "2. Класс экземпляра"
 
 msgid "CPU and memory."
-msgstr ""
+msgstr "Процессор и память."
 
 #, python-format
 msgid ""
@@ -4808,6 +5186,8 @@ msgid ""
 "SQL Server runs on db.medium: Express uses at most %(mb)s MB of memory "
 "for its buffer pool, and the rest is room for the system."
 msgstr ""
+"SQL Server работает на db.medium: Express использует не более %(mb)s MB "
+"памяти для буферного пула, остальное остаётся системе."
 
 msgid "3. Storage"
 msgstr "3. Хранилище"
@@ -4825,7 +5205,7 @@ msgstr ""
 
 #, python-format
 msgid "Express holds up to %(gb)s GB in each database."
-msgstr ""
+msgstr "Express хранит до %(gb)s GB в каждой базе данных."
 
 msgid "Backup retention"
 msgstr "Срок хранения резервных копий"
@@ -4846,7 +5226,7 @@ msgid "Admin password"
 msgstr "Пароль администратора"
 
 msgid "Generated if empty"
-msgstr ""
+msgstr "Создаётся, если пусто"
 
 msgid ""
 "For SYS, SYSTEM and PDBADMIN: upper- and lowercase letters and a digit. "
@@ -4863,11 +5243,10 @@ msgid "The Free edition’s database; clients connect to it on port %(port)s."
 msgstr "База данных редакции Free; клиенты подключаются к ней через порт %(port)s."
 
 msgid "SQL Server’s own administrator login; fixed."
-msgstr ""
+msgstr "Собственный логин администратора SQL Server; изменить нельзя."
 
-#, fuzzy
 msgid "The instance’s MariaDB root: it’s your server."
-msgstr "Пользователь root MySQL этого экземпляра: это ваш сервер."
+msgstr "Пользователь root MariaDB этого экземпляра: это ваш сервер."
 
 msgid "A user with every privilege, and GRANT OPTION."
 msgstr "Пользователь со всеми привилегиями и GRANT OPTION."
@@ -4886,6 +5265,9 @@ msgid ""
 "and symbols; no / \" @ or spaces. Leave empty and one is generated and "
 "shown once."
 msgstr ""
+"Для sa: не менее 8 символов и три из: заглавные буквы, строчные буквы, "
+"цифры и символы; без / \" @ и пробелов. Если оставить пустым, пароль "
+"будет создан и показан один раз."
 
 msgid ""
 "Leave empty and one is generated and shown once. 8–128 characters; no / "
@@ -4898,7 +5280,7 @@ msgid "Database name"
 msgstr "Имя базы данных"
 
 msgid "Created for you."
-msgstr ""
+msgstr "Создаётся автоматически."
 
 msgid "Created for you. Leave empty to use the postgres database."
 msgstr ""
@@ -4922,30 +5304,35 @@ msgid ""
 "rel=\"noopener\">Microsoft’s license terms for SQL Server 2025 "
 "Express</a>"
 msgstr ""
+"Я принимаю <a href=\"%(url)s\" target=\"_blank\" rel=\"noopener\">условия"
+" лицензии Microsoft для SQL Server 2025 Express</a>"
 
 msgid "— you bring the license"
-msgstr ""
+msgstr "— лицензия за вами"
 
 msgid ""
 "Clients outside the private database network can connect, at the host's "
 "address. In most installs that's your LAN; it's the internet only if the "
 "host's address is public. Always on for now."
 msgstr ""
+"Клиенты вне закрытой сети баз данных могут подключаться по адресу хоста. "
+"В большинстве установок это ваша локальная сеть; интернет — только если "
+"адрес хоста публичный. Пока всегда включено."
 
 msgid "The instance can't be deleted until you turn this off"
-msgstr ""
+msgstr "Экземпляр нельзя удалить, пока вы не отключите это"
 
 msgid "Deletion protection"
 msgstr "Защита от удаления"
 
 msgid "Into Object Storage, every day at the hour you pick"
-msgstr ""
+msgstr "В объектное хранилище, каждый день в выбранный вами час"
 
 msgid "Daily backup"
 msgstr "Ежедневная резервная копия"
 
 msgid "Hour (UTC)"
-msgstr ""
+msgstr "Час (UTC)"
 
 #, python-format
 msgid "Backing up %(name)s. This page updates by itself."
@@ -4953,9 +5340,6 @@ msgstr "Выполняется резервное копирование %(name)
 
 msgid "This backup failed."
 msgstr "Эта резервная копия не удалась."
-
-msgid "Backup"
-msgstr "Резервная копия"
 
 #, python-format
 msgid "Database %(db)s and its roles (pg_dump)"
@@ -5021,6 +5405,8 @@ msgid ""
 "Kept in Object Storage until you delete them. Open one to restore it into"
 " a new database."
 msgstr ""
+"Хранятся в объектном хранилище, пока вы их не удалите. Откройте снимок, "
+"чтобы восстановить его в новую базу данных."
 
 #, python-format
 msgid "Couldn't load backups: %(api_error)s"
@@ -5035,6 +5421,8 @@ msgstr ""
 
 msgid "No backups yet. Use Back up now on a PostgreSQL database's page."
 msgstr ""
+"Резервных копий пока нет. Нажмите «Создать копию сейчас» на странице базы"
+" данных PostgreSQL."
 
 #, python-format
 msgid "%(count)s machine, in every location. Linux machines you reach over SSH."
@@ -5159,12 +5547,6 @@ msgstr "У этой машины сейчас нет конечной точки
 msgid "Changes are available again once it settles."
 msgstr "Изменения снова станут доступны, когда состояние установится."
 
-msgid "Start"
-msgstr "Запустить"
-
-msgid "Stop"
-msgstr "Остановить"
-
 msgid "Turn off deletion protection first"
 msgstr "Сначала отключите защиту от удаления"
 
@@ -5217,7 +5599,7 @@ msgid "Asking openrds-api to create your container."
 msgstr "Запрашиваем у openrds-api создание вашего контейнера."
 
 msgid "1. Operating system"
-msgstr ""
+msgstr "1. Операционная система"
 
 msgid "You log in as the image's own user, with passwordless sudo."
 msgstr "Вы входите как собственный пользователь образа, с sudo без пароля."
@@ -5233,10 +5615,10 @@ msgid "CPU and memory. You can change it later, even while it runs."
 msgstr "Процессор и память. Их можно изменить позже, даже во время работы."
 
 msgid "3. NVMe storage"
-msgstr ""
+msgstr "3. NVMe-хранилище"
 
 msgid "It can grow later but not shrink."
-msgstr ""
+msgstr "Его можно увеличить позже, но нельзя уменьшить."
 
 msgid "Monthly total"
 msgstr "Итого в месяц"
@@ -5262,7 +5644,7 @@ msgstr ""
 "иначе к машине нельзя будет подключиться по SSH."
 
 msgid "The machine can't be deleted until you turn this off"
-msgstr ""
+msgstr "Машину нельзя удалить, пока вы не отключите это"
 
 #, python-format
 msgid "Snapshot of <span class=\"mono\">%(source)s</span>"
@@ -5314,17 +5696,42 @@ msgstr ""
 "Снимки переживают свою машину. Откройте один, чтобы восстановить его в "
 "новую машину."
 
-msgid "Machine"
-msgstr "Машина"
-
 msgid "© 2026 OpenRDS IO"
-msgstr ""
+msgstr "© 2026 OpenRDS IO"
 
 msgid "Terms"
-msgstr ""
+msgstr "Условия"
 
 msgid "Privacy"
-msgstr ""
+msgstr "Конфиденциальность"
+
+msgid "Close"
+msgstr "Закрыть"
+
+msgid "Current user"
+msgstr "Текущий пользователь"
+
+msgid "Browser"
+msgstr "Браузер"
+
+msgid "Operating system"
+msgstr "Операционная система"
+
+msgid "Language"
+msgstr "Язык"
+
+msgid "openrds-api endpoint"
+msgstr "Конечная точка openrds-api"
+
+msgid "Console server"
+msgstr "Сервер консоли"
+
+msgid "Feature flags on"
+msgstr "Включённые флаги функций"
+
+#, python-format
+msgid "© %(year)s OpenRDS IO. Licensed under the Business Source License 1.1."
+msgstr "© %(year)s OpenRDS IO. Лицензия Business Source License 1.1."
 
 msgid ""
 "Nothing yet. Changes you make, like creating a machine, show up in this "
@@ -5348,14 +5755,13 @@ msgstr "Все резервные копии"
 msgid "No backups yet."
 msgstr "Резервных копий пока нет."
 
-msgid "Back up now"
-msgstr "Создать копию сейчас"
-
 msgid "Daily backup at"
 msgstr "Ежедневная копия в"
 
 msgid "Backups made with Back up now are kept until you delete them."
 msgstr ""
+"Копии, созданные через «Создать копию сейчас», хранятся, пока вы их не "
+"удалите."
 
 #, python-format
 msgid ""
@@ -5392,7 +5798,7 @@ msgid "Change"
 msgstr "Изменить"
 
 msgid "admin"
-msgstr ""
+msgstr "admin"
 
 msgid "Account menu"
 msgstr "Меню учётной записи"
@@ -5408,10 +5814,7 @@ msgid "Log in"
 msgstr "Войти"
 
 msgid "All my teams"
-msgstr ""
-
-msgid "Show"
-msgstr ""
+msgstr "Все мои команды"
 
 msgid "Tools"
 msgstr "Инструменты"
@@ -5462,16 +5865,15 @@ msgstr "Повысить"
 
 msgid ""
 "The instance and its data are deleted, with its daily and failed backups."
-" Backups you made yourself are kept. Keep a final snapshot to restore it "
-"later."
+" Backups you made yourself are kept."
 msgstr ""
-"Экземпляр и его данные будут удалены вместе с ежедневными и неудачными "
-"резервными копиями. Резервные копии, созданные вручную, сохранятся. "
-"Сохраните итоговый снимок, чтобы восстановить его позже."
 
 msgid ""
 "The instance and its data are deleted, with its failed backups. Backups "
-"you made yourself are kept. Keep a final snapshot to restore it later."
+"you made yourself are kept."
+msgstr ""
+
+msgid "Keep a final snapshot to restore it later."
 msgstr ""
 
 msgid "Delete instance"
@@ -5542,7 +5944,7 @@ msgid "Oracle runs on db.medium."
 msgstr "Oracle работает на db.medium."
 
 msgid "SQL Server runs on db.medium."
-msgstr ""
+msgstr "SQL Server работает на db.medium."
 
 #, python-format
 msgid "%(c)s (current)"
@@ -5569,6 +5971,8 @@ msgstr ""
 
 msgid "Reboots the database when a parameter group change needs it."
 msgstr ""
+"Перезагружает базу данных, когда этого требует изменение группы "
+"параметров."
 
 msgid "Connection"
 msgstr "Подключение"
@@ -5606,17 +6010,16 @@ msgid "App user"
 msgstr "Пользователь приложения"
 
 msgid "Copy the sqlcmd command"
-msgstr ""
+msgstr "Скопировать команду sqlcmd"
 
 msgid "Copy the ADO.NET connection string"
-msgstr ""
+msgstr "Скопировать строку подключения ADO.NET"
 
 msgid "Copy endpoint"
 msgstr "Скопировать конечную точку"
 
-#, fuzzy
 msgid "Copy the mariadb command"
-msgstr "Скопировать команду mysql"
+msgstr "Скопировать команду mariadb"
 
 msgid "Connection URI"
 msgstr "URI подключения"
@@ -5625,7 +6028,7 @@ msgid "Copy connection URI"
 msgstr "Скопировать URI подключения"
 
 msgid "Open PSQL console"
-msgstr ""
+msgstr "Открыть консоль PSQL"
 
 msgid "No password in it: use the master password you set at creation."
 msgstr "Пароль в нём не указан: используйте главный пароль, заданный при создании."
@@ -5725,26 +6128,28 @@ msgid "View all"
 msgstr "Показать все"
 
 msgid "authenticator app"
-msgstr ""
+msgstr "приложение-аутентификатор"
 
 msgid "text message"
-msgstr ""
+msgstr "текстовое сообщение"
 
 msgid "recovery code"
-msgstr ""
+msgstr "код восстановления"
 
 msgid "trusted browser"
-msgstr ""
+msgstr "доверенный браузер"
 
 #, python-format
 msgid ""
 "By continuing you agree to the %(product)s <a href=\"%(url)s\">terms of "
 "use</a>."
 msgstr ""
+"Продолжая, вы соглашаетесь с <a href=\"%(url)s\">условиями "
+"использования</a> %(product)s."
 
 #, python-format
 msgid "By continuing you agree to the %(product)s terms of use."
-msgstr ""
+msgstr "Продолжая, вы соглашаетесь с условиями использования %(product)s."
 
 #, python-format
 msgid "Every %(n)s min"
@@ -6013,4 +6418,221 @@ msgid ""
 msgstr ""
 "Вставьте содержимое вашего файла .pub. Поддерживаются: ED25519, RSA (от "
 "2048 бит), ECDSA."
+
+msgid "Managed"
+msgstr "Управляемый"
+
+msgid ""
+"openrds keeps database backups here. Back up, restore and delete backups "
+"from each database's Backups tab."
+msgstr ""
+"Здесь openrds хранит резервные копии баз данных. Создавайте, "
+"восстанавливайте и удаляйте копии на вкладке «Резервные копии» каждой "
+"базы данных."
+
+msgid "Creating the bucket. This page updates by itself."
+msgstr "Создание бакета. Эта страница обновляется сама."
+
+msgid "Deleting the bucket."
+msgstr "Удаление бакета."
+
+msgid "Something went wrong with this bucket."
+msgstr "С этим бакетом что-то пошло не так."
+
+msgid "Objects"
+msgstr "Объекты"
+
+msgid "Folder"
+msgstr "Папка"
+
+#, python-format
+msgid "Delete “%(confirm_object)s”?"
+msgstr "Удалить «%(confirm_object)s»?"
+
+msgid "The object is removed from the bucket. This can't be undone."
+msgstr "Объект будет удалён из бакета. Это нельзя отменить."
+
+msgid "Delete object"
+msgstr "Удалить объект"
+
+msgid "Modified"
+msgstr "Изменён"
+
+#, python-format
+msgid "Download %(fname)s"
+msgstr "Скачать %(fname)s"
+
+#, python-format
+msgid "Delete %(fname)s"
+msgstr ""
+
+msgid "This folder is empty."
+msgstr "Эта папка пуста."
+
+msgid "No objects yet."
+msgstr "Объектов пока нет."
+
+msgid "Show more"
+msgstr "Показать ещё"
+
+msgid "File to upload"
+msgstr "Файл для загрузки"
+
+#, python-format
+msgid "Upload to %(prefix)s"
+msgstr "Загрузить в %(prefix)s"
+
+msgid "Upload"
+msgstr "Загрузить"
+
+#, python-format
+msgid "One file at a time, up to %(mb)s MB."
+msgstr "По одному файлу, до %(mb)s MB."
+
+#, python-format
+msgid ""
+"This bucket holds %(count)s%(more)s object. Delete them first; only an "
+"empty bucket can be deleted."
+msgid_plural ""
+"This bucket holds %(count)s%(more)s objects. Delete them first; only an "
+"empty bucket can be deleted."
+msgstr[0] ""
+"В этом бакете %(count)s%(more)s объект. Сначала удалите его: удалить "
+"можно только пустой бакет."
+msgstr[1] ""
+"В этом бакете %(count)s%(more)s объекта. Сначала удалите их: удалить "
+"можно только пустой бакет."
+msgstr[2] ""
+"В этом бакете %(count)s%(more)s объектов. Сначала удалите их: удалить "
+"можно только пустой бакет."
+
+msgid "The bucket is removed. This can't be undone."
+msgstr "Бакет будет удалён. Это нельзя отменить."
+
+msgid "Delete bucket…"
+msgstr "Удалить бакет…"
+
+#, python-format
+msgid "%(count)s bucket."
+msgid_plural "%(count)s buckets."
+msgstr[0] "%(count)s бакет."
+msgstr[1] "%(count)s бакета."
+msgstr[2] "%(count)s бакетов."
+
+#, python-format
+msgid "Couldn't load buckets: %(api_error)s"
+msgstr "Не удалось загрузить бакеты: %(api_error)s"
+
+msgid "No buckets yet."
+msgstr "Бакетов пока нет."
+
+msgid "New bucket"
+msgstr "Новый бакет"
+
+msgid "Create a bucket"
+msgstr "Создать бакет"
+
+msgid "S3 compatible storage for files"
+msgstr "S3-совместимое хранилище для файлов"
+
+msgid "Bucket name"
+msgstr "Имя бакета"
+
+msgid "3–63 characters: lowercase letters, numbers, dots or hyphens."
+msgstr "3–63 символа: строчные буквы, цифры, точки или дефисы."
+
+msgid "Oracle Database Free terms"
+msgstr "Условия Oracle Database Free"
+
+msgid "Oracle Database Free: the terms you accept"
+msgstr "Oracle Database Free: условия, которые вы принимаете"
+
+msgid ""
+"Oracle Database 26ai Free is Oracle’s free edition of its database. "
+"Oracle licenses it, under the Oracle Free Use Terms and Conditions; "
+"OpenRDS doesn’t."
+msgstr ""
+"Oracle Database 26ai Free — бесплатная редакция базы данных Oracle. "
+"Лицензирует её Oracle, на условиях Oracle Free Use Terms and Conditions; "
+"OpenRDS её не лицензирует."
+
+msgid ""
+"When you tick “I accept” on New database, you agree to those terms with "
+"Oracle. OpenRDS then gets Oracle’s own container image from Oracle’s "
+"container registry and runs it for you, unchanged. It doesn’t sell you "
+"Oracle software or a license for it."
+msgstr ""
+"Когда вы отмечаете «Я принимаю» при создании новой базы данных, вы "
+"соглашаетесь с этими условиями перед Oracle. Затем OpenRDS получает "
+"собственный образ контейнера Oracle из реестра контейнеров Oracle и "
+"запускает его для вас без изменений. OpenRDS не продаёт вам программное "
+"обеспечение Oracle или лицензию на него."
+
+msgid ""
+"Oracle limits what the Free edition may use (processors, memory and the "
+"size of your data). Oracle’s page, linked below, has the figures."
+msgstr ""
+"Oracle ограничивает, что может использовать редакция Free (процессоры, "
+"память и размер ваших данных). Цифры приведены на странице Oracle по "
+"ссылке ниже."
+
+#, python-format
+msgid ""
+"More on Oracle Database Free, and its terms, on <a href=\"%(url)s\" "
+"target=\"_blank\" rel=\"noopener\">Oracle’s own page</a>. Oracle’s terms "
+"are what count; this page is a summary, not legal advice."
+msgstr ""
+"Подробнее об Oracle Database Free и её условиях — на <a href=\"%(url)s\" "
+"target=\"_blank\" rel=\"noopener\">странице Oracle</a>. Решающее значение"
+" имеют условия Oracle; эта страница — краткое изложение, а не юридическая"
+" консультация."
+
+msgid "SQL Server 2025 Express terms"
+msgstr "Условия SQL Server 2025 Express"
+
+msgid "SQL Server 2025 Express: the terms you accept"
+msgstr "SQL Server 2025 Express: условия, которые вы принимаете"
+
+msgid ""
+"SQL Server 2025 Express is Microsoft’s free edition of SQL Server. "
+"Microsoft licenses it, under its license terms for SQL Server 2025 "
+"Express; OpenRDS doesn’t."
+msgstr ""
+"SQL Server 2025 Express — бесплатная редакция SQL Server от Microsoft. "
+"Лицензирует её Microsoft, на условиях лицензии Microsoft для SQL Server "
+"2025 Express; OpenRDS её не лицензирует."
+
+msgid ""
+"When you tick “I accept” on New database, you agree to those terms with "
+"Microsoft: the license is between you and Microsoft. OpenRDS then gets "
+"Microsoft’s own container image from Microsoft’s container registry and "
+"runs it for you, unchanged. It doesn’t sell you Microsoft software or a "
+"license for it."
+msgstr ""
+"Когда вы отмечаете «Я принимаю» при создании новой базы данных, вы "
+"соглашаетесь с этими условиями перед Microsoft: лицензия заключается "
+"между вами и Microsoft. Затем OpenRDS получает собственный образ "
+"контейнера Microsoft из реестра контейнеров Microsoft и запускает его для"
+" вас без изменений. OpenRDS не продаёт вам программное обеспечение "
+"Microsoft или лицензию на него."
+
+msgid ""
+"Microsoft limits what Express may use (processors, memory and the size of"
+" each database). Wikipedia’s page, linked below, lists them."
+msgstr ""
+"Microsoft ограничивает, что может использовать Express (процессоры, "
+"память и размер каждой базы данных). Ограничения перечислены на странице "
+"Википедии по ссылке ниже."
+
+#, python-format
+msgid ""
+"More on SQL Server Express, its editions and its limits: <a "
+"href=\"%(url)s\" target=\"_blank\" rel=\"noopener\">SQL Server Express on"
+" Wikipedia</a>. Microsoft’s license terms are what count; this page is a "
+"summary, not legal advice."
+msgstr ""
+"Подробнее о SQL Server Express, его редакциях и ограничениях: <a "
+"href=\"%(url)s\" target=\"_blank\" rel=\"noopener\">SQL Server Express в "
+"Википедии</a>. Решающее значение имеют условия лицензии Microsoft; эта "
+"страница — краткое изложение, а не юридическая консультация."
 

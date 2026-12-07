@@ -32,9 +32,9 @@ From the environment, or `instance/config.py`:
 | `SECRET_KEY` | `instance/secret_key`, made on first start | signs the session cookie |
 | `BEHIND_PROXY` | `false` | trust one proxy's `X-Forwarded-*` headers (see below) |
 | `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` | (none) | Continue with Google (see below) |
-| `FEATURE_FLAGS` | (none: all off) | parts of the console to show: `secrets`, `scheduled-backups`, `larger-instances`, `private-databases`, `two-factor`, `personal-tokens`, `email-logins`. `secrets=on,two-factor=on`, or `all=on`. Off: no card, no links, and its pages are not found. openrds-api and the CLI keep every feature |
+| `FEATURE_FLAGS` | (none: all off but `email-logins`) | parts of the console to show: `secrets`, `scheduled-backups`, `larger-instances`, `private-databases`, `two-factor`, `personal-tokens`, `email-logins`. `secrets=on,two-factor=on`, or `all=on`. Off: no card, no links, and its pages are not found. openrds-api and the CLI keep every feature |
 | `SITE_URL` | (none) | the website's address; sign-in pages link to it and its Terms and Privacy pages, and `/` sends signed-out visitors there (to sign-in without one) |
-| `LANGUAGE` | `en` | the console's language (`instance/config.py`; the installer writes it) |
+| `LANGUAGE` | `en` | the console's default language, for visitors whose browser asks for none of ours (`instance/config.py`; the installer writes it) |
 | `ACCENT`, `PRODUCT_NAME` | `#1F5BD8`, `OpenRDS` | look and name |
 
 If the API doesn't answer, pages say so (Tools → Control Plane Status shows which location is down). htmx is loaded
@@ -62,7 +62,8 @@ Forgot password emails a reset link. After the password comes a second step, set
 authenticator app, a text message, or a recovery code. "Trust this browser" skips it on that browser.
 
 **Continue with Google.** Users whose email (Gmail or Google Workspace) an administrator added can sign in with
-Google instead:
+Google instead. With openrds-api's `auth.self_sign_up` on, a Google account nobody has gets "Choose your username"
+and then an account of its own (openrds-api's README). To set it up:
 
 1. In Google Cloud's console, APIs & Services → Credentials → Create credentials → OAuth client ID, type "Web
    application". Add the redirect URI `https://<console address>/login/google/callback`. Google accepts plain
@@ -124,9 +125,10 @@ them in an `upstream` block and `proxy_pass` to it.
 
 ## Translations
 
-The console's language is a setting, `LANGUAGE`; the console never picks one (no browser negotiation, no per-user
-choice). `en` is the English in the code and needs no translation file. A language without a translation shows
-English, and the console logs a warning.
+Each visitor picks their language from the 🌐 Language menu in the page header (the sign-in pages have it too).
+The console uses, in order: the `lang` cookie the menu sets (a year, per browser), then the browser's own languages
+(`Accept-Language`), then `LANGUAGE`, the installer's default. `en` is the English in the code and needs no
+translation file. A `LANGUAGE` without a translation shows English, and the console logs a warning.
 
 Translations are gettext files in `app/translations/<lang>/LC_MESSAGES/`: `messages.po` (the text) and
 `messages.mo` (compiled from it; commit both, so production needs no Babel). `babel.cfg` lists the commands:
@@ -135,6 +137,10 @@ Translations are gettext files in `app/translations/<lang>/LC_MESSAGES/`: `messa
     pybabel init    -i app/translations/messages.pot -d app/translations -l fr   # a new language, once
     pybabel update  -i app/translations/messages.pot -d app/translations         # after the text changes
     pybabel compile -d app/translations
+
+New text is English-only until the next catch-up. `tools/po_fill.py` does the catch-up after `update`: `check`
+lists what each language still needs (missing, empty, fuzzy), `dump <lang>` writes those entries as JSON for
+translating, and `apply <lang> <file>` writes the translations back; then compile.
 
 In templates, text is `{{ _("...") }}`, and a sentence with values or a link is one `{% trans %}` block
 (`{% trans name=i.name %}Stop {{ name }}?{% endtrans %}`, plurals with `{% pluralize %}`). In Python it's
@@ -159,6 +165,7 @@ each `.mo` are up to date.
 - `apiforms.py`: create forms from the API's catalog; `catalog.py`: the home page's service cards; `charts.py`:
   the Metrics card's SVG charts
 - `backups.py`: backups into Object Storage; `sshkeys.py`: SSH keys
+- `storage.py`: Object Storage buckets
 - `auth.py`, `users.py`, `qr.py`: sign-in, Tools → Users, the authenticator QR code
 - `i18n.py`: translations; `clock.py`: time source for tests
 

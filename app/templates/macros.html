@@ -10,6 +10,7 @@
 {% elif service == 'compute' %}{% set tabs, name = [('machines', _('Machines'), 'containers.index'), ('snapshots', _('Snapshots'), 'containers.snapshots'),
                            ('activity', _('Activity'), 'console.compute_activity')], _('Compute') %}
 {% elif service == 'secrets' %}{% set tabs, name = [('ssh-keys', _('SSH keys'), 'sshkeys.index')], _('Secrets') %}
+{% elif service == 'storage' %}{% set tabs, name = [('buckets', _('Buckets'), 'storage.index'), ('activity', _('Activity'), 'console.storage_activity')], _('Object Storage') %}
 {% endif %}
 <nav class="tabs mb-24" aria-label="{{ name }}">
   {% for key, label, endpoint in tabs %}<a href="{{ url_for(endpoint) }}" {{ 'aria-current=page' if key == current }}>{{ label }}</a>{% endfor %}
@@ -45,4 +46,23 @@
 {# A table's header row whose headers sort it: `columns` [(key, label)], the current `sort` and `desc`, and the
    page's `endpoint` (with `args` kept). A second click on a column turns it round; a new one starts ascending,
    except those in `newest_first` (times), which start descending. #}
+{# The Actions menu on a list (app/row_actions.py): an empty form the rows' radios and the menu's buttons belong to
+   (form="..."), so neither has to wrap the table. #}
+{% macro row_actions(id, action, sort, desc, backup=false) %}<form id="{{ id }}" method="post" action="{{ action }}" data-row-actions><input type="hidden" name="sort" value="{{ sort }}"><input type="hidden" name="dir" value="{{ 'desc' if desc else 'asc' }}"></form>
+  <details class="tools row-actions"><summary class="btn">{{ _('Actions') }}</summary>
+    <div class="tools-menu">{% for value, label in [('stop', _('Stop')), ('start', _('Start')), ('snapshot', _('Take snapshot'))] + ([('backup', _('Back up now'))] if backup else []) + [('terminate', _('Terminate')), ('protect', _('Toggle termination protection'))] %}<button class="linkish" form="{{ id }}" name="action" value="{{ value }}" data-needs="{{ value }}">{{ label }}</button>{% endfor %}</div>
+  </details>{% endmacro %}
+
+{# A list row's pick for the Actions menu, and its header. #}
+{% macro pick_head() %}<th scope="col" class="pick"><span class="sr-only">{{ _('Select') }}</span></th>{% endmacro %}
+{% macro pick_cell(form, r, selected) %}<td class="pick"><input type="radio" name="selected" value="{{ r.name }}" form="{{ form }}" aria-label="{{ _('Select %(name)s', name=r.name) }}"{{ ' checked' if selected == r.name and r.status != 'deleted' }}{{ ' disabled' if r.status == 'deleted' }}></td>{% endmacro %}
+
+{# A list row's name: a link to its page, or plain text once it's deleted (it has no page). #}
+{% macro name_cell(r, href) %}<td>{% if r.status == 'deleted' %}<span class="mono fs-13 fw-500 muted">{{ r.name }}</span>{% else %}<a class="mono fs-13 fw-500" href="{{ href }}">{{ r.name }}</a>{% endif %}</td>{% endmacro %}
+
+{# The lists' Created, Username and (when more than one team is in view) Team cells: the day it was made, in the
+   browser's zone; who made it; its team. #}
+{% macro created_cells(r, team=false) %}<td class="mono fs-13 nowrap">{% if r.created %}{{ r.created|day }}{% else %}<span class="muted">—</span>{% endif %}</td>
+      <td class="mono fs-13">{{ r.created_by or '—' }}</td>{% if team %}
+      <td class="mono fs-13">{{ r.team or '—' }}</td>{% endif %}{% endmacro %}
 {% macro sort_head(columns, sort, desc, endpoint, args={}, newest_first=()) %}<tr>{% for key, label in columns %}{% set on = key == sort %}<th scope="col"{% if on %} aria-sort="{{ 'descending' if desc else 'ascending' }}"{% endif %}><a class="sort{% if on %} on{% endif %}" href="{{ url_for(endpoint, sort=key, dir=('asc' if desc else 'desc') if on else ('desc' if key in newest_first else 'asc'), **args) }}">{{ label }}<span class="arrow" aria-hidden="true">{% if on %}{{ '▼' if desc else '▲' }}{% else %}▲{% endif %}</span></a></th>{% endfor %}</tr>{% endmacro %}

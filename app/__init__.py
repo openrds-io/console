@@ -53,7 +53,8 @@ def create_app(test_config=None, instance_path=None):
         app.config["SECRET_KEY"] = secret_key(app.instance_path)
     # No database here: everything is openrds-api's, through its API; a session's own state is in its cookie.
 
-    from . import auth, backups, containers, features, i18n, rds, routes, sshkeys, users
+    from . import about, auth, backups, containers, features, i18n, rds, routes, sshkeys, terms, usage, users
+    from . import storage
     i18n.init(app)
     features.init(app)   # before the others: a page whose flag is off is not found, logged in or not
     app.jinja_env.globals["daily_retention_days"] = rds.DAILY_RETENTION_DAYS   # the create forms' Daily backup
@@ -61,6 +62,11 @@ def create_app(test_config=None, instance_path=None):
     app.register_blueprint(routes.bp)
     app.register_blueprint(sshkeys.bp)
     app.register_blueprint(containers.bp)
+    app.register_blueprint(storage.bp)
     app.register_blueprint(backups.bp)
     app.register_blueprint(users.bp)
+    app.register_blueprint(usage.bp)
+    app.register_blueprint(terms.bp)
+    app.register_blueprint(about.bp)
+    app.register_blueprint(i18n.bp)
     return app

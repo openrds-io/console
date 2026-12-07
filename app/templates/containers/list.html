@@ -1,28 +1,32 @@
 {% extends "base.html" %}
-{% from "macros.html" import empty_row, page_header, polling, status %}
+{% from "macros.html" import created_cells, empty_row, name_cell, page_header, pick_cell, pick_head, polling, row_actions, status %}
 {% block title %}{{ _('Compute') }}{% endblock %}
 {% block crumbs %}<span class="here">{{ _('Compute') }}</span>{% endblock %}
 {% block content %}
 {% from "macros.html" import service_tabs %}{{ service_tabs('compute', 'machines') }}
 {# The count refreshes with the table: both are inside #sc-page, which polls while something is changing. #}
 <div id="sc-page" {{ polling(url_for('containers.index', sort=sort, dir='desc' if desc else 'asc'), "#sc-page", poll) }}>
-{% set sub %}{% if not api_error %}{% trans count=rows|length %}{{ count }} machine, in every location. Linux machines you reach over SSH.{% pluralize %}{{ count }} machines, in every location. Linux machines you reach over SSH.{% endtrans %}{% endif %}{% endset %}
+{% set sub %}{% if not api_error %}{% trans count=rows|rejectattr('status', 'equalto', 'deleted')|list|length %}{{ count }} machine, in every location. Linux machines you reach over SSH.{% pluralize %}{{ count }} machines, in every location. Linux machines you reach over SSH.{% endtrans %}{% endif %}{% endset %}
 {% call page_header(_("Machines"), sub) %}
-  <div class="row gap-8"><a class="btn" href="{{ url_for('sshkeys.index') }}">{{ _('SSH keys') }}</a>
+  <div class="row gap-8">{{ row_actions('sc-actions', url_for('containers.row_actions'), sort, desc) }}
+    <a class="btn" href="{{ url_for('sshkeys.index') }}">{{ _('SSH keys') }}</a>
     <a class="btn btn-primary" href="{{ url_for('containers.new') }}">{{ _('Create machine') }}</a></div>
 {% endcall %}
+{% if action_error %}<p class="alert" role="alert">{{ action_error }}</p>{% endif %}
 <section id="sc-list" class="card" aria-label="{{ _('Machines') }}">
   {% if api_error %}<p class="alert m-0" role="alert">{% trans %}Couldn't load machines: {{ api_error }}{% endtrans %}</p>
   {% else %}<div class="tbl-wrap"><table>
-    <thead><tr>{% for key, label in columns %}{% set on = key == sort %}<th scope="col"{% if on %} aria-sort="{{ 'descending' if desc else 'ascending' }}"{% endif %}><a class="sort{% if on %} on{% endif %}" href="{{ url_for('containers.index', sort=key, dir='asc' if on and desc or not on else 'desc') }}">{{ label }}<span class="arrow" aria-hidden="true">{% if on %}{{ '▼' if desc else '▲' }}{% else %}▲{% endif %}</span></a></th>{% if loop.first and show_team %}<th scope="col">{{ _('Team') }}</th>{% endif %}{% endfor %}</tr></thead>
-    <tbody>{% for c in rows %}<tr>
-      <td><a class="mono fs-13 fw-500" href="{{ url_for('containers.detail', name=c.name) }}">{{ c.name }}</a></td>{% if show_team %}<td class="mono fs-13">{{ c.team or '—' }}</td>{% endif %}
+    <thead><tr>{{ pick_head() }}{% for key, label in columns %}{% set on = key == sort %}<th scope="col"{% if on %} aria-sort="{{ 'descending' if desc else 'ascending' }}"{% endif %}><a class="sort{% if on %} on{% endif %}" href="{{ url_for('containers.index', sort=key, dir='asc' if on and desc or not on else 'desc') }}">{{ label }}<span class="arrow" aria-hidden="true">{% if on %}{{ '▼' if desc else '▲' }}{% else %}▲{% endif %}</span></a></th>{% endfor %}</tr></thead>
+    <tbody>{% for c in rows %}<tr data-can="{{ row_can(c) }}">
+      {{ pick_cell('sc-actions', c, selected) }}
+      {{ name_cell(c, url_for('containers.detail', name=c.name)) }}
       <td class="mono fs-13">{{ c.image }}</td>
       <td class="mono fs-13">{{ c.container_class }} · {{ c.allocated_storage }} GiB</td>
       <td class="mono fs-13">{{ c.location }}</td>
       <td class="mono fs-13">{% if c.ssh and c.status == 'available' %}{{ c.endpoint.address }}:{{ c.endpoint.port }}{% else %}<span class="muted">—</span>{% endif %}</td>
+      {{ created_cells(c, columns|map('first')|select('equalto', 'team')|list) }}
       <td>{{ status(c.dot, c.status_label) }}</td>
-    </tr>{% else %}{% call empty_row(6 + (1 if show_team else 0)) %}{{ _('No machines yet.') }} <a href="{{ url_for('containers.new') }}">{{ _('Create one') }}</a>.{% endcall %}{% endfor %}</tbody></table></div>
+    </tr>{% else %}{% call empty_row(columns|length + 1) %}{{ _('No machines yet.') }} <a href="{{ url_for('containers.new') }}">{{ _('Create one') }}</a>.{% endcall %}{% endfor %}</tbody></table></div>
   {% endif %}
 </section>
 </div>

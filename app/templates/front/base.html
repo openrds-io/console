@@ -13,6 +13,7 @@
 <body data-copied="{{ _('Copied') }}">
 <header>
   <a class="brand" href="{{ url_for('console.home') if current_user else site_url or url_for('auth.login') }}"><img src="{{ url_for('static', filename='front/openrds-mark.png') }}" width="46" height="36" alt="">{{ product }}</a>
+  {% include "partials/language_menu.html" %}
 </header>
 <main>{% block content %}{% endblock %}</main>
 <footer>{{ _('© 2026 OpenRDS IO') }}{% if site_url %} · <a href="{{ site_url }}/terms.html">{{ _('Terms') }}</a> · <a href="{{ site_url }}/privacy.html">{{ _('Privacy') }}</a>{% endif %} · <a href="mailto:hello@openrds.io">hello@openrds.io</a></footer>

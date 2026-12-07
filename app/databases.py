@@ -1,10 +1,12 @@
 """Databases: the list, the create form, an instance's page and its changes, read replicas, metrics and the SQL console."""
 import re
+from datetime import datetime
 
 from flask import abort, redirect, render_template, request, url_for
 from markupsafe import Markup
 
 from . import apiforms, auth, charts, clock, features, rds
+from . import row_actions as row_actions_
 from .routes import bp
 from .i18n import N_, _
 
@@ -15,34 +17,56 @@ METRICS_REFRESH = 5    # seconds between Metrics card refreshes, matching openrd
 
 @bp.get("/databases")
 def databases():
+    return _list()
+
+
+def _list(action_error=None, status=200):
+    """The list; `action_error`: what the Actions menu couldn't do (shown above the table)."""
     instances, api_error = [], None
     try:
-        instances = rds.list_instances() if auth.logged_in() else []    # logged out: the empty list
+        instances = rds.list_instances(deleted=True) if auth.logged_in() else []    # logged out: the empty list
     except rds.APIError as e:
         api_error = str(e)
-    team = auth.show_team()   # the Team column, second, when more than one team is in view
-    shown = {k: v for k, v in SORT_COLUMNS.items() if k != "team" or team}
+    team = auth.show_team()   # the Team column, after Username, when more than one team is in view
+    shown = {k: v for k, v in SORT_COLUMNS.items() if (k != "team" or team) and k not in HIDDEN_COLUMNS}
     sort = request.args.get("sort", "name")
     if sort not in shown:
         sort = "name"
     desc = request.args.get("dir") == "desc"
     instances = sorted(instances, key=lambda i: (shown[sort][1](i), i["name"]), reverse=desc)
-    poll = rds.POLL_SECONDS if any(i["transitional"] for i in instances) else None
+    poll = row_actions_.list_poll(instances)
     return render_template("databases.html", instances=instances, api_error=api_error, poll=poll,
-                           columns=[(k, _(label)) for k, (label, _key) in shown.items()], sort=sort, desc=desc)
+                           columns=[(k, _(label)) for k, (label, _key) in shown.items()], sort=sort, desc=desc,
+                           selected=request.values.get("selected"), action_error=action_error), status
+
+
+@bp.post("/databases/actions")
+def row_actions():
+    """The list's Actions menu (app/row_actions.py)."""
+    return row_actions_.handle("console.databases", rds.get_instance, rds.action, rds.delete,
+                               lambda n, on: rds.modify(n, deletion_protection=on),
+                               _list, _("Choose a database first."),
+                               snapshot=lambda n, sid: rds.create_snapshot(sid, n),
+                               backup=lambda n: rds.create_backup("db-instance", n))
 
 
 # Instances table columns: query value -> (header, sort key). Ties break on name.
 SORT_COLUMNS = {
     "name": (N_("Name"), lambda i: i["name"].lower()),
-    "team": (N_("Team"), lambda i: (i.get("team") or "").lower()),
     "engine": (N_("Engine"), lambda i: (i["engine_label"] or "").lower()),
     "topology": (N_("Topology"), lambda i: (i["replica_of"] or i["topology"] or "").lower()),
     "class": (N_("Class"), lambda i: i["db_instance_class"] or ""),
     "location": (N_("Location"), lambda i: (i["location"] or "").lower()),
     "endpoint": (N_("Endpoint"), lambda i: (i["endpoint"].get("address") or "", i["endpoint"].get("port") or 0)),
+    "created": (N_("Created"), lambda i: i["created"] or datetime.min),
+    "user": (N_("Username"), lambda i: (i.get("created_by") or "").lower()),
+    "team": (N_("Team"), lambda i: (i.get("team") or "").lower()),
     "status": (N_("Status"), lambda i: (i["status_label"] or "").lower()),
 }
+
+
+# Columns left out of the table for now (2026-12-07): bring one back by taking it out of this set.
+HIDDEN_COLUMNS = {"topology", "location"}
 
 
 # ---------------------------------------------------------------- create
