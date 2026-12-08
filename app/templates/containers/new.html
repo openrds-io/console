@@ -45,7 +45,7 @@
       {{ err('container_class') }}
     </section>
     <section class="card sec" aria-labelledby="h-storage">
-      <h2 id="h-storage" class="tight">{{ _('3. NVMe storage') }}</h2><p class="sub">{{ _('It can grow later but not shrink.') }}</p>
+      <h2 id="h-storage" class="tight">{{ _('3. Storage') }}</h2><p class="sub">{{ _('It can grow later but not shrink.') }}</p>
       <div class="cost-row">
         <div><div class="opts">{% for g in opts.storages %}{% call radio('storage', g, cfg.storage == g, 'size price') %}<b class="fs-13">{{ g|gib }}</b>
           {% if opts.storage_price %}<span class="fs-13 fw-600">${{ '{:,.2f}'.format(g * opts.storage_price) }}<span class="muted fw-400">/mo</span></span>{% endif %}{% endcall %}{% endfor %}</div>

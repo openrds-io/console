@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: OpenRDS console 0.1\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-08 03:38-0500\n"
+"POT-Creation-Date: 2026-12-08 14:05-0500\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: zh_Hans_CN\n"
@@ -248,7 +248,7 @@ msgid "Status"
 msgstr "状态"
 
 msgid "Choose a machine first."
-msgstr ""
+msgstr "请先选择一台机器。"
 
 #, python-format
 msgid "Compute (%(cls)s)"
@@ -394,7 +394,7 @@ msgid "Usage"
 msgstr "用量"
 
 msgid "Records each hour's use of databases and machines, once the hour is over."
-msgstr ""
+msgstr "每小时结束后，记录该小时内数据库和机器的用量。"
 
 msgid "Status checks"
 msgstr "状态检查"
@@ -403,10 +403,10 @@ msgid "Checks each resource's status."
 msgstr "检查各资源的状态。"
 
 msgid "Type a time such as 2026-12-09T03:00."
-msgstr ""
+msgstr "请输入时间，例如 2026-12-09T03:00。"
 
 msgid "Choose a database first."
-msgstr ""
+msgstr "请先选择一个数据库。"
 
 msgid "Engine"
 msgstr "引擎"
@@ -773,7 +773,7 @@ msgstr "未找到工作进程 {name!r}"
 
 #. RDS-1080
 msgid "this openrds-api server runs no job worker"
-msgstr ""
+msgstr "此 openrds-api 服务器未运行作业工作进程"
 
 #. RDS-1064
 #, python-brace-format
@@ -832,15 +832,15 @@ msgstr "只有管理员可以管理 LAN 池的备份保留"
 msgid ""
 "the test clock is off: it is for dev and lab installs (testing: clock: "
 "true in openrds.yaml)"
-msgstr ""
+msgstr "测试时钟已关闭：它用于开发和实验室安装（openrds.yaml 中的 testing: clock: true）"
 
 #. RDS-1078
 msgid "only administrators can run the daily backup pass"
-msgstr ""
+msgstr "只有管理员可以运行每日备份轮次"
 
 #. RDS-1079
 msgid "as_of must be a time such as 2026-12-09T03:00:00Z"
-msgstr ""
+msgstr "as_of 必须是时间，例如 2026-12-09T03:00:00Z"
 
 #. RDS-2001
 #, python-brace-format
@@ -1898,7 +1898,7 @@ msgstr "source_type 必须是以下之一:{types}"
 
 #. RDS-6013
 msgid "not a time zone: use a name such as America/New_York"
-msgstr ""
+msgstr "不是时区：请使用 America/New_York 这样的名称"
 
 #. RDS-6106
 msgid ""
@@ -1945,7 +1945,7 @@ msgstr "每日备份已开启,UTC {hour}:00"
 #. RDS-7039
 #, python-brace-format
 msgid "Daily backup on, at {time} ({zone})"
-msgstr ""
+msgstr "已开启每日备份，时间 {time}（{zone}）"
 
 #. RDS-7005
 msgid "Daily backup off"
@@ -2131,11 +2131,11 @@ msgstr "快照已随其机器一起移除(此位置的快照不会在机器之�
 
 #. RDS-7108
 msgid "No final snapshot: the instance's backing resource no longer exists"
-msgstr ""
+msgstr "无最终快照：实例的底层资源已不存在"
 
 #. RDS-7109
 msgid "No final snapshot: the machine has failed"
-msgstr ""
+msgstr "无最终快照：机器已发生故障"
 
 #. RDS-7201
 msgid "Machine creation requested"
@@ -2521,7 +2521,7 @@ msgstr "已为 {name} 开启每日备份,UTC {hour}:00"
 #. RDS-8046
 #, python-brace-format
 msgid "Daily backup on, at {time} ({zone}) for {name}"
-msgstr ""
+msgstr "已为 {name} 开启每日备份，时间 {time}（{zone}）"
 
 #. RDS-8012
 #, python-brace-format
@@ -4011,34 +4011,34 @@ msgid "Control Plane"
 msgstr "控制平面"
 
 msgid "Background Worker"
-msgstr ""
+msgstr "后台工作进程"
 
 msgid ""
 "The worker carries out changes to databases, machines and buckets, and "
 "runs the scheduled work: daily backups, status checks and metrics."
-msgstr ""
+msgstr "工作进程负责执行对数据库、机器和存储桶的更改，并运行计划任务：每日备份、状态检查和指标。"
 
 msgid ""
 "The worker carries out changes to databases, machines and buckets, and "
 "runs the scheduled work: status checks and metrics."
-msgstr ""
+msgstr "工作进程负责执行对数据库、机器和存储桶的更改，并运行计划任务：状态检查和指标。"
 
 #, python-format
 msgid "Ran the daily backup pass as of %(when)s:"
-msgstr ""
+msgstr "已按 %(when)s 运行每日备份轮次："
 
 #, python-format
 msgid "%(count)s backup started"
 msgid_plural "%(count)s backups started"
-msgstr[0] ""
+msgstr[0] "已启动 %(count)s 个备份"
 
 #, python-format
 msgid "%(count)s expired"
 msgid_plural "%(count)s expired"
-msgstr[0] ""
+msgstr[0] "%(count)s 个已过期"
 
 msgid "none expired"
-msgstr ""
+msgstr "无过期"
 
 #, python-format
 msgid "%(count)s instance, in every location."
@@ -4246,17 +4246,17 @@ msgid "Back up now"
 msgstr "立即备份"
 
 msgid "Terminate"
-msgstr ""
+msgstr "终止"
 
 msgid "Toggle termination protection"
-msgstr ""
+msgstr "切换终止保护"
 
 msgid "Select"
-msgstr ""
+msgstr "选择"
 
 #, python-format
 msgid "Select %(name)s"
-msgstr ""
+msgstr "选择 %(name)s"
 
 msgid "Default"
 msgstr "默认"
@@ -4453,6 +4453,8 @@ msgid ""
 "Object Storage: they take only the space of what has changed since. Open "
 "one to restore it to a new instance."
 msgstr ""
+"openrds-api "
+"保留的所有快照，包括已删除实例的最终快照。快照保存在数据所在的存储池中，而不是对象存储中：它们只占用此后发生变化部分的空间。打开一个快照即可将其恢复到新实例。"
 
 #, python-format
 msgid "Couldn't load snapshots: %(error)s"
@@ -5271,9 +5273,6 @@ msgstr "2. 规格"
 msgid "CPU and memory. You can change it later, even while it runs."
 msgstr "CPU 和内存。之后可以更改，运行时也可以。"
 
-msgid "3. NVMe storage"
-msgstr "3. NVMe 存储"
-
 msgid "It can grow later but not shrink."
 msgstr "以后可以扩容，但不能缩容。"
 
@@ -5383,7 +5382,7 @@ msgid "© %(year)s OpenRDS IO. Licensed under the Business Source License 1.1."
 msgstr "© %(year)s OpenRDS IO。依据 Business Source License 1.1 授权。"
 
 msgid "Incus Console"
-msgstr ""
+msgstr "Incus 控制台"
 
 msgid ""
 "Nothing yet. Changes you make, like creating a machine, show up in this "
@@ -5395,7 +5394,7 @@ msgstr "openrds-api API"
 
 #, python-format
 msgid "The console reaches it at %(url)s"
-msgstr ""
+msgstr "控制台通过 %(url)s 访问它"
 
 msgid "ok"
 msgstr "正常"
@@ -5407,7 +5406,7 @@ msgid "All backups"
 msgstr "所有备份"
 
 msgid "Kept as the newest until the next daily backup"
-msgstr ""
+msgstr "在下次每日备份之前作为最新备份保留"
 
 msgid "No backups yet."
 msgstr "还没有备份。"
@@ -5434,10 +5433,10 @@ msgid ""
 msgstr "每日备份已开启，时间为 <span data-utc-hour=\"%(utc)s\">%(hour)s:00 UTC</span>。"
 
 msgid "Next daily backup:"
-msgstr ""
+msgstr "下次每日备份："
 
 msgid "within a minute"
-msgstr ""
+msgstr "一分钟内"
 
 #, python-format
 msgid "(try %(n)s of 3)"
@@ -5471,8 +5470,17 @@ msgstr "我的所有团队"
 msgid "Tools"
 msgstr "工具"
 
+msgid "Your activity"
+msgstr "我的活动"
+
 msgid "Console Activity"
 msgstr "控制台活动"
+
+msgid "Administration"
+msgstr "管理"
+
+msgid "System"
+msgstr "系统"
 
 msgid "Control Plane Status"
 msgstr "控制平面状态"
@@ -5512,15 +5520,15 @@ msgstr "提升"
 msgid ""
 "The instance and its data are deleted, with its daily and failed backups."
 " Backups you made yourself are kept."
-msgstr ""
+msgstr "实例及其数据会被删除，每日备份和失败的备份也会一并删除。您手动创建的备份会保留。"
 
 msgid ""
 "The instance and its data are deleted, with its failed backups. Backups "
 "you made yourself are kept."
-msgstr ""
+msgstr "实例及其数据会被删除，失败的备份也会一并删除。您手动创建的备份会保留。"
 
 msgid "Keep a final snapshot to restore it later."
-msgstr ""
+msgstr "请保留最终快照，以便日后恢复。"
 
 msgid "Delete instance"
 msgstr "删除实例"
@@ -5786,7 +5794,7 @@ msgid "By continuing you agree to the %(product)s terms of use."
 msgstr "继续即表示您同意 %(product)s 使用条款。"
 
 msgid "Test clock"
-msgstr ""
+msgstr "测试时钟"
 
 msgid ""
 "This install's test clock is on, so you can run the daily backup pass as "
@@ -5794,16 +5802,16 @@ msgid ""
 "backup, and a few days later its old daily backups expire. Backups it "
 "makes are recorded as made at that time. Never turn the test clock on for"
 " a real install."
-msgstr ""
+msgstr "此安装的测试时钟已开启，因此您可以像处于另一个时间一样运行每日备份轮次：到了数据库的备份时间会启动其每日备份，几天后其旧的每日备份会过期。由此创建的备份会记录为在该时间创建。切勿在正式安装中开启测试时钟。"
 
 msgid "As of (your time)"
-msgstr ""
+msgstr "基准时间（您当地时间）"
 
 msgid "As of (UTC)"
-msgstr ""
+msgstr "基准时间（UTC）"
 
 msgid "Run daily backup pass"
-msgstr ""
+msgstr "运行每日备份轮次"
 
 #, python-format
 msgid "Every %(n)s min"
@@ -5825,21 +5833,21 @@ msgstr "运行中"
 
 #, python-format
 msgid "since %(when)s"
-msgstr ""
+msgstr "自 %(when)s 起"
 
 #, python-format
 msgid "%(count)s thread"
 msgid_plural "%(count)s threads"
-msgstr[0] ""
+msgstr[0] "%(count)s 个线程"
 
 msgid "Jobs"
-msgstr ""
+msgstr "作业"
 
 msgid "Nothing running and nothing waiting."
-msgstr ""
+msgstr "没有正在运行或等待中的内容。"
 
 msgid "Jobs for the same resource run one at a time, in order."
-msgstr ""
+msgstr "针对同一资源的作业按顺序逐个运行。"
 
 msgid "Action"
 msgstr "操作"
@@ -5852,7 +5860,7 @@ msgstr "运行次数"
 
 #, python-format
 msgid "Started %(ago)s"
-msgstr ""
+msgstr "%(ago)s 启动"
 
 msgid "Waiting to be picked up again"
 msgstr "等待被重新领取"
@@ -6048,7 +6056,7 @@ msgstr "下载 %(fname)s"
 
 #, python-format
 msgid "Delete %(fname)s"
-msgstr ""
+msgstr "删除 %(fname)s"
 
 msgid "This folder is empty."
 msgstr "此文件夹为空。"

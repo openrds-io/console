@@ -13,8 +13,8 @@ from .catalog import HOURS_PER_MONTH, money
 from .i18n import N_, _, ngettext
 
 DEFAULT_MASTER_USER = "postgres"   # the instance's real superuser: openrds lets you own your PostgreSQL
-STORAGE_CHOICES = [10, 50, 100, 500, 1024]   # GiB, trimmed to the location's limits; the first is the default
-                                            # (1 TB back from 2026-12-07)
+STORAGE_CHOICES = [10, 50, 100]   # GiB, trimmed to the location's limits; the first is the default (100 GiB at
+                                  # most since 2026-12-08: the API's limit)
 # With the larger-instances feature flag off, the console offers no instance bigger than 2 vCPU and 4 GiB, and no
 # storage above 50 GiB: larger ones are shown greyed out. It is on by default from 2026-12-07 (every size).
 # Oracle and SQL Server run only on db.medium either way.
@@ -22,8 +22,8 @@ MAX_VCPU, MAX_MEMORY_GIB = 2, 4
 SMALL_CLASSES = ("db.micro", "db.small", "db.medium")   # the sizes offered while the larger-instances feature flag
                                                        # is off (private beta 1, db.small and db.medium from 2026-12-07)
 MAX_STORAGE_GIB = 50        # the storage choices that can be picked while larger-instances is off
-RETENTION_CHOICES = [7]                     # days: one choice for now, shown as a fixed box (openrds-api's default)
-DEFAULT_RETENTION = 7
+RETENTION_CHOICES = [2]                     # days: one choice for now, shown as a fixed box (openrds-api's default)
+DEFAULT_RETENTION = 2
 DEFAULT_CLASS = "db.micro"
 IDENT_RE = re.compile(r"^[a-z][a-z0-9-]{0,62}$")
 IDENT_HELP_OK = N_("Lowercase letters, digits and hyphens; starts with a letter.")
@@ -62,13 +62,14 @@ def _int(raw, default):
         return default
 
 
-def _hour(raw, default=3):
-    """A UTC hour (0-23) from a form, or `default`."""
+def _hour(raw):
+    """A UTC hour (0-23) from a form, or a random one from 01:00 to 05:00 UTC (evening in the Americas, night in
+    Europe), so daily backups don't all start at the same time."""
     try:
         h = int(raw)
     except (TypeError, ValueError):
-        return default
-    return h if 0 <= h <= 23 else default
+        h = -1
+    return h if 0 <= h <= 23 else secrets.choice(range(1, 6))
 
 
 def engine_of(form, engines):
@@ -166,7 +167,7 @@ def parse(form, cat):
         "db_name": (f.get("db_name") or "").strip(),
         # on unless unticked; always on while the private-databases feature flag is off
         "public_access": True if first_look or not features.on("private-databases") else bool(f.get("public_access")),
-        "deletion_protection": True if first_look else bool(f.get("deletion_protection")),   # on unless unticked
+        "deletion_protection": bool(f.get("deletion_protection")),   # off unless ticked, as for machines
         # on until the form says otherwise (an unchecked box sends nothing, so the form marks that it showed it)
         "logical_replication": bool(f.get("logical_replication")),   # not on the form: set later, on the instance
         "auto_reboot": bool(f.get("auto_reboot")),   # off unless ticked

@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: OpenRDS console 0.1\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-08 03:38-0500\n"
+"POT-Creation-Date: 2026-12-08 14:05-0500\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: sw\n"
@@ -255,7 +255,7 @@ msgid "Status"
 msgstr "Hali"
 
 msgid "Choose a machine first."
-msgstr ""
+msgstr "Chagua mashine kwanza."
 
 #, python-format
 msgid "Compute (%(cls)s)"
@@ -404,6 +404,8 @@ msgstr "Matumizi"
 
 msgid "Records each hour's use of databases and machines, once the hour is over."
 msgstr ""
+"Hurekodi matumizi ya kila saa ya hifadhidata na mashine, saa hiyo "
+"inapokwisha."
 
 msgid "Status checks"
 msgstr "Ukaguzi wa hali"
@@ -412,10 +414,10 @@ msgid "Checks each resource's status."
 msgstr "Hukagua hali ya kila rasilimali."
 
 msgid "Type a time such as 2026-12-09T03:00."
-msgstr ""
+msgstr "Andika muda kama 2026-12-09T03:00."
 
 msgid "Choose a database first."
-msgstr ""
+msgstr "Chagua hifadhidata kwanza."
 
 msgid "Engine"
 msgstr "Injini"
@@ -790,7 +792,7 @@ msgstr "mfanyakazi {name!r} hajapatikana"
 
 #. RDS-1080
 msgid "this openrds-api server runs no job worker"
-msgstr ""
+msgstr "seva hii ya openrds-api haiendeshi worker wa kazi"
 
 #. RDS-1064
 #, python-brace-format
@@ -854,14 +856,18 @@ msgid ""
 "the test clock is off: it is for dev and lab installs (testing: clock: "
 "true in openrds.yaml)"
 msgstr ""
+"saa ya majaribio imezimwa: ni kwa usakinishaji wa uendelezaji na maabara "
+"(testing: clock: true katika openrds.yaml)"
 
 #. RDS-1078
 msgid "only administrators can run the daily backup pass"
 msgstr ""
+"ni wasimamizi pekee wanaoweza kuendesha mzunguko wa nakala rudufu za kila"
+" siku"
 
 #. RDS-1079
 msgid "as_of must be a time such as 2026-12-09T03:00:00Z"
-msgstr ""
+msgstr "as_of lazima iwe muda kama 2026-12-09T03:00:00Z"
 
 #. RDS-2001
 #, python-brace-format
@@ -2030,7 +2036,7 @@ msgstr "source_type lazima iwe mojawapo ya: {types}"
 
 #. RDS-6013
 msgid "not a time zone: use a name such as America/New_York"
-msgstr ""
+msgstr "si saa za eneo: tumia jina kama America/New_York"
 
 #. RDS-6106
 msgid ""
@@ -2081,7 +2087,7 @@ msgstr "Nakala rudufu ya kila siku imewashwa, saa {hour}:00 UTC"
 #. RDS-7039
 #, python-brace-format
 msgid "Daily backup on, at {time} ({zone})"
-msgstr ""
+msgstr "Nakala rudufu ya kila siku imewashwa, saa {time} ({zone})"
 
 #. RDS-7005
 msgid "Daily backup off"
@@ -2273,11 +2279,11 @@ msgstr ""
 
 #. RDS-7108
 msgid "No final snapshot: the instance's backing resource no longer exists"
-msgstr ""
+msgstr "Hakuna picha ya mwisho ya muda: rasilimali msingi ya mfano haipo tena"
 
 #. RDS-7109
 msgid "No final snapshot: the machine has failed"
-msgstr ""
+msgstr "Hakuna picha ya mwisho ya muda: mashine imeshindwa"
 
 #. RDS-7201
 msgid "Machine creation requested"
@@ -2663,7 +2669,7 @@ msgstr "Nakala rudufu ya kila siku imewashwa, saa {hour}:00 UTC kwa {name}"
 #. RDS-8046
 #, python-brace-format
 msgid "Daily backup on, at {time} ({zone}) for {name}"
-msgstr ""
+msgstr "Nakala rudufu ya kila siku imewashwa, saa {time} ({zone}) kwa {name}"
 
 #. RDS-8012
 #, python-brace-format
@@ -4199,36 +4205,41 @@ msgid "Control Plane"
 msgstr "Control Plane"
 
 msgid "Background Worker"
-msgstr ""
+msgstr "Worker wa nyuma"
 
 msgid ""
 "The worker carries out changes to databases, machines and buckets, and "
 "runs the scheduled work: daily backups, status checks and metrics."
 msgstr ""
+"Worker hutekeleza mabadiliko ya hifadhidata, mashine na bucket, na "
+"huendesha kazi iliyopangwa: nakala rudufu za kila siku, ukaguzi wa hali "
+"na vipimo."
 
 msgid ""
 "The worker carries out changes to databases, machines and buckets, and "
 "runs the scheduled work: status checks and metrics."
 msgstr ""
+"Worker hutekeleza mabadiliko ya hifadhidata, mashine na bucket, na "
+"huendesha kazi iliyopangwa: ukaguzi wa hali na vipimo."
 
 #, python-format
 msgid "Ran the daily backup pass as of %(when)s:"
-msgstr ""
+msgstr "Mzunguko wa nakala rudufu za kila siku umeendeshwa kwa muda wa %(when)s:"
 
 #, python-format
 msgid "%(count)s backup started"
 msgid_plural "%(count)s backups started"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "nakala rudufu %(count)s imeanzishwa"
+msgstr[1] "nakala rudufu %(count)s zimeanzishwa"
 
 #, python-format
 msgid "%(count)s expired"
 msgid_plural "%(count)s expired"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%(count)s imeisha muda"
+msgstr[1] "%(count)s zimeisha muda"
 
 msgid "none expired"
-msgstr ""
+msgstr "hakuna iliyoisha muda"
 
 #, python-format
 msgid "%(count)s instance, in every location."
@@ -4451,17 +4462,17 @@ msgid "Back up now"
 msgstr "Hifadhi nakala rudufu sasa"
 
 msgid "Terminate"
-msgstr ""
+msgstr "Komesha"
 
 msgid "Toggle termination protection"
-msgstr ""
+msgstr "Washa/zima ulinzi dhidi ya kukomesha"
 
 msgid "Select"
-msgstr ""
+msgstr "Chagua"
 
 #, python-format
 msgid "Select %(name)s"
-msgstr ""
+msgstr "Chagua %(name)s"
 
 msgid "Default"
 msgstr "Chaguo-msingi"
@@ -4681,6 +4692,11 @@ msgid ""
 "Object Storage: they take only the space of what has changed since. Open "
 "one to restore it to a new instance."
 msgstr ""
+"Picha zote za muda ambazo openrds-api huhifadhi, ikiwemo picha za mwisho "
+"za mifano iliyofutwa. Picha za muda hubaki kwenye pool ya hifadhi kando "
+"ya data, si kwenye Hifadhi ya vitu: huchukua nafasi ya kile "
+"kilichobadilika tangu hapo tu. Fungua moja ili kuirejesha kwenye mfano "
+"mpya."
 
 #, python-format
 msgid "Couldn't load snapshots: %(error)s"
@@ -5583,9 +5599,6 @@ msgstr "2. Ukubwa"
 msgid "CPU and memory. You can change it later, even while it runs."
 msgstr "CPU na kumbukumbu. Unaweza kubadilisha baadaye, hata ikiwa inaendeshwa."
 
-msgid "3. NVMe storage"
-msgstr "3. Hifadhi ya NVMe"
-
 msgid "It can grow later but not shrink."
 msgstr "Inaweza kukua baadaye lakini haiwezi kupungua."
 
@@ -5705,7 +5718,7 @@ msgid "© %(year)s OpenRDS IO. Licensed under the Business Source License 1.1."
 msgstr "© %(year)s OpenRDS IO. Imeidhinishwa chini ya Business Source License 1.1."
 
 msgid "Incus Console"
-msgstr ""
+msgstr "Kidhibiti cha Incus"
 
 msgid ""
 "Nothing yet. Changes you make, like creating a machine, show up in this "
@@ -5719,7 +5732,7 @@ msgstr "API ya openrds-api"
 
 #, python-format
 msgid "The console reaches it at %(url)s"
-msgstr ""
+msgstr "Kidhibiti kinaifikia kwenye %(url)s"
 
 msgid "ok"
 msgstr "sawa"
@@ -5731,7 +5744,7 @@ msgid "All backups"
 msgstr "Nakala rudufu zote"
 
 msgid "Kept as the newest until the next daily backup"
-msgstr ""
+msgstr "Inahifadhiwa kama mpya zaidi hadi nakala rudufu ijayo ya kila siku"
 
 msgid "No backups yet."
 msgstr "Bado hakuna nakala rudufu."
@@ -5769,10 +5782,10 @@ msgstr ""
 "hour=\"%(utc)s\">%(hour)s:00 UTC</span>."
 
 msgid "Next daily backup:"
-msgstr ""
+msgstr "Nakala rudufu ijayo ya kila siku:"
 
 msgid "within a minute"
-msgstr ""
+msgstr "ndani ya dakika moja"
 
 #, python-format
 msgid "(try %(n)s of 3)"
@@ -5806,8 +5819,17 @@ msgstr "Timu zangu zote"
 msgid "Tools"
 msgstr "Zana"
 
+msgid "Your activity"
+msgstr "Shughuli zako"
+
 msgid "Console Activity"
 msgstr "Shughuli za kidhibiti"
+
+msgid "Administration"
+msgstr "Usimamizi"
+
+msgid "System"
+msgstr "Mfumo"
 
 msgid "Control Plane Status"
 msgstr "Hali ya mfumo wa udhibiti"
@@ -5852,14 +5874,18 @@ msgid ""
 "The instance and its data are deleted, with its daily and failed backups."
 " Backups you made yourself are kept."
 msgstr ""
+"Mfano na data yake vinafutwa, pamoja na nakala rudufu za kila siku na "
+"zilizoshindikana. Nakala rudufu ulizotengeneza mwenyewe zinahifadhiwa."
 
 msgid ""
 "The instance and its data are deleted, with its failed backups. Backups "
 "you made yourself are kept."
 msgstr ""
+"Mfano na data yake vinafutwa, pamoja na nakala rudufu zilizoshindikana. "
+"Nakala rudufu ulizotengeneza mwenyewe zinahifadhiwa."
 
 msgid "Keep a final snapshot to restore it later."
-msgstr ""
+msgstr "Hifadhi picha ya mwisho ya muda ili kuurejesha baadaye."
 
 msgid "Delete instance"
 msgstr "Futa mfano"
@@ -6135,7 +6161,7 @@ msgid "By continuing you agree to the %(product)s terms of use."
 msgstr "Ukiendelea unakubali masharti ya matumizi ya %(product)s."
 
 msgid "Test clock"
-msgstr ""
+msgstr "Saa ya majaribio"
 
 msgid ""
 "This install's test clock is on, so you can run the daily backup pass as "
@@ -6144,15 +6170,22 @@ msgid ""
 "makes are recorded as made at that time. Never turn the test clock on for"
 " a real install."
 msgstr ""
+"Saa ya majaribio ya usakinishaji huu imewashwa, kwa hivyo unaweza "
+"kuendesha mzunguko wa nakala rudufu za kila siku kana kwamba ni muda "
+"mwingine: saa ya nakala rudufu ya hifadhidata huanzisha nakala rudufu "
+"yake ya kila siku, na siku chache baadaye nakala rudufu zake za zamani za"
+" kila siku huisha muda. Nakala rudufu zinazotengenezwa hivyo hurekodiwa "
+"kama zilizotengenezwa wakati huo. Usiwahi kuwasha saa ya majaribio kwenye"
+" usakinishaji halisi."
 
 msgid "As of (your time)"
-msgstr ""
+msgstr "Kufikia (saa yako)"
 
 msgid "As of (UTC)"
-msgstr ""
+msgstr "Kufikia (UTC)"
 
 msgid "Run daily backup pass"
-msgstr ""
+msgstr "Endesha mzunguko wa nakala rudufu za kila siku"
 
 #, python-format
 msgid "Every %(n)s min"
@@ -6176,22 +6209,24 @@ msgstr "Inaendeshwa"
 
 #, python-format
 msgid "since %(when)s"
-msgstr ""
+msgstr "tangu %(when)s"
 
 #, python-format
 msgid "%(count)s thread"
 msgid_plural "%(count)s threads"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "uzi %(count)s"
+msgstr[1] "nyuzi %(count)s"
 
 msgid "Jobs"
-msgstr ""
+msgstr "Kazi"
 
 msgid "Nothing running and nothing waiting."
-msgstr ""
+msgstr "Hakuna kinachoendeshwa na hakuna kinachosubiri."
 
 msgid "Jobs for the same resource run one at a time, in order."
 msgstr ""
+"Kazi za rasilimali ileile huendeshwa moja baada ya nyingine, kwa "
+"mpangilio."
 
 msgid "Action"
 msgstr "Kitendo"
@@ -6204,7 +6239,7 @@ msgstr "Uendeshaji"
 
 #, python-format
 msgid "Started %(ago)s"
-msgstr ""
+msgstr "Ilianzishwa %(ago)s"
 
 msgid "Waiting to be picked up again"
 msgstr "Inasubiri kuchukuliwa tena"
@@ -6412,7 +6447,7 @@ msgstr "Pakua %(fname)s"
 
 #, python-format
 msgid "Delete %(fname)s"
-msgstr ""
+msgstr "Futa %(fname)s"
 
 msgid "This folder is empty."
 msgstr "Folda hii ni tupu."

@@ -1,15 +1,23 @@
-{# Tools menu, shown in every page header. `dark` styles it for the dark home header. #}
+{# Tools menu, shown in every page header. `dark` styles it for the dark home header. Grouped: what anyone signed in
+   sees of their own work; then, for administrators, people and accounting, and the system itself; About last. #}
+{% macro item(endpoint, label) %}<li><a href="{{ url_for(endpoint) }}" {{ 'aria-current=page' if request.endpoint == endpoint }}>{{ label }}</a></li>{% endmacro %}
 <details class="tools">
   <summary class="navlink">{{ _('Tools') }}</summary>
   <ul class="tools-menu">
-    <li><a href="{{ url_for('console.activity_page') }}" {{ 'aria-current=page' if request.endpoint == 'console.activity_page' }}>{{ _('Console Activity') }}</a></li>
-    {% if feature('usage') %}<li><a href="{{ url_for('usage.page') }}" {{ 'aria-current=page' if request.endpoint == 'usage.page' }}>{{ _('Usage') }}</a></li>{% endif %}
-    {% if is_admin %}<li><a href="{{ url_for('users.index') }}" {{ 'aria-current=page' if request.endpoint == 'users.index' }}>{{ _('Users') }}</a></li>
-    <li><a href="{{ url_for('users.teams') }}" {{ 'aria-current=page' if request.endpoint == 'users.teams' }}>{{ _('Teams') }}</a></li>
-    {% if feature('usage') %}<li><a href="{{ url_for('usage.teams') }}" {{ 'aria-current=page' if request.endpoint == 'usage.teams' }}>{{ _('Usage, all teams') }}</a></li>{% endif %}
-    <li><a href="{{ url_for('users.action_log') }}" {{ 'aria-current=page' if request.endpoint == 'users.action_log' }}>{{ _('Action log') }}</a></li>
-    <li><a href="{{ url_for('console.control_plane') }}" {{ 'aria-current=page' if request.endpoint == 'console.control_plane' }}>{{ _('Control Plane Status') }}</a></li>
-    <li><a href="/incus/" target="openrds-incus" rel="noopener">{{ _('Incus Console') }}</a></li>{% endif %}
-    {% if current_user or not require_logins %}<li><a href="{{ url_for('about.about') }}" hx-get="{{ url_for('about.about') }}" hx-target="#about-dialog" hx-swap="innerHTML">{{ _('About OpenRDS') }}</a></li>{% endif %}
+    <li class="tools-group" role="presentation">{{ _('Your activity') }}</li>
+    {{ item('console.activity_page', _('Console Activity')) }}
+    {% if feature('usage') %}{{ item('usage.page', _('Usage')) }}{% endif %}
+    {% if is_admin %}
+    <li class="tools-group" role="presentation">{{ _('Administration') }}</li>
+    {{ item('users.index', _('Users')) }}
+    {{ item('users.teams', _('Teams')) }}
+    {% if feature('usage') %}{{ item('usage.teams', _('Usage, all teams')) }}{% endif %}
+    {{ item('users.action_log', _('Action log')) }}
+    <li class="tools-group" role="presentation">{{ _('System') }}</li>
+    {{ item('console.control_plane', _('Control Plane Status')) }}
+    <li><a href="/incus/" target="openrds-incus" rel="noopener">{{ _('Incus Console') }}</a></li>
+    {% endif %}
+    {% if current_user or not require_logins %}<li class="tools-sep" role="presentation"></li>
+    <li><a href="{{ url_for('about.about') }}" hx-get="{{ url_for('about.about') }}" hx-target="#about-dialog" hx-swap="innerHTML">{{ _('About OpenRDS') }}</a></li>{% endif %}
   </ul>
 </details>

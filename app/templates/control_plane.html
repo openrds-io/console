@@ -12,6 +12,6 @@
   </section>
   {% if ran %}<p class="notice m-0" role="status">{% trans when=ran.when|moment %}Ran the daily backup pass as of {{ when }}:{% endtrans %} {% trans count=ran.started %}{{ count }} backup started{% pluralize %}{{ count }} backups started{% endtrans %}, {% if ran.expired %}{% trans count=ran.expired %}{{ count }} expired{% pluralize %}{{ count }} expired{% endtrans %}{% else %}{{ _('none expired') }}{% endif %}.</p>{% endif %}
   {% if pass_error %}<p class="alert m-0" role="alert">{{ pass_error }}</p>{% endif %}
-  <div id="test-clock" hx-get="{{ url_for('console.test_clock') }}" hx-trigger="load" hx-swap="innerHTML"></div>
+  {% if feature('test-clock') %}<div id="test-clock" hx-get="{{ url_for('console.test_clock') }}" hx-trigger="load" hx-swap="innerHTML"></div>{% endif %}
 </div>
 {% endblock %}

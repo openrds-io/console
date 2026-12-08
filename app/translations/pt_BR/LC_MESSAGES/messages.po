@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: OpenRDS console 0.1\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-08 03:38-0500\n"
+"POT-Creation-Date: 2026-12-08 14:05-0500\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: pt_BR\n"
@@ -255,7 +255,7 @@ msgid "Status"
 msgstr "Status"
 
 msgid "Choose a machine first."
-msgstr ""
+msgstr "Escolha uma máquina primeiro."
 
 #, python-format
 msgid "Compute (%(cls)s)"
@@ -404,6 +404,8 @@ msgstr "Uso"
 
 msgid "Records each hour's use of databases and machines, once the hour is over."
 msgstr ""
+"Registra o uso de bancos de dados e máquinas de cada hora, quando a hora "
+"termina."
 
 msgid "Status checks"
 msgstr "Verificações de status"
@@ -412,10 +414,10 @@ msgid "Checks each resource's status."
 msgstr "Verifica o status de cada recurso."
 
 msgid "Type a time such as 2026-12-09T03:00."
-msgstr ""
+msgstr "Digite um horário como 2026-12-09T03:00."
 
 msgid "Choose a database first."
-msgstr ""
+msgstr "Escolha um banco de dados primeiro."
 
 msgid "Engine"
 msgstr "Mecanismo"
@@ -790,7 +792,7 @@ msgstr "worker {name!r} não encontrado"
 
 #. RDS-1080
 msgid "this openrds-api server runs no job worker"
-msgstr ""
+msgstr "este servidor openrds-api não executa nenhum worker de jobs"
 
 #. RDS-1064
 #, python-brace-format
@@ -852,14 +854,16 @@ msgid ""
 "the test clock is off: it is for dev and lab installs (testing: clock: "
 "true in openrds.yaml)"
 msgstr ""
+"o relógio de teste está desativado: ele é para instalações de "
+"desenvolvimento e de laboratório (testing: clock: true em openrds.yaml)"
 
 #. RDS-1078
 msgid "only administrators can run the daily backup pass"
-msgstr ""
+msgstr "somente administradores podem executar a rodada de backups diários"
 
 #. RDS-1079
 msgid "as_of must be a time such as 2026-12-09T03:00:00Z"
-msgstr ""
+msgstr "as_of deve ser um horário como 2026-12-09T03:00:00Z"
 
 #. RDS-2001
 #, python-brace-format
@@ -2034,7 +2038,7 @@ msgstr "source_type deve ser um de: {types}"
 
 #. RDS-6013
 msgid "not a time zone: use a name such as America/New_York"
-msgstr ""
+msgstr "não é um fuso horário: use um nome como America/New_York"
 
 #. RDS-6106
 msgid ""
@@ -2085,7 +2089,7 @@ msgstr "Backup diário ativado, às {hour}:00 UTC"
 #. RDS-7039
 #, python-brace-format
 msgid "Daily backup on, at {time} ({zone})"
-msgstr ""
+msgstr "Backup diário ativado, às {time} ({zone})"
 
 #. RDS-7005
 msgid "Daily backup off"
@@ -2277,11 +2281,11 @@ msgstr ""
 
 #. RDS-7108
 msgid "No final snapshot: the instance's backing resource no longer exists"
-msgstr ""
+msgstr "Sem snapshot final: o recurso de apoio da instância não existe mais"
 
 #. RDS-7109
 msgid "No final snapshot: the machine has failed"
-msgstr ""
+msgstr "Sem snapshot final: a máquina falhou"
 
 #. RDS-7201
 msgid "Machine creation requested"
@@ -2667,7 +2671,7 @@ msgstr "Backup diário ativado, às {hour}:00 UTC para {name}"
 #. RDS-8046
 #, python-brace-format
 msgid "Daily backup on, at {time} ({zone}) for {name}"
-msgstr ""
+msgstr "Backup diário ativado, às {time} ({zone}) para {name}"
 
 #. RDS-8012
 #, python-brace-format
@@ -4206,36 +4210,40 @@ msgid "Control Plane"
 msgstr "Plano de controle"
 
 msgid "Background Worker"
-msgstr ""
+msgstr "Worker em segundo plano"
 
 msgid ""
 "The worker carries out changes to databases, machines and buckets, and "
 "runs the scheduled work: daily backups, status checks and metrics."
 msgstr ""
+"O worker executa as alterações em bancos de dados, máquinas e buckets, e "
+"o trabalho agendado: backups diários, verificações de status e métricas."
 
 msgid ""
 "The worker carries out changes to databases, machines and buckets, and "
 "runs the scheduled work: status checks and metrics."
 msgstr ""
+"O worker executa as alterações em bancos de dados, máquinas e buckets, e "
+"o trabalho agendado: verificações de status e métricas."
 
 #, python-format
 msgid "Ran the daily backup pass as of %(when)s:"
-msgstr ""
+msgstr "Rodada de backups diários executada com data de %(when)s:"
 
 #, python-format
 msgid "%(count)s backup started"
 msgid_plural "%(count)s backups started"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%(count)s backup iniciado"
+msgstr[1] "%(count)s backups iniciados"
 
 #, python-format
 msgid "%(count)s expired"
 msgid_plural "%(count)s expired"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%(count)s expirado"
+msgstr[1] "%(count)s expirados"
 
 msgid "none expired"
-msgstr ""
+msgstr "nenhum expirado"
 
 #, python-format
 msgid "%(count)s instance, in every location."
@@ -4460,17 +4468,17 @@ msgid "Back up now"
 msgstr "Fazer backup agora"
 
 msgid "Terminate"
-msgstr ""
+msgstr "Encerrar"
 
 msgid "Toggle termination protection"
-msgstr ""
+msgstr "Alternar proteção contra encerramento"
 
 msgid "Select"
-msgstr ""
+msgstr "Selecionar"
 
 #, python-format
 msgid "Select %(name)s"
-msgstr ""
+msgstr "Selecionar %(name)s"
 
 msgid "Default"
 msgstr "Padrão"
@@ -4688,6 +4696,10 @@ msgid ""
 "Object Storage: they take only the space of what has changed since. Open "
 "one to restore it to a new instance."
 msgstr ""
+"Todos os snapshots mantidos pelo openrds-api, incluindo os finais de "
+"instâncias excluídas. Os snapshots ficam no pool de armazenamento junto "
+"aos dados, não no armazenamento de objetos: ocupam só o espaço do que "
+"mudou desde então. Abra um para restaurá-lo em uma nova instância."
 
 #, python-format
 msgid "Couldn't load snapshots: %(error)s"
@@ -5588,9 +5600,6 @@ msgstr "2. Tamanho"
 msgid "CPU and memory. You can change it later, even while it runs."
 msgstr "CPU e memória. Você pode alterá-los depois, mesmo durante a execução."
 
-msgid "3. NVMe storage"
-msgstr "3. Armazenamento NVMe"
-
 msgid "It can grow later but not shrink."
 msgstr "Pode aumentar depois, mas não diminuir."
 
@@ -5708,7 +5717,7 @@ msgid "© %(year)s OpenRDS IO. Licensed under the Business Source License 1.1."
 msgstr "© %(year)s OpenRDS IO. Licenciado sob a Business Source License 1.1."
 
 msgid "Incus Console"
-msgstr ""
+msgstr "Console do Incus"
 
 msgid ""
 "Nothing yet. Changes you make, like creating a machine, show up in this "
@@ -5722,7 +5731,7 @@ msgstr "API do openrds-api"
 
 #, python-format
 msgid "The console reaches it at %(url)s"
-msgstr ""
+msgstr "O console a acessa em %(url)s"
 
 msgid "ok"
 msgstr "ok"
@@ -5734,7 +5743,7 @@ msgid "All backups"
 msgstr "Todos os backups"
 
 msgid "Kept as the newest until the next daily backup"
-msgstr ""
+msgstr "Mantido como o mais recente até o próximo backup diário"
 
 msgid "No backups yet."
 msgstr "Ainda não há backups."
@@ -5772,10 +5781,10 @@ msgstr ""
 "hour=\"%(utc)s\">%(hour)s:00 UTC</span>."
 
 msgid "Next daily backup:"
-msgstr ""
+msgstr "Próximo backup diário:"
 
 msgid "within a minute"
-msgstr ""
+msgstr "em até um minuto"
 
 #, python-format
 msgid "(try %(n)s of 3)"
@@ -5809,8 +5818,17 @@ msgstr "Todas as minhas equipes"
 msgid "Tools"
 msgstr "Ferramentas"
 
+msgid "Your activity"
+msgstr "Sua atividade"
+
 msgid "Console Activity"
 msgstr "Atividade do console"
+
+msgid "Administration"
+msgstr "Administração"
+
+msgid "System"
+msgstr "Sistema"
 
 msgid "Control Plane Status"
 msgstr "Status do plano de controle"
@@ -5858,14 +5876,18 @@ msgid ""
 "The instance and its data are deleted, with its daily and failed backups."
 " Backups you made yourself are kept."
 msgstr ""
+"A instância e seus dados são excluídos, junto com seus backups diários e "
+"com falha. Os backups que você fez são mantidos."
 
 msgid ""
 "The instance and its data are deleted, with its failed backups. Backups "
 "you made yourself are kept."
 msgstr ""
+"A instância e seus dados são excluídos, junto com seus backups com falha."
+" Os backups que você fez são mantidos."
 
 msgid "Keep a final snapshot to restore it later."
-msgstr ""
+msgstr "Mantenha um snapshot final para restaurá-la depois."
 
 msgid "Delete instance"
 msgstr "Excluir instância"
@@ -6143,7 +6165,7 @@ msgid "By continuing you agree to the %(product)s terms of use."
 msgstr "Ao continuar, você concorda com os termos de uso do %(product)s."
 
 msgid "Test clock"
-msgstr ""
+msgstr "Relógio de teste"
 
 msgid ""
 "This install's test clock is on, so you can run the daily backup pass as "
@@ -6152,15 +6174,21 @@ msgid ""
 "makes are recorded as made at that time. Never turn the test clock on for"
 " a real install."
 msgstr ""
+"O relógio de teste desta instalação está ativado, então você pode "
+"executar a rodada de backups diários como se fosse outro horário: o "
+"horário de backup de um banco de dados inicia seu backup diário e, alguns"
+" dias depois, seus backups diários antigos expiram. Os backups criados "
+"assim são registrados como feitos naquele horário. Nunca ative o relógio "
+"de teste em uma instalação real."
 
 msgid "As of (your time)"
-msgstr ""
+msgstr "Data de referência (seu horário)"
 
 msgid "As of (UTC)"
-msgstr ""
+msgstr "Data de referência (UTC)"
 
 msgid "Run daily backup pass"
-msgstr ""
+msgstr "Executar rodada de backups diários"
 
 #, python-format
 msgid "Every %(n)s min"
@@ -6184,22 +6212,22 @@ msgstr "Em execução"
 
 #, python-format
 msgid "since %(when)s"
-msgstr ""
+msgstr "desde %(when)s"
 
 #, python-format
 msgid "%(count)s thread"
 msgid_plural "%(count)s threads"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%(count)s thread"
+msgstr[1] "%(count)s threads"
 
 msgid "Jobs"
-msgstr ""
+msgstr "Jobs"
 
 msgid "Nothing running and nothing waiting."
-msgstr ""
+msgstr "Nada em execução e nada aguardando."
 
 msgid "Jobs for the same resource run one at a time, in order."
-msgstr ""
+msgstr "Jobs do mesmo recurso são executados um de cada vez, em ordem."
 
 msgid "Action"
 msgstr "Ação"
@@ -6212,7 +6240,7 @@ msgstr "Execuções"
 
 #, python-format
 msgid "Started %(ago)s"
-msgstr ""
+msgstr "Iniciado %(ago)s"
 
 msgid "Waiting to be picked up again"
 msgstr "Aguardando ser retomado"
@@ -6422,7 +6450,7 @@ msgstr "Baixar %(fname)s"
 
 #, python-format
 msgid "Delete %(fname)s"
-msgstr ""
+msgstr "Excluir %(fname)s"
 
 msgid "This folder is empty."
 msgstr "Esta pasta está vazia."

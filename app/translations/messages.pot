@@ -5233,9 +5233,6 @@ msgstr ""
 msgid "CPU and memory. You can change it later, even while it runs."
 msgstr ""
 
-msgid "3. NVMe storage"
-msgstr ""
-
 msgid "It can grow later but not shrink."
 msgstr ""
 
@@ -5434,7 +5431,16 @@ msgstr ""
 msgid "Tools"
 msgstr ""
 
+msgid "Your activity"
+msgstr ""
+
 msgid "Console Activity"
+msgstr ""
+
+msgid "Administration"
+msgstr ""
+
+msgid "System"
 msgstr ""
 
 msgid "Control Plane Status"

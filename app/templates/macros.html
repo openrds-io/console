@@ -21,9 +21,12 @@
 {# How long daily backups are kept, as a phrase after the Daily backup option. #}
 {% macro daily_kept(days) %}{% trans count=days %}kept for {{ count }} day{% pluralize %}kept for {{ count }} days{% endtrans %}{% endmacro %}
 
+{# With no hour yet, a random one from 01:00 to 05:00 UTC (evening in the Americas, night in Europe), so daily
+   backups don't all start at the same time. #}
 {% macro hour_select(name, utc_hour, id) %}
+{% set utc_hour = range(1, 6)|random if utc_hour is none else utc_hour %}
 <label for="{{ id }}" class="sr-only">{{ _('Hour') }}</label>
-<select id="{{ id }}" class="input mono w-auto" name="{{ name }}" data-utc-hours>{% for h in range(24) %}<option value="{{ h }}" {{ 'selected' if utc_hour is not none and h == utc_hour or utc_hour is none and h == 3 }}>{{ '%02d'|format(h) }}:00 UTC</option>{% endfor %}</select>
+<select id="{{ id }}" class="input mono w-auto" name="{{ name }}" data-utc-hours>{% for h in range(24) %}<option value="{{ h }}" {{ 'selected' if h == utc_hour }}>{{ '%02d'|format(h) }}:00 UTC</option>{% endfor %}</select>
 {% endmacro %}
 
 {# A list page's header: the title, a line under it, and the page's buttons (the caller) on the right. #}

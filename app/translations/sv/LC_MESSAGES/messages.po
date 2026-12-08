@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: OpenRDS console 0.1\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-08 03:38-0500\n"
+"POT-Creation-Date: 2026-12-08 14:05-0500\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: sv\n"
@@ -256,7 +256,7 @@ msgid "Status"
 msgstr "Status"
 
 msgid "Choose a machine first."
-msgstr ""
+msgstr "Välj en maskin först."
 
 #, python-format
 msgid "Compute (%(cls)s)"
@@ -405,6 +405,8 @@ msgstr "Användning"
 
 msgid "Records each hour's use of databases and machines, once the hour is over."
 msgstr ""
+"Registrerar varje timmes användning av databaser och maskiner när timmen "
+"är slut."
 
 msgid "Status checks"
 msgstr "Statuskontroller"
@@ -413,10 +415,10 @@ msgid "Checks each resource's status."
 msgstr "Kontrollerar varje resurs status."
 
 msgid "Type a time such as 2026-12-09T03:00."
-msgstr ""
+msgstr "Skriv en tid som 2026-12-09T03:00."
 
 msgid "Choose a database first."
-msgstr ""
+msgstr "Välj en databas först."
 
 msgid "Engine"
 msgstr "Motor"
@@ -789,7 +791,7 @@ msgstr "workern {name!r} hittades inte"
 
 #. RDS-1080
 msgid "this openrds-api server runs no job worker"
-msgstr ""
+msgstr "den här openrds-api-servern kör ingen jobbworker"
 
 #. RDS-1064
 #, python-brace-format
@@ -853,14 +855,16 @@ msgid ""
 "the test clock is off: it is for dev and lab installs (testing: clock: "
 "true in openrds.yaml)"
 msgstr ""
+"testklockan är av: den är till för utvecklings- och labbinstallationer "
+"(testing: clock: true i openrds.yaml)"
 
 #. RDS-1078
 msgid "only administrators can run the daily backup pass"
-msgstr ""
+msgstr "bara administratörer kan köra den dagliga säkerhetskopieringsomgången"
 
 #. RDS-1079
 msgid "as_of must be a time such as 2026-12-09T03:00:00Z"
-msgstr ""
+msgstr "as_of måste vara en tid som 2026-12-09T03:00:00Z"
 
 #. RDS-2001
 #, python-brace-format
@@ -2013,7 +2017,7 @@ msgstr "source_type måste vara en av: {types}"
 
 #. RDS-6013
 msgid "not a time zone: use a name such as America/New_York"
-msgstr ""
+msgstr "inte en tidszon: använd ett namn som America/New_York"
 
 #. RDS-6106
 msgid ""
@@ -2064,7 +2068,7 @@ msgstr "Daglig säkerhetskopia på, kl. {hour}:00 UTC"
 #. RDS-7039
 #, python-brace-format
 msgid "Daily backup on, at {time} ({zone})"
-msgstr ""
+msgstr "Daglig säkerhetskopia på, kl. {time} ({zone})"
 
 #. RDS-7005
 msgid "Daily backup off"
@@ -2257,10 +2261,12 @@ msgstr ""
 #. RDS-7108
 msgid "No final snapshot: the instance's backing resource no longer exists"
 msgstr ""
+"Ingen slutlig ögonblicksbild: instansens underliggande resurs finns inte "
+"längre"
 
 #. RDS-7109
 msgid "No final snapshot: the machine has failed"
-msgstr ""
+msgstr "Ingen slutlig ögonblicksbild: maskinen har fallerat"
 
 #. RDS-7201
 msgid "Machine creation requested"
@@ -2646,7 +2652,7 @@ msgstr "Daglig säkerhetskopia på, kl. {hour}:00 UTC för {name}"
 #. RDS-8046
 #, python-brace-format
 msgid "Daily backup on, at {time} ({zone}) for {name}"
-msgstr ""
+msgstr "Daglig säkerhetskopia på, kl. {time} ({zone}) för {name}"
 
 #. RDS-8012
 #, python-brace-format
@@ -4175,36 +4181,41 @@ msgid "Control Plane"
 msgstr "Control Plane"
 
 msgid "Background Worker"
-msgstr ""
+msgstr "Bakgrundsworker"
 
 msgid ""
 "The worker carries out changes to databases, machines and buckets, and "
 "runs the scheduled work: daily backups, status checks and metrics."
 msgstr ""
+"Workern genomför ändringar av databaser, maskiner och buckets och kör det"
+" schemalagda arbetet: dagliga säkerhetskopior, statuskontroller och "
+"mätvärden."
 
 msgid ""
 "The worker carries out changes to databases, machines and buckets, and "
 "runs the scheduled work: status checks and metrics."
 msgstr ""
+"Workern genomför ändringar av databaser, maskiner och buckets och kör det"
+" schemalagda arbetet: statuskontroller och mätvärden."
 
 #, python-format
 msgid "Ran the daily backup pass as of %(when)s:"
-msgstr ""
+msgstr "Körde den dagliga säkerhetskopieringsomgången per %(when)s:"
 
 #, python-format
 msgid "%(count)s backup started"
 msgid_plural "%(count)s backups started"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%(count)s säkerhetskopia startad"
+msgstr[1] "%(count)s säkerhetskopior startade"
 
 #, python-format
 msgid "%(count)s expired"
 msgid_plural "%(count)s expired"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%(count)s har gått ut"
+msgstr[1] "%(count)s har gått ut"
 
 msgid "none expired"
-msgstr ""
+msgstr "ingen har gått ut"
 
 #, python-format
 msgid "%(count)s instance, in every location."
@@ -4426,17 +4437,17 @@ msgid "Back up now"
 msgstr "Säkerhetskopiera nu"
 
 msgid "Terminate"
-msgstr ""
+msgstr "Avsluta"
 
 msgid "Toggle termination protection"
-msgstr ""
+msgstr "Växla avslutningsskydd"
 
 msgid "Select"
-msgstr ""
+msgstr "Välj"
 
 #, python-format
 msgid "Select %(name)s"
-msgstr ""
+msgstr "Välj %(name)s"
 
 msgid "Default"
 msgstr "Standard"
@@ -4654,6 +4665,11 @@ msgid ""
 "Object Storage: they take only the space of what has changed since. Open "
 "one to restore it to a new instance."
 msgstr ""
+"Alla ögonblicksbilder som openrds-api behåller, inklusive slutliga "
+"ögonblicksbilder av borttagna instanser. Ögonblicksbilder ligger kvar i "
+"lagringspoolen bredvid data, inte i objektlagringen: de tar bara upp "
+"utrymmet för det som har ändrats sedan dess. Öppna en för att återställa "
+"den till en ny instans."
 
 #, python-format
 msgid "Couldn't load snapshots: %(error)s"
@@ -5544,9 +5560,6 @@ msgstr "2. Storlek"
 msgid "CPU and memory. You can change it later, even while it runs."
 msgstr "CPU och minne. Du kan ändra det senare, även medan den körs."
 
-msgid "3. NVMe storage"
-msgstr "3. NVMe-lagring"
-
 msgid "It can grow later but not shrink."
 msgstr "Den kan växa senare men inte krympa."
 
@@ -5664,7 +5677,7 @@ msgid "© %(year)s OpenRDS IO. Licensed under the Business Source License 1.1."
 msgstr "© %(year)s OpenRDS IO. Licensierad under Business Source License 1.1."
 
 msgid "Incus Console"
-msgstr ""
+msgstr "Incus-konsol"
 
 msgid ""
 "Nothing yet. Changes you make, like creating a machine, show up in this "
@@ -5678,7 +5691,7 @@ msgstr "openrds-api API"
 
 #, python-format
 msgid "The console reaches it at %(url)s"
-msgstr ""
+msgstr "Konsolen når den på %(url)s"
 
 msgid "ok"
 msgstr "ok"
@@ -5690,7 +5703,7 @@ msgid "All backups"
 msgstr "Alla säkerhetskopior"
 
 msgid "Kept as the newest until the next daily backup"
-msgstr ""
+msgstr "Behålls som den senaste fram till nästa dagliga säkerhetskopia"
 
 msgid "No backups yet."
 msgstr "Inga säkerhetskopior ännu."
@@ -5728,10 +5741,10 @@ msgstr ""
 "hour=\"%(utc)s\">%(hour)s:00 UTC</span>."
 
 msgid "Next daily backup:"
-msgstr ""
+msgstr "Nästa dagliga säkerhetskopia:"
 
 msgid "within a minute"
-msgstr ""
+msgstr "inom en minut"
 
 #, python-format
 msgid "(try %(n)s of 3)"
@@ -5765,8 +5778,17 @@ msgstr "Alla mina team"
 msgid "Tools"
 msgstr "Verktyg"
 
+msgid "Your activity"
+msgstr "Din aktivitet"
+
 msgid "Console Activity"
 msgstr "Konsolaktivitet"
+
+msgid "Administration"
+msgstr "Administration"
+
+msgid "System"
+msgstr "System"
 
 msgid "Control Plane Status"
 msgstr "Status för kontrollplanet"
@@ -5813,14 +5835,18 @@ msgid ""
 "The instance and its data are deleted, with its daily and failed backups."
 " Backups you made yourself are kept."
 msgstr ""
+"Instansen och dess data tas bort, liksom dess dagliga och misslyckade "
+"säkerhetskopior. Säkerhetskopior som du har gjort själv behålls."
 
 msgid ""
 "The instance and its data are deleted, with its failed backups. Backups "
 "you made yourself are kept."
 msgstr ""
+"Instansen och dess data tas bort, liksom dess misslyckade "
+"säkerhetskopior. Säkerhetskopior som du har gjort själv behålls."
 
 msgid "Keep a final snapshot to restore it later."
-msgstr ""
+msgstr "Behåll en slutlig ögonblicksbild för att kunna återställa den senare."
 
 msgid "Delete instance"
 msgstr "Ta bort instans"
@@ -6094,7 +6120,7 @@ msgid "By continuing you agree to the %(product)s terms of use."
 msgstr "Genom att fortsätta godkänner du %(product)s användarvillkor."
 
 msgid "Test clock"
-msgstr ""
+msgstr "Testklocka"
 
 msgid ""
 "This install's test clock is on, so you can run the daily backup pass as "
@@ -6103,15 +6129,21 @@ msgid ""
 "makes are recorded as made at that time. Never turn the test clock on for"
 " a real install."
 msgstr ""
+"Den här installationens testklocka är på, så du kan köra den dagliga "
+"säkerhetskopieringsomgången som om det vore en annan tid: när en databas "
+"timme för säkerhetskopiering kommer startar dess dagliga säkerhetskopia, "
+"och några dagar senare går dess gamla dagliga säkerhetskopior ut. "
+"Säkerhetskopior som görs på så sätt registreras som gjorda vid den tiden."
+" Slå aldrig på testklockan i en riktig installation."
 
 msgid "As of (your time)"
-msgstr ""
+msgstr "Per (din tid)"
 
 msgid "As of (UTC)"
-msgstr ""
+msgstr "Per (UTC)"
 
 msgid "Run daily backup pass"
-msgstr ""
+msgstr "Kör daglig säkerhetskopieringsomgång"
 
 #, python-format
 msgid "Every %(n)s min"
@@ -6133,22 +6165,22 @@ msgstr "Körs"
 
 #, python-format
 msgid "since %(when)s"
-msgstr ""
+msgstr "sedan %(when)s"
 
 #, python-format
 msgid "%(count)s thread"
 msgid_plural "%(count)s threads"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%(count)s tråd"
+msgstr[1] "%(count)s trådar"
 
 msgid "Jobs"
-msgstr ""
+msgstr "Jobb"
 
 msgid "Nothing running and nothing waiting."
-msgstr ""
+msgstr "Inget körs och inget väntar."
 
 msgid "Jobs for the same resource run one at a time, in order."
-msgstr ""
+msgstr "Jobb för samma resurs körs ett i taget, i ordning."
 
 msgid "Action"
 msgstr "Åtgärd"
@@ -6161,7 +6193,7 @@ msgstr "Körningar"
 
 #, python-format
 msgid "Started %(ago)s"
-msgstr ""
+msgstr "Startat %(ago)s"
 
 msgid "Waiting to be picked up again"
 msgstr "Väntar på att tas upp igen"
@@ -6369,7 +6401,7 @@ msgstr "Ladda ned %(fname)s"
 
 #, python-format
 msgid "Delete %(fname)s"
-msgstr ""
+msgstr "Ta bort %(fname)s"
 
 msgid "This folder is empty."
 msgstr "Den här mappen är tom."

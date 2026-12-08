@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: OpenRDS console 0.1\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-08 03:38-0500\n"
+"POT-Creation-Date: 2026-12-08 14:05-0500\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: ko\n"
@@ -250,7 +250,7 @@ msgid "Status"
 msgstr "상태"
 
 msgid "Choose a machine first."
-msgstr ""
+msgstr "먼저 머신을 선택하세요."
 
 #, python-format
 msgid "Compute (%(cls)s)"
@@ -396,7 +396,7 @@ msgid "Usage"
 msgstr "사용량"
 
 msgid "Records each hour's use of databases and machines, once the hour is over."
-msgstr ""
+msgstr "각 시간의 데이터베이스 및 머신 사용량을 해당 시간이 끝난 후 기록합니다."
 
 msgid "Status checks"
 msgstr "상태 점검"
@@ -405,10 +405,10 @@ msgid "Checks each resource's status."
 msgstr "각 리소스의 상태를 점검합니다."
 
 msgid "Type a time such as 2026-12-09T03:00."
-msgstr ""
+msgstr "2026-12-09T03:00 같은 시간을 입력하세요."
 
 msgid "Choose a database first."
-msgstr ""
+msgstr "먼저 데이터베이스를 선택하세요."
 
 msgid "Engine"
 msgstr "엔진"
@@ -773,7 +773,7 @@ msgstr "워커 {name!r}을(를) 찾을 수 없습니다"
 
 #. RDS-1080
 msgid "this openrds-api server runs no job worker"
-msgstr ""
+msgstr "이 openrds-api 서버는 작업 워커를 실행하지 않습니다"
 
 #. RDS-1064
 #, python-brace-format
@@ -832,15 +832,15 @@ msgstr "LAN 풀의 백업 보존은 관리자만 관리할 수 있습니다"
 msgid ""
 "the test clock is off: it is for dev and lab installs (testing: clock: "
 "true in openrds.yaml)"
-msgstr ""
+msgstr "테스트 시계가 꺼져 있습니다: 개발 및 랩 설치용입니다(openrds.yaml의 testing: clock: true)"
 
 #. RDS-1078
 msgid "only administrators can run the daily backup pass"
-msgstr ""
+msgstr "일일 백업 패스는 관리자만 실행할 수 있습니다"
 
 #. RDS-1079
 msgid "as_of must be a time such as 2026-12-09T03:00:00Z"
-msgstr ""
+msgstr "as_of는 2026-12-09T03:00:00Z와 같은 시간이어야 합니다"
 
 #. RDS-2001
 #, python-brace-format
@@ -1920,7 +1920,7 @@ msgstr "source_type은 다음 중 하나여야 합니다: {types}"
 
 #. RDS-6013
 msgid "not a time zone: use a name such as America/New_York"
-msgstr ""
+msgstr "시간대가 아닙니다: America/New_York 같은 이름을 사용하세요"
 
 #. RDS-6106
 msgid ""
@@ -1967,7 +1967,7 @@ msgstr "일일 백업 켜짐, {hour}:00 UTC"
 #. RDS-7039
 #, python-brace-format
 msgid "Daily backup on, at {time} ({zone})"
-msgstr ""
+msgstr "일일 백업 켜짐, {time}({zone})"
 
 #. RDS-7005
 msgid "Daily backup off"
@@ -2153,11 +2153,11 @@ msgstr "머신과 함께 스냅샷이 제거됨 (이 위치의 스냅샷은 머�
 
 #. RDS-7108
 msgid "No final snapshot: the instance's backing resource no longer exists"
-msgstr ""
+msgstr "최종 스냅샷 없음: 인스턴스의 기반 리소스가 더 이상 존재하지 않습니다"
 
 #. RDS-7109
 msgid "No final snapshot: the machine has failed"
-msgstr ""
+msgstr "최종 스냅샷 없음: 머신이 실패했습니다"
 
 #. RDS-7201
 msgid "Machine creation requested"
@@ -2543,7 +2543,7 @@ msgstr "{name}의 일일 백업 켜짐, {hour}:00 UTC"
 #. RDS-8046
 #, python-brace-format
 msgid "Daily backup on, at {time} ({zone}) for {name}"
-msgstr ""
+msgstr "{name}의 일일 백업 켜짐, {time}({zone})"
 
 #. RDS-8012
 #, python-brace-format
@@ -4035,34 +4035,34 @@ msgid "Control Plane"
 msgstr "컨트롤 플레인"
 
 msgid "Background Worker"
-msgstr ""
+msgstr "백그라운드 워커"
 
 msgid ""
 "The worker carries out changes to databases, machines and buckets, and "
 "runs the scheduled work: daily backups, status checks and metrics."
-msgstr ""
+msgstr "워커는 데이터베이스, 머신, 버킷에 대한 변경을 수행하고 일일 백업, 상태 점검, 메트릭 같은 예약 작업을 실행합니다."
 
 msgid ""
 "The worker carries out changes to databases, machines and buckets, and "
 "runs the scheduled work: status checks and metrics."
-msgstr ""
+msgstr "워커는 데이터베이스, 머신, 버킷에 대한 변경을 수행하고 상태 점검, 메트릭 같은 예약 작업을 실행합니다."
 
 #, python-format
 msgid "Ran the daily backup pass as of %(when)s:"
-msgstr ""
+msgstr "%(when)s 기준으로 일일 백업 패스를 실행했습니다:"
 
 #, python-format
 msgid "%(count)s backup started"
 msgid_plural "%(count)s backups started"
-msgstr[0] ""
+msgstr[0] "백업 %(count)s개 시작됨"
 
 #, python-format
 msgid "%(count)s expired"
 msgid_plural "%(count)s expired"
-msgstr[0] ""
+msgstr[0] "%(count)s개 만료됨"
 
 msgid "none expired"
-msgstr ""
+msgstr "만료된 항목 없음"
 
 #, python-format
 msgid "%(count)s instance, in every location."
@@ -4272,17 +4272,17 @@ msgid "Back up now"
 msgstr "지금 백업"
 
 msgid "Terminate"
-msgstr ""
+msgstr "종료"
 
 msgid "Toggle termination protection"
-msgstr ""
+msgstr "종료 방지 전환"
 
 msgid "Select"
-msgstr ""
+msgstr "선택"
 
 #, python-format
 msgid "Select %(name)s"
-msgstr ""
+msgstr "%(name)s 선택"
 
 msgid "Default"
 msgstr "기본값"
@@ -4483,6 +4483,8 @@ msgid ""
 "Object Storage: they take only the space of what has changed since. Open "
 "one to restore it to a new instance."
 msgstr ""
+"openrds-api가 보관하는 모든 스냅샷(삭제된 인스턴스의 최종 스냅샷 포함)입니다. 스냅샷은 오브젝트 스토리지가 아니라 "
+"데이터와 같은 스토리지 풀에 저장되며, 그 이후 변경된 부분만큼의 공간만 차지합니다. 스냅샷을 열어 새 인스턴스로 복원하세요."
 
 #, python-format
 msgid "Couldn't load snapshots: %(error)s"
@@ -5315,9 +5317,6 @@ msgstr "2. 크기"
 msgid "CPU and memory. You can change it later, even while it runs."
 msgstr "CPU와 메모리입니다. 나중에 실행 중에도 변경할 수 있습니다."
 
-msgid "3. NVMe storage"
-msgstr "3. NVMe 스토리지"
-
 msgid "It can grow later but not shrink."
 msgstr "나중에 늘릴 수 있지만 줄일 수는 없습니다."
 
@@ -5429,7 +5428,7 @@ msgid "© %(year)s OpenRDS IO. Licensed under the Business Source License 1.1."
 msgstr "© %(year)s OpenRDS IO. Business Source License 1.1에 따라 라이선스가 부여됩니다."
 
 msgid "Incus Console"
-msgstr ""
+msgstr "Incus 콘솔"
 
 msgid ""
 "Nothing yet. Changes you make, like creating a machine, show up in this "
@@ -5441,7 +5440,7 @@ msgstr "openrds-api API"
 
 #, python-format
 msgid "The console reaches it at %(url)s"
-msgstr ""
+msgstr "콘솔은 %(url)s에서 연결합니다"
 
 msgid "ok"
 msgstr "정상"
@@ -5453,7 +5452,7 @@ msgid "All backups"
 msgstr "모든 백업"
 
 msgid "Kept as the newest until the next daily backup"
-msgstr ""
+msgstr "다음 일일 백업까지 최신 백업으로 유지됨"
 
 msgid "No backups yet."
 msgstr "아직 백업이 없습니다."
@@ -5482,10 +5481,10 @@ msgstr ""
 "UTC</span>입니다."
 
 msgid "Next daily backup:"
-msgstr ""
+msgstr "다음 일일 백업:"
 
 msgid "within a minute"
-msgstr ""
+msgstr "1분 이내"
 
 #, python-format
 msgid "(try %(n)s of 3)"
@@ -5519,8 +5518,17 @@ msgstr "내 모든 팀"
 msgid "Tools"
 msgstr "도구"
 
+msgid "Your activity"
+msgstr "내 활동"
+
 msgid "Console Activity"
 msgstr "콘솔 활동"
+
+msgid "Administration"
+msgstr "관리"
+
+msgid "System"
+msgstr "시스템"
 
 msgid "Control Plane Status"
 msgstr "컨트롤 플레인 상태"
@@ -5562,15 +5570,15 @@ msgstr "승격"
 msgid ""
 "The instance and its data are deleted, with its daily and failed backups."
 " Backups you made yourself are kept."
-msgstr ""
+msgstr "인스턴스와 그 데이터, 일일 백업 및 실패한 백업이 삭제됩니다. 직접 만든 백업은 유지됩니다."
 
 msgid ""
 "The instance and its data are deleted, with its failed backups. Backups "
 "you made yourself are kept."
-msgstr ""
+msgstr "인스턴스와 그 데이터, 실패한 백업이 삭제됩니다. 직접 만든 백업은 유지됩니다."
 
 msgid "Keep a final snapshot to restore it later."
-msgstr ""
+msgstr "나중에 복원하려면 최종 스냅샷을 보관하세요."
 
 msgid "Delete instance"
 msgstr "인스턴스 삭제"
@@ -5836,7 +5844,7 @@ msgid "By continuing you agree to the %(product)s terms of use."
 msgstr "계속하면 %(product)s 이용 약관에 동의하는 것입니다."
 
 msgid "Test clock"
-msgstr ""
+msgstr "테스트 시계"
 
 msgid ""
 "This install's test clock is on, so you can run the daily backup pass as "
@@ -5845,15 +5853,18 @@ msgid ""
 "makes are recorded as made at that time. Never turn the test clock on for"
 " a real install."
 msgstr ""
+"이 설치의 테스트 시계가 켜져 있으므로 다른 시각인 것처럼 일일 백업 패스를 실행할 수 있습니다. 데이터베이스의 백업 시각이 되면 "
+"일일 백업이 시작되고, 며칠 후에는 오래된 일일 백업이 만료됩니다. 이렇게 만든 백업은 그 시각에 만든 것으로 기록됩니다. 실제 "
+"설치에서는 절대 테스트 시계를 켜지 마세요."
 
 msgid "As of (your time)"
-msgstr ""
+msgstr "기준 시각(현지 시간)"
 
 msgid "As of (UTC)"
-msgstr ""
+msgstr "기준 시각(UTC)"
 
 msgid "Run daily backup pass"
-msgstr ""
+msgstr "일일 백업 패스 실행"
 
 #, python-format
 msgid "Every %(n)s min"
@@ -5875,21 +5886,21 @@ msgstr "실행 중"
 
 #, python-format
 msgid "since %(when)s"
-msgstr ""
+msgstr "%(when)s부터"
 
 #, python-format
 msgid "%(count)s thread"
 msgid_plural "%(count)s threads"
-msgstr[0] ""
+msgstr[0] "스레드 %(count)s개"
 
 msgid "Jobs"
-msgstr ""
+msgstr "작업"
 
 msgid "Nothing running and nothing waiting."
-msgstr ""
+msgstr "실행 중이거나 대기 중인 항목이 없습니다."
 
 msgid "Jobs for the same resource run one at a time, in order."
-msgstr ""
+msgstr "같은 리소스에 대한 작업은 순서대로 하나씩 실행됩니다."
 
 msgid "Action"
 msgstr "작업"
@@ -5902,7 +5913,7 @@ msgstr "실행 횟수"
 
 #, python-format
 msgid "Started %(ago)s"
-msgstr ""
+msgstr "%(ago)s 시작됨"
 
 msgid "Waiting to be picked up again"
 msgstr "다시 가져가기를 기다리는 중"
@@ -6100,7 +6111,7 @@ msgstr "%(fname)s 다운로드"
 
 #, python-format
 msgid "Delete %(fname)s"
-msgstr ""
+msgstr "%(fname)s 삭제"
 
 msgid "This folder is empty."
 msgstr "이 폴더는 비어 있습니다."

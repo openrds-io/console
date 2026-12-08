@@ -63,6 +63,15 @@ serve() {
 publish() {
   local src="$DIST/repo/openrds" dst="s3://$BUCKET/openrds"
   [ -f "$src/key.asc" ] || die "nothing to publish yet. Run: packaging/repo.sh build"
+  # Refuse a stale repository: the newest package in dist/ must be in some channel already, or the upload
+  # would republish the previous release.
+  local newest version
+  newest="$(ls "$DIST"/openrds_*~debian13.deb 2>/dev/null | sort -V | tail -n1 || true)"
+  if [ -n "$newest" ]; then
+    version="$(basename "$newest")"; version="${version#openrds_}"; version="${version%%_*}"
+    compgen -G "$src/*/pool/main/o/openrds/openrds_${version}_*.deb" >/dev/null \
+      || die "dist/ has openrds $version, but dist/repo does not. Run: packaging/repo.sh build [channel]"
+  fi
   command -v aws >/dev/null || die "the aws CLI is needed"
   echo "==> $src to $dst"
   # New packages first, then the indexes that name them, then old packages go: a machine updating meanwhile

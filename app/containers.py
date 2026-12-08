@@ -20,8 +20,8 @@ from .i18n import N_, _
 
 bp = Blueprint("containers", __name__)
 
-STORAGE_CHOICES = [10, 50, 100, 500, 1024]   # GiB, trimmed to the location's limits; the first is the default
-                                            # (1 TB back from 2026-12-07)
+STORAGE_CHOICES = [10, 50, 100]   # GiB, trimmed to the location's limits; the first is the default (100 GiB at
+                                  # most since 2026-12-08: the API's limit)
 METRICS_REFRESH = 5
 # API field -> form field, so API problems land next to the right input.
 FIELD_MAP = {"system_container_identifier": "name", "location": "location", "image": "image",

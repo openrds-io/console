@@ -180,6 +180,11 @@ details.tools>summary::after{content:" \25BE"}
 .tools-menu a{display:block;padding:9px 12px;border-radius:6px;color:inherit;font-size:14px;font-weight:500;text-decoration:none}
 .tools-menu a:hover,.tools-menu a:focus-visible{background:#F1EFE9;filter:none}
 .tools-menu a[aria-current=page]{font-weight:700;background:#F1EFE9}
+.tools-menu .tools-group{padding:10px 12px 4px;font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#6B6F7B}
+.tools-menu .tools-group:first-child{padding-top:4px}
+.tools-menu .tools-group~li>a{padding-left:20px}
+.tools-menu .tools-sep{height:1px;margin:6px 4px;background:var(--line)}
+.tools-menu .tools-sep+li>a{padding-left:12px}
 /* Utilities: what used to be inline style attributes. !important keeps the precedence an inline style had. */
 .m-0{margin:0!important}
 .m-24-auto{margin:24px auto!important}

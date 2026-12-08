@@ -37,8 +37,9 @@ From the environment, or `instance/config.py`:
 | `LANGUAGE` | `en` | the console's default language, for visitors whose browser asks for none of ours (`instance/config.py`; the installer writes it) |
 | `ACCENT`, `PRODUCT_NAME` | `#1F5BD8`, `OpenRDS` | look and name |
 
-If the API doesn't answer, pages say so (Tools → Control Plane Status shows which location is down). htmx is loaded
-from unpkg; vendor it into `app/static/` for offline use.
+If the API doesn't answer, pages say so (Tools → Control Plane Status shows which location is down). htmx, xterm
+(the browser terminal) and the Inter and JetBrains Mono fonts are served from `app/static/vendor/`, each with its
+license; no CDN sees users' addresses.
 
 **Teams.** The console needs openrds-api with teams. A user in more than one team picks one in the header, or "All my
 teams": lists then show a Team column and create forms ask which team. With one team picked, lists show only its and

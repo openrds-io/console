@@ -141,7 +141,7 @@
           <label class="chip-opt" title="{{ _('Into Object Storage, every day at the hour you pick') }}"><input type="checkbox" name="daily_backup" value="1" {{ 'checked' if cfg.daily_backup }}><span>{{ _('Daily backup') }}</span></label>
           <label for="w-daily-hour" class="sr-only">{{ _('Hour') }}</label>
           {# one wide chip: the switch and its hour, a UTC hour shown in the browser's time zone by app.js, as on the instance page #}
-          <select id="w-daily-hour" class="input mono w-auto chip-select" name="daily_backup_hour" data-utc-hours>{% for h in range(24) %}<option value="{{ h }}" {{ 'selected' if cfg.daily_backup_hour is not none and h == cfg.daily_backup_hour or cfg.daily_backup_hour is none and h == 3 }}>{{ '%02d'|format(h) }}:00 UTC</option>{% endfor %}</select></span>{% endif %}
+          <select id="w-daily-hour" class="input mono w-auto chip-select" name="daily_backup_hour" data-utc-hours>{% for h in range(24) %}<option value="{{ h }}" {{ 'selected' if h == cfg.daily_backup_hour }}>{{ '%02d'|format(h) }}:00 UTC</option>{% endfor %}</select></span>{% endif %}
       </div>
     </section>
     {% if errors.launch %}<p class="alert m-0" role="alert">{{ errors.launch }}</p>{% endif %}

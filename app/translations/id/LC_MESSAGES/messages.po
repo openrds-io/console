@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: OpenRDS console 0.1\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-08 03:38-0500\n"
+"POT-Creation-Date: 2026-12-08 14:05-0500\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: id\n"
@@ -258,7 +258,7 @@ msgid "Status"
 msgstr "Status"
 
 msgid "Choose a machine first."
-msgstr ""
+msgstr "Pilih mesin terlebih dahulu."
 
 #, python-format
 msgid "Compute (%(cls)s)"
@@ -407,6 +407,8 @@ msgstr "Penggunaan"
 
 msgid "Records each hour's use of databases and machines, once the hour is over."
 msgstr ""
+"Mencatat penggunaan database dan mesin setiap jam, setelah jam tersebut "
+"berakhir."
 
 msgid "Status checks"
 msgstr "Pemeriksaan status"
@@ -415,10 +417,10 @@ msgid "Checks each resource's status."
 msgstr "Memeriksa status setiap sumber daya."
 
 msgid "Type a time such as 2026-12-09T03:00."
-msgstr ""
+msgstr "Ketik waktu seperti 2026-12-09T03:00."
 
 msgid "Choose a database first."
-msgstr ""
+msgstr "Pilih database terlebih dahulu."
 
 msgid "Engine"
 msgstr "Engine"
@@ -793,7 +795,7 @@ msgstr "worker {name!r} tidak ditemukan"
 
 #. RDS-1080
 msgid "this openrds-api server runs no job worker"
-msgstr ""
+msgstr "server openrds-api ini tidak menjalankan worker pekerjaan"
 
 #. RDS-1064
 #, python-brace-format
@@ -855,14 +857,16 @@ msgid ""
 "the test clock is off: it is for dev and lab installs (testing: clock: "
 "true in openrds.yaml)"
 msgstr ""
+"jam uji nonaktif: jam ini untuk instalasi pengembangan dan lab (testing: "
+"clock: true di openrds.yaml)"
 
 #. RDS-1078
 msgid "only administrators can run the daily backup pass"
-msgstr ""
+msgstr "hanya administrator yang dapat menjalankan putaran cadangan harian"
 
 #. RDS-1079
 msgid "as_of must be a time such as 2026-12-09T03:00:00Z"
-msgstr ""
+msgstr "as_of harus berupa waktu seperti 2026-12-09T03:00:00Z"
 
 #. RDS-2001
 #, python-brace-format
@@ -2025,7 +2029,7 @@ msgstr "source_type harus salah satu dari: {types}"
 
 #. RDS-6013
 msgid "not a time zone: use a name such as America/New_York"
-msgstr ""
+msgstr "bukan zona waktu: gunakan nama seperti America/New_York"
 
 #. RDS-6106
 msgid ""
@@ -2076,7 +2080,7 @@ msgstr "Cadangan harian aktif, pukul {hour}:00 UTC"
 #. RDS-7039
 #, python-brace-format
 msgid "Daily backup on, at {time} ({zone})"
-msgstr ""
+msgstr "Cadangan harian aktif, pukul {time} ({zone})"
 
 #. RDS-7005
 msgid "Daily backup off"
@@ -2268,11 +2272,11 @@ msgstr ""
 
 #. RDS-7108
 msgid "No final snapshot: the instance's backing resource no longer exists"
-msgstr ""
+msgstr "Tanpa snapshot akhir: sumber daya pendukung instans sudah tidak ada"
 
 #. RDS-7109
 msgid "No final snapshot: the machine has failed"
-msgstr ""
+msgstr "Tanpa snapshot akhir: mesin gagal"
 
 #. RDS-7201
 msgid "Machine creation requested"
@@ -2658,7 +2662,7 @@ msgstr "Cadangan harian aktif, pukul {hour}:00 UTC untuk {name}"
 #. RDS-8046
 #, python-brace-format
 msgid "Daily backup on, at {time} ({zone}) for {name}"
-msgstr ""
+msgstr "Cadangan harian aktif, pukul {time} ({zone}) untuk {name}"
 
 #. RDS-8012
 #, python-brace-format
@@ -4190,36 +4194,41 @@ msgid "Control Plane"
 msgstr "Control Plane"
 
 msgid "Background Worker"
-msgstr ""
+msgstr "Worker latar belakang"
 
 msgid ""
 "The worker carries out changes to databases, machines and buckets, and "
 "runs the scheduled work: daily backups, status checks and metrics."
 msgstr ""
+"Worker menjalankan perubahan pada database, mesin, dan bucket, serta "
+"menjalankan pekerjaan terjadwal: cadangan harian, pemeriksaan status, dan"
+" metrik."
 
 msgid ""
 "The worker carries out changes to databases, machines and buckets, and "
 "runs the scheduled work: status checks and metrics."
 msgstr ""
+"Worker menjalankan perubahan pada database, mesin, dan bucket, serta "
+"menjalankan pekerjaan terjadwal: pemeriksaan status dan metrik."
 
 #, python-format
 msgid "Ran the daily backup pass as of %(when)s:"
-msgstr ""
+msgstr "Putaran cadangan harian dijalankan per %(when)s:"
 
 #, python-format
 msgid "%(count)s backup started"
 msgid_plural "%(count)s backups started"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%(count)s cadangan dimulai"
+msgstr[1] "%(count)s cadangan dimulai"
 
 #, python-format
 msgid "%(count)s expired"
 msgid_plural "%(count)s expired"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%(count)s kedaluwarsa"
+msgstr[1] "%(count)s kedaluwarsa"
 
 msgid "none expired"
-msgstr ""
+msgstr "tidak ada yang kedaluwarsa"
 
 #, python-format
 msgid "%(count)s instance, in every location."
@@ -4443,17 +4452,17 @@ msgid "Back up now"
 msgstr "Cadangkan sekarang"
 
 msgid "Terminate"
-msgstr ""
+msgstr "Akhiri"
 
 msgid "Toggle termination protection"
-msgstr ""
+msgstr "Alihkan perlindungan pengakhiran"
 
 msgid "Select"
-msgstr ""
+msgstr "Pilih"
 
 #, python-format
 msgid "Select %(name)s"
-msgstr ""
+msgstr "Pilih %(name)s"
 
 msgid "Default"
 msgstr "Default"
@@ -4670,6 +4679,11 @@ msgid ""
 "Object Storage: they take only the space of what has changed since. Open "
 "one to restore it to a new instance."
 msgstr ""
+"Semua snapshot yang disimpan openrds-api, termasuk snapshot akhir dari "
+"instans yang dihapus. Snapshot tetap berada di pool penyimpanan bersama "
+"data, bukan di penyimpanan objek: snapshot hanya memakan ruang untuk apa "
+"yang berubah sejak saat itu. Buka salah satunya untuk memulihkannya ke "
+"instans baru."
 
 #, python-format
 msgid "Couldn't load snapshots: %(error)s"
@@ -5570,9 +5584,6 @@ msgstr "2. Ukuran"
 msgid "CPU and memory. You can change it later, even while it runs."
 msgstr "CPU dan memori. Anda dapat mengubahnya nanti, bahkan saat berjalan."
 
-msgid "3. NVMe storage"
-msgstr "3. Penyimpanan NVMe"
-
 msgid "It can grow later but not shrink."
 msgstr "Dapat bertambah nanti tetapi tidak dapat diperkecil."
 
@@ -5690,7 +5701,7 @@ msgid "© %(year)s OpenRDS IO. Licensed under the Business Source License 1.1."
 msgstr "© %(year)s OpenRDS IO. Dilisensikan di bawah Business Source License 1.1."
 
 msgid "Incus Console"
-msgstr ""
+msgstr "Konsol Incus"
 
 msgid ""
 "Nothing yet. Changes you make, like creating a machine, show up in this "
@@ -5704,7 +5715,7 @@ msgstr "API openrds-api"
 
 #, python-format
 msgid "The console reaches it at %(url)s"
-msgstr ""
+msgstr "Konsol menjangkaunya di %(url)s"
 
 msgid "ok"
 msgstr "normal"
@@ -5716,7 +5727,7 @@ msgid "All backups"
 msgstr "Semua cadangan"
 
 msgid "Kept as the newest until the next daily backup"
-msgstr ""
+msgstr "Disimpan sebagai yang terbaru hingga cadangan harian berikutnya"
 
 msgid "No backups yet."
 msgstr "Belum ada cadangan."
@@ -5754,10 +5765,10 @@ msgstr ""
 "UTC</span>."
 
 msgid "Next daily backup:"
-msgstr ""
+msgstr "Cadangan harian berikutnya:"
 
 msgid "within a minute"
-msgstr ""
+msgstr "dalam satu menit"
 
 #, python-format
 msgid "(try %(n)s of 3)"
@@ -5791,8 +5802,17 @@ msgstr "Semua tim saya"
 msgid "Tools"
 msgstr "Alat"
 
+msgid "Your activity"
+msgstr "Aktivitas Anda"
+
 msgid "Console Activity"
 msgstr "Aktivitas konsol"
+
+msgid "Administration"
+msgstr "Administrasi"
+
+msgid "System"
+msgstr "Sistem"
 
 msgid "Control Plane Status"
 msgstr "Status control plane"
@@ -5839,14 +5859,18 @@ msgid ""
 "The instance and its data are deleted, with its daily and failed backups."
 " Backups you made yourself are kept."
 msgstr ""
+"Instans dan datanya dihapus, beserta cadangan harian dan cadangan yang "
+"gagal. Cadangan yang Anda buat sendiri tetap disimpan."
 
 msgid ""
 "The instance and its data are deleted, with its failed backups. Backups "
 "you made yourself are kept."
 msgstr ""
+"Instans dan datanya dihapus, beserta cadangan yang gagal. Cadangan yang "
+"Anda buat sendiri tetap disimpan."
 
 msgid "Keep a final snapshot to restore it later."
-msgstr ""
+msgstr "Simpan snapshot akhir untuk memulihkannya nanti."
 
 msgid "Delete instance"
 msgstr "Hapus instans"
@@ -6124,7 +6148,7 @@ msgid "By continuing you agree to the %(product)s terms of use."
 msgstr "Dengan melanjutkan, Anda menyetujui ketentuan penggunaan %(product)s."
 
 msgid "Test clock"
-msgstr ""
+msgstr "Jam uji"
 
 msgid ""
 "This install's test clock is on, so you can run the daily backup pass as "
@@ -6133,15 +6157,21 @@ msgid ""
 "makes are recorded as made at that time. Never turn the test clock on for"
 " a real install."
 msgstr ""
+"Jam uji instalasi ini aktif, sehingga Anda dapat menjalankan putaran "
+"cadangan harian seolah-olah pada waktu lain: jam cadangan sebuah database"
+" memulai cadangan hariannya, dan beberapa hari kemudian cadangan harian "
+"lamanya kedaluwarsa. Cadangan yang dibuatnya dicatat sebagai dibuat pada "
+"waktu tersebut. Jangan pernah mengaktifkan jam uji pada instalasi "
+"sungguhan."
 
 msgid "As of (your time)"
-msgstr ""
+msgstr "Per (waktu Anda)"
 
 msgid "As of (UTC)"
-msgstr ""
+msgstr "Per (UTC)"
 
 msgid "Run daily backup pass"
-msgstr ""
+msgstr "Jalankan putaran cadangan harian"
 
 #, python-format
 msgid "Every %(n)s min"
@@ -6165,22 +6195,22 @@ msgstr "Berjalan"
 
 #, python-format
 msgid "since %(when)s"
-msgstr ""
+msgstr "sejak %(when)s"
 
 #, python-format
 msgid "%(count)s thread"
 msgid_plural "%(count)s threads"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%(count)s thread"
+msgstr[1] "%(count)s thread"
 
 msgid "Jobs"
-msgstr ""
+msgstr "Pekerjaan"
 
 msgid "Nothing running and nothing waiting."
-msgstr ""
+msgstr "Tidak ada yang berjalan dan tidak ada yang menunggu."
 
 msgid "Jobs for the same resource run one at a time, in order."
-msgstr ""
+msgstr "Pekerjaan untuk sumber daya yang sama berjalan satu per satu, berurutan."
 
 msgid "Action"
 msgstr "Aksi"
@@ -6193,7 +6223,7 @@ msgstr "Eksekusi"
 
 #, python-format
 msgid "Started %(ago)s"
-msgstr ""
+msgstr "Dimulai %(ago)s"
 
 msgid "Waiting to be picked up again"
 msgstr "Menunggu untuk diambil lagi"
@@ -6399,7 +6429,7 @@ msgstr "Unduh %(fname)s"
 
 #, python-format
 msgid "Delete %(fname)s"
-msgstr ""
+msgstr "Hapus %(fname)s"
 
 msgid "This folder is empty."
 msgstr "Folder ini kosong."

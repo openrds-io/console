@@ -21,6 +21,8 @@ FLAGS = {
     "personal-tokens": False,     # My account's Personal tokens card
     "usage": True,                # Usage: a team's month beside the same on AWS RDS, every team's for administrators,
                                   # and a team's customer type on Teams (the point of the beta: showing the saving)
+    "test-clock": False,          # Control Plane's test clock (dev and lab installs): runs the daily backup pass as
+                                  # of another time; off from 2026-12-08, a footgun on a real install
     "email-logins": True,         # signing in by email (a password they create, Forgot password) and with Google;
                                   # off: a username and the password an administrator set, nothing else
 }
@@ -34,6 +36,7 @@ BLUEPRINTS = {
     "usage": "usage",
 }
 ENDPOINTS = {"backups.daily_backup": "scheduled-backups", "users.set_customer_type": "usage",
+             "console.test_clock": "test-clock", "console.daily_backup_pass": "test-clock",
              "console.storage_activity": "object-storage",
              "users.account_totp": "two-factor", "users.account_sms": "two-factor",
              "users.account_remove": "two-factor", "users.account_recovery_codes": "two-factor",

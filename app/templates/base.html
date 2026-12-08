@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{% block title %}{{ _('Console') }}{% endblock %} · {{ product }}</title>
 <link rel="icon" href="{{ url_for('static', filename='favicon.ico') }}" sizes="any">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='vendor/inter-5.3.1/inter.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='vendor/jetbrains-mono-5.3.1/jetbrains-mono.css') }}">
 <link rel="stylesheet" href="{{ url_for('static', filename='app.css') }}">
 <style>:root{--accent:{{ accent }}}</style>
 <script id="text" type="application/json">{{ js_text|tojson }}</script>
-<script src="https://unpkg.com/htmx.org@2.0.4/dist/htmx.min.js" defer></script>
+<script src="{{ url_for('static', filename='vendor/htmx-2.0.4/htmx.min.js') }}" defer></script>
 <script src="{{ url_for('static', filename='app.js') }}" defer></script>
 </head>
 <body{% block body_attrs %}{% endblock %}>

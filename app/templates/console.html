@@ -4,7 +4,7 @@
 {% block title %}{{ title }} · {{ name }}{% endblock %}
 {% block crumbs %}{% for label, href in crumbs %}{% if href %}<a {{ 'class=mono' if loop.index > 1 }} href="{{ href }}">{{ label }}</a><span aria-hidden="true">/</span>{% else %}<span class="here">{{ label }}</span>{% endif %}{% endfor %}{% endblock %}
 {% block content %}
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@xterm/xterm@5.5.0/css/xterm.css">
+<link rel="stylesheet" href="{{ url_for('static', filename='vendor/xterm-5.5.0/xterm.css') }}">
 <div class="stack gap-12">
   <div class="row justify-between">
     <div class="row gap-8">
@@ -20,7 +20,7 @@
   {% if unavailable %}<p class="alert m-0" role="alert">{{ unavailable }}</p>{% endif %}
   <div id="term" class="console-term" data-ws="{{ ws_path }}" aria-label="{% trans %}{{ title }} for {{ name }}{% endtrans %}"></div>
 </div>
-<script src="https://cdn.jsdelivr.net/npm/@xterm/xterm@5.5.0/lib/xterm.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/@xterm/addon-fit@0.10.0/lib/addon-fit.js"></script>
+<script src="{{ url_for('static', filename='vendor/xterm-5.5.0/xterm.js') }}"></script>
+<script src="{{ url_for('static', filename='vendor/xterm-addon-fit-0.10.0/addon-fit.js') }}"></script>
 <script src="{{ url_for('static', filename='console.js') }}" defer></script>
 {% endblock %}
