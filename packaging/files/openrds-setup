@@ -23,6 +23,12 @@
 #                   (ZPOOL_SIZE, default 200G); or "<pool>/<dataset>" on an existing pool
 #   INCUS_REPO      default https://pkgs.zabbly.com/incus/lts-7.0
 #   SKIP_INCUS=1    leave Incus alone (it is already set up as above); the base image is still imported
+#   INCUS_TOKEN     a trust token from another machine's Incus (on it: incus config trust add <name>), for
+#                   OpenRDS in a VM on an IncusOS host, or any Incus this machine reaches: OpenRDS drives that
+#                   Incus over its API, and this machine needs no Incus or ZFS of its own. PUBLIC_ADDRESS is
+#                   then required: the host's address, where users reach the databases.
+#   INCUS_POOL      remote Incus only: the storage pool for databases (default: "local", IncusOS's, if
+#                   the host has it, else "default")
 #   BASE_IMAGE_URL  where to get the base image (default: the newest openrds-io/base-images release, for
 #                   this host's architecture); a file:// URL works too. Its sha256 is read from the
 #                   same URL plus ".sha256". One given here is kept in /etc/openrds/base-image.env,
@@ -49,8 +55,60 @@ export HOME=/root DEBIAN_FRONTEND=noninteractive
 
 say() { echo "==> $*"; }
 
+# A remote Incus (INCUS_TOKEN, or a run that already added it) instead of one on this machine.
+REMOTE=openrds-host
+remote_incus() { [ -n "${INCUS_TOKEN:-}" ] || [ -f "$CONF/incus-client.crt" ]; }
+
+# The remote Incus as root's default incus remote, so every incus command below goes there; then the databases
+# project, as setup_incus makes it locally. The client certificate it trusts is copied for openrds-api and Incus
+# Console, with the host's own certificate, which they pin.
+setup_remote_incus() {
+  say "Incus on another machine, over its API"
+  command -v incus >/dev/null 2>&1 || apt-get install -y -q incus-client
+  if ! incus remote get-default 2>/dev/null | grep -qx "$REMOTE"; then
+    if ! incus remote list -f csv 2>/dev/null | cut -d, -f1 | sed 's/ (current)//' | grep -qx "$REMOTE"; then
+      [ -n "${INCUS_TOKEN:-}" ] || { echo "openrds-setup: set INCUS_TOKEN (on the host: incus config trust add <name>)" >&2; exit 1; }
+      incus remote add "$REMOTE" "$INCUS_TOKEN"
+    fi
+    incus remote switch "$REMOTE"
+  fi
+  INCUS_URL=$(incus remote list -f csv | sed 's/ (current)//' | awk -F, -v r="$REMOTE" '$1 == r { print $2 }')
+  if [ -z "${INCUS_POOL:-}" ]; then
+    if incus storage show local >/dev/null 2>&1; then INCUS_POOL=local; else INCUS_POOL=default; fi
+  fi
+  incus project show databases >/dev/null 2>&1 \
+    || incus project create databases -c features.images=false -c features.profiles=true
+  for project in default databases; do
+    for dev in "root disk path=/ pool=$INCUS_POOL" "eth0 nic name=eth0 network=incusbr0"; do
+      # shellcheck disable=SC2086
+      set -- $dev
+      incus profile device get default "$1" type --project "$project" >/dev/null 2>&1 \
+        || incus profile device add default "$@" --project "$project"
+    done
+  done
+  install -d -m 0750 -o root -g openrds "$CONF"
+  install -m 0640 -o root -g openrds /root/.config/incus/client.crt "$CONF/incus-client.crt"
+  install -m 0640 -o root -g openrds /root/.config/incus/client.key "$CONF/incus-client.key"
+  install -m 0644 "/root/.config/incus/servercerts/$REMOTE.crt" "$CONF/incus-server.crt"
+}
+
+# openrds.yaml's location and Incus Console's settings, pointed at the remote Incus (once: a hand edit stays).
+remote_config() {
+  if grep -q '^    endpoint: unix://' "$CONF/openrds.yaml"; then
+    say "openrds-api's location: the Incus at $INCUS_URL (pool $INCUS_POOL)"
+    sed -i -e "s|^    description: This server|    description: The Incus at $INCUS_URL|" \
+      -e "s|^    endpoint: unix://.*|    endpoint: $INCUS_URL\n    client_cert: $CONF/incus-client.crt\n    client_key: $CONF/incus-client.key\n    server_cert: $CONF/incus-server.crt|" \
+      -e "s|^    storage_pool: default|    storage_pool: $INCUS_POOL|" "$CONF/openrds.yaml"
+  fi
+  if ! grep -q '^OPENRDS_INCUS_URL' "$CONF/incus-console.py"; then
+    printf 'OPENRDS_INCUS_URL = "%s"\nOPENRDS_INCUS_CERT = "%s"\nOPENRDS_INCUS_KEY = "%s"\nOPENRDS_INCUS_SERVER_CERT = "%s"\n' \
+      "$INCUS_URL" "$CONF/incus-client.crt" "$CONF/incus-client.key" "$CONF/incus-server.crt" >> "$CONF/incus-console.py"
+  fi
+}
+
 # Before anything is installed: OpenRDS needs ZFS, which a container can't have.
 check_machine() {
+  remote_incus && return 0   # ZFS is the Incus host's business then, not this machine's
   if systemd-detect-virt -cq 2>/dev/null; then
     cat >&2 <<MSG
 openrds-setup: this is a container ($(systemd-detect-virt -c)). OpenRDS keeps its databases on ZFS,
@@ -268,6 +326,10 @@ fernet_key() { openssl rand 32 | base64 | tr '+/' '-_'; }
 sha256() { printf %s "$1" | sha256sum | cut -d' ' -f1; }
 
 config() {
+  if [ -z "${PUBLIC_ADDRESS:-}" ] && remote_incus && [ ! -f "$CONF/openrds.yaml" ]; then
+    echo "openrds-setup: with a remote Incus, set PUBLIC_ADDRESS to the Incus host's address" >&2
+    exit 1
+  fi
   if [ -z "${PUBLIC_ADDRESS:-}" ]; then
     PUBLIC_ADDRESS=$(ip -4 route get 1.1.1.1 2>/dev/null | sed -n 's/.* src \([0-9.]*\).*/\1/p')
     guessed=1
@@ -337,9 +399,14 @@ nginx_site() {
     say "A self-signed certificate in $TLS"
     install -d -m 0750 "$TLS"
     name=$(hostname -f 2>/dev/null || hostname)
+    # PUBLIC_ADDRESS is an IP address or a DNS name (aws-lab.openrds.io): openssl refuses a name given as IP:.
+    case "$PUBLIC_ADDRESS" in
+      *[!0-9.]*) alt="DNS:$PUBLIC_ADDRESS" ;;
+      *) alt="IP:$PUBLIC_ADDRESS" ;;
+    esac
     openssl req -x509 -newkey rsa:2048 -nodes -days 825 \
       -keyout "$TLS/server.key" -out "$TLS/server.crt" -subj "/CN=$name" \
-      -addext "subjectAltName=DNS:$name,DNS:localhost,IP:$PUBLIC_ADDRESS" 2>/dev/null
+      -addext "subjectAltName=DNS:$name,DNS:localhost,$alt" 2>/dev/null
     chmod 0600 "$TLS/server.key"
   fi
   if [ ! -f "$SITE" ]; then
@@ -416,12 +483,15 @@ esac
 
 check_machine
 setup_postgres   # first: the quickest step, and the one everything else needs
-if [ "${SKIP_INCUS:-}" != 1 ]; then
+if remote_incus; then
+  setup_remote_incus
+elif [ "${SKIP_INCUS:-}" != 1 ]; then
   setup_zfs
   setup_incus
 fi
 import_base_image
 config
+remote_incus && remote_config
 object_storage
 nginx_site
 services
@@ -433,3 +503,9 @@ echo "OpenRDS is at https://$PUBLIC_ADDRESS/ (self-signed certificate: your brow
 echo "Email links and text-message codes go to the log for now: journalctl -u openrds-api"
 echo "The openrds command: as root here, or from elsewhere: openrds --endpoint https://$PUBLIC_ADDRESS login"
 echo "Settings: $CONF/openrds.yaml (then: systemctl restart openrds-api)"
+if remote_incus; then
+  me=$(hostname)
+  echo "The Incus host forwards its web ports here only if told to; if this is its instance $me (a fixed address):"
+  echo "  incus config device add $me http proxy listen=tcp:$PUBLIC_ADDRESS:80 connect=tcp:0.0.0.0:80 nat=true"
+  echo "  incus config device add $me https proxy listen=tcp:$PUBLIC_ADDRESS:443 connect=tcp:0.0.0.0:443 nat=true"
+fi
