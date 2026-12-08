@@ -6,13 +6,22 @@ if [ "$1" = configure ]; then
       --comment "OpenRDS" openrds >/dev/null
   fi
   install -d -m 0750 -o openrds -g openrds /var/lib/openrds
-  install -d -m 0700 -o openrds -g openrds /var/lib/openrds-ui
+  # The public console is its own user, not in incus-admin: it reaches openrds-api over HTTP, never Incus.
+  if ! getent passwd openrds-ui >/dev/null; then
+    adduser --system --group --home /var/lib/openrds-ui --no-create-home \
+      --comment "OpenRDS web console" openrds-ui >/dev/null
+  fi
+  install -d -m 0700 -o openrds-ui -g openrds-ui /var/lib/openrds-ui
+  # An upgrade from when the console ran as openrds: its state must be writable by the new user.
+  chown -R openrds-ui:openrds-ui /var/lib/openrds-ui
+  # Incus Console runs as openrds (which is in incus-admin) and keeps its files here.
+  install -d -m 0700 -o openrds -g openrds /var/lib/openrds-incus
   systemctl daemon-reload >/dev/null 2>&1 || true
   if [ -z "$2" ]; then
     echo "OpenRDS is installed. Run: sudo openrds-setup"
   else
     # An upgrade: carry on with the new code.
-    systemctl try-restart openrds-api.service openrds-ui.service >/dev/null 2>&1 || true
+    systemctl try-restart openrds-api.service openrds-ui.service openrds-incus.service >/dev/null 2>&1 || true
     # Databases start from the base image that openrds-setup imports (servers set up before it existed have none).
     if command -v incus >/dev/null 2>&1 && ! HOME=/root incus image info openrds/debian13-base >/dev/null 2>&1; then
       echo "OpenRDS needs its base image for new databases: run sudo openrds-setup (it keeps your settings)"

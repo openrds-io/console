@@ -5,10 +5,10 @@ After=network-online.target openrds-api.service
 Wants=network-online.target
 
 [Service]
-User=openrds
-Group=openrds
+User=openrds-ui
+Group=openrds-ui
 WorkingDirectory=/opt/openrds/ui
-# OPENRDS_ENDPOINT, OPENRDS_TOKEN (the console's), SECRET_KEY, BEHIND_PROXY: written by openrds-setup.
+# OPENRDS_ENDPOINT, OPENRDS_TOKEN (the console's), SECRET_KEY, BEHIND_PROXY: written by openrds-setup (root-only: systemd reads it before dropping to openrds-ui).
 EnvironmentFile=/etc/openrds/ui.env
 Environment=OPENRDS_UI_DATA=/var/lib/openrds-ui
 # Threads, not processes, carry the load: every open terminal and every page that

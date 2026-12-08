@@ -1,9 +1,0 @@
-{% extends "base.html" %}
-{% block title %}{{ name }} · {{ _('Control Plane') }}{% endblock %}
-{% block crumbs %}<a href="{{ url_for('console.control_plane') }}">{{ _('Control Plane') }}</a><span aria-hidden="true">/</span><span class="here mono">{{ name }}</span>{% endblock %}
-{% block content %}
-<div class="stack gap-20">
-  <h1 class="page-title m-0 mono">{{ name }}</h1>
-  <div id="worker-live" class="stack gap-20" hx-get="{{ url_for('console.worker_live', name=name) }}" hx-trigger="load, every 10s" hx-swap="innerHTML"></div>
-</div>
-{% endblock %}

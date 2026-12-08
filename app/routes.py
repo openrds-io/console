@@ -38,6 +38,12 @@ def until(dt):
     return _local(dt, "until", _until(dt))
 
 
+@bp.app_template_filter("moment")
+def moment(dt):
+    """A day and a time, whether past or ahead: Nov 2, 03:05 (the test clock's pass)."""
+    return _local(dt, "moment", f"{_(MONTHS[dt.month - 1])} {dt.day}, {dt.strftime('%H:%M UTC')}")
+
+
 @bp.app_template_filter("gib")
 def gib(n):
     """A storage size: GiB, or TB for whole thousands of GiB (1024 -> "1 TB")."""
@@ -62,6 +68,8 @@ MONTHS = [N_("Jan"), N_("Feb"), N_("Mar"), N_("Apr"), N_("May"), N_("Jun"), N_("
 
 def _when(dt):
     now = clock.now()
+    if dt - now >= timedelta(minutes=1):   # ahead: a backup the test clock made
+        return f"{_(MONTHS[dt.month - 1])} {dt.day}, {dt.strftime('%H:%M UTC')}"
     if now - dt < timedelta(minutes=1):
         return _("Just now")
     if dt.date() == now.date():

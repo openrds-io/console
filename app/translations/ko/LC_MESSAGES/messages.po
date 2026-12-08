@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: OpenRDS console 0.1\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-07 09:07-0500\n"
+"POT-Creation-Date: 2026-12-08 00:59-0500\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: ko\n"
@@ -392,11 +392,20 @@ msgstr "메트릭"
 msgid "Samples the charts on each resource's Monitoring tab."
 msgstr "각 리소스의 모니터링 탭에 있는 차트를 샘플링합니다."
 
+msgid "Usage"
+msgstr "사용량"
+
+msgid "Records each hour's use of databases and machines, once the hour is over."
+msgstr ""
+
 msgid "Status checks"
 msgstr "상태 점검"
 
 msgid "Checks each resource's status."
 msgstr "각 리소스의 상태를 점검합니다."
+
+msgid "Type a time such as 2026-12-09T03:00."
+msgstr ""
 
 msgid "Choose a database first."
 msgstr ""
@@ -762,6 +771,10 @@ msgstr "위치 {location!r}에서는 오브젝트 스토리지를 지원하지 �
 msgid "worker {name!r} not found"
 msgstr "워커 {name!r}을(를) 찾을 수 없습니다"
 
+#. RDS-1080
+msgid "this openrds-api server runs no job worker"
+msgstr ""
+
 #. RDS-1064
 #, python-brace-format
 msgid "Database logs are not supported at location {location!r}"
@@ -814,6 +827,20 @@ msgstr "LAN 풀 워크스테이션 {name!r}이(가) 이미 있습니다"
 #. RDS-1068
 msgid "only administrators can manage the LAN pool's backup retention"
 msgstr "LAN 풀의 백업 보존은 관리자만 관리할 수 있습니다"
+
+#. RDS-1077
+msgid ""
+"the test clock is off: it is for dev and lab installs (testing: clock: "
+"true in openrds.yaml)"
+msgstr ""
+
+#. RDS-1078
+msgid "only administrators can run the daily backup pass"
+msgstr ""
+
+#. RDS-1079
+msgid "as_of must be a time such as 2026-12-09T03:00:00Z"
+msgstr ""
 
 #. RDS-2001
 #, python-brace-format
@@ -1891,6 +1918,10 @@ msgstr "오브젝트 스토리지로의 일일 백업은 PostgreSQL 데이터베
 msgid "source_type must be one of {types}"
 msgstr "source_type은 다음 중 하나여야 합니다: {types}"
 
+#. RDS-6013
+msgid "not a time zone: use a name such as America/New_York"
+msgstr ""
+
 #. RDS-6106
 msgid ""
 "master username must be 1-63 letters, digits or underscores, starting "
@@ -1932,6 +1963,11 @@ msgstr "백업 {id}에서 복원 요청됨"
 #, python-brace-format
 msgid "Daily backup on, at {hour}:00 UTC"
 msgstr "일일 백업 켜짐, {hour}:00 UTC"
+
+#. RDS-7039
+#, python-brace-format
+msgid "Daily backup on, at {time} ({zone})"
+msgstr ""
 
 #. RDS-7005
 msgid "Daily backup off"
@@ -2503,6 +2539,11 @@ msgstr "{name}의 삭제 방지를 끄지 못함"
 #, python-brace-format
 msgid "Daily backup on, at {hour}:00 UTC for {name}"
 msgstr "{name}의 일일 백업 켜짐, {hour}:00 UTC"
+
+#. RDS-8046
+#, python-brace-format
+msgid "Daily backup on, at {time} ({zone}) for {name}"
+msgstr ""
 
 #. RDS-8012
 #, python-brace-format
@@ -3993,67 +4034,35 @@ msgstr "%(name)s의 %(title)s"
 msgid "Control Plane"
 msgstr "컨트롤 플레인"
 
-msgid "Background Workers"
-msgstr "백그라운드 워커"
-
-msgid ""
-"Workers carry out changes to databases, machines and buckets. One of them"
-" also runs the scheduled work: daily backups, status checks and metrics. "
-"Open a worker to see what it is running and what is waiting to run."
+msgid "Background Worker"
 msgstr ""
-"워커는 데이터베이스, 머신, 버킷에 대한 변경을 수행합니다. 그중 하나는 일일 백업, 상태 확인, 메트릭 같은 예약 작업도 "
-"실행합니다. 워커를 열면 실행 중인 작업과 대기 중인 작업을 볼 수 있습니다."
 
 msgid ""
-"Workers carry out changes to databases, machines and buckets. One of them"
-" also runs the scheduled work: status checks and metrics. Open a worker "
-"to see what it is running and what is waiting to run."
+"The worker carries out changes to databases, machines and buckets, and "
+"runs the scheduled work: daily backups, status checks and metrics."
 msgstr ""
-"워커는 데이터베이스, 머신, 버킷에 대한 변경을 수행합니다. 그중 하나는 상태 점검과 지표 같은 예약 작업도 실행합니다. 워커를 "
-"열어 실행 중인 작업과 대기 중인 작업을 확인하세요."
 
 msgid ""
-"Each workstation that backs up to the LAN pool sends a copy of all its "
-"machines and databases every hour. The pool host keeps:"
-msgstr "LAN 풀에 백업하는 각 워크스테이션은 모든 머신과 데이터베이스의 사본을 매시간 전송합니다. 풀 호스트는 다음을 보관합니다:"
-
-msgid "Hourly copies"
-msgstr "시간별 사본"
+"The worker carries out changes to databases, machines and buckets, and "
+"runs the scheduled work: status checks and metrics."
+msgstr ""
 
 #, python-format
-msgid "The newest in each of the last %(n)s hours"
-msgstr "최근 %(n)s시간 각각의 최신 사본"
-
-msgid "Daily copies"
-msgstr "일별 사본"
+msgid "Ran the daily backup pass as of %(when)s:"
+msgstr ""
 
 #, python-format
-msgid "The newest in each of the last %(n)s days"
-msgstr "최근 %(n)s일 각각의 최신 사본"
-
-msgid "Monthly copies"
-msgstr "월별 사본"
+msgid "%(count)s backup started"
+msgid_plural "%(count)s backups started"
+msgstr[0] ""
 
 #, python-format
-msgid "The newest in each of the last %(n)s months"
-msgstr "최근 %(n)s개월 각각의 최신 사본"
+msgid "%(count)s expired"
+msgid_plural "%(count)s expired"
+msgstr[0] ""
 
-msgid "None"
-msgstr "없음"
-
-msgid "Removed machines"
-msgstr "제거된 머신"
-
-#, python-format
-msgid ""
-"Their copies are deleted %(n)s days after their last backup, while the "
-"workstation keeps backing up"
-msgstr "마지막 백업 후 %(n)s일이 지나면 사본이 삭제됩니다(워크스테이션이 계속 백업하는 동안)"
-
-msgid ""
-"The newest copy of each is always kept. What was deleted is under "
-"Activity, Workstation backups."
-msgstr "각 머신의 최신 사본은 항상 보관됩니다. 삭제된 항목은 활동의 ‘워크스테이션 백업’에서 확인할 수 있습니다."
+msgid "none expired"
+msgstr ""
 
 #, python-format
 msgid "%(count)s instance, in every location."
@@ -4470,8 +4479,10 @@ msgstr "복원"
 
 msgid ""
 "Every snapshot openrds-api keeps, including final snapshots of deleted "
-"instances. Open one to restore it to a new instance."
-msgstr "openrds-api가 보관하는 모든 스냅샷(삭제된 인스턴스의 최종 스냅샷 포함)입니다. 스냅샷을 열어 새 인스턴스로 복원하세요."
+"instances. Snapshots stay in the storage pool beside the data, not in "
+"Object Storage: they take only the space of what has changed since. Open "
+"one to restore it to a new instance."
+msgstr ""
 
 #, python-format
 msgid "Couldn't load snapshots: %(error)s"
@@ -4651,9 +4662,6 @@ msgid ""
 "Next you'll get recovery codes: each works once, for when you lose your "
 "phone."
 msgstr "다음으로 복구 코드를 받게 됩니다. 각각 한 번만 사용할 수 있으며, 휴대폰을 잃어버렸을 때 사용합니다."
-
-msgid "Usage"
-msgstr "사용량"
 
 #, python-format
 msgid "Usage: <span class=\"mono\">%(team)s</span>"
@@ -5004,6 +5012,9 @@ msgstr "비워 두면 자동 생성되어 한 번만 표시됩니다. 8~128자, 
 msgid "Database name"
 msgstr "데이터베이스 이름"
 
+msgid "None"
+msgstr "없음"
+
 msgid "Created for you."
 msgstr "자동으로 만들어집니다."
 
@@ -5052,9 +5063,6 @@ msgstr "매일 선택한 시간에 오브젝트 스토리지로"
 
 msgid "Daily backup"
 msgstr "일일 백업"
-
-msgid "Hour (UTC)"
-msgstr "시간(UTC)"
 
 #, python-format
 msgid "Backing up %(name)s. This page updates by itself."
@@ -5420,6 +5428,9 @@ msgstr "켜진 기능 플래그"
 msgid "© %(year)s OpenRDS IO. Licensed under the Business Source License 1.1."
 msgstr "© %(year)s OpenRDS IO. Business Source License 1.1에 따라 라이선스가 부여됩니다."
 
+msgid "Incus Console"
+msgstr ""
+
 msgid ""
 "Nothing yet. Changes you make, like creating a machine, show up in this "
 "list."
@@ -5427,6 +5438,10 @@ msgstr "아직 아무것도 없습니다. 머신 만들기 같은 변경 작업�
 
 msgid "openrds-api API"
 msgstr "openrds-api API"
+
+#, python-format
+msgid "The console reaches it at %(url)s"
+msgstr ""
 
 msgid "ok"
 msgstr "정상"
@@ -5436,6 +5451,9 @@ msgstr "비정상"
 
 msgid "All backups"
 msgstr "모든 백업"
+
+msgid "Kept as the newest until the next daily backup"
+msgstr ""
 
 msgid "No backups yet."
 msgstr "아직 백업이 없습니다."
@@ -5462,6 +5480,16 @@ msgid ""
 msgstr ""
 "일일 백업이 켜져 있으며 시각은 <span data-utc-hour=\"%(utc)s\">%(hour)s:00 "
 "UTC</span>입니다."
+
+msgid "Next daily backup:"
+msgstr ""
+
+msgid "within a minute"
+msgstr ""
+
+#, python-format
+msgid "(try %(n)s of 3)"
+msgstr "(%(n)s/3번째 시도)"
 
 msgid "Daily backup is off."
 msgstr "일일 백업이 꺼져 있습니다."
@@ -5807,6 +5835,26 @@ msgstr "계속하면 %(product)s <a href=\"%(url)s\">이용 약관</a>에 동의
 msgid "By continuing you agree to the %(product)s terms of use."
 msgstr "계속하면 %(product)s 이용 약관에 동의하는 것입니다."
 
+msgid "Test clock"
+msgstr ""
+
+msgid ""
+"This install's test clock is on, so you can run the daily backup pass as "
+"if it were another time: a database's backup hour starts its daily "
+"backup, and a few days later its old daily backups expire. Backups it "
+"makes are recorded as made at that time. Never turn the test clock on for"
+" a real install."
+msgstr ""
+
+msgid "As of (your time)"
+msgstr ""
+
+msgid "As of (UTC)"
+msgstr ""
+
+msgid "Run daily backup pass"
+msgstr ""
+
 #, python-format
 msgid "Every %(n)s min"
 msgstr "%(n)s분마다"
@@ -5815,56 +5863,36 @@ msgstr "%(n)s분마다"
 msgid "Every %(n)s s"
 msgstr "%(n)s초마다"
 
-msgid "This worker isn't running any more."
-msgstr "이 워커는 더 이상 실행되고 있지 않습니다."
-
-msgid "Back to Control Plane"
-msgstr "컨트롤 플레인으로 돌아가기"
+msgid "No worker is running, so changes wait until one starts."
+msgstr "실행 중인 워커가 없으므로 워커가 시작될 때까지 변경 사항이 대기합니다."
 
 #, python-format
 msgid "Couldn't load the worker: %(error)s"
 msgstr "워커를 불러오지 못했습니다: %(error)s"
 
-msgid "Summary"
-msgstr "요약"
-
-msgid "Started"
-msgstr "시작됨"
-
-msgid "Last seen"
-msgstr "마지막 확인"
-
-msgid "Threads"
-msgstr "스레드"
-
 msgid "Running"
 msgstr "실행 중"
 
-msgid "Scheduled work"
-msgstr "예약된 작업"
+#, python-format
+msgid "since %(when)s"
+msgstr ""
 
-msgid "Not seen recently"
-msgstr "최근 확인되지 않음"
+#, python-format
+msgid "%(count)s thread"
+msgid_plural "%(count)s threads"
+msgstr[0] ""
 
-msgid "Running now"
-msgstr "지금 실행 중"
+msgid "Jobs"
+msgstr ""
+
+msgid "Nothing running and nothing waiting."
+msgstr ""
+
+msgid "Jobs for the same resource run one at a time, in order."
+msgstr ""
 
 msgid "Action"
 msgstr "작업"
-
-msgid "Attempt"
-msgstr "시도"
-
-msgid "Nothing running on this worker right now."
-msgstr "이 워커에서 현재 실행 중인 작업이 없습니다."
-
-msgid "Waiting to run"
-msgstr "실행 대기 중"
-
-msgid ""
-"Every worker shares these jobs; whichever is free picks up the next one. "
-"Jobs for the same resource run one at a time, in order."
-msgstr "모든 워커가 이 작업을 공유하며, 여유 있는 워커가 다음 작업을 가져갑니다. 같은 리소스에 대한 작업은 순서대로 하나씩 실행됩니다."
 
 msgid "Attempts"
 msgstr "시도 횟수"
@@ -5872,12 +5900,12 @@ msgstr "시도 횟수"
 msgid "Runs"
 msgstr "실행 횟수"
 
+#, python-format
+msgid "Started %(ago)s"
+msgstr ""
+
 msgid "Waiting to be picked up again"
 msgstr "다시 가져가기를 기다리는 중"
-
-#, python-format
-msgid "Running on %(worker)s"
-msgstr "%(worker)s에서 실행 중"
 
 msgid "Waiting to try again"
 msgstr "재시도 대기 중"
@@ -5888,13 +5916,8 @@ msgstr "예약됨"
 msgid "Waiting"
 msgstr "대기 중"
 
-msgid "No jobs waiting."
-msgstr "대기 중인 작업이 없습니다."
-
-msgid ""
-"This worker runs the scheduled work for every worker. If it stops, "
-"another takes it over within a minute."
-msgstr "이 워커가 모든 워커의 예약 작업을 실행합니다. 중지되면 1분 이내에 다른 워커가 이어받습니다."
+msgid "Scheduled work"
+msgstr "예약된 작업"
 
 msgid "Work"
 msgstr "작업"
@@ -5932,27 +5955,8 @@ msgstr "데이터베이스를 다시 사용할 수 있게 되면"
 msgid "At the next run"
 msgstr "다음 실행 시"
 
-#, python-format
-msgid "(try %(n)s of 3)"
-msgstr "(%(n)s/3번째 시도)"
-
 msgid "No database has daily backups on."
 msgstr "일일 백업이 켜져 있는 데이터베이스가 없습니다."
-
-#, python-format
-msgid "Couldn't load the workers: %(error)s"
-msgstr "워커를 불러오지 못했습니다: %(error)s"
-
-msgid ""
-"No worker is running the scheduled work right now. Another takes it over "
-"within a minute."
-msgstr "현재 예약 작업을 실행하는 워커가 없습니다. 1분 이내에 다른 워커가 이어받습니다."
-
-msgid "Worker"
-msgstr "워커"
-
-msgid "No worker is running, so changes wait until one starts."
-msgstr "실행 중인 워커가 없으므로 워커가 시작될 때까지 변경 사항이 대기합니다."
 
 msgid "Save your private key"
 msgstr "개인 키를 저장하세요"
@@ -6061,11 +6065,6 @@ msgstr "보유한 .pub 파일의 내용을 붙여넣으세요. 지원: ED25519, 
 
 msgid "Managed"
 msgstr "관리형"
-
-msgid ""
-"openrds keeps database backups here. Back up, restore and delete backups "
-"from each database's Backups tab."
-msgstr "openrds는 데이터베이스 백업을 여기에 보관합니다. 백업 생성, 복원, 삭제는 각 데이터베이스의 백업 탭에서 하세요."
 
 msgid "Creating the bucket. This page updates by itself."
 msgstr "버킷을 만드는 중입니다. 이 페이지는 자동으로 업데이트됩니다."

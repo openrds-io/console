@@ -19,5 +19,6 @@
     {% endif %}
   </tbody></table>
   <p class="about-legal">{% trans year=2026 %}© {{ year }} OpenRDS IO. Licensed under the Business Source License 1.1.{% endtrans %}</p>
+  {% if admin and facts.incus_console %}<p class="about-legal">{{ _('Incus Console') }} {{ facts.incus_console }}, Apache-2.0</p>{% endif %}
   {% if dialog %}<form method="dialog" class="about-foot"><button type="submit" class="btn">{{ _('Close') }}</button></form>{% endif %}
 </div>

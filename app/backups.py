@@ -94,7 +94,7 @@ def _source(kind):
 def back_up_now(kind, name):
     source_type, page = _source(kind)
     try:
-        rds.create_backup(source_type, name)
+        rds.create_backup(source_type, name, rds.browser_zone())
     except rds.APIError as e:
         if e.not_found:
             abort(404)
@@ -109,7 +109,7 @@ def daily_backup(kind, name):
     hour = request.form.get("hour_utc", "")
     hour = int(hour) if re.fullmatch(r"\d{1,2}", hour) and int(hour) < 24 else None
     try:
-        rds.set_daily_backup(source_type, name, on, hour)
+        rds.set_daily_backup(source_type, name, on, hour, rds.browser_zone())
     except rds.APIError as e:
         if e.not_found:
             abort(404)

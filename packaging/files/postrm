@@ -2,9 +2,23 @@
 set -e
 systemctl daemon-reload >/dev/null 2>&1 || true
 if [ "$1" = purge ]; then
-  # Settings, tokens, certificates and the metadata database. Incus, the ZFS pool and the
-  # database containers in it stay: they hold users' data. The user stays, as Debian advises.
-  rm -rf /etc/openrds /var/lib/openrds /var/lib/openrds-ui
+  # Settings, tokens and certificates. Incus, the ZFS pool and the database containers in it stay:
+  # they hold users' data. So does the metadata database (PostgreSQL's "openrds": drop it by hand
+  # for a clean slate). The user stays, as Debian advises.
+  rm -rf /etc/openrds /var/lib/openrds-ui /var/lib/openrds-incus
+  # /var/lib/openrds is the openrds user's home. A ZFS pool's file may live there too (older hosts, and
+  # hosts set up by hand): every file in it that a pool is made of stays, and so does any *.img.
+  if [ -d /var/lib/openrds ]; then
+    vdevs=$(zpool list -vHP 2>/dev/null | awk -F'\t' '$1 == "" && $2 ~ /^\/var\/lib\/openrds\// { print $2 }')
+    for f in /var/lib/openrds/* /var/lib/openrds/.[!.]*; do
+      [ -e "$f" ] || continue
+      case "$f" in *.img) echo "openrds: kept $f (a ZFS pool's file?)"; continue ;; esac
+      if printf '%s\n' "$vdevs" | grep -qxF "$f"; then echo "openrds: kept $f (a ZFS pool's file)"; continue; fi
+      if printf '%s\n' "$vdevs" | grep -qF "$f/"; then echo "openrds: kept $f (holds a ZFS pool's file)"; continue; fi
+      rm -rf "$f"
+    done
+    rmdir /var/lib/openrds 2>/dev/null || true
+  fi
   rm -f /etc/nginx/conf.d/openrds.conf
   if [ -d /etc/nginx/conf.d ] && command -v nginx >/dev/null; then
     systemctl reload nginx >/dev/null 2>&1 || true

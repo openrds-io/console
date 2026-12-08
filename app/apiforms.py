@@ -8,7 +8,7 @@ import re
 import secrets
 
 
-from . import features
+from . import features, rds
 from .catalog import HOURS_PER_MONTH, money
 from .i18n import N_, _, ngettext
 
@@ -226,6 +226,8 @@ def body(cfg, password):
     # into Object Storage, at a UTC hour the form picked; only while the console offers it
     if cfg["daily_backup"] and sup.get("logical_backups") and features.on("scheduled-backups"):
         b.update(daily_backup=True, daily_backup_hour_utc=cfg["daily_backup_hour"])
+        if rds.browser_zone():   # the browser's: daily backups are named in it
+            b["daily_backup_time_zone"] = rds.browser_zone()
     if cfg["engine"] == "sqlserver":   # the API fills sa and 1433; the licence is the user's to accept
         b["accept_license"] = cfg["accept_license"]
     return b

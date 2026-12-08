@@ -3,5 +3,5 @@ pytest>=8.0
 simple-websocket>=1.0   # the browser console's websocket
 websocket-client>=1.7   # ... and its link to openrds-api
 Authlib>=1.3            # Log in with Google
--e ../cli   # the API's Python client (openrds_cli.client): every page goes through it
+-e ../cli-src   # the API's Python client (openrds_cli.client), from the private cli-src: every page goes through it
 -e ../api   # the API itself: its messages by code (app/i18n.py), and the tests run a whole API in process

@@ -5,7 +5,7 @@
 {% block content %}
 {% from "macros.html" import service_tabs %}{{ service_tabs('database', 'snapshots') }}
 <div class="mb-24"><h1 class="page-title">{{ _('Snapshots') }}</h1>
-  <p class="muted fs-15">{{ _('Every snapshot openrds-api keeps, including final snapshots of deleted instances. Open one to restore it to a new instance.') }}</p></div>
+  <p class="muted fs-15">{{ _('Every snapshot openrds-api keeps, including final snapshots of deleted instances. Snapshots stay in the storage pool beside the data, not in Object Storage: they take only the space of what has changed since. Open one to restore it to a new instance.') }}</p></div>
 {% if error %}<p class="alert" role="alert">{% trans %}Couldn't load snapshots: {{ error }}{% endtrans %}</p>
 {% else %}
 <section id="snap-list" class="card" {{ polling(url_for('console.snapshots_page', sort=sort, dir='desc' if desc else 'asc'), "#snap-list", poll) }}><div class="tbl-wrap"><table>

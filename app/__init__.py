@@ -53,7 +53,7 @@ def create_app(test_config=None, instance_path=None):
         app.config["SECRET_KEY"] = secret_key(app.instance_path)
     # No database here: everything is openrds-api's, through its API; a session's own state is in its cookie.
 
-    from . import about, auth, backups, containers, features, i18n, rds, routes, sshkeys, terms, usage, users
+    from . import about, auth, backups, containers, features, i18n, incus, rds, routes, sshkeys, terms, usage, users
     from . import storage
     i18n.init(app)
     features.init(app)   # before the others: a page whose flag is off is not found, logged in or not
@@ -68,5 +68,6 @@ def create_app(test_config=None, instance_path=None):
     app.register_blueprint(usage.bp)
     app.register_blueprint(terms.bp)
     app.register_blueprint(about.bp)
+    app.register_blueprint(incus.bp)
     app.register_blueprint(i18n.bp)
     return app

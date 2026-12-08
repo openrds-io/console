@@ -15,9 +15,8 @@ control_socket_disable = True
 
 
 def worker_exit(server, worker):
-    """A clean stop removes the job worker's record, so the console doesn't list it as not seen recently and
-    another worker can take the periodic role at once. A job still running is picked up again once its lease
-    ends."""
+    """A clean stop gives the job worker's threads a moment to finish. A job still running is picked up again once
+    its lease ends."""
     app = getattr(worker, "wsgi", None)
     job_worker = app.config.get("OPENRDS_WORKER") if app is not None and hasattr(app, "config") else None
     if job_worker is not None:

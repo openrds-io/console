@@ -1,7 +1,9 @@
-"""Tools -> Control Plane Status, and the API health row and workers it loads; each worker's own page."""
-from flask import abort, render_template, url_for
+"""Tools -> Control Plane Status: the API health row and the Background Worker card it loads. openrds-api runs one job worker, in its own process."""
+import re
 
-from . import auth, features, rds
+from flask import abort, redirect, render_template, request, url_for
+
+from . import auth, clock, features, rds
 from .i18n import N_, _
 from .routes import bp
 
@@ -33,17 +35,14 @@ RESOURCE_LINKS = {"db": ("console.detail", "name"), "sc": ("containers.detail", 
                   "bk": ("storage.detail", "name"),
                   "bak": ("backups.detail", "bid"), "snap": ("console.snapshot_detail", "sid"),
                   "csnap": ("containers.snapshot_detail", "sid")}
-# The periodic loops of the worker with the scheduled work: name, what it does.
+# The worker's periodic loops (its scheduled work): name, what it does.
 LOOP_LABELS = {"reconcile": (N_("Daily backups and status checks"),
                              N_("Starts the daily backups that are due, deletes expired ones and checks each "
                                 "resource's status.")),
-               "metrics": (N_("Metrics"), N_("Samples the charts on each resource's Monitoring tab."))}
+               "metrics": (N_("Metrics"), N_("Samples the charts on each resource's Monitoring tab.")),
+               "usage": (N_("Usage"), N_("Records each hour's use of databases and machines, once the hour is over."))}
 # The same loop while the console leaves daily backups out (scheduled-backups off).
 LOOP_LABELS_NO_DAILY = {"reconcile": (N_("Status checks"), N_("Checks each resource's status."))}
-
-
-# How many of each workstation's backups the LAN pool keeps. Shown as decided for now: the console has no form to change them yet.
-LAN_POOL_RETENTION = {"hourly": 24, "daily": 2, "monthly": 0, "drop_after_days": 7}
 
 
 def _job(j):
@@ -57,8 +56,8 @@ def _job(j):
 
 
 def _administrators_only():
-    """Control Plane Status (the API's health, the workers and what they run, the LAN pool's retention) is for
-    administrators; openrds-api refuses anyone else the workers too."""
+    """Control Plane Status (the API's health, the worker and what it runs) is for
+    administrators; openrds-api refuses anyone else the worker too."""
     if not auth.is_admin():
         abort(403)
 
@@ -70,39 +69,16 @@ def api_health():
     return render_template("partials/api_health.html", h=rds.health(), endpoint=rds.endpoint())
 
 
-@bp.get("/api/workers")
-def api_workers():
-    """openrds-api's workers (htmx partial), loaded like the health row so a slow API never holds up the page."""
+@bp.get("/api/worker")
+def api_worker():
+    """The Background Worker card's contents (htmx partial, refreshed every 10 s): its jobs and scheduled work,
+    loaded like the health row so a slow API never holds up the page."""
     _administrators_only()
     try:
-        return render_template("partials/workers.html", workers=rds.workers(), error=None)
-    except rds.APIError as e:
-        return render_template("partials/workers.html", workers=[], error=str(e))
-
-
-@bp.get("/control-plane")
-def control_plane():
-    _administrators_only()
-    """Tools -> Control Plane: the openrds-api API health row and its workers."""
-    return render_template("control_plane.html", lan=LAN_POOL_RETENTION)
-
-
-@bp.get("/control-plane/workers/<name>")
-def worker_page(name):
-    """One worker: what it runs now, the jobs waiting for any worker, and its scheduled work. The details load by
-    htmx (worker_live), so a slow API never holds up the page."""
-    _administrators_only()
-    return render_template("worker.html", name=name)
-
-
-@bp.get("/control-plane/workers/<name>/live")
-def worker_live(name):
-    """The worker page's details (htmx partial, refreshed every 10 s)."""
-    _administrators_only()
-    try:
-        w = rds.worker(name)
-        # Every worker shares the queue; this worker's own running jobs are already in Running now.
-        queue = [_job(j) for j in rds.queued_operations() if not (j["state"] == "running" and j["worker"] == name)]
+        w = rds.worker()
+        # The jobs it runs now are listed first; a running job whose lease ran out waits to be picked up again.
+        queue = [_job(j) for j in rds.queued_operations()
+                 if not (j["state"] == "running" and j["worker"] == w["name"])]
     except rds.APIError as e:
         return render_template("partials/worker_live.html", w=None, gone=e.not_found, error=str(e))
     labels = LOOP_LABELS if features.on("scheduled-backups") else {**LOOP_LABELS, **LOOP_LABELS_NO_DAILY}
@@ -110,3 +86,51 @@ def worker_live(name):
                   help=_(labels[k][1]) if k in labels else "") for k, v in w["loops"].items()]
     return render_template("partials/worker_live.html", w=dict(w, running=[_job(j) for j in w["running"]]),
                            queue=queue, loops=loops, gone=False, error=None)
+
+
+@bp.get("/control-plane")
+def control_plane():
+    """Tools -> Control Plane: the openrds-api API health row and its Background Worker, and what the test clock's
+    daily backup pass just did (ran, pass_error: daily_backup_pass sends them back here)."""
+    _administrators_only()
+    ran = None
+    if request.args.get("ran"):
+        try:
+            when = rds._ts(request.args["ran"])
+        except ValueError:
+            when = None
+        started, expired = request.args.get("started", type=int) or 0, request.args.get("expired", type=int) or 0
+        ran = {"when": when, "started": started, "expired": expired} if when else None
+    return render_template("control_plane.html", ran=ran, pass_error=request.args.get("pass_error"))
+
+
+@bp.get("/control-plane/test-clock")
+def test_clock():
+    """The test clock's form (htmx partial, loaded once so a refresh never clears what's typed): on a dev or lab
+    install only (openrds-api's testing.clock); empty otherwise."""
+    _administrators_only()
+    try:
+        on = bool(rds.worker().get("test_clock"))
+    except rds.APIError:
+        on = False
+    if not on or not features.on("scheduled-backups"):
+        return ""
+    return render_template("partials/test_clock.html", default=f"{clock.now():%Y-%m-%dT%H:%M}")
+
+
+@bp.post("/control-plane/daily-backup-pass")
+def daily_backup_pass():
+    """Run the daily backup pass as of the time typed, then back to Control Plane with what it did. app.js sends
+    the browser's local time typed in UTC too (as_of_utc); without it the box holds UTC."""
+    _administrators_only()
+    utc = re.fullmatch(r"(\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2})(\.\d+)?Z", request.form.get("as_of_utc", "").strip())
+    raw = utc.group(1) if utc else request.form.get("as_of", "").strip()
+    if not re.fullmatch(r"\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2})?", raw):
+        return redirect(url_for("console.control_plane", pass_error=_("Type a time such as 2026-12-09T03:00."))
+                        + "#test-clock", code=303)
+    try:
+        got = rds.run_daily_backup_pass(raw + ("" if raw.count(":") == 2 else ":00") + "Z")
+    except rds.APIError as e:
+        return redirect(url_for("console.control_plane", pass_error=str(e)) + "#test-clock", code=303)
+    return redirect(url_for("console.control_plane", ran=got["as_of"], started=len(got["started"]),
+                            expired=len(got["expired"])) + "#test-clock", code=303)

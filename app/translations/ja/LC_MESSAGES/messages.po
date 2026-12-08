@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: OpenRDS console 0.1\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-07 09:07-0500\n"
+"POT-Creation-Date: 2026-12-08 00:59-0500\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: ja\n"
@@ -390,11 +390,20 @@ msgstr "メトリクス"
 msgid "Samples the charts on each resource's Monitoring tab."
 msgstr "各リソースの「モニタリング」タブのグラフ用にデータをサンプリングします。"
 
+msgid "Usage"
+msgstr "使用状況"
+
+msgid "Records each hour's use of databases and machines, once the hour is over."
+msgstr ""
+
 msgid "Status checks"
 msgstr "ステータスチェック"
 
 msgid "Checks each resource's status."
 msgstr "各リソースのステータスを確認します。"
+
+msgid "Type a time such as 2026-12-09T03:00."
+msgstr ""
 
 msgid "Choose a database first."
 msgstr ""
@@ -760,6 +769,10 @@ msgstr "ロケーション {location!r} ではオブジェクトストレージ�
 msgid "worker {name!r} not found"
 msgstr "ワーカー {name!r} が見つかりません"
 
+#. RDS-1080
+msgid "this openrds-api server runs no job worker"
+msgstr ""
+
 #. RDS-1064
 #, python-brace-format
 msgid "Database logs are not supported at location {location!r}"
@@ -812,6 +825,20 @@ msgstr "LAN プールのワークステーション {name!r} はすでに存在�
 #. RDS-1068
 msgid "only administrators can manage the LAN pool's backup retention"
 msgstr "LAN プールのバックアップ保持を管理できるのは管理者のみです"
+
+#. RDS-1077
+msgid ""
+"the test clock is off: it is for dev and lab installs (testing: clock: "
+"true in openrds.yaml)"
+msgstr ""
+
+#. RDS-1078
+msgid "only administrators can run the daily backup pass"
+msgstr ""
+
+#. RDS-1079
+msgid "as_of must be a time such as 2026-12-09T03:00:00Z"
+msgstr ""
 
 #. RDS-2001
 #, python-brace-format
@@ -1883,6 +1910,10 @@ msgstr "オブジェクトストレージへの日次バックアップは Postg
 msgid "source_type must be one of {types}"
 msgstr "source_type は次のいずれかである必要があります: {types}"
 
+#. RDS-6013
+msgid "not a time zone: use a name such as America/New_York"
+msgstr ""
+
 #. RDS-6106
 msgid ""
 "master username must be 1-63 letters, digits or underscores, starting "
@@ -1924,6 +1955,11 @@ msgstr "バックアップ {id} からの復元を要求しました"
 #, python-brace-format
 msgid "Daily backup on, at {hour}:00 UTC"
 msgstr "日次バックアップをオンにしました (毎日 {hour}:00 UTC)"
+
+#. RDS-7039
+#, python-brace-format
+msgid "Daily backup on, at {time} ({zone})"
+msgstr ""
 
 #. RDS-7005
 msgid "Daily backup off"
@@ -2495,6 +2531,11 @@ msgstr "{name} の削除保護をオフにできませんでした"
 #, python-brace-format
 msgid "Daily backup on, at {hour}:00 UTC for {name}"
 msgstr "{name} の日次バックアップをオンにしました (毎日 {hour}:00 UTC)"
+
+#. RDS-8046
+#, python-brace-format
+msgid "Daily backup on, at {time} ({zone}) for {name}"
+msgstr ""
 
 #. RDS-8012
 #, python-brace-format
@@ -3989,69 +4030,35 @@ msgstr "%(name)s の%(title)s"
 msgid "Control Plane"
 msgstr "コントロールプレーン"
 
-msgid "Background Workers"
-msgstr "バックグラウンドワーカー"
-
-msgid ""
-"Workers carry out changes to databases, machines and buckets. One of them"
-" also runs the scheduled work: daily backups, status checks and metrics. "
-"Open a worker to see what it is running and what is waiting to run."
+msgid "Background Worker"
 msgstr ""
-"ワーカーは、データベース、マシン、バケットへの変更を実行します。そのうち 1 "
-"つは、日次バックアップ、ステータスチェック、メトリクスといったスケジュール作業も実行します。ワーカーを開くと、実行中の作業と実行待ちの作業を確認できます。"
 
 msgid ""
-"Workers carry out changes to databases, machines and buckets. One of them"
-" also runs the scheduled work: status checks and metrics. Open a worker "
-"to see what it is running and what is waiting to run."
+"The worker carries out changes to databases, machines and buckets, and "
+"runs the scheduled work: daily backups, status checks and metrics."
 msgstr ""
-"ワーカーは、データベース、マシン、バケットへの変更を実行します。そのうち 1 "
-"つは、ステータスチェックやメトリクスといったスケジュール作業も実行します。ワーカーを開くと、実行中の作業と実行待ちの作業を確認できます。"
 
 msgid ""
-"Each workstation that backs up to the LAN pool sends a copy of all its "
-"machines and databases every hour. The pool host keeps:"
+"The worker carries out changes to databases, machines and buckets, and "
+"runs the scheduled work: status checks and metrics."
 msgstr ""
-"LAN プールにバックアップするワークステーションは、すべてのマシンとデータベースのコピーを 1 "
-"時間ごとに送信します。プールホストは次を保持します:"
-
-msgid "Hourly copies"
-msgstr "1 時間ごとのコピー"
 
 #, python-format
-msgid "The newest in each of the last %(n)s hours"
-msgstr "直近 %(n)s 時間の各時間における最新のもの"
-
-msgid "Daily copies"
-msgstr "日次コピー"
+msgid "Ran the daily backup pass as of %(when)s:"
+msgstr ""
 
 #, python-format
-msgid "The newest in each of the last %(n)s days"
-msgstr "直近 %(n)s 日間の各日における最新のもの"
-
-msgid "Monthly copies"
-msgstr "月次コピー"
+msgid "%(count)s backup started"
+msgid_plural "%(count)s backups started"
+msgstr[0] ""
 
 #, python-format
-msgid "The newest in each of the last %(n)s months"
-msgstr "直近 %(n)s か月の各月における最新のもの"
+msgid "%(count)s expired"
+msgid_plural "%(count)s expired"
+msgstr[0] ""
 
-msgid "None"
-msgstr "なし"
-
-msgid "Removed machines"
-msgstr "削除されたマシン"
-
-#, python-format
-msgid ""
-"Their copies are deleted %(n)s days after their last backup, while the "
-"workstation keeps backing up"
-msgstr "最後のバックアップから %(n)s 日後にコピーが削除されます (ワークステーションがバックアップを続けている間)"
-
-msgid ""
-"The newest copy of each is always kept. What was deleted is under "
-"Activity, Workstation backups."
-msgstr "それぞれの最新のコピーは常に保持されます。削除されたものは、アクティビティの「ワークステーションのバックアップ」で確認できます。"
+msgid "none expired"
+msgstr ""
 
 #, python-format
 msgid "%(count)s instance, in every location."
@@ -4470,10 +4477,10 @@ msgstr "復元"
 
 msgid ""
 "Every snapshot openrds-api keeps, including final snapshots of deleted "
-"instances. Open one to restore it to a new instance."
+"instances. Snapshots stay in the storage pool beside the data, not in "
+"Object Storage: they take only the space of what has changed since. Open "
+"one to restore it to a new instance."
 msgstr ""
-"openrds-api が保持するすべてのスナップショットです "
-"(削除されたインスタンスの最終スナップショットを含む)。開くと新しいインスタンスに復元できます。"
 
 #, python-format
 msgid "Couldn't load snapshots: %(error)s"
@@ -4653,9 +4660,6 @@ msgid ""
 "Next you'll get recovery codes: each works once, for when you lose your "
 "phone."
 msgstr "次にリカバリーコードが表示されます。各コードは 1 回のみ使用でき、電話を紛失したときに使います。"
-
-msgid "Usage"
-msgstr "使用状況"
 
 #, python-format
 msgid "Usage: <span class=\"mono\">%(team)s</span>"
@@ -5007,6 +5011,9 @@ msgstr "空欄の場合は自動生成され、一度だけ表示されます。
 msgid "Database name"
 msgstr "データベース名"
 
+msgid "None"
+msgstr "なし"
+
 msgid "Created for you."
 msgstr "自動で作成されます。"
 
@@ -5055,9 +5062,6 @@ msgstr "— オブジェクトストレージへ、毎日指定した時刻に�
 
 msgid "Daily backup"
 msgstr "日次バックアップ"
-
-msgid "Hour (UTC)"
-msgstr "時刻 (UTC)"
 
 #, python-format
 msgid "Backing up %(name)s. This page updates by itself."
@@ -5423,6 +5427,9 @@ msgstr "有効な機能フラグ"
 msgid "© %(year)s OpenRDS IO. Licensed under the Business Source License 1.1."
 msgstr "© %(year)s OpenRDS IO. Business Source License 1.1 に基づいてライセンスされています。"
 
+msgid "Incus Console"
+msgstr ""
+
 msgid ""
 "Nothing yet. Changes you make, like creating a machine, show up in this "
 "list."
@@ -5430,6 +5437,10 @@ msgstr "まだ何もありません。マシンの作成など、行った変更
 
 msgid "openrds-api API"
 msgstr "openrds-api API"
+
+#, python-format
+msgid "The console reaches it at %(url)s"
+msgstr ""
 
 msgid "ok"
 msgstr "正常"
@@ -5439,6 +5450,9 @@ msgstr "異常"
 
 msgid "All backups"
 msgstr "すべてのバックアップ"
+
+msgid "Kept as the newest until the next daily backup"
+msgstr ""
 
 msgid "No backups yet."
 msgstr "バックアップはまだありません。"
@@ -5465,6 +5479,16 @@ msgid ""
 "Daily backup is on, at <span data-utc-hour=\"%(utc)s\">%(hour)s:00 "
 "UTC</span>."
 msgstr "日次バックアップは有効です (毎日 <span data-utc-hour=\"%(utc)s\">%(hour)s:00 UTC</span>)。"
+
+msgid "Next daily backup:"
+msgstr ""
+
+msgid "within a minute"
+msgstr ""
+
+#, python-format
+msgid "(try %(n)s of 3)"
+msgstr "(試行 %(n)s/3)"
 
 msgid "Daily backup is off."
 msgstr "日次バックアップは無効です。"
@@ -5810,6 +5834,26 @@ msgstr "続行すると、%(product)s の<a href=\"%(url)s\">利用規約</a>に
 msgid "By continuing you agree to the %(product)s terms of use."
 msgstr "続行すると、%(product)s の利用規約に同意したものとみなされます。"
 
+msgid "Test clock"
+msgstr ""
+
+msgid ""
+"This install's test clock is on, so you can run the daily backup pass as "
+"if it were another time: a database's backup hour starts its daily "
+"backup, and a few days later its old daily backups expire. Backups it "
+"makes are recorded as made at that time. Never turn the test clock on for"
+" a real install."
+msgstr ""
+
+msgid "As of (your time)"
+msgstr ""
+
+msgid "As of (UTC)"
+msgstr ""
+
+msgid "Run daily backup pass"
+msgstr ""
+
 #, python-format
 msgid "Every %(n)s min"
 msgstr "%(n)s 分ごと"
@@ -5818,56 +5862,36 @@ msgstr "%(n)s 分ごと"
 msgid "Every %(n)s s"
 msgstr "%(n)s 秒ごと"
 
-msgid "This worker isn't running any more."
-msgstr "このワーカーはすでに実行されていません。"
-
-msgid "Back to Control Plane"
-msgstr "コントロールプレーンに戻る"
+msgid "No worker is running, so changes wait until one starts."
+msgstr "実行中のワーカーがないため、ワーカーが起動するまで変更は待機します。"
 
 #, python-format
 msgid "Couldn't load the worker: %(error)s"
 msgstr "ワーカーを読み込めませんでした: %(error)s"
 
-msgid "Summary"
-msgstr "概要"
-
-msgid "Started"
-msgstr "開始時刻"
-
-msgid "Last seen"
-msgstr "最終確認"
-
-msgid "Threads"
-msgstr "スレッド"
-
 msgid "Running"
 msgstr "実行中"
 
-msgid "Scheduled work"
-msgstr "スケジュールされた作業"
+#, python-format
+msgid "since %(when)s"
+msgstr ""
 
-msgid "Not seen recently"
-msgstr "最近確認されていません"
+#, python-format
+msgid "%(count)s thread"
+msgid_plural "%(count)s threads"
+msgstr[0] ""
 
-msgid "Running now"
-msgstr "実行中"
+msgid "Jobs"
+msgstr ""
+
+msgid "Nothing running and nothing waiting."
+msgstr ""
+
+msgid "Jobs for the same resource run one at a time, in order."
+msgstr ""
 
 msgid "Action"
 msgstr "アクション"
-
-msgid "Attempt"
-msgstr "試行"
-
-msgid "Nothing running on this worker right now."
-msgstr "このワーカーでは現在何も実行されていません。"
-
-msgid "Waiting to run"
-msgstr "実行待ち"
-
-msgid ""
-"Every worker shares these jobs; whichever is free picks up the next one. "
-"Jobs for the same resource run one at a time, in order."
-msgstr "すべてのワーカーがこれらのジョブを共有し、空いているワーカーが次のジョブを取得します。同じリソースに対するジョブは、順番に 1 つずつ実行されます。"
 
 msgid "Attempts"
 msgstr "試行回数"
@@ -5875,12 +5899,12 @@ msgstr "試行回数"
 msgid "Runs"
 msgstr "実行回数"
 
+#, python-format
+msgid "Started %(ago)s"
+msgstr ""
+
 msgid "Waiting to be picked up again"
 msgstr "再取得を待機中"
-
-#, python-format
-msgid "Running on %(worker)s"
-msgstr "%(worker)s で実行中"
 
 msgid "Waiting to try again"
 msgstr "再試行を待機中"
@@ -5891,13 +5915,8 @@ msgstr "スケジュール済み"
 msgid "Waiting"
 msgstr "待機中"
 
-msgid "No jobs waiting."
-msgstr "待機中のジョブはありません。"
-
-msgid ""
-"This worker runs the scheduled work for every worker. If it stops, "
-"another takes it over within a minute."
-msgstr "このワーカーが、すべてのワーカー分のスケジュール作業を実行します。停止した場合は、1 分以内に別のワーカーが引き継ぎます。"
+msgid "Scheduled work"
+msgstr "スケジュールされた作業"
 
 msgid "Work"
 msgstr "作業"
@@ -5935,27 +5954,8 @@ msgstr "データベースが再び利用可能になったとき"
 msgid "At the next run"
 msgstr "次回の実行時"
 
-#, python-format
-msgid "(try %(n)s of 3)"
-msgstr "(試行 %(n)s/3)"
-
 msgid "No database has daily backups on."
 msgstr "日次バックアップが有効なデータベースはありません。"
-
-#, python-format
-msgid "Couldn't load the workers: %(error)s"
-msgstr "ワーカーを読み込めませんでした: %(error)s"
-
-msgid ""
-"No worker is running the scheduled work right now. Another takes it over "
-"within a minute."
-msgstr "現在、スケジュール作業を実行しているワーカーはありません。1 分以内に別のワーカーが引き継ぎます。"
-
-msgid "Worker"
-msgstr "ワーカー"
-
-msgid "No worker is running, so changes wait until one starts."
-msgstr "実行中のワーカーがないため、ワーカーが起動するまで変更は待機します。"
 
 msgid "Save your private key"
 msgstr "秘密鍵を保存してください"
@@ -6064,11 +6064,6 @@ msgstr "お持ちの .pub ファイルの内容を貼り付けてください。
 
 msgid "Managed"
 msgstr "マネージド"
-
-msgid ""
-"openrds keeps database backups here. Back up, restore and delete backups "
-"from each database's Backups tab."
-msgstr "openrds はデータベースのバックアップをここに保管します。バックアップの作成、復元、削除は、各データベースの「バックアップ」タブから行います。"
 
 msgid "Creating the bucket. This page updates by itself."
 msgstr "バケットを作成しています。このページは自動的に更新されます。"

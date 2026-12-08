@@ -3,10 +3,12 @@
 #   1. Incus from Zabbly (LTS) and ZFS, with a storage pool and the "databases" project, and the
 #      newest OpenRDS base image, that databases and machines start from (openrds-io/base-images,
 #      built weekly); run again, it moves to a newer one if there is one
-#   2. /etc/openrds: the API's settings, the console's and root's tokens; then Incus's S3 server,
+#   2. PostgreSQL (Debian's package), OpenRDS's metadata store: the role and database "openrds", over the
+#      local socket
+#   3. /etc/openrds: the API's settings, the console's and root's tokens; then Incus's S3 server,
 #      on this address's port 8555 (Object Storage buckets, and backups)
-#   3. a self-signed certificate and the nginx site, on ports 80 and 443
-#   4. the services, the weekly base image check (openrds-base-image.timer), and the first admin
+#   4. a self-signed certificate and the nginx site, on ports 80 and 443
+#   5. the services, the weekly base image check (openrds-base-image.timer), and the first admin
 #
 #   openrds-setup --base-image   only move to the newest base image, if there is a newer one (what
 #                                openrds-base-image.timer runs every week)
@@ -79,14 +81,30 @@ SRC
   modprobe zfs
 }
 
+# The file a pool is made of, if it is made of one (empty for a pool on disks).
+pool_file() {
+  zpool list -vHP "$1" 2>/dev/null | awk -F'\t' '$1 == "" && $2 ~ /^\// { print $2 }' | while read -r v; do
+    [ -f "$v" ] && { echo "$v"; break; }
+  done
+}
+
 setup_zfs_pool() {
   if [ "${ZFS_SOURCE%/*}" != "$ZFS_SOURCE" ]; then
     say "ZFS dataset $ZFS_SOURCE"
     zpool list "${ZFS_SOURCE%%/*}" >/dev/null
     zfs list "$ZFS_SOURCE" >/dev/null 2>&1 || zfs create -o mountpoint=none "$ZFS_SOURCE"
   else
-    say "ZFS pool $ZFS_SOURCE ($ZPOOL_SIZE sparse file at $ZPOOL_FILE)"
-    if ! zpool list "$ZFS_SOURCE" >/dev/null 2>&1; then
+    if zpool list "$ZFS_SOURCE" >/dev/null 2>&1; then
+      # Already there (made by an earlier run, or by hand): import it at boot from where its file really is.
+      vdev=$(pool_file "$ZFS_SOURCE")
+      if [ -z "$vdev" ]; then
+        say "ZFS pool $ZFS_SOURCE (on disks: imported at boot by ZFS itself)"
+        return 0
+      fi
+      ZPOOL_FILE=$vdev
+      say "ZFS pool $ZFS_SOURCE (file $ZPOOL_FILE)"
+    else
+      say "ZFS pool $ZFS_SOURCE ($ZPOOL_SIZE sparse file at $ZPOOL_FILE)"
       mkdir -p "$(dirname "$ZPOOL_FILE")"
       [ -e "$ZPOOL_FILE" ] || truncate -s "$ZPOOL_SIZE" "$ZPOOL_FILE"
       zpool create -f -o ashift=12 -O compression=lz4 -O atime=off -O mountpoint=none \
@@ -225,6 +243,25 @@ import_base_image() {
   fi
 }
 
+# PostgreSQL is OpenRDS's metadata store: Debian's own package, a role and a database both named openrds, reached over
+# the local socket as the openrds system user (peer authentication: no password). Each piece is made only if it is missing.
+setup_postgres() {
+  say "PostgreSQL (OpenRDS's metadata store)"
+  # The package depends on postgresql, so it is installed; started here in case it is not running.
+  systemctl enable --now postgresql >/dev/null 2>&1 || true
+  for _ in $(seq 1 30); do
+    pg_isready -q && break
+    sleep 1
+  done
+  pg_isready -q || { echo "openrds-setup: PostgreSQL does not answer" >&2; exit 1; }
+  if [ "$(runuser -u postgres -- psql -tAc "SELECT 1 FROM pg_roles WHERE rolname='openrds'")" != 1 ]; then
+    runuser -u postgres -- psql -qc "CREATE ROLE openrds LOGIN"
+  fi
+  if [ "$(runuser -u postgres -- psql -tAc "SELECT 1 FROM pg_database WHERE datname='openrds'")" != 1 ]; then
+    runuser -u postgres -- psql -qc "CREATE DATABASE openrds OWNER openrds"
+  fi
+}
+
 token() { openssl rand -hex 32; }
 # openrds-api's secret_key is a Fernet key: 32 random bytes, URL-safe base64 (as Fernet.generate_key()).
 fernet_key() { openssl rand 32 | base64 | tr '+/' '-_'; }
@@ -233,11 +270,22 @@ sha256() { printf %s "$1" | sha256sum | cut -d' ' -f1; }
 config() {
   if [ -z "${PUBLIC_ADDRESS:-}" ]; then
     PUBLIC_ADDRESS=$(ip -4 route get 1.1.1.1 2>/dev/null | sed -n 's/.* src \([0-9.]*\).*/\1/p')
+    guessed=1
   fi
   [ -n "$PUBLIC_ADDRESS" ] || { echo "openrds-setup: no address found; set PUBLIC_ADDRESS" >&2; exit 1; }
   install -d -m 0750 -o root -g openrds "$CONF"
   if [ ! -f "$CONF/openrds.yaml" ]; then
     say "Writing $CONF (address $PUBLIC_ADDRESS)"
+    # A guessed address is this host's own; on a cloud VM (EC2, ...) that is a private one nobody outside reaches,
+    # and it goes into the console's links and each location's public_address.
+    if [ -n "${guessed:-}" ]; then
+      case "$PUBLIC_ADDRESS" in
+        10.*|192.168.*|172.1[6-9].*|172.2[0-9].*|172.3[01].*)
+          echo "    $PUBLIC_ADDRESS is this host's own private address, guessed: if users reach it at another" \
+               "(a public IP or a DNS name), set PUBLIC_ADDRESS and fix public_address and console_url in" \
+               "$CONF/openrds.yaml" ;;
+      esac
+    fi
     console=$(token)
     cli=$(token)
     sed -e "s|__SECRET_KEY__|$(fernet_key)|" -e "s|__ADDRESS__|$PUBLIC_ADDRESS|g" \
@@ -245,15 +293,29 @@ config() {
         "$SHARE/openrds.yaml" > "$CONF/openrds.yaml.new"
     chown root:openrds "$CONF/openrds.yaml.new"
     chmod 0640 "$CONF/openrds.yaml.new"
-    (umask 027
+    (umask 077
      printf 'OPENRDS_ENDPOINT=http://127.0.0.1:8080\nOPENRDS_TOKEN=%s\nSECRET_KEY=%s\nBEHIND_PROXY=true\n' \
        "$console" "$(token)" > "$CONF/ui.env")
-    chown root:openrds "$CONF/ui.env"
+    chown root:root "$CONF/ui.env"   # systemd reads it as root; the console (openrds-ui) never opens it
     (umask 077
      printf 'OPENRDS_ENDPOINT=http://127.0.0.1:8080\nOPENRDS_TOKEN=%s\n' "$cli" > "$CONF/cli.env")
     mv "$CONF/openrds.yaml.new" "$CONF/openrds.yaml"
   else
     PUBLIC_ADDRESS=$(sed -n 's/^ *public_address: *//p' "$CONF/openrds.yaml" | head -n1)
+  fi
+  # Incus Console's settings (its database is the one in openrds.yaml). No development sign-in: nginx and the console's auth sign users in.
+  if [ ! -f "$CONF/incus-console.py" ]; then
+    (umask 077
+     cat > "$CONF/incus-console.py.new" <<'PY'
+# Incus Console, as OpenRDS runs it (openrds-incus.service). Every setting: /opt/openrds/incus-console/app/config.py
+OPENRDS = True
+BEHIND_PROXY = True
+DATA_DIR = "/var/lib/openrds-incus"
+PY
+    )
+    chown root:openrds "$CONF/incus-console.py.new"
+    chmod 0640 "$CONF/incus-console.py.new"
+    mv "$CONF/incus-console.py.new" "$CONF/incus-console.py"
   fi
 }
 
@@ -301,8 +363,8 @@ services() {
     say "Adding the openrds user to incus-admin"
     usermod -a -G incus-admin openrds
   fi
-  say "Starting openrds-api, openrds-ui and nginx"
-  systemctl enable openrds-api openrds-ui nginx >/dev/null 2>&1
+  say "Starting openrds-api, openrds-ui, openrds-incus and nginx"
+  systemctl enable openrds-api openrds-ui openrds-incus.socket openrds-incus nginx >/dev/null 2>&1
   systemctl restart openrds-api
   for _ in $(seq 1 30); do
     curl -fsS -o /dev/null http://127.0.0.1:8080/healthz 2>/dev/null && break
@@ -314,6 +376,7 @@ services() {
     exit 1
   }
   systemctl restart openrds-ui
+  systemctl restart openrds-incus.socket openrds-incus
   systemctl reload-or-restart nginx
 }
 
@@ -352,6 +415,7 @@ case "${1:-}" in
 esac
 
 check_machine
+setup_postgres   # first: the quickest step, and the one everything else needs
 if [ "${SKIP_INCUS:-}" != 1 ]; then
   setup_zfs
   setup_incus

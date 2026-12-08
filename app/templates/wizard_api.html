@@ -139,9 +139,9 @@
         <label class="chip-opt" title="{{ _("The instance can't be deleted until you turn this off") }}"><input type="checkbox" name="deletion_protection" value="1" {{ 'checked' if cfg.deletion_protection }}><span>{{ _('Deletion protection') }}</span></label>
         {% if feature('scheduled-backups') and cfg.supports.logical_backups %}<span class="chip-wide">
           <label class="chip-opt" title="{{ _('Into Object Storage, every day at the hour you pick') }}"><input type="checkbox" name="daily_backup" value="1" {{ 'checked' if cfg.daily_backup }}><span>{{ _('Daily backup') }}</span></label>
-          <label for="w-daily-hour" class="sr-only">{{ _('Hour (UTC)') }}</label>
-          {# one wide chip: the switch and its hour. UTC, and said so: this picker is not put into the browser's time zone as the instance page's is #}
-          <select id="w-daily-hour" class="input mono w-auto chip-select" name="daily_backup_hour">{% for h in range(24) %}<option value="{{ h }}" {{ 'selected' if cfg.daily_backup_hour is not none and h == cfg.daily_backup_hour or cfg.daily_backup_hour is none and h == 3 }}>{{ '%02d'|format(h) }}:00 UTC</option>{% endfor %}</select></span>{% endif %}
+          <label for="w-daily-hour" class="sr-only">{{ _('Hour') }}</label>
+          {# one wide chip: the switch and its hour, a UTC hour shown in the browser's time zone by app.js, as on the instance page #}
+          <select id="w-daily-hour" class="input mono w-auto chip-select" name="daily_backup_hour" data-utc-hours>{% for h in range(24) %}<option value="{{ h }}" {{ 'selected' if cfg.daily_backup_hour is not none and h == cfg.daily_backup_hour or cfg.daily_backup_hour is none and h == 3 }}>{{ '%02d'|format(h) }}:00 UTC</option>{% endfor %}</select></span>{% endif %}
       </div>
     </section>
     {% if errors.launch %}<p class="alert m-0" role="alert">{{ errors.launch }}</p>{% endif %}

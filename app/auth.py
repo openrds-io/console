@@ -33,7 +33,7 @@ OPEN_ENDPOINTS = {"language.choose", "console.home", "console.services_partial",
                   "sshkeys.index", "auth.login", "auth.login_with",
                   "auth.login_callback", "auth.login_password", "auth.login_create", "auth.verify_email",
                   "auth.choose_name", "auth.forgot_password", "auth.reset_password", "auth.second_step", "auth.setup_totp",
-                  "auth.setup_sms", "terms.oracle", "terms.sqlserver", "static"}
+                  "auth.setup_sms", "incus.auth", "terms.oracle", "terms.sqlserver", "static"}
 TRUSTED_COOKIE = "openrds_trusted"   # "Trust this browser": openrds-api's token for it, HttpOnly
 
 

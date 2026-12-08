@@ -4,6 +4,7 @@ The console's only path to a database. It talks to openrds-api at ``OPENRDS_ENDP
 http://127.0.0.1:8080, where ``openrds-api server`` runs in the macOS dev setup) through the API's Python client
 (``openrds_cli.client.OpenRDSClient``, from openrds-cli), server side only, so no token ever reaches the browser.
 """
+import re
 from datetime import datetime, timedelta
 
 from flask import current_app, g, request, session
@@ -139,29 +140,21 @@ def _call(fn):
         raise APIError(_("The openrds-api API call failed: %(error)s") % {"error": e}) from e
 
 
-def workers():
-    """openrds-api's workers, the newest first: name, host, started, last_seen, alive, periodic (the one that runs
-    the scheduled work: daily backups, status checks, metrics)."""
-    out = [dict(w, started=_ts(w.get("started_at")), seen=_ts(w.get("last_seen")))
-           for w in _call(lambda c: c.describe_workers())]
-    return sorted(out, key=lambda w: (w.get("started_at") or "", w["name"]), reverse=True)
-
-
-def worker(name):
-    """One of openrds-api's workers and what it's doing: as in workers(), plus threads, running (the jobs it runs
-    now), loops (its periodic loops: interval, last and next run, ok) and daily_backups (each database's next daily
-    backup); the last two on the worker with the scheduled work only. A worker that's gone raises a 404 APIError."""
-    w = _call(lambda c: c.describe_worker(name))
+def worker():
+    """openrds-api's job worker, one per server, and what it's doing: name, host, started, threads, running (the jobs
+    it runs now), loops (the scheduled work: interval, last and next run, ok) and daily_backups (each database's next
+    daily backup). An API that runs no worker raises a 404 APIError."""
+    w = _call(lambda c: c.describe_worker())
     loops = {k: dict(v, last=_ts(v.get("last_started")), next=_ts(v.get("next_run")),
                      error=coded(v.get("error_code"), v.get("error_args"), None))
              for k, v in (w.get("loops") or {}).items()}
     daily = [dict(d, next=_ts(d["next_at"])) for d in w.get("daily_backups") or []]
-    return dict(w, started=_ts(w.get("started_at")), seen=_ts(w.get("last_seen")), loops=loops, daily_backups=daily,
+    return dict(w, started=_ts(w.get("started_at")), loops=loops, daily_backups=daily,
                 running=[_operation(j) for j in w.get("running") or []])
 
 
 def queued_operations():
-    """The jobs waiting for a worker or running, in the order workers take them. Shared by every worker."""
+    """The jobs waiting for the worker or running, in the order it takes them."""
     return [_operation(j) for j in _call(lambda c: c.list_operations(state=["pending", "running"], max_records=500))]
 
 
@@ -191,10 +184,21 @@ def health():
             result = {"state": "degraded", "locations": [], "error": _("The API has no locations configured.")}
         else:
             result = {"state": "ok" if all(r["ok"] for r in rows) else "degraded", "locations": rows, "error": ""}
+        result["url"] = _public_url()
     except APIError as e:
         result = {"state": "down", "locations": [], "error": str(e)}
     _health_cache[endpoint()] = (now + HEALTH_TTL, result)
     return result
+
+
+def _public_url():
+    """Where users reach the API: the install's own address (its console_url, where nginx passes /v1/ on to the API),
+    not the 127.0.0.1 hop the console takes. The console's endpoint when the API names none (a dev setup)."""
+    try:
+        url = _call(lambda c: c.describe_server()).get("console_url")
+    except APIError:
+        url = None
+    return f"{url}/v1/" if url else endpoint()
 
 
 def clear_cache():
@@ -754,7 +758,8 @@ def backup_view(b):
     daily = bool(b.get("daily"))   # backups from before the mark were made by hand
     return dict(b, id=b["backup_identifier"], **shaped(b, transitional=CREATING_OR_DELETING),
                 source=b.get("source") or {},
-                daily=daily, made=_("Daily") if daily else _("Manual"))
+                daily=daily, made=_("Daily") if daily else _("Manual"),
+                expires=_ts(b.get("expires_at")), kept_as_newest=bool(b.get("kept_as_newest")))
 
 
 def backups(source_type=None, source_identifier=None):
@@ -766,8 +771,15 @@ def get_backup(bid):
     return backup_view(b) if b else None
 
 
-def create_backup(source_type, ident):
-    return backup_view(_call(lambda c: c.create_backup(source_type, ident)))
+def browser_zone():
+    """The browser's time zone, which app.js sends with each form (time_zone: America/New_York), or None."""
+    z = request.form.get("time_zone", "") if request else ""
+    return z if re.fullmatch(r"[A-Za-z0-9_+\-]+(/[A-Za-z0-9_+\-]+)*", z) and len(z) <= 64 else None
+
+
+def create_backup(source_type, ident, zone=None):
+    """A backup now, named in `zone` (the browser's) when given."""
+    return backup_view(_call(lambda c: c.create_backup(source_type, ident, zone)))
 
 
 def delete_backup(bid):
@@ -778,10 +790,19 @@ def restore_db_from_backup(bid, **body):
     return view(_call(lambda c: c.restore_db_instance_from_backup(bid, **body)))
 
 
-def set_daily_backup(source_type, ident, on, hour_utc):
+def run_daily_backup_pass(as_of):
+    """The test clock of a dev or lab install: the daily backup pass as of `as_of` ("2026-12-09T03:00:00Z").
+    as_of, started, expired."""
+    return _call(lambda c: c.run_daily_backup_pass(as_of))
+
+
+def set_daily_backup(source_type, ident, on, hour_utc, zone=None):
+    """`zone`: the browser's time zone, kept with the setting: daily backups are named, and the hour said, in it."""
     body = {"daily_backup": bool(on)}
     if hour_utc is not None:
         body["daily_backup_hour_utc"] = hour_utc
+    if zone:
+        body["daily_backup_time_zone"] = zone
     return _call(lambda c: c.modify_db_instance(ident, **body))   # databases only: machines have snapshots
 
 

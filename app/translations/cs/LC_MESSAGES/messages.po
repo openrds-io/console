@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: OpenRDS console 0.1\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-07 09:07-0500\n"
+"POT-Creation-Date: 2026-12-08 00:59-0500\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: cs\n"
@@ -402,11 +402,20 @@ msgstr "Metriky"
 msgid "Samples the charts on each resource's Monitoring tab."
 msgstr "Vzorkuje grafy na kartě Monitorování každého zdroje."
 
+msgid "Usage"
+msgstr "Využití"
+
+msgid "Records each hour's use of databases and machines, once the hour is over."
+msgstr ""
+
 msgid "Status checks"
 msgstr "Kontroly stavu"
 
 msgid "Checks each resource's status."
 msgstr "Kontroluje stav každého prostředku."
+
+msgid "Type a time such as 2026-12-09T03:00."
+msgstr ""
 
 msgid "Choose a database first."
 msgstr ""
@@ -784,6 +793,10 @@ msgstr "Objektové úložiště není v lokalitě {location!r} podporováno"
 msgid "worker {name!r} not found"
 msgstr "worker {name!r} nenalezen"
 
+#. RDS-1080
+msgid "this openrds-api server runs no job worker"
+msgstr ""
+
 #. RDS-1064
 #, python-brace-format
 msgid "Database logs are not supported at location {location!r}"
@@ -838,6 +851,20 @@ msgstr "pracovní stanice {name!r} fondu LAN již existuje"
 #. RDS-1068
 msgid "only administrators can manage the LAN pool's backup retention"
 msgstr "dobu uchování záloh fondu LAN mohou spravovat pouze administrátoři"
+
+#. RDS-1077
+msgid ""
+"the test clock is off: it is for dev and lab installs (testing: clock: "
+"true in openrds.yaml)"
+msgstr ""
+
+#. RDS-1078
+msgid "only administrators can run the daily backup pass"
+msgstr ""
+
+#. RDS-1079
+msgid "as_of must be a time such as 2026-12-09T03:00:00Z"
+msgstr ""
 
 #. RDS-2001
 #, python-brace-format
@@ -1996,6 +2023,10 @@ msgstr "denní zálohy do Objektového úložiště jsou pouze pro databáze Pos
 msgid "source_type must be one of {types}"
 msgstr "source_type musí být jeden z: {types}"
 
+#. RDS-6013
+msgid "not a time zone: use a name such as America/New_York"
+msgstr ""
+
 #. RDS-6106
 msgid ""
 "master username must be 1-63 letters, digits or underscores, starting "
@@ -2041,6 +2072,11 @@ msgstr "Požadováno obnovení ze zálohy {id}"
 #, python-brace-format
 msgid "Daily backup on, at {hour}:00 UTC"
 msgstr "Denní záloha zapnuta, v {hour}:00 UTC"
+
+#. RDS-7039
+#, python-brace-format
+msgid "Daily backup on, at {time} ({zone})"
+msgstr ""
 
 #. RDS-7005
 msgid "Daily backup off"
@@ -2614,6 +2650,11 @@ msgstr "Nepodařilo se vypnout ochranu proti smazání pro {name}"
 #, python-brace-format
 msgid "Daily backup on, at {hour}:00 UTC for {name}"
 msgstr "Denní záloha zapnuta, v {hour}:00 UTC pro {name}"
+
+#. RDS-8046
+#, python-brace-format
+msgid "Daily backup on, at {time} ({zone}) for {name}"
+msgstr ""
 
 #. RDS-8012
 #, python-brace-format
@@ -4138,75 +4179,39 @@ msgstr "%(title)s pro %(name)s"
 msgid "Control Plane"
 msgstr "Control Plane"
 
-msgid "Background Workers"
-msgstr "Workery na pozadí"
+msgid "Background Worker"
+msgstr ""
 
 msgid ""
-"Workers carry out changes to databases, machines and buckets. One of them"
-" also runs the scheduled work: daily backups, status checks and metrics. "
-"Open a worker to see what it is running and what is waiting to run."
+"The worker carries out changes to databases, machines and buckets, and "
+"runs the scheduled work: daily backups, status checks and metrics."
 msgstr ""
-"Workery provádějí změny databází, strojů a bucketů. Jeden z nich také "
-"spouští naplánované úlohy: denní zálohy, kontroly stavu a metriky. "
-"Otevřete worker a uvidíte, co spouští a co čeká na spuštění."
 
 msgid ""
-"Workers carry out changes to databases, machines and buckets. One of them"
-" also runs the scheduled work: status checks and metrics. Open a worker "
-"to see what it is running and what is waiting to run."
+"The worker carries out changes to databases, machines and buckets, and "
+"runs the scheduled work: status checks and metrics."
 msgstr ""
-"Pracovní procesy provádějí změny databází, strojů a bucketů. Jeden z nich"
-" také spouští plánované úlohy: kontroly stavu a metriky. Otevřete "
-"pracovní proces, abyste viděli, co právě provádí a co čeká na spuštění."
-
-msgid ""
-"Each workstation that backs up to the LAN pool sends a copy of all its "
-"machines and databases every hour. The pool host keeps:"
-msgstr ""
-"Každá pracovní stanice, která zálohuje do fondu v síti LAN, každou hodinu"
-" odešle kopii všech svých strojů a databází. Hostitel fondu uchovává:"
-
-msgid "Hourly copies"
-msgstr "Hodinové kopie"
 
 #, python-format
-msgid "The newest in each of the last %(n)s hours"
-msgstr "Nejnovější z každé z posledních %(n)s hodin"
-
-msgid "Daily copies"
-msgstr "Denní kopie"
-
-#, python-format
-msgid "The newest in each of the last %(n)s days"
-msgstr "Nejnovější z každého z posledních %(n)s dnů"
-
-msgid "Monthly copies"
-msgstr "Měsíční kopie"
-
-#, python-format
-msgid "The newest in each of the last %(n)s months"
-msgstr "Nejnovější z každého z posledních %(n)s měsíců"
-
-msgid "None"
-msgstr "Žádné"
-
-msgid "Removed machines"
-msgstr "Odebrané stroje"
-
-#, python-format
-msgid ""
-"Their copies are deleted %(n)s days after their last backup, while the "
-"workstation keeps backing up"
+msgid "Ran the daily backup pass as of %(when)s:"
 msgstr ""
-"Jejich kopie se smažou %(n)s dní po poslední záloze, zatímco pracovní "
-"stanice dál zálohuje"
 
-msgid ""
-"The newest copy of each is always kept. What was deleted is under "
-"Activity, Workstation backups."
+#, python-format
+msgid "%(count)s backup started"
+msgid_plural "%(count)s backups started"
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
+
+#, python-format
+msgid "%(count)s expired"
+msgid_plural "%(count)s expired"
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
+
+msgid "none expired"
 msgstr ""
-"Nejnovější kopie každého z nich se vždy zachová. Co bylo smazáno, najdete"
-" v části Aktivita, Zálohy pracovních stanic."
 
 #, python-format
 msgid "%(count)s instance, in every location."
@@ -4655,10 +4660,10 @@ msgstr "Obnovit"
 
 msgid ""
 "Every snapshot openrds-api keeps, including final snapshots of deleted "
-"instances. Open one to restore it to a new instance."
+"instances. Snapshots stay in the storage pool beside the data, not in "
+"Object Storage: they take only the space of what has changed since. Open "
+"one to restore it to a new instance."
 msgstr ""
-"Všechny snímky, které openrds-api uchovává, včetně posledních snímků "
-"smazaných instancí. Otevřením snímku jej obnovíte do nové instance."
 
 #, python-format
 msgid "Couldn't load snapshots: %(error)s"
@@ -4850,9 +4855,6 @@ msgid ""
 msgstr ""
 "Poté získáte záložní kódy: každý funguje jen jednou, pro případ ztráty "
 "telefonu."
-
-msgid "Usage"
-msgstr "Využití"
 
 #, python-format
 msgid "Usage: <span class=\"mono\">%(team)s</span>"
@@ -5233,6 +5235,9 @@ msgstr ""
 msgid "Database name"
 msgstr "Název databáze"
 
+msgid "None"
+msgstr "Žádné"
+
 msgid "Created for you."
 msgstr "Vytvořeno za vás."
 
@@ -5285,9 +5290,6 @@ msgstr "Do objektového úložiště, každý den v hodinu, kterou zvolíte"
 
 msgid "Daily backup"
 msgstr "Denní záloha"
-
-msgid "Hour (UTC)"
-msgstr "Hodina (UTC)"
 
 #, python-format
 msgid "Backing up %(name)s. This page updates by itself."
@@ -5683,6 +5685,9 @@ msgstr "Zapnuté příznaky funkcí"
 msgid "© %(year)s OpenRDS IO. Licensed under the Business Source License 1.1."
 msgstr "© %(year)s OpenRDS IO. Licencováno podle Business Source License 1.1."
 
+msgid "Incus Console"
+msgstr ""
+
 msgid ""
 "Nothing yet. Changes you make, like creating a machine, show up in this "
 "list."
@@ -5693,6 +5698,10 @@ msgstr ""
 msgid "openrds-api API"
 msgstr "API openrds-api"
 
+#, python-format
+msgid "The console reaches it at %(url)s"
+msgstr ""
+
 msgid "ok"
 msgstr "v pořádku"
 
@@ -5701,6 +5710,9 @@ msgstr "nefunkční"
 
 msgid "All backups"
 msgstr "Všechny zálohy"
+
+msgid "Kept as the newest until the next daily backup"
+msgstr ""
 
 msgid "No backups yet."
 msgstr "Zatím žádné zálohy."
@@ -5735,6 +5747,16 @@ msgid ""
 msgstr ""
 "Denní záloha je zapnutá, v <span data-utc-hour=\"%(utc)s\">%(hour)s:00 "
 "UTC</span>."
+
+msgid "Next daily backup:"
+msgstr ""
+
+msgid "within a minute"
+msgstr ""
+
+#, python-format
+msgid "(try %(n)s of 3)"
+msgstr "(pokus %(n)s ze 3)"
 
 msgid "Daily backup is off."
 msgstr "Denní záloha je vypnutá."
@@ -6096,6 +6118,26 @@ msgstr ""
 msgid "By continuing you agree to the %(product)s terms of use."
 msgstr "Pokračováním souhlasíte s podmínkami použití %(product)s."
 
+msgid "Test clock"
+msgstr ""
+
+msgid ""
+"This install's test clock is on, so you can run the daily backup pass as "
+"if it were another time: a database's backup hour starts its daily "
+"backup, and a few days later its old daily backups expire. Backups it "
+"makes are recorded as made at that time. Never turn the test clock on for"
+" a real install."
+msgstr ""
+
+msgid "As of (your time)"
+msgstr ""
+
+msgid "As of (UTC)"
+msgstr ""
+
+msgid "Run daily backup pass"
+msgstr ""
+
 #, python-format
 msgid "Every %(n)s min"
 msgstr "Každých %(n)s min"
@@ -6104,58 +6146,38 @@ msgstr "Každých %(n)s min"
 msgid "Every %(n)s s"
 msgstr "Každých %(n)s s"
 
-msgid "This worker isn't running any more."
-msgstr "Tento worker již neběží."
-
-msgid "Back to Control Plane"
-msgstr "Zpět na Control Plane"
+msgid "No worker is running, so changes wait until one starts."
+msgstr "Neběží žádný worker, takže změny čekají, dokud se nějaký nespustí."
 
 #, python-format
 msgid "Couldn't load the worker: %(error)s"
 msgstr "Worker se nepodařilo načíst: %(error)s"
 
-msgid "Summary"
-msgstr "Souhrn"
-
-msgid "Started"
-msgstr "Spuštěno"
-
-msgid "Last seen"
-msgstr "Naposledy viděn"
-
-msgid "Threads"
-msgstr "Vlákna"
-
 msgid "Running"
 msgstr "Běží"
 
-msgid "Scheduled work"
-msgstr "Naplánované úlohy"
+#, python-format
+msgid "since %(when)s"
+msgstr ""
 
-msgid "Not seen recently"
-msgstr "Nedávno nespatřen"
+#, python-format
+msgid "%(count)s thread"
+msgid_plural "%(count)s threads"
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
 
-msgid "Running now"
-msgstr "Právě běží"
+msgid "Jobs"
+msgstr ""
+
+msgid "Nothing running and nothing waiting."
+msgstr ""
+
+msgid "Jobs for the same resource run one at a time, in order."
+msgstr ""
 
 msgid "Action"
 msgstr "Akce"
-
-msgid "Attempt"
-msgstr "Pokus"
-
-msgid "Nothing running on this worker right now."
-msgstr "Na tomto workeru teď nic neběží."
-
-msgid "Waiting to run"
-msgstr "Čeká na spuštění"
-
-msgid ""
-"Every worker shares these jobs; whichever is free picks up the next one. "
-"Jobs for the same resource run one at a time, in order."
-msgstr ""
-"Všechny workery sdílejí tyto úlohy; další převezme ten, který je právě "
-"volný. Úlohy pro stejný zdroj běží jedna po druhé, v pořadí."
 
 msgid "Attempts"
 msgstr "Pokusy"
@@ -6163,12 +6185,12 @@ msgstr "Pokusy"
 msgid "Runs"
 msgstr "Spuštění"
 
+#, python-format
+msgid "Started %(ago)s"
+msgstr ""
+
 msgid "Waiting to be picked up again"
 msgstr "Čeká na opětovné převzetí"
-
-#, python-format
-msgid "Running on %(worker)s"
-msgstr "Běží na %(worker)s"
 
 msgid "Waiting to try again"
 msgstr "Čeká na opakování"
@@ -6179,15 +6201,8 @@ msgstr "Naplánováno"
 msgid "Waiting"
 msgstr "Čeká"
 
-msgid "No jobs waiting."
-msgstr "Žádné úlohy nečekají."
-
-msgid ""
-"This worker runs the scheduled work for every worker. If it stops, "
-"another takes it over within a minute."
-msgstr ""
-"Tento worker spouští naplánované úlohy pro všechny workery. Pokud se "
-"zastaví, do minuty ho převezme jiný."
+msgid "Scheduled work"
+msgstr "Naplánované úlohy"
 
 msgid "Work"
 msgstr "Úloha"
@@ -6225,27 +6240,8 @@ msgstr "Až bude databáze znovu dostupná"
 msgid "At the next run"
 msgstr "Při dalším spuštění"
 
-#, python-format
-msgid "(try %(n)s of 3)"
-msgstr "(pokus %(n)s ze 3)"
-
 msgid "No database has daily backups on."
 msgstr "Žádná databáze nemá zapnuté denní zálohy."
-
-#, python-format
-msgid "Couldn't load the workers: %(error)s"
-msgstr "Workery se nepodařilo načíst: %(error)s"
-
-msgid ""
-"No worker is running the scheduled work right now. Another takes it over "
-"within a minute."
-msgstr "Naplánované úlohy teď nespouští žádný worker. Do minuty je převezme jiný."
-
-msgid "Worker"
-msgstr "Worker"
-
-msgid "No worker is running, so changes wait until one starts."
-msgstr "Neběží žádný worker, takže změny čekají, dokud se nějaký nespustí."
 
 msgid "Save your private key"
 msgstr "Uložte si soukromý klíč"
@@ -6364,13 +6360,6 @@ msgstr ""
 
 msgid "Managed"
 msgstr "Spravováno"
-
-msgid ""
-"openrds keeps database backups here. Back up, restore and delete backups "
-"from each database's Backups tab."
-msgstr ""
-"openrds zde uchovává zálohy databází. Zálohujte, obnovujte a mažte zálohy"
-" na kartě Zálohy každé databáze."
 
 msgid "Creating the bucket. This page updates by itself."
 msgstr "Vytváří se bucket. Tato stránka se aktualizuje sama."

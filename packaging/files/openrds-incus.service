@@ -1,0 +1,28 @@
+[Unit]
+Description=OpenRDS Incus Console
+Documentation=https://github.com/openrds-io/incus-console
+After=network-online.target openrds-api.service postgresql.service openrds-incus.socket
+Wants=network-online.target postgresql.service
+Requires=openrds-incus.socket
+
+[Service]
+# openrds is in incus-admin: this is the service that manages Incus. nginx lets only signed-in admins reach it (auth_request).
+User=openrds
+Group=openrds
+WorkingDirectory=/opt/openrds/incus-console
+Environment=INCUS_CONSOLE_CONFIG=/etc/openrds/incus-console.py
+# Threads, not processes, carry the load: every open terminal holds one for as long as it is open.
+# No bind address: gunicorn listens on the socket systemd passes it (openrds-incus.socket, nginx only).
+ExecStart=/opt/openrds/venv/bin/gunicorn --workers 2 --threads 50 \
+    --access-logfile - wsgi:app
+Restart=on-failure
+RestartSec=2
+StateDirectory=openrds-incus
+StateDirectoryMode=0700
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
+ProtectHome=true
+
+[Install]
+WantedBy=multi-user.target

@@ -5,7 +5,6 @@
 {% block content %}
 <div id="bk-detail" class="stack gap-20 maxw-960" {{ polling(url_for('storage.detail', name=b.name), "#bk-detail", poll) }}>
   <div class="row"><h1 class="mono detail-title">{{ b.name }}</h1><span class="badge {{ b.badge }}">{{ b.status_label }}</span>{% if managed %}<span class="badge off">{{ _('Managed') }}</span>{% endif %}</div>
-  {% if managed %}<p class="notice" role="note">{{ _("openrds keeps database backups here. Back up, restore and delete backups from each database's Backups tab.") }}</p>{% endif %}
   {% if b.status == 'creating' %}<p class="notice" role="status">{{ _('Creating the bucket. This page updates by itself.') }}</p>
   {% elif b.status == 'deleting' %}<p class="notice" role="status">{{ _('Deleting the bucket.') }}</p>
   {% elif b.status == 'failed' %}<p class="alert" role="alert">{{ b.status_reason or _('Something went wrong with this bucket.') }}</p>{% endif %}

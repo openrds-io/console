@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: OpenRDS console 0.1\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-07 09:07-0500\n"
+"POT-Creation-Date: 2026-12-08 00:59-0500\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: ru\n"
@@ -405,11 +405,20 @@ msgstr "Метрики"
 msgid "Samples the charts on each resource's Monitoring tab."
 msgstr "Собирает данные для графиков на вкладке «Мониторинг» каждого ресурса."
 
+msgid "Usage"
+msgstr "Использование"
+
+msgid "Records each hour's use of databases and machines, once the hour is over."
+msgstr ""
+
 msgid "Status checks"
 msgstr "Проверки состояния"
 
 msgid "Checks each resource's status."
 msgstr "Проверяет состояние каждого ресурса."
+
+msgid "Type a time such as 2026-12-09T03:00."
+msgstr ""
 
 msgid "Choose a database first."
 msgstr ""
@@ -793,6 +802,10 @@ msgstr "Объектное хранилище не поддерживается 
 msgid "worker {name!r} not found"
 msgstr "воркер {name!r} не найден"
 
+#. RDS-1080
+msgid "this openrds-api server runs no job worker"
+msgstr ""
+
 #. RDS-1064
 #, python-brace-format
 msgid "Database logs are not supported at location {location!r}"
@@ -847,6 +860,20 @@ msgstr "рабочая станция {name!r} пула LAN уже сущест�
 #. RDS-1068
 msgid "only administrators can manage the LAN pool's backup retention"
 msgstr "управлять сроком хранения копий пула LAN могут только администраторы"
+
+#. RDS-1077
+msgid ""
+"the test clock is off: it is for dev and lab installs (testing: clock: "
+"true in openrds.yaml)"
+msgstr ""
+
+#. RDS-1078
+msgid "only administrators can run the daily backup pass"
+msgstr ""
+
+#. RDS-1079
+msgid "as_of must be a time such as 2026-12-09T03:00:00Z"
+msgstr ""
 
 #. RDS-2001
 #, python-brace-format
@@ -2019,6 +2046,10 @@ msgstr ""
 msgid "source_type must be one of {types}"
 msgstr "source_type должен быть одним из: {types}"
 
+#. RDS-6013
+msgid "not a time zone: use a name such as America/New_York"
+msgstr ""
+
 #. RDS-6106
 msgid ""
 "master username must be 1-63 letters, digits or underscores, starting "
@@ -2064,6 +2095,11 @@ msgstr "Запрошено восстановление из резервной 
 #, python-brace-format
 msgid "Daily backup on, at {hour}:00 UTC"
 msgstr "Ежедневное копирование включено, в {hour}:00 UTC"
+
+#. RDS-7039
+#, python-brace-format
+msgid "Daily backup on, at {time} ({zone})"
+msgstr ""
 
 #. RDS-7005
 msgid "Daily backup off"
@@ -2641,6 +2677,11 @@ msgstr "Не удалось выключить защиту от удалени�
 #, python-brace-format
 msgid "Daily backup on, at {hour}:00 UTC for {name}"
 msgstr "Ежедневное копирование для {name} включено, в {hour}:00 UTC"
+
+#. RDS-8046
+#, python-brace-format
+msgid "Daily backup on, at {time} ({zone}) for {name}"
+msgstr ""
 
 #. RDS-8012
 #, python-brace-format
@@ -4174,77 +4215,39 @@ msgstr "%(title)s — %(name)s"
 msgid "Control Plane"
 msgstr "Плоскость управления"
 
-msgid "Background Workers"
-msgstr "Фоновые воркеры"
+msgid "Background Worker"
+msgstr ""
 
 msgid ""
-"Workers carry out changes to databases, machines and buckets. One of them"
-" also runs the scheduled work: daily backups, status checks and metrics. "
-"Open a worker to see what it is running and what is waiting to run."
+"The worker carries out changes to databases, machines and buckets, and "
+"runs the scheduled work: daily backups, status checks and metrics."
 msgstr ""
-"Воркеры выполняют изменения баз данных, машин и бакетов. Один из них "
-"также выполняет плановые задачи: ежедневные резервные копии, проверки "
-"состояния и метрики. Откройте воркер, чтобы увидеть, что он выполняет и "
-"что ждёт запуска."
 
 msgid ""
-"Workers carry out changes to databases, machines and buckets. One of them"
-" also runs the scheduled work: status checks and metrics. Open a worker "
-"to see what it is running and what is waiting to run."
+"The worker carries out changes to databases, machines and buckets, and "
+"runs the scheduled work: status checks and metrics."
 msgstr ""
-"Воркеры выполняют изменения баз данных, машин и бакетов. Один из них "
-"также выполняет плановые задачи: проверки состояния и метрики. Откройте "
-"воркер, чтобы увидеть, что он выполняет и что ожидает выполнения."
-
-msgid ""
-"Each workstation that backs up to the LAN pool sends a copy of all its "
-"machines and databases every hour. The pool host keeps:"
-msgstr ""
-"Каждая рабочая станция, которая делает резервные копии в пул LAN, "
-"ежечасно отправляет копию всех своих машин и баз данных. Хост пула "
-"хранит:"
-
-msgid "Hourly copies"
-msgstr "Почасовые копии"
 
 #, python-format
-msgid "The newest in each of the last %(n)s hours"
-msgstr "Самая новая за каждый из последних %(n)s ч"
-
-msgid "Daily copies"
-msgstr "Ежедневные копии"
-
-#, python-format
-msgid "The newest in each of the last %(n)s days"
-msgstr "Самая новая за каждый из последних %(n)s дн."
-
-msgid "Monthly copies"
-msgstr "Ежемесячные копии"
-
-#, python-format
-msgid "The newest in each of the last %(n)s months"
-msgstr "Самая новая за каждый из последних %(n)s мес."
-
-msgid "None"
-msgstr "Нет"
-
-msgid "Removed machines"
-msgstr "Удалённые машины"
-
-#, python-format
-msgid ""
-"Their copies are deleted %(n)s days after their last backup, while the "
-"workstation keeps backing up"
+msgid "Ran the daily backup pass as of %(when)s:"
 msgstr ""
-"Их копии удаляются через %(n)s дн. после последней резервной копии, пока "
-"рабочая станция продолжает делать копии"
 
-msgid ""
-"The newest copy of each is always kept. What was deleted is under "
-"Activity, Workstation backups."
+#, python-format
+msgid "%(count)s backup started"
+msgid_plural "%(count)s backups started"
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
+
+#, python-format
+msgid "%(count)s expired"
+msgid_plural "%(count)s expired"
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
+
+msgid "none expired"
 msgstr ""
-"Самая новая копия каждой машины хранится всегда. Что было удалено — "
-"смотрите в разделе «Активность», «Резервные копии рабочих станций»."
 
 #, python-format
 msgid "%(count)s instance, in every location."
@@ -4702,10 +4705,10 @@ msgstr "Восстановить"
 
 msgid ""
 "Every snapshot openrds-api keeps, including final snapshots of deleted "
-"instances. Open one to restore it to a new instance."
+"instances. Snapshots stay in the storage pool beside the data, not in "
+"Object Storage: they take only the space of what has changed since. Open "
+"one to restore it to a new instance."
 msgstr ""
-"Все снимки, которые хранит openrds-api, включая итоговые снимки удалённых"
-" экземпляров. Откройте снимок, чтобы восстановить его в новый экземпляр."
 
 #, python-format
 msgid "Couldn't load snapshots: %(error)s"
@@ -4895,9 +4898,6 @@ msgid ""
 msgstr ""
 "Затем вы получите коды восстановления: каждый действует один раз, на "
 "случай потери телефона."
-
-msgid "Usage"
-msgstr "Использование"
 
 #, python-format
 msgid "Usage: <span class=\"mono\">%(team)s</span>"
@@ -5279,6 +5279,9 @@ msgstr ""
 msgid "Database name"
 msgstr "Имя базы данных"
 
+msgid "None"
+msgstr "Нет"
+
 msgid "Created for you."
 msgstr "Создаётся автоматически."
 
@@ -5330,9 +5333,6 @@ msgstr "В объектное хранилище, каждый день в вы�
 
 msgid "Daily backup"
 msgstr "Ежедневная резервная копия"
-
-msgid "Hour (UTC)"
-msgstr "Час (UTC)"
 
 #, python-format
 msgid "Backing up %(name)s. This page updates by itself."
@@ -5733,6 +5733,9 @@ msgstr "Включённые флаги функций"
 msgid "© %(year)s OpenRDS IO. Licensed under the Business Source License 1.1."
 msgstr "© %(year)s OpenRDS IO. Лицензия Business Source License 1.1."
 
+msgid "Incus Console"
+msgstr ""
+
 msgid ""
 "Nothing yet. Changes you make, like creating a machine, show up in this "
 "list."
@@ -5743,6 +5746,10 @@ msgstr ""
 msgid "openrds-api API"
 msgstr "API openrds-api"
 
+#, python-format
+msgid "The console reaches it at %(url)s"
+msgstr ""
+
 msgid "ok"
 msgstr "в порядке"
 
@@ -5751,6 +5758,9 @@ msgstr "неисправен"
 
 msgid "All backups"
 msgstr "Все резервные копии"
+
+msgid "Kept as the newest until the next daily backup"
+msgstr ""
 
 msgid "No backups yet."
 msgstr "Резервных копий пока нет."
@@ -5790,6 +5800,16 @@ msgid ""
 msgstr ""
 "Ежедневное копирование включено, в <span data-utc-"
 "hour=\"%(utc)s\">%(hour)s:00 UTC</span>."
+
+msgid "Next daily backup:"
+msgstr ""
+
+msgid "within a minute"
+msgstr ""
+
+#, python-format
+msgid "(try %(n)s of 3)"
+msgstr "(попытка %(n)s из 3)"
 
 msgid "Daily backup is off."
 msgstr "Ежедневное копирование выключено."
@@ -6151,6 +6171,26 @@ msgstr ""
 msgid "By continuing you agree to the %(product)s terms of use."
 msgstr "Продолжая, вы соглашаетесь с условиями использования %(product)s."
 
+msgid "Test clock"
+msgstr ""
+
+msgid ""
+"This install's test clock is on, so you can run the daily backup pass as "
+"if it were another time: a database's backup hour starts its daily "
+"backup, and a few days later its old daily backups expire. Backups it "
+"makes are recorded as made at that time. Never turn the test clock on for"
+" a real install."
+msgstr ""
+
+msgid "As of (your time)"
+msgstr ""
+
+msgid "As of (UTC)"
+msgstr ""
+
+msgid "Run daily backup pass"
+msgstr ""
+
 #, python-format
 msgid "Every %(n)s min"
 msgstr "Каждые %(n)s мин"
@@ -6159,58 +6199,38 @@ msgstr "Каждые %(n)s мин"
 msgid "Every %(n)s s"
 msgstr "Каждые %(n)s с"
 
-msgid "This worker isn't running any more."
-msgstr "Этот воркер больше не работает."
-
-msgid "Back to Control Plane"
-msgstr "Назад к плоскости управления"
+msgid "No worker is running, so changes wait until one starts."
+msgstr "Ни один воркер не запущен, поэтому изменения ждут, пока он не появится."
 
 #, python-format
 msgid "Couldn't load the worker: %(error)s"
 msgstr "Не удалось загрузить воркер: %(error)s"
 
-msgid "Summary"
-msgstr "Сводка"
-
-msgid "Started"
-msgstr "Запущен"
-
-msgid "Last seen"
-msgstr "Последняя активность"
-
-msgid "Threads"
-msgstr "Потоки"
-
 msgid "Running"
 msgstr "Работает"
 
-msgid "Scheduled work"
-msgstr "Запланированные задачи"
+#, python-format
+msgid "since %(when)s"
+msgstr ""
 
-msgid "Not seen recently"
-msgstr "Давно не был активен"
+#, python-format
+msgid "%(count)s thread"
+msgid_plural "%(count)s threads"
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
 
-msgid "Running now"
-msgstr "Выполняется сейчас"
+msgid "Jobs"
+msgstr ""
+
+msgid "Nothing running and nothing waiting."
+msgstr ""
+
+msgid "Jobs for the same resource run one at a time, in order."
+msgstr ""
 
 msgid "Action"
 msgstr "Действие"
-
-msgid "Attempt"
-msgstr "Попытка"
-
-msgid "Nothing running on this worker right now."
-msgstr "На этом воркере сейчас ничего не выполняется."
-
-msgid "Waiting to run"
-msgstr "Ожидает запуска"
-
-msgid ""
-"Every worker shares these jobs; whichever is free picks up the next one. "
-"Jobs for the same resource run one at a time, in order."
-msgstr ""
-"Все воркеры делят эти задания; следующее берёт тот, кто свободен. Задания"
-" для одного ресурса выполняются по одному, по порядку."
 
 msgid "Attempts"
 msgstr "Попытки"
@@ -6218,12 +6238,12 @@ msgstr "Попытки"
 msgid "Runs"
 msgstr "Запуски"
 
+#, python-format
+msgid "Started %(ago)s"
+msgstr ""
+
 msgid "Waiting to be picked up again"
 msgstr "Ожидает повторного взятия в работу"
-
-#, python-format
-msgid "Running on %(worker)s"
-msgstr "Выполняется на %(worker)s"
 
 msgid "Waiting to try again"
 msgstr "Ожидает повторной попытки"
@@ -6234,15 +6254,8 @@ msgstr "Запланировано"
 msgid "Waiting"
 msgstr "Ожидает"
 
-msgid "No jobs waiting."
-msgstr "Заданий в ожидании нет."
-
-msgid ""
-"This worker runs the scheduled work for every worker. If it stops, "
-"another takes it over within a minute."
-msgstr ""
-"Этот воркер выполняет плановые задачи для всех воркеров. Если он "
-"остановится, другой подхватит их в течение минуты."
+msgid "Scheduled work"
+msgstr "Запланированные задачи"
 
 msgid "Work"
 msgstr "Задача"
@@ -6280,29 +6293,8 @@ msgstr "Когда база данных снова станет доступн�
 msgid "At the next run"
 msgstr "При следующем запуске"
 
-#, python-format
-msgid "(try %(n)s of 3)"
-msgstr "(попытка %(n)s из 3)"
-
 msgid "No database has daily backups on."
 msgstr "Ни у одной базы данных не включены ежедневные резервные копии."
-
-#, python-format
-msgid "Couldn't load the workers: %(error)s"
-msgstr "Не удалось загрузить воркеры: %(error)s"
-
-msgid ""
-"No worker is running the scheduled work right now. Another takes it over "
-"within a minute."
-msgstr ""
-"Сейчас ни один воркер не выполняет плановые задачи. В течение минуты их "
-"подхватит другой."
-
-msgid "Worker"
-msgstr "Воркер"
-
-msgid "No worker is running, so changes wait until one starts."
-msgstr "Ни один воркер не запущен, поэтому изменения ждут, пока он не появится."
 
 msgid "Save your private key"
 msgstr "Сохраните свой закрытый ключ"
@@ -6421,14 +6413,6 @@ msgstr ""
 
 msgid "Managed"
 msgstr "Управляемый"
-
-msgid ""
-"openrds keeps database backups here. Back up, restore and delete backups "
-"from each database's Backups tab."
-msgstr ""
-"Здесь openrds хранит резервные копии баз данных. Создавайте, "
-"восстанавливайте и удаляйте копии на вкладке «Резервные копии» каждой "
-"базы данных."
 
 msgid "Creating the bucket. This page updates by itself."
 msgstr "Создание бакета. Эта страница обновляется сама."

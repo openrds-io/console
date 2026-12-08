@@ -47,7 +47,7 @@ def row_actions():
                                lambda n, on: rds.modify(n, deletion_protection=on),
                                _list, _("Choose a database first."),
                                snapshot=lambda n, sid: rds.create_snapshot(sid, n),
-                               backup=lambda n: rds.create_backup("db-instance", n))
+                               backup=lambda n: rds.create_backup("db-instance", n, rds.browser_zone()))
 
 
 # Instances table columns: query value -> (header, sort key). Ties break on name.
@@ -179,6 +179,8 @@ def _instance(name, confirm=None, error=None):
             "backups": backups, "backup_error": request.args.get("backup_error"), "kind": "databases", "name": name,
             "can_backup": settled and inst["status"] == "available", "daily": inst.get("daily_backup", False),
             "daily_hour": inst.get("daily_backup_hour_utc"),
+            "next_daily": dict(inst["next_daily_backup"], next=rds._ts(inst["next_daily_backup"]["next_at"]))
+            if inst.get("next_daily_backup") else None,
             "daily_days": inst.get("daily_backup_retention_days") or rds.DAILY_RETENTION_DAYS}, None
 
 

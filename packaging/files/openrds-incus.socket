@@ -1,0 +1,14 @@
+[Unit]
+Description=OpenRDS Incus Console socket
+Documentation=https://github.com/openrds-io/incus-console
+
+[Socket]
+# A unix socket only nginx (www-data) can open. openrds-incus trusts the X-OpenRDS-User header that nginx sets
+# after auth_request, so nothing else on the host may reach it: no TCP port, no other local user.
+ListenStream=/run/openrds-incus.sock
+SocketUser=openrds
+SocketGroup=www-data
+SocketMode=0660
+
+[Install]
+WantedBy=sockets.target

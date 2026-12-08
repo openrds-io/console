@@ -1,0 +1,13 @@
+{# The test clock (dev and lab installs: openrds-api's testing.clock): the daily backup pass as of another time.
+   Needs: default (now, as YYYY-MM-DDTHH:MM in UTC). app.js puts the box in the browser's time
+   zone and sends the time typed in UTC too (as_of_utc); without JavaScript it stays UTC. #}
+<section class="card" aria-labelledby="h-test-clock">
+  <h2 id="h-test-clock" class="m-0">{{ _('Test clock') }}</h2>
+  <p class="help mt-4">{{ _("This install's test clock is on, so you can run the daily backup pass as if it were another time: a database's backup hour starts its daily backup, and a few days later its old daily backups expire. Backups it makes are recorded as made at that time. Never turn the test clock on for a real install.") }}</p>
+  <form method="post" action="{{ url_for('console.daily_backup_pass') }}" class="row gap-8 items-end flex-wrap mt-12">
+    <input type="hidden" name="as_of_utc" data-local-from="as_of">
+    <label class="field m-0"><span data-local-alt="{{ _('As of (your time)') }}">{{ _('As of (UTC)') }}</span>
+      <input class="input mono w-auto" type="datetime-local" name="as_of" value="{{ default }}" data-local-now required></label>
+    <button type="submit" class="btn">{{ _('Run daily backup pass') }}</button>
+  </form>
+</section>

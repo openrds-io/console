@@ -100,8 +100,10 @@ window.addEventListener("pageshow", function (e) {   // back to the form from th
 (function () {
   function hhmm(d) { return d.toLocaleTimeString([], {hour: "2-digit", minute: "2-digit"}); }
   function sameDay(a, b) { return a.getFullYear() === b.getFullYear() && a.getMonth() === b.getMonth() && a.getDate() === b.getDate(); }
+  function moment(d) { return d.toLocaleDateString(document.documentElement.lang, {month: "short", day: "numeric"}) + ", " + hhmm(d); }
   function when(d) {
     var now = new Date(), y = new Date(now); y.setDate(now.getDate() - 1);
+    if (d - now >= 60000) return moment(d);   // ahead: a backup the test clock made
     if (now - d < 60000) return t("Just now");
     if (sameDay(d, now)) return hhmm(d);
     if (sameDay(d, y)) return t("Yesterday");
@@ -126,7 +128,7 @@ window.addEventListener("pageshow", function (e) {   // back to the form from th
   function date(d) { return d.toLocaleDateString(document.documentElement.lang, {year: "numeric", month: "short", day: "numeric"}); }
   function full(d) { return stamp(d, "%Y-%m-%d %H:%M:%S"); }   // the whole timestamp, in local time
   function day(d) { return stamp(d, "%Y-%m-%d"); }              // the lists' Created column
-  var STYLES = {when: when, ago: ago, hhmm: hhmm, date: date, until: until, full: full, day: day};
+  var STYLES = {when: when, ago: ago, hhmm: hhmm, date: date, until: until, full: full, day: day, moment: moment};
   function localize(root) {
     (root || document).querySelectorAll("time[data-local]").forEach(function (el) {
       var d = new Date(el.getAttribute("datetime")), f = STYLES[el.dataset.local];
@@ -146,6 +148,12 @@ window.addEventListener("pageshow", function (e) {   // back to the form from th
               .replace("%H", p(d.getHours())).replace("%M", p(d.getMinutes())).replace("%S", p(d.getSeconds()));
   }
   function restamp(root) {
+    // A date-and-time box (the test clock) starts at the browser's local now; its label says so.
+    (root || document).querySelectorAll("input[data-local-now]:not([data-filled])").forEach(function (el) {
+      el.value = stamp(new Date(), "%Y-%m-%dT%H:%M");
+      el.setAttribute("data-filled", "");
+    });
+    (root || document).querySelectorAll("[data-local-alt]").forEach(function (el) { el.textContent = el.dataset.localAlt; });
     (root || document).querySelectorAll("input[data-stamp]").forEach(function (el) {
       if (el.dataset.edited) return;
       el.value = el.dataset.stamp + stamp(new Date(), el.dataset.stampFormat);
@@ -158,6 +166,18 @@ window.addEventListener("pageshow", function (e) {   // back to the form from th
   document.addEventListener("submit", function (e) {
     e.target.querySelectorAll && e.target.querySelectorAll('input[type=hidden][data-stamp]').forEach(function (el) {
       el.value = stamp(new Date(), el.dataset.stampFormat);   // the moment of the click, not of the page load
+    });
+    // Every form says the browser's time zone, so what it makes (a backup's name, the daily backup) is in local time.
+    if (e.target.method && e.target.method.toLowerCase() === "post" && !e.target.elements["time_zone"]) {
+      var tz = document.createElement("input");
+      tz.type = "hidden"; tz.name = "time_zone";
+      tz.value = (Intl.DateTimeFormat().resolvedOptions() || {}).timeZone || "";
+      e.target.appendChild(tz);
+    }
+    // A local date and time typed in a box, sent in UTC too (the box names it: data-local-from).
+    e.target.querySelectorAll && e.target.querySelectorAll('input[type=hidden][data-local-from]').forEach(function (el) {
+      var box = e.target.elements[el.dataset.localFrom], d = box && new Date(box.value);
+      el.value = d && !isNaN(d) ? d.toISOString() : "";
     });
   }, true);
   document.addEventListener("DOMContentLoaded", function () { localize(); restamp(); });

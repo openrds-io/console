@@ -2,7 +2,7 @@
 # the "console" token). Written by openrds-setup from /usr/share/openrds/openrds.yaml.
 # Every setting and its default: /opt/openrds/venv/lib/python3*/site-packages/openrds/config.py
 # After a change: systemctl restart openrds-api
-database: /var/lib/openrds/openrds.db
+database: postgresql+psycopg://openrds@/openrds?host=/var/run/postgresql
 secret_key: __SECRET_KEY__
 
 api:

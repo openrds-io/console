@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: OpenRDS console 0.1\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-07 09:07-0500\n"
+"POT-Creation-Date: 2026-12-08 00:59-0500\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: it\n"
@@ -399,11 +399,20 @@ msgstr "Metriche"
 msgid "Samples the charts on each resource's Monitoring tab."
 msgstr "Campiona i grafici nella scheda Monitoraggio di ogni risorsa."
 
+msgid "Usage"
+msgstr "Utilizzo"
+
+msgid "Records each hour's use of databases and machines, once the hour is over."
+msgstr ""
+
 msgid "Status checks"
 msgstr "Controlli di stato"
 
 msgid "Checks each resource's status."
 msgstr "Controlla lo stato di ogni risorsa."
+
+msgid "Type a time such as 2026-12-09T03:00."
+msgstr ""
 
 msgid "Choose a database first."
 msgstr ""
@@ -781,6 +790,10 @@ msgstr "L’archiviazione oggetti non è supportata nella posizione {location!r}
 msgid "worker {name!r} not found"
 msgstr "worker {name!r} non trovato"
 
+#. RDS-1080
+msgid "this openrds-api server runs no job worker"
+msgstr ""
+
 #. RDS-1064
 #, python-brace-format
 msgid "Database logs are not supported at location {location!r}"
@@ -837,6 +850,20 @@ msgid "only administrators can manage the LAN pool's backup retention"
 msgstr ""
 "solo gli amministratori possono gestire la conservazione dei backup del "
 "pool LAN"
+
+#. RDS-1077
+msgid ""
+"the test clock is off: it is for dev and lab installs (testing: clock: "
+"true in openrds.yaml)"
+msgstr ""
+
+#. RDS-1078
+msgid "only administrators can run the daily backup pass"
+msgstr ""
+
+#. RDS-1079
+msgid "as_of must be a time such as 2026-12-09T03:00:00Z"
+msgstr ""
 
 #. RDS-2001
 #, python-brace-format
@@ -1998,6 +2025,10 @@ msgstr ""
 msgid "source_type must be one of {types}"
 msgstr "source_type deve essere uno tra: {types}"
 
+#. RDS-6013
+msgid "not a time zone: use a name such as America/New_York"
+msgstr ""
+
 #. RDS-6106
 msgid ""
 "master username must be 1-63 letters, digits or underscores, starting "
@@ -2043,6 +2074,11 @@ msgstr "Ripristino dal backup {id} richiesto"
 #, python-brace-format
 msgid "Daily backup on, at {hour}:00 UTC"
 msgstr "Backup giornaliero attivo, alle {hour}:00 UTC"
+
+#. RDS-7039
+#, python-brace-format
+msgid "Daily backup on, at {time} ({zone})"
+msgstr ""
 
 #. RDS-7005
 msgid "Daily backup off"
@@ -2620,6 +2656,11 @@ msgstr "Impossibile disattivare la protezione da eliminazione per {name}"
 #, python-brace-format
 msgid "Daily backup on, at {hour}:00 UTC for {name}"
 msgstr "Backup giornaliero attivo, alle {hour}:00 UTC per {name}"
+
+#. RDS-8046
+#, python-brace-format
+msgid "Daily backup on, at {time} ({zone}) for {name}"
+msgstr ""
 
 #. RDS-8012
 #, python-brace-format
@@ -4157,77 +4198,37 @@ msgstr "%(title)s per %(name)s"
 msgid "Control Plane"
 msgstr "Control Plane"
 
-msgid "Background Workers"
-msgstr "Worker in background"
+msgid "Background Worker"
+msgstr ""
 
 msgid ""
-"Workers carry out changes to databases, machines and buckets. One of them"
-" also runs the scheduled work: daily backups, status checks and metrics. "
-"Open a worker to see what it is running and what is waiting to run."
+"The worker carries out changes to databases, machines and buckets, and "
+"runs the scheduled work: daily backups, status checks and metrics."
 msgstr ""
-"I worker applicano le modifiche a database, macchine e bucket. Uno di "
-"essi esegue anche le attività pianificate: backup giornalieri, controlli "
-"di stato e metriche. Apri un worker per vedere cosa sta eseguendo e cosa "
-"è in attesa."
 
 msgid ""
-"Workers carry out changes to databases, machines and buckets. One of them"
-" also runs the scheduled work: status checks and metrics. Open a worker "
-"to see what it is running and what is waiting to run."
+"The worker carries out changes to databases, machines and buckets, and "
+"runs the scheduled work: status checks and metrics."
 msgstr ""
-"I worker eseguono le modifiche a database, macchine e bucket. Uno di essi"
-" esegue anche le attività pianificate: controlli di stato e metriche. "
-"Apri un worker per vedere cosa sta eseguendo e cosa è in attesa."
-
-msgid ""
-"Each workstation that backs up to the LAN pool sends a copy of all its "
-"machines and databases every hour. The pool host keeps:"
-msgstr ""
-"Ogni workstation che esegue il backup nel pool LAN invia ogni ora una "
-"copia di tutte le sue macchine e dei suoi database. L'host del pool "
-"conserva:"
-
-msgid "Hourly copies"
-msgstr "Copie orarie"
 
 #, python-format
-msgid "The newest in each of the last %(n)s hours"
-msgstr "La più recente di ciascuna delle ultime %(n)s ore"
-
-msgid "Daily copies"
-msgstr "Copie giornaliere"
-
-#, python-format
-msgid "The newest in each of the last %(n)s days"
-msgstr "La più recente di ciascuno degli ultimi %(n)s giorni"
-
-msgid "Monthly copies"
-msgstr "Copie mensili"
-
-#, python-format
-msgid "The newest in each of the last %(n)s months"
-msgstr "La più recente di ciascuno degli ultimi %(n)s mesi"
-
-msgid "None"
-msgstr "Nessuna"
-
-msgid "Removed machines"
-msgstr "Macchine rimosse"
-
-#, python-format
-msgid ""
-"Their copies are deleted %(n)s days after their last backup, while the "
-"workstation keeps backing up"
+msgid "Ran the daily backup pass as of %(when)s:"
 msgstr ""
-"Le loro copie vengono eliminate %(n)s giorni dopo l'ultimo backup, mentre"
-" la workstation continua a eseguire i backup"
 
-msgid ""
-"The newest copy of each is always kept. What was deleted is under "
-"Activity, Workstation backups."
+#, python-format
+msgid "%(count)s backup started"
+msgid_plural "%(count)s backups started"
+msgstr[0] ""
+msgstr[1] ""
+
+#, python-format
+msgid "%(count)s expired"
+msgid_plural "%(count)s expired"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "none expired"
 msgstr ""
-"La copia più recente di ciascuna viene sempre conservata. Ciò che è stato"
-" eliminato si trova in Attività, Backup delle workstation."
 
 #, python-format
 msgid "%(count)s instance, in every location."
@@ -4676,10 +4677,10 @@ msgstr "Ripristina"
 
 msgid ""
 "Every snapshot openrds-api keeps, including final snapshots of deleted "
-"instances. Open one to restore it to a new instance."
+"instances. Snapshots stay in the storage pool beside the data, not in "
+"Object Storage: they take only the space of what has changed since. Open "
+"one to restore it to a new instance."
 msgstr ""
-"Tutti gli snapshot conservati da openrds-api, inclusi quelli finali delle"
-" istanze eliminate. Aprine uno per ripristinarlo in una nuova istanza."
 
 #, python-format
 msgid "Couldn't load snapshots: %(error)s"
@@ -4874,9 +4875,6 @@ msgid ""
 msgstr ""
 "Poi riceverai i codici di recupero: ognuno funziona una sola volta, per "
 "quando perdi il telefono."
-
-msgid "Usage"
-msgstr "Utilizzo"
 
 #, python-format
 msgid "Usage: <span class=\"mono\">%(team)s</span>"
@@ -5256,6 +5254,9 @@ msgstr ""
 msgid "Database name"
 msgstr "Nome del database"
 
+msgid "None"
+msgstr "Nessuna"
+
 msgid "Created for you."
 msgstr "Creata per te."
 
@@ -5306,9 +5307,6 @@ msgstr "Nell'archiviazione oggetti, ogni giorno all'ora scelta"
 
 msgid "Daily backup"
 msgstr "Backup giornaliero"
-
-msgid "Hour (UTC)"
-msgstr "Ora (UTC)"
 
 #, python-format
 msgid "Backing up %(name)s. This page updates by itself."
@@ -5710,6 +5708,9 @@ msgstr ""
 "© %(year)s OpenRDS IO. Concesso in licenza con la Business Source License"
 " 1.1."
 
+msgid "Incus Console"
+msgstr ""
+
 msgid ""
 "Nothing yet. Changes you make, like creating a machine, show up in this "
 "list."
@@ -5720,6 +5721,10 @@ msgstr ""
 msgid "openrds-api API"
 msgstr "API di openrds-api"
 
+#, python-format
+msgid "The console reaches it at %(url)s"
+msgstr ""
+
 msgid "ok"
 msgstr "ok"
 
@@ -5728,6 +5733,9 @@ msgstr "non integro"
 
 msgid "All backups"
 msgstr "Tutti i backup"
+
+msgid "Kept as the newest until the next daily backup"
+msgstr ""
 
 msgid "No backups yet."
 msgstr "Ancora nessun backup."
@@ -5763,6 +5771,16 @@ msgid ""
 msgstr ""
 "Il backup giornaliero è attivo, alle <span data-utc-"
 "hour=\"%(utc)s\">%(hour)s:00 UTC</span>."
+
+msgid "Next daily backup:"
+msgstr ""
+
+msgid "within a minute"
+msgstr ""
+
+#, python-format
+msgid "(try %(n)s of 3)"
+msgstr "(tentativo %(n)s di 3)"
 
 msgid "Daily backup is off."
 msgstr "Il backup giornaliero è disattivato."
@@ -6124,6 +6142,26 @@ msgstr ""
 msgid "By continuing you agree to the %(product)s terms of use."
 msgstr "Continuando accetti i termini di utilizzo di %(product)s."
 
+msgid "Test clock"
+msgstr ""
+
+msgid ""
+"This install's test clock is on, so you can run the daily backup pass as "
+"if it were another time: a database's backup hour starts its daily "
+"backup, and a few days later its old daily backups expire. Backups it "
+"makes are recorded as made at that time. Never turn the test clock on for"
+" a real install."
+msgstr ""
+
+msgid "As of (your time)"
+msgstr ""
+
+msgid "As of (UTC)"
+msgstr ""
+
+msgid "Run daily backup pass"
+msgstr ""
+
 #, python-format
 msgid "Every %(n)s min"
 msgstr "Ogni %(n)s min"
@@ -6132,59 +6170,39 @@ msgstr "Ogni %(n)s min"
 msgid "Every %(n)s s"
 msgstr "Ogni %(n)s s"
 
-msgid "This worker isn't running any more."
-msgstr "Questo worker non è più in esecuzione."
-
-msgid "Back to Control Plane"
-msgstr "Torna al Control Plane"
+msgid "No worker is running, so changes wait until one starts."
+msgstr ""
+"Nessun worker è in esecuzione, quindi le modifiche attendono finché non "
+"ne parte uno."
 
 #, python-format
 msgid "Couldn't load the worker: %(error)s"
 msgstr "Impossibile caricare il worker: %(error)s"
 
-msgid "Summary"
-msgstr "Riepilogo"
-
-msgid "Started"
-msgstr "Avviato"
-
-msgid "Last seen"
-msgstr "Ultima attività"
-
-msgid "Threads"
-msgstr "Thread"
-
 msgid "Running"
 msgstr "In esecuzione"
 
-msgid "Scheduled work"
-msgstr "Attività pianificate"
+#, python-format
+msgid "since %(when)s"
+msgstr ""
 
-msgid "Not seen recently"
-msgstr "Non visto di recente"
+#, python-format
+msgid "%(count)s thread"
+msgid_plural "%(count)s threads"
+msgstr[0] ""
+msgstr[1] ""
 
-msgid "Running now"
-msgstr "In esecuzione ora"
+msgid "Jobs"
+msgstr ""
+
+msgid "Nothing running and nothing waiting."
+msgstr ""
+
+msgid "Jobs for the same resource run one at a time, in order."
+msgstr ""
 
 msgid "Action"
 msgstr "Azione"
-
-msgid "Attempt"
-msgstr "Tentativo"
-
-msgid "Nothing running on this worker right now."
-msgstr "Al momento non è in esecuzione nulla su questo worker."
-
-msgid "Waiting to run"
-msgstr "In attesa di esecuzione"
-
-msgid ""
-"Every worker shares these jobs; whichever is free picks up the next one. "
-"Jobs for the same resource run one at a time, in order."
-msgstr ""
-"Tutti i worker condividono questi job; il successivo viene preso da "
-"quello libero. I job per la stessa risorsa vengono eseguiti uno alla "
-"volta, in ordine."
 
 msgid "Attempts"
 msgstr "Tentativi"
@@ -6192,12 +6210,12 @@ msgstr "Tentativi"
 msgid "Runs"
 msgstr "Esecuzioni"
 
+#, python-format
+msgid "Started %(ago)s"
+msgstr ""
+
 msgid "Waiting to be picked up again"
 msgstr "In attesa di essere ripreso"
-
-#, python-format
-msgid "Running on %(worker)s"
-msgstr "In esecuzione su %(worker)s"
 
 msgid "Waiting to try again"
 msgstr "In attesa di un nuovo tentativo"
@@ -6208,15 +6226,8 @@ msgstr "Pianificato"
 msgid "Waiting"
 msgstr "In attesa"
 
-msgid "No jobs waiting."
-msgstr "Nessun job in attesa."
-
-msgid ""
-"This worker runs the scheduled work for every worker. If it stops, "
-"another takes it over within a minute."
-msgstr ""
-"Questo worker esegue le attività pianificate per tutti i worker. Se si "
-"ferma, un altro subentra entro un minuto."
+msgid "Scheduled work"
+msgstr "Attività pianificate"
 
 msgid "Work"
 msgstr "Attività"
@@ -6254,31 +6265,8 @@ msgstr "Quando il database sarà di nuovo disponibile"
 msgid "At the next run"
 msgstr "Alla prossima esecuzione"
 
-#, python-format
-msgid "(try %(n)s of 3)"
-msgstr "(tentativo %(n)s di 3)"
-
 msgid "No database has daily backups on."
 msgstr "Nessun database ha i backup giornalieri attivi."
-
-#, python-format
-msgid "Couldn't load the workers: %(error)s"
-msgstr "Impossibile caricare i worker: %(error)s"
-
-msgid ""
-"No worker is running the scheduled work right now. Another takes it over "
-"within a minute."
-msgstr ""
-"Nessun worker sta eseguendo le attività pianificate al momento. Un altro "
-"subentra entro un minuto."
-
-msgid "Worker"
-msgstr "Worker"
-
-msgid "No worker is running, so changes wait until one starts."
-msgstr ""
-"Nessun worker è in esecuzione, quindi le modifiche attendono finché non "
-"ne parte uno."
 
 msgid "Save your private key"
 msgstr "Salva la tua chiave privata"
@@ -6399,13 +6387,6 @@ msgstr ""
 
 msgid "Managed"
 msgstr "Gestito"
-
-msgid ""
-"openrds keeps database backups here. Back up, restore and delete backups "
-"from each database's Backups tab."
-msgstr ""
-"openrds conserva qui i backup dei database. Esegui, ripristina ed elimina"
-" i backup dalla scheda Backup di ciascun database."
 
 msgid "Creating the bucket. This page updates by itself."
 msgstr "Creazione del bucket. Questa pagina si aggiorna da sola."

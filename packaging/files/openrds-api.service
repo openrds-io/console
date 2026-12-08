@@ -1,8 +1,8 @@
 [Unit]
 Description=OpenRDS API and worker
 Documentation=https://github.com/openrds-io/api
-After=network-online.target incus.service
-Wants=network-online.target
+After=network-online.target incus.service postgresql.service
+Wants=network-online.target postgresql.service
 
 [Service]
 User=openrds

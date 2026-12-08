@@ -1,5 +1,5 @@
 #!/bin/sh
 set -e
 if [ "$1" = remove ]; then
-  systemctl disable --now openrds-base-image.timer openrds-ui.service openrds-api.service >/dev/null 2>&1 || true
+  systemctl disable --now openrds-base-image.timer openrds-incus.service openrds-incus.socket openrds-ui.service openrds-api.service >/dev/null 2>&1 || true
 fi
